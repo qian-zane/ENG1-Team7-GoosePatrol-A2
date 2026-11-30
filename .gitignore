@@ -131,3 +131,8 @@ $RECYCLE.BIN/
 # ===== Secrets / environment =====
 .env
 *.env.local
+
+# Generated website and Python website-tool caches
+/_site/
+__pycache__/
+*.pyc
