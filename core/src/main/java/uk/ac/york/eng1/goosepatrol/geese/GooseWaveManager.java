@@ -11,6 +11,13 @@ public class GooseWaveManager
 
     private List<Geese> geese;
     private int waveCount;
+
+    // A2: cumulative number of satisfied geese in this round.
+    private int geeseSatisfied;
+
+    public int getGeeseSatisfied() {
+        return geeseSatisfied;
+    }
     private SpriteBatch batch;
     private Texture gooseTexture;
 
@@ -51,7 +58,9 @@ public class GooseWaveManager
 
     public void removeFlownGeese()
     {
+        int previousSize = geese.size();
         geese.removeIf(Geese::getFlownAway);
+        geeseSatisfied += previousSize - geese.size();
     }
 
 

@@ -1,6 +1,7 @@
 package uk.ac.york.eng1.goosepatrol.core;
 
 import com.badlogic.gdx.Screen;
+import uk.ac.york.eng1.goosepatrol.score.RoundResult;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.OrthographicCamera;
@@ -16,6 +17,7 @@ public class EndScreen implements Screen {
     private CoreMain game;
     private boolean won;
     private float timeRemaining;
+    private RoundResult roundResult;
     private final OrthographicCamera camera = new OrthographicCamera();
 
     /** Creates a screen displaying the game result.
@@ -23,6 +25,12 @@ public class EndScreen implements Screen {
      * @param game the game managing screens and shared rendering resources
      * @param won whether the player won the game
      * @param timeRemaining the remaining game time in seconds */
+    public EndScreen(CoreMain game, RoundResult result) {
+        this(game, result.stats().won(),
+                result.stats().remainingSeconds());
+        this.roundResult = result;
+    }
+
     public EndScreen(CoreMain game, boolean won, float timeRemaining) {
         this.game = game;
         this.won = won;
@@ -85,6 +93,22 @@ public class EndScreen implements Screen {
         // Centre the result and restart instructions will be shown in the window.
         game.getFont(48).draw(batch, result, 0, height * 0.65f, width, Align.center, true);
         game.getFont(24).draw(batch, "Press R or Enter to play one more time", 0, height * 0.40f, width, Align.center, true);
+
+        // A2: Basic result display; final UI design is separate.
+        if (roundResult != null) {
+            game.getFont(32).draw(batch,
+                    "Score: " + roundResult.score(),
+                    0, height * 0.55f, width, Align.center, true);
+
+            String achievements = roundResult.achievements().isEmpty()
+                    ? "None"
+                    : roundResult.achievements().toString()
+                        .replace("_", " ");
+
+            game.getFont(16).draw(batch,
+                    "Achievements: " + achievements,
+                    0, height * 0.48f, width, Align.center, true);
+        }
 
         batch.end();
     }

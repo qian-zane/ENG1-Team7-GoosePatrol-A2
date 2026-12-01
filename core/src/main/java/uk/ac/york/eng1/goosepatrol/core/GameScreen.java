@@ -2,6 +2,8 @@ package uk.ac.york.eng1.goosepatrol.core;
 
 import java.util.ArrayList;
 import java.util.List;
+import uk.ac.york.eng1.goosepatrol.score.RoundStats;
+import uk.ac.york.eng1.goosepatrol.score.RoundResult;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.Screen;
@@ -254,13 +256,50 @@ public class GameScreen implements Screen {
     }
 
     /** Checks win then lose; switches screen if the round ended. */
+    // A2: Capture gameplay statistics for final scoring.
+    private RoundStats createRoundStats(boolean won) {
+        int completedWaves = Math.max(
+                0, waveManager.getWaveCount()
+                - (geese.isEmpty() ? 0 : 1));
+
+        int remainingSeconds = Math.max(
+                0, Math.min(300, (int) timer.getRemaining()));
+
+        return new RoundStats(
+                won,
+                remainingSeconds,
+                waveManager.getGeeseSatisfied(),
+                completedWaves,
+                getTriggeredEventCount(),
+                bag.getUsed()
+        );
+    }
+
+    // A2: Calculate the final result before disposing the game screen.
+    private void finishRound(boolean won) {
+        int remaining = geese.size();
+
+        // Include geese in waves that have not yet spawned.
+        for (int wave = waveManager.getWaveCount() + 1;
+                wave <= TOTAL_WAVES; wave++) {
+            remaining += 1 + wave;
+        }
+
+        RoundResult result = RoundResult.calculate(
+                createRoundStats(won),
+                hiddenEvents.size(),
+                remaining);
+
+        game.showEndScreen(result);
+    }
+
     private boolean checkEndConditions() {
         if (hasWon()) {
             state = GameState.WON;
             timer.isPaused = true;
 
             // Avoid displaying a negative time after the final timer update.
-            game.showEndScreen(true, Math.max(0f, timer.getRemaining()));
+            finishRound(true);
 
             return true;
         }
@@ -269,7 +308,7 @@ public class GameScreen implements Screen {
             state = GameState.LOST;
             timer.isPaused = true;
 
-            game.showEndScreen(false, 0f);
+            finishRound(false);
 
             return true;
         }
