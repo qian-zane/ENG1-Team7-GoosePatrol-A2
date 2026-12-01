@@ -1,0 +1,117 @@
+"""Assemble the inherited website, reports and game for GitHub Pages.
+
+Run after Gradle tests and lwjgl3:jar: python3 tools/build_site.py
+Uses the Python standard library and the inherited md_page.py website helper.
+"""
+import html
+import json
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+from urllib.parse import quote
+
+
+REPOSITORY = "https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2"
+REPORTS = ("Change2.pdf", "Impl2.pdf", "Test2.pdf", "Eval2.pdf", "CI2.pdf",
+           "Req2.pdf", "Arch2.pdf", "Plan2.pdf", "Risk2.pdf")
+RESOURCE = re.compile(r'<span data-resource="([^"]+)" class="status pending">Pending</span>')
+
+
+def copy_public_tree(source, destination):
+    if source.is_dir():
+        shutil.copytree(source, destination, dirs_exist_ok=True,
+                        ignore=lambda _, names: [name for name in names if name.startswith(".")])
+
+
+def build_site(root, jar):
+    root, jar = Path(root), Path(jar)
+    if not jar.is_file():
+        raise FileNotFoundError(f"Build the game JAR first: {jar}")
+    output = root / "_site"
+    if output.exists():
+        shutil.rmtree(output)
+    shutil.copytree(root / "website", output)
+    available = {}
+
+    # Keep the original public A1 URLs: inherited PDF reports refer to them.
+    # Namespaced copies also make A1 and A2 versions easy to distinguish.
+    for assessment in ("assessment1", "assessment2"):
+        destination = output / "docs" / assessment
+        destination.mkdir(parents=True, exist_ok=True)
+        for source in sorted((root / "docs" / assessment).glob("*.pdf")):
+            shutil.copy2(source, destination / source.name)
+            if assessment == "assessment1":
+                shutil.copy2(source, output / "docs" / source.name)
+            elif source.name in REPORTS:
+                available[source.name] = (f"docs/assessment2/{source.name}", source.name)
+
+    for folder in ("architecture", "plan"):
+        destination = output / folder
+        destination.mkdir(exist_ok=True)
+        source = root / "docs" / folder
+        if source.is_dir():
+            for item in source.iterdir():
+                if item.is_file() and not item.name.startswith("."):
+                    shutil.copy2(item, destination / item.name)
+        files = sorted(item.name for item in destination.iterdir()
+                       if item.is_file() and item.name != "files.json")
+        (destination / "files.json").write_text(json.dumps(files), encoding="utf-8")
+
+    # Preserve the existing download URL even if the Gradle project version changes.
+    shutil.copy2(jar, output / "GoosePatrol-1.0.0.jar")
+    reports = {
+        "unit-tests": (root / "core/build/reports/tests/test", "testing/automated", "Automated test results"),
+        "coverage": (root / "core/build/reports/jacoco/test/html", "testing/coverage", "JaCoCo coverage report"),
+    }
+    for key, (source, public_path, label) in reports.items():
+        if (source / "index.html").is_file():
+            copy_public_tree(source, output / public_path)
+            available[key] = (f"{public_path}/index.html", label)
+
+    testing = root / "docs/testing"
+    notes = sorted(testing.glob("*.md"))
+    if testing.is_dir():
+        # Include attachments used by Markdown notes, but do not publish raw notes.
+        shutil.copytree(testing, output / "testing", dirs_exist_ok=True,
+                        ignore=lambda _, names: [name for name in names
+                                                if name.startswith(".") or name.endswith(".md")])
+    if notes:
+        links = []
+        for note in notes:
+            filename = note.stem + ".html"
+            subprocess.run([sys.executable, str(root / "tools/md_page.py"),
+                            str(note), str(output / "testing" / filename)], check=True)
+            links.append(f'<li><a href="{quote(filename)}">{html.escape(note.stem)}</a></li>')
+        (output / "testing/index.html").write_text(
+            '<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
+            '<meta name="viewport" content="width=device-width, initial-scale=1">'
+            '<title>Manual testing · Goose Patrol</title>'
+            '<link rel="stylesheet" href="../style.css"></head><body><main>'
+            '<p><a href="../index.html#quality">Development &amp; quality</a></p>'
+            '<h1>Manual test cases and notes</h1><ul>' + "".join(links) +
+            '</ul></main></body></html>\n', encoding="utf-8")
+        available["manual-tests"] = ("testing/index.html", "Manual test cases and notes")
+
+    if (root / ".github/workflows/ci.yml").is_file():
+        available["ci-workflow"] = (f"{REPOSITORY}/actions/workflows/ci.yml", "Build and Test workflow")
+
+    def resource_link(match):
+        key = match.group(1)
+        if key not in available:
+            return match.group(0)
+        url, label = available[key]
+        return f'<a href="{html.escape(url, quote=True)}">{html.escape(label)}</a>'
+
+    index = output / "index.html"
+    index.write_text(RESOURCE.sub(resource_link, index.read_text(encoding="utf-8")), encoding="utf-8")
+    print(f"Website assembled in {output}")
+    return output
+
+
+if __name__ == "__main__":
+    repository_root = Path(__file__).resolve().parents[1]
+    properties = (repository_root / "gradle.properties").read_text(encoding="utf-8")
+    version = re.search(r"^projectVersion=(.+)$", properties, re.MULTILINE).group(1).strip()
+    build_site(repository_root, repository_root / f"lwjgl3/build/libs/GoosePatrol-{version}.jar")

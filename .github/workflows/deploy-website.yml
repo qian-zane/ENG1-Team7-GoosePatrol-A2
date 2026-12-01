@@ -1,5 +1,5 @@
 # Publishes the website/ folder to GitHub Pages:
-# https://e26180.github.io/ENG1-GoosePatrol-TeamN/
+# https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/
 # Runs when the website, a deliverable or the game changes on main, or by hand from the Actions tab.
 # The PDFs are copied from docs/ and the game JAR is built from the code at build time,
 # so the site always offers the latest version and nothing is stored twice.
@@ -11,65 +11,81 @@ on:
     paths:
       - "website/**"
       - "docs/assessment1/**"
+      - "docs/assessment2/**"
       - "docs/architecture/**"
       - "docs/plan/**"
       - "docs/testing/**"
-      - "tools/md_page.py"
+      - "tools/**"
       - "core/**"
       - "build.gradle"
       - "settings.gradle"
       - "gradle.properties"
       - "gradle/**"
+      - "gradlew"
+      - "gradlew.bat"
       - "lwjgl3/**"
       - "assets/**"
+      - ".github/workflows/deploy-website.yml"
+      - ".github/workflows/ci.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "website/**"
+      - "docs/**"
+      - "tools/**"
       - ".github/workflows/deploy-website.yml"
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
+  group: pages-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "17"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Check website packaging
+        run: python3 -m unittest discover -s tools/tests -v
       - name: Run the unit tests and build the game JAR
         # A failing test stops the deploy, so the website never offers a broken build.
         run: ./gradlew --no-daemon test lwjgl3:jar
+      - name: Generate coverage when configured
+        # setup/ci adds this task; keep website work independent until it is merged.
+        run: |
+          ./gradlew --no-daemon :core:tasks --all > "$RUNNER_TEMP/core-tasks.txt"
+          if grep -q '^jacocoTestReport ' "$RUNNER_TEMP/core-tasks.txt"; then
+            ./gradlew --no-daemon :core:jacocoTestReport
+          fi
       - name: Put the website and the deliverables together
         run: |
-          # every folder is optional, so the site still builds while documents are being rewritten
-          mkdir -p _site/docs _site/architecture _site/plan _site/testing
-          cp -r website/. _site/
-          cp docs/assessment1/*.pdf _site/docs/ 2>/dev/null || true
-          # the team's diagrams, CRC cards and plan snapshots: every file in these folders is published
-          # and listed in files.json, which architecture.html and plan.html read to show them
-          for folder in architecture plan; do
-            if [ -d "docs/$folder" ]; then find "docs/$folder" -maxdepth 1 -type f ! -name '.*' -exec cp {} "_site/$folder/" \; ; fi
-            python3 -c 'import json, os, sys; d = sys.argv[1]; print(json.dumps(sorted(f for f in os.listdir(d) if f != "files.json")))' "_site/$folder" > "_site/$folder/files.json"
-          done
-          cp lwjgl3/build/libs/GoosePatrol-1.0.0.jar _site/
-          if [ -d docs/testing/images ]; then cp -r docs/testing/images _site/testing/; fi
-          for note in docs/testing/*.md; do
-            [ -e "$note" ] || continue
-            python3 tools/md_page.py "$note" "_site/testing/$(basename "$note" .md).html"
-          done
+          python3 tools/build_site.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
       - id: deployment
         uses: actions/deploy-pages@v4

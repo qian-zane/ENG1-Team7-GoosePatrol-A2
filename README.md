@@ -1,11 +1,61 @@
-# Goose Patrol (ENG1 Team 2)
+# Goose Patrol · ENG1 Team 7 (Nuketown) · Assessment 2
 
-`main` holds the team's own work: the libGDX project set-up, the campus map and collisions,
-the hidden event classes, Req1, the meeting notes, the website, and the sprites and sounds.
+Assessment 2 continues [Team 2's Assessment 1 project](https://github.com/E26180/ENG1-GoosePatrol-TeamN).
+The inherited reports, website design, team attribution and Git history are preserved.
+The A2 repository is [qian-zane/ENG1-Team7-GoosePatrol-A2](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2).
 
-The earlier full version, much of which was written with a generative AI assistant, is kept
-unchanged on the branch `archive/ai-assisted-draft` for reference. The module only allows
-generative AI for graphics, sounds and the website, so the code and the reports are being
-rewritten by the team on `main`.
+## Languages and tooling
 
-Build and run: `./gradlew lwjgl3:run` (Java 17).
+- **Game:** Java 17 with libGDX, built with Gradle. The 2026–27 ENG1 assessment
+  paper, section 1 (page 3), explicitly requires Java version 17.
+- **Website:** the inherited HTML, CSS and JavaScript, without a frontend framework.
+- **Website tools:** Python 3 standard-library scripts. The inherited `tools/md_page.py`
+  turns Markdown test notes into HTML; `tools/build_site.py` assembles the public site.
+  Neither is part of the game runtime.
+
+Keep necessary tools according to their purpose. Do not remove working scripts or
+override GitHub language detection to change the displayed language percentages.
+
+## Build and preview
+
+Use a Java 17 JDK:
+
+```sh
+./gradlew lwjgl3:run
+./gradlew --no-daemon test lwjgl3:jar
+python3 -m unittest discover -s tools/tests -v
+python3 tools/build_site.py
+python3 -m http.server 8000 --directory _site
+```
+
+Open `http://localhost:8000/` for the assembled website. Preview `_site/`, rather than
+`website/`, so the PDFs, generated galleries, game download and availability links work.
+
+## Website publishing
+
+The deployment workflow validates pull requests without deploying them. Pushes to
+`main` and manual runs on `main` build the game and website, then deploy to GitHub
+Pages. Tests must pass before deployment. GitHub Pages must use **GitHub Actions**
+as its source. Only the deployment job receives Pages write permissions.
+
+Add A2 PDFs to `docs/assessment2/`; see its [document guide](docs/assessment2/README.md)
+for filenames. Missing documents and testing evidence display **Pending**, with no
+dead download links. New PDFs trigger a rebuild when merged. A1 files remain at
+their original public URLs and also under `docs/assessment1/`.
+
+The site publishes the generated Gradle test report. If the JaCoCo task is configured
+(as in the separate `setup/ci` work), deployment also generates and publishes coverage.
+The Build and Test workflow link appears once `.github/workflows/ci.yml` is present.
+Manual test notes in `docs/testing/` are converted by the inherited Python helper.
+The public download keeps the original `GoosePatrol-1.0.0.jar` URL for compatibility;
+its contents come from the current Gradle project version, not a separate stored binary.
+
+## Inherited A1 development disclosure
+
+The original README described Team 2's own libGDX setup, campus map and collisions,
+hidden events, reports, website, sprites and sounds. It also recorded an earlier
+AI-assisted draft on the original project's `archive/ai-assisted-draft` branch,
+and stated that the module allowed generative AI for graphics, sounds and the website.
+Keep this distinction when working with the inherited material. The original website's
+Claude disclosure and asset credits remain visible; A2 website and deployment-tooling
+assistance from OpenAI Codex is also disclosed on the website.
