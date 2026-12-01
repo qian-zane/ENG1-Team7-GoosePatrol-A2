@@ -1,0 +1,48 @@
+Requirement ID,Description,Baseline Status,Implementation Reference,Planned Test ID,Verification Status
+FR_START_INVENTORY,Initial inventory,Partial,Inventory.java,TC001,Not verified
+FR_PICKUP_ITEMS,Collectible map items,Partial,GameScreen.java,TC002,Not verified
+FR_EVENTS,Hidden events,Partial,HiddenEvent.java,TC003,Not verified
+FR_EVENT_EFFECT,Beneficial and adverse effects,Partial,HEGooseSpeed.java; HEItems.java,TC004,Not verified
+FR_TIMER,Five-minute countdown,Implemented,GameTimer.java,TC005,Not verified
+FR_START_PAUSED,Initially paused game,Implemented,GameScreen.java,TC006,Not verified
+FR_PAUSE_KEY,Pause and resume,Implemented,GameScreen.java,TC007,Not verified
+FR_WAVES,Goose wave progression,Implemented,GooseWaveManager.java,TC008,Not verified
+FR_WAVE_COMPLETE,Wave completion,Implemented,GooseWaveManager.java,TC009,Not verified
+FR_JUDGEMENT,Win and loss determination,Implemented,GameScreen.java; EndScreen.java,TC010,Not verified
+FR_SCORE,Final score calculation,Missing,To be assigned,TC011,Not verified
+FR_ACHIEVEMENTS,Achievement system,Missing,To be assigned,TC012,Not verified
+FR_LEADERBOARD,Top-five leaderboard,Missing,To be assigned,TC013,Pending clarification
+QR_PLATFORM,Cross-platform compatibility,Unverified,Gradle build; desktop launcher,TC014,Not verified
+QR_STABLE,Gameplay stability,Unverified,Entire application,TC015,Not verified
+QR_NO_DATA,Privacy and data storage,Pending clarification,To be assigned,TC016,Pending clarification
+QR_LICENSING,Third-party licence compliance,Partial,assets/licenses,TC017,Not verified
+QR_ACCESS_CUES,Accessible gameplay cues,Unverified,HUD.java; GameScreen.java,TC018,Not verified
+QR_OUT_OF_BOUNDS,Map boundaries,Implemented,GameScreen.java,TC019,Not verified
+QR_COLLISION,Obstacle collision,Implemented,CollisionManager.java,TC020,Not verified
+QR_NO_HARM,Non-violent gameplay,Implemented,GameScreen.java,TC021,Not verified
+QR_DOCUMENTATION,Code documentation,Unverified,All Java classes,TC022,Not verified
+FR_AVATAR,Student avatar,Implemented,Player.java,TC023,Not verified
+FR_CONTROLS,Keyboard and mouse controls,Implemented,KeyboardInput.java; ItemInput.java,TC024,Not verified
+FR_COUNTERS,Item and event counters,Implemented,HUD.java,TC025,Not verified
+FR_SINGLE_TARGET,Single goose feeding,Implemented,Oats.java,TC026,Not verified
+FR_MULTI_TARGET,Group feeding,Implemented,Bread.java,TC027,Not verified
+FR_ENEMY,Goose behaviour,Implemented,Geese.java,TC028,Not verified
+FR_EVENT_HINT,Hidden event hints,Unverified,HiddenEvent.java,TC029,Not verified
+FR_CAMPUS_MAP,Campus East map,Implemented,MapManager.java,TC030,Not verified
+FR_POCKET_MAP,Mini-map,Missing,To be assigned,TC031,Pending scope review
+FR_REPLAY,Restart game,Implemented,EndScreen.java,TC032,Not verified
+FR_LEVELS,Difficulty levels,Missing,To be assigned,TC033,Pending scope review
+FR_GOOSE_VAR,Goose variation,Partial,Geese.java,TC034,Not verified
+FR_BOSS,Boss geese,Missing,To be assigned,TC035,Pending scope review
+FR_TOKENS,Item purchase tokens,Missing,To be assigned,TC036,Pending scope review
+FR_MUSIC,Soundtrack and effects,Partial,HUD.java; assets/audio,TC037,Not verified
+QR_DEV_SOFTWARE,Java 17 Gradle libGDX,Implemented,build.gradle,TC038,Not verified
+QR_ALERT,Goose attack warning,Unverified,Geese.java; HUD.java,TC039,Not verified
+QR_NEWBIE,New player learnability,Unverified,Entire application,TC040,Not verified
+QR_WINNABLE,Easy mode win rate,Unverified,Entire application,TC041,Not verified
+QR_AVOID_EXTREME,Balanced event and item effects,Unverified,HiddenEvent.java; Item.java,TC042,Not verified
+QR_PROGRESSION,Wave progression conditions,Implemented,GooseWaveManager.java,TC043,Not verified
+QR_OBJECTIVES,Visible game objectives,Unverified,HUD.java,TC044,Not verified
+QR_THEMATIC,University theme,Unverified,MapManager.java; assets,TC045,Not verified
+QR_EXTENSIBLE,Extensible game systems,Unverified,Item.java; HiddenEvent.java,TC046,Not verified
+QR_BONUS_SCORE,Bonus scoring,Missing,To be assigned,TC047,Pending scope review
