@@ -8,6 +8,8 @@ import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
 import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator.FreeTypeFontParameter;
 
 import java.util.HashMap;
+import uk.ac.york.eng1.goosepatrol.leaderboard.Leaderboard;
+import uk.ac.york.eng1.goosepatrol.score.RoundResult;
 import java.util.Map;
 
 /**
@@ -16,6 +18,13 @@ import java.util.Map;
 public class CoreMain extends Game {
 
     private SpriteBatch batch;
+
+    // A2: shared across rounds, without persistent storage.
+    private final Leaderboard leaderboard = new Leaderboard();
+
+    public Leaderboard getLeaderboard() {
+        return leaderboard;
+    }
     private final Map<Integer, BitmapFont> fonts = new HashMap<>();
 
     private BitmapFont createFont(FreeTypeFontGenerator generator, int size) {
@@ -68,6 +77,11 @@ public class CoreMain extends Game {
     }
 
     /** Called by GameScreen when the round ends. */
+    // A2: Pass the completed result to the end screen.
+    public void showEndScreen(RoundResult result) {
+        switchScreen(new EndScreen(this, result));
+    }
+
     public void showEndScreen(boolean won, float timeRemaining) {
         //Creates an instance of EndScreen and switches the screen to it
         EndScreen endScreen = new EndScreen(this, won, timeRemaining);
