@@ -139,3 +139,5 @@ __pycache__/
 
 # Local gameplay screenshots
 screenshots/
+
+.venv-report/
