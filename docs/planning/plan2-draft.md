@@ -85,8 +85,9 @@ Four repository invitations were pending at the
 Client clarification is still required for scoring,
 achievements and leaderboard privacy.
 
-The current milestone schedule has not yet been
-validated against actual implementation progress.
+Core implementation progressed ahead of the
+original schedule. Evaluation and final acceptance
+remain outstanding; revised targets appear below.
 
 ## Evidence
 

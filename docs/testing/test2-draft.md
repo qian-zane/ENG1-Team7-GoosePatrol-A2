@@ -26,8 +26,9 @@ activities to the intended product behaviour.
 
 ## Testing results
 
-The evaluation candidate source was tested locally
-on 4 December 2026.
+The evaluation candidate, tagged a2-evaluation-v1,
+was tested locally on 4 December 2026. Source and
+build configuration were checked against the tag.
 
 | Metric | Result |
 |---|---:|
@@ -94,10 +95,10 @@ remain outstanding.
   docs/requirements/traceability.csv
 
 - Automated CI execution:
-  https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/47381884542
+  https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/47393411289
 
 - Cross-platform verification:
-  https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/47381884750
+  https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/47393136685
 
 Final public links to detailed test results, coverage
 reports and manual test cases must be verified before

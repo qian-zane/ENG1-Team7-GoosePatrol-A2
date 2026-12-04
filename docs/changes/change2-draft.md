@@ -57,8 +57,8 @@ consistent inputs for scoring and achievement evaluation.
 This separation supports deterministic unit testing.
 
 The integrated implementation also introduces dedicated
-collectible placement, temporary effects, player health
-and stamina, goose attack states, difficulty-specific
+collectible placement, temporary effects, player composure
+and stamina, goose pressure states, difficulty-specific
 rankings and independent round outcome evaluation.
 
 These changes separate testable gameplay rules from
@@ -82,15 +82,15 @@ evaluated after further development.
 
 ## 5. Risk management changes
 
-The inherited risk assessment requires revision to
-address Assessment 2 risks.
+The inherited risk assessment has been extended
+with takeover-specific risks and provisional ratings.
 
 Relevant areas include inherited-code comprehension,
 regression defects, integration dependencies,
 repository access, privacy, licensing and testing.
 
-The final Risk2 document will record risk ratings,
-owners, mitigation measures and review outcomes.
+Risk2 records provisional ratings, owners and
+mitigation measures. Actual outcomes require review.
 
 ## 6. Change evidence
 
