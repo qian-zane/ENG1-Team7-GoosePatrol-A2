@@ -16,8 +16,8 @@ untested code and supports targeted regression testing.
 
 | Pipeline | Triggers | Inputs | Outputs |
 |---|---|---|---|
-| Build and Test | Main push, pull request, manual | Java source, tests, Gradle configuration | Test reports, coverage and executable JAR |
-| Platform Verification | Configured repository events | Java source, tests and build configuration | Platform-specific test reports and JARs |
+| Build and Test | Main push; PR to main or feature/expanded-items; manual | Java source, tests, Gradle configuration | Test reports, coverage and executable JAR |
+| Platform Verification | Relevant PRs; manual | Java source, tests and build configuration | Platform-specific test reports and JARs |
 | Website | Relevant repository changes, manual | Website, documents, source and packaging tools | Validated website artifact and main deployment |
 
 Separating software verification from website publication
@@ -41,9 +41,10 @@ The website workflow tests the packaging scripts,
 builds the game and assembles the project website.
 Deployment is restricted to the main branch.
 
-At revision c905867, all five PR39 checks passed:
-the main build, website build and three platform jobs.
-The deployment job was skipped as expected.
+PR39 passed the main build, website build and
+three platform jobs. Deployment was skipped on the
+pull request and subsequently succeeded on main.
+The evaluation version is tagged a2-evaluation-v1.
 
 This establishes successful automated builds and tests
 in the selected environments, not complete interactive
@@ -51,9 +52,9 @@ graphical compatibility.
 
 ## Infrastructure evidence
 
-- Build and Test: https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/47377884542
-- Platform Verification: https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/47377884750
-- Website build: https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/47377884547
-- Workflow definitions: .github/workflows/
+- Build and Test: https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/47393411289
+- Platform Verification: https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/47393136685
+- Website build: https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/47393411410
+- Workflow definitions: https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/main/.github/workflows
 
 Final submission evidence must be updated after integration.

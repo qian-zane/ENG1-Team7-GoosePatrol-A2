@@ -52,12 +52,12 @@ Baseline: d7f3241
 | Decision | Current implementation status | Evidence |
 |---|---|---|
 | ADR001 | Inherited structure retained | Current source tree |
-| ADR002 | Spawn infrastructure implemented; collectible integration pending | PR #36 |
-| ADR003 | Further inventory extension pending | Issues #8–10 |
+| ADR002 | Collectible placement and collection integrated in PR #39 | PR #36 |
+| ADR003 | Expanded inventory and ten item types integrated | Issues #8–10 |
 | ADR004 | Scoring implemented independently of rendering | PR #30, #32 |
 | ADR005 | Achievement evaluation implemented | PR #30, #32 |
-| ADR006 | In-memory leaderboard backend implemented; UI and privacy pending | PR #30, #34 |
-| ADR007 | Gameplay-time event redesign pending | Issues #11–12 |
+| ADR006 | Backend and UI integrated; client privacy acceptance pending | PR #30, #34 |
+| ADR007 | Gameplay-time effects integrated; final acceptance pending | Issues #11–12 |
 | ADR008 | Scoring and map rules extracted from GameScreen; further review required | PR #30, #36 |
 | ADR009 | Existing Feedable abstraction retained | Inventory regression tests |
 | ADR010 | Dynamic map dimensions centralised in WorldBounds | PR #36 |
@@ -86,8 +86,8 @@ Evidence: PR #39
 | ID | Decision | Rationale |
 |---|---|---|
 | ADR013 | Separate timed effects from item implementations | Consistent duration, pause handling and testability |
-| ADR014 | Separate player health and stamina | Independent validation of player state |
-| ADR015 | Separate goose attack and charge logic | Explicit warning and attack states |
+| ADR014 | Separate player health and stamina (superseded by ADR-021) | Independent validation of player state |
+| ADR015 | Separate goose attack and charge logic (superseded by ADR-021) | Explicit warning and attack states |
 | ADR016 | Use difficulty-specific leaderboard instances | Avoid comparing scores across different difficulty settings |
 | ADR017 | Separate round outcome evaluation | Deterministic victory and defeat precedence |
 | ADR018 | Normalise simultaneous movement inputs | Consistent movement speed in all directions |

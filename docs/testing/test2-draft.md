@@ -6,7 +6,7 @@ Status: Draft for team review.
 
 Automated unit testing was selected for deterministic
 gameplay rules, including inventory, scoring, achievements,
-timed effects, movement, combat and leaderboard behaviour.
+timed effects, movement, goose pressure and leaderboard behaviour.
 
 Boundary-value tests examine invalid inputs, capacity
 limits, timing thresholds and exceptional conditions.
@@ -26,22 +26,23 @@ activities to the intended product behaviour.
 
 ## Testing results
 
-The clean working tree at revision 537e5bc was tested
-on 4 December 2026.
+The evaluation candidate, tagged a2-evaluation-v1,
+was tested locally on 4 December 2026. Source and
+build configuration were checked against the tag.
 
 | Metric | Result |
 |---|---:|
-| Automated tests | 377 |
-| Passed | 377 |
+| Automated tests | 381 |
+| Passed | 381 |
 | Failures | 0 |
 | Errors | 0 |
 | Skipped | 0 |
-| Instruction coverage | 27.20% |
-| Branch coverage | 29.19% |
-| Line coverage | 28.37% |
-| Complexity coverage | 31.27% |
-| Method coverage | 42.62% |
-| Class coverage | 61.18% |
+| Instruction coverage | 28.21% |
+| Branch coverage | 29.87% |
+| Line coverage | 29.22% |
+| Complexity coverage | 31.50% |
+| Method coverage | 43.25% |
+| Class coverage | 63.53% |
 
 The automated suite completed without failures.
 Historical results containing fewer tests are retained
@@ -66,7 +67,7 @@ the final release.
 
 The latest integrated regression covers menus,
 difficulty, inventory, collectibles, hidden events,
-combat, stamina, pause behaviour, scoring, achievements,
+composure, stamina, pause behaviour, scoring, achievements,
 leaderboards, restart, audio and display settings.
 
 The results are developer-reported and are not
@@ -85,7 +86,7 @@ remain outstanding.
 ## Evidence
 
 - Clean-build record:
-  docs/testing/history/2026-12-04_16-31-21.md
+  docs/testing/evaluation-v1-verification.md
 
 - Integrated manual regression:
   docs/testing/manual/final-regression-2026-12-04.md
@@ -94,11 +95,24 @@ remain outstanding.
   docs/requirements/traceability.csv
 
 - Automated CI execution:
-  https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/47377884542
+  https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/47393411289
 
 - Cross-platform verification:
-  https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/47377884750
+  https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/47393136685
 
 Final public links to detailed test results, coverage
 reports and manual test cases must be verified before
 submission.
+
+## Direct access to test evidence
+
+- [Automated test results](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/testing/automated/index.html)
+- [JaCoCo coverage report](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/testing/coverage/index.html)
+- [Manual test cases and results](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/testing/index.html)
+- [Evaluation version verification](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/testing/evaluation-v1-verification.html)
+- [Evaluation version source](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/a2-evaluation-v1)
+
+The published reports may be refreshed by subsequent
+CI runs. The tagged evaluation version and its recorded
+verification results identify the baseline used for
+the initial user evaluation.

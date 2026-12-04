@@ -3,7 +3,7 @@ Game Manager,CoreMain;GameScreen;GameState;RoundOutcome,Round result coordinatio
 Player Control,KeyboardInput;MouseInput;ItemInput;MovementDirection,Expanded item selection,FR_CONTROLS,Yimou,Extended directional and inventory controls
 Player System,Player;PlayerMovement;PlayerVitals;SafeMovement,Movement effects,FR_AVATAR,Youcef,"Composure, stamina and collision-safe movement implemented"
 Game Environment,MapManager;CollisionManager;WorldBounds;SpawnPositionFinder,Collectible integration,FR_CAMPUS_MAP;QR_COLLISION;QR_OUT_OF_BOUNDS,Youcef,Map bounds and collectible placement integrated
-Goose System,Geese;GooseWaveManager;GoosePressure;GooseCharge,Wave balancing,FR_ENEMY;FR_WAVES;QR_WINNABLE,Henry,Wave progression and attack behaviours implemented
+Goose System,Geese;GooseWaveManager;GoosePressure;GooseCharge,Wave balancing,FR_ENEMY;FR_WAVES;QR_WINNABLE,Henry,Wave progression and goose pressure behaviours implemented
 Inventory System,Inventory;Item;Oats;Bread;Feedable;ItemCatalog,Additional item implementations,FR_START_INVENTORY;FR_SINGLE_TARGET;FR_MULTI_TARGET,Saeed,Ten item types supported
 Collectible System,CollectibleManager;SpawnPositionFinder,CollectibleItem;CollectibleManager,FR_PICKUP_ITEMS,Yimou,Collectible spawning and collection implemented
 Hidden Event System,HiddenEvent;AdventureEvent;EffectManager,Additional events and effect management,FR_EVENTS;FR_EVENT_EFFECT,Batuhan,Five events and gameplay-time effects implemented

@@ -22,7 +22,7 @@ navigation where practical.
 The main architectural responsibilities are:
 
 - Application and screen management.
-- Player movement and combat state.
+- Player movement and composure state.
 - World boundaries and collision detection.
 - Goose behaviour and wave management.
 - Inventory and collectible management.

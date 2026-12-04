@@ -98,3 +98,53 @@ LGPL source availability and replacement obligations
 must be reviewed before final distribution.
 
 QR_LICENSING remains partially verified.
+
+## Release licensing decision checklist
+
+### Cozy World Kit
+
+The inherited local licence permits commercial and
+personal project use and modification.
+
+Standalone redistribution and redistribution as part
+of another asset pack are restricted.
+
+The public source repository contains individual
+asset files. Permission for this distribution context
+requires clarification.
+
+Status: unresolved.
+
+### Ranitaya City Essential Assets
+
+The inherited implementation report identifies the
+asset pack. Original licence terms and applicable
+redistribution permissions require confirmation.
+
+Status: unresolved.
+
+### Mini Nature Tileset
+
+The inherited local readme provides licence evidence.
+Retain the original readme and attribution information.
+
+### Generated assets
+
+A2 generation scripts provide provenance for the
+background music and seven item icons.
+
+Provenance alone does not establish that every
+licensing and academic integrity obligation is met.
+
+### Runtime dependencies
+
+The runtime dependency tree and inherited licence
+notices have been retained.
+
+Review LGPL distribution obligations and confirm
+that required notices accompany the executable.
+
+### Release decision
+
+Do not describe QR_LICENSING as fully satisfied
+until outstanding obligations have been reviewed.

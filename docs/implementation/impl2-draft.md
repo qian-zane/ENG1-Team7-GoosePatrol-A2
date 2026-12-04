@@ -2,60 +2,51 @@
 
 Project: Goose Patrol
 Team: Team 7 (Nuketown)
-Date: 4 December 2026
-Status: Working draft
+Status: Draft for team review
 
-## Implementation status
+## Implementation
 
-The inherited Team N implementation has been extended
-with the following functionality:
+The inherited Java/libGDX application has been extended
+with five starting item types, five collectible item types,
+five hidden event types, temporary effects, composure,
+stamina, goose pressure behaviours, three difficulty
+settings, scoring, achievements and session-only top-five
+leaderboards.
 
-- Five distinct starting item types.
-- Five additional collectible item types.
-- Five hidden event types.
-- Player health, stamina and sprinting.
-- Goose attack and charge behaviour.
-- Three difficulty settings.
-- Score calculation and achievements.
-- Difficulty-specific top-five leaderboards.
-- Expanded inventory, menus and gameplay feedback.
-- Collision-aware movement and collectible placement.
-- Audio controls and temporary gameplay effects.
+Additional changes include collision-aware movement,
+expanded inventory, menus, tactical radar and audio controls.
 
-The integrated implementation is available in PR #39.
+PR39 integrates these changes, including the corrective
+non-violence design from PR40.
 
-## Verification
+The evaluation candidate passed 381 automated tests.
+Its executable JAR was built and archive integrity verified.
+Detailed verification evidence is provided in Test2.
 
-The clean-build verification at revision 537e5bc recorded 377 passing automated tests, with no failures, errors or skipped tests.
+## Incomplete requirements
 
-Developer-reported manual regression testing covers
-16 integrated gameplay scenarios.
-
-The executable JAR has been built and its archive
-integrity checked.
-
-## Outstanding limitations
-
-- Client confirmation of scoring and privacy decisions.
-- Independent user evaluation and gameplay balancing.
-- Windows and Linux runtime compatibility.
-- Final Java 17 runtime verification.
-- Final dependency and asset licensing review.
-- Complete requirement acceptance and integration review.
-
-Leaderboards currently use session-only storage.
+- FR_PICKUP_ITEMS: random placement remains unverified.
+- FR_BOSS and FR_TOKENS: dedicated implementation outstanding.
+- QR_EXTENSIBLE: catalogue registration requires existing code changes.
+- QR_NEWBIE and QR_WINNABLE: independent evaluation pending.
+- QR_NO_DATA: leaderboard privacy interpretation pending.
+- QR_LICENSING: final redistribution obligations unresolved.
 
 ## Third-party software and assets
 
-Inherited attribution and licence notices are retained.
+Inherited dependencies include libGDX, LWJGL, JLayer
+and JOrbis. Existing attribution and licence notices
+are retained.
 
-The updated asset register and preliminary licensing
-review are available under docs/licensing.
+The executable contains nine licence files. This does
+not establish complete redistribution compliance.
 
-New item icon and background music generation scripts
-are retained under tools.
+Cozy World Kit redistribution permissions, Ranitaya
+asset terms and applicable LGPL obligations require
+final verification.
 
-AI-assisted development must be disclosed accurately
-in accordance with the assessment requirements.
+The asset register records inherited and newly generated
+assets, provenance and outstanding licence checks.
 
-Final licensing compliance remains subject to review.
+Supporting evidence:
+https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/main/docs/licensing

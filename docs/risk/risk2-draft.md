@@ -57,3 +57,22 @@ software, usability or compatibility risks.
 Original evidence: docs/assessment1/Risk1.pdf
 
 Updated evidence: docs/risk/risk-register.csv
+
+## Mitigation effectiveness review
+
+| Risk | Observed mitigation evidence | Residual risk |
+|---|---|---|
+| R4 Integration | PR39 merged and main CI passed | Future integration regressions |
+| R5 Defects | 381 automated tests passed | Untested behaviour and usability |
+| R8 Documentation | Nine report previews available | Inconsistency and incomplete evidence |
+| R10 Version control | Protected main and PR workflow | Incorrect merges or incomplete review |
+| R11 Data loss | Baseline retained and commits pushed | Uncommitted local work |
+| R17 Testability | Deterministic components separated | Low overall graphical integration coverage |
+| R18 Evaluation | Candidate and evaluation materials prepared | Participant recruitment and consent |
+| R20 Deployment | Main website deployment succeeded | Future publication or broken-link failures |
+| R24 Compatibility | Three-platform automated verification | Interactive runtime compatibility |
+
+Risk ratings remain provisional until team review.
+
+Successful mitigation evidence reduces uncertainty
+but does not automatically justify closing a risk.

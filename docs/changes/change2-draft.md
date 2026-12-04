@@ -57,8 +57,8 @@ consistent inputs for scoring and achievement evaluation.
 This separation supports deterministic unit testing.
 
 The integrated implementation also introduces dedicated
-collectible placement, temporary effects, player health
-and stamina, goose attack states, difficulty-specific
+collectible placement, temporary effects, player composure
+and stamina, goose pressure states, difficulty-specific
 rankings and independent round outcome evaluation.
 
 These changes separate testable gameplay rules from
@@ -77,20 +77,19 @@ Pull requests and automated checks support integration.
 Progress reviews record completed work, unresolved
 dependencies and current blockers.
 
-The actual effectiveness of these practices will be
-evaluated after further development.
+PR39 integration and successful main CI provide initial evidence of the integration process. Team review and issue closure remain outstanding.
 
 ## 5. Risk management changes
 
-The inherited risk assessment requires revision to
-address Assessment 2 risks.
+The inherited risk assessment has been extended
+with takeover-specific risks and provisional ratings.
 
 Relevant areas include inherited-code comprehension,
 regression defects, integration dependencies,
 repository access, privacy, licensing and testing.
 
-The final Risk2 document will record risk ratings,
-owners, mitigation measures and review outcomes.
+Risk2 records provisional ratings, owners and
+mitigation measures. Actual outcomes require review.
 
 ## 6. Change evidence
 
@@ -161,3 +160,70 @@ These changes improve interface consistency without
 introducing additional gameplay complexity.
 
 Independent usability evaluation remains necessary.
+
+## Design rationale and alternatives
+
+### Requirements evolution
+
+The inherited specification provided a useful foundation
+but did not fully describe the expanded Assessment 2
+product scope. Existing requirement identifiers were
+retained to preserve traceability.
+
+Replacing the specification entirely would be less suitable because it would obscure the relationship
+between inherited requirements and new implementation.
+
+The updated specification distinguishes implementation,
+verification and client acceptance. Unresolved scoring,
+privacy and gameplay interpretation decisions remain
+explicit rather than being treated as approved.
+
+### Architecture evolution
+
+A complete rewrite was avoided because the inherited
+project already provided working gameplay, rendering,
+inventory and map infrastructure.
+
+Scoring, achievements, leaderboard management and
+timed effects were separated into dedicated components
+to reduce dependence on graphical rendering and improve
+deterministic testing.
+
+The main limitation is that GameScreen still coordinates
+substantial gameplay behaviour. Further separation may
+improve integration testing and maintainability.
+
+### Planning evolution
+
+GitHub issues, pull requests and automated checks provide
+a shared record of implementation and integration.
+
+The original milestone schedule was retained as a
+planning baseline. Subsequent progress reviews record
+actual implementation progress and revised priorities.
+
+The December practical sessions provide an opportunity
+to obtain independent evaluation before the holiday
+period.
+
+### Risk evolution
+
+The inherited risk identifiers were retained and extended
+to address takeover-specific risks, including regression,
+limited testability, licensing, evaluation recruitment,
+privacy and cross-platform compatibility.
+
+Automated verification reduces uncertainty about
+software defects but does not remove usability,
+licensing or interactive compatibility risks.
+
+### Verification and remaining limitations
+
+The evaluation candidate recorded 381 passing automated
+tests and 29.22 percent line coverage.
+
+The results support confidence in tested components,
+but do not establish complete requirement satisfaction.
+
+Independent evaluation, client clarification and final
+licensing verification remain outstanding.

@@ -4,6 +4,30 @@ Assessment 2 continues [Team 2's Assessment 1 project](https://github.com/E26180
 The inherited reports, website design, team attribution and Git history are preserved.
 The A2 repository is [qian-zane/ENG1-Team7-GoosePatrol-A2](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2).
 
+## Project navigation
+
+| Resource | Location |
+|---|---|
+| Live project website | [GitHub Pages](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/) |
+| Game download | [Executable JAR](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/GoosePatrol-1.0.0.jar) |
+| Documentation | [Documentation index](docs/README.md) |
+| Assessment 1 | [Inherited reports](docs/assessment1/) |
+| Assessment 2 | [Deliverables](docs/assessment2/) |
+| Evaluation baseline | [Tagged source](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/a2-evaluation-v1) |
+| Verification | [Evaluation build evidence](docs/testing/evaluation-v1-verification.md) |
+| Project management | [GitHub Issues](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/issues) |
+| Continuous integration | [GitHub Actions](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions) |
+
+## Repository structure
+
+- `core/` - Java gameplay code and automated tests.
+- `lwjgl3/` - Desktop launcher and packaging.
+- `assets/` - Game resources and licence notices.
+- `website/` - Project website source.
+- `docs/` - Assessment reports and supporting evidence.
+- `tools/` - Development and documentation utilities.
+- `.github/workflows/` - Automated build, test and deployment.
+
 ## Languages and tooling
 
 - **Game:** Java 17 with libGDX, built with Gradle. The 2026–27 ENG1 assessment
@@ -43,8 +67,7 @@ for filenames. Missing documents and testing evidence display **Pending**, with 
 dead download links. New PDFs trigger a rebuild when merged. A1 files remain at
 their original public URLs and also under `docs/assessment1/`.
 
-The site publishes the generated Gradle test report. If the JaCoCo task is configured
-(as in the separate `setup/ci` work), deployment also generates and publishes coverage.
+The site publishes the generated Gradle test report. Deployment also generates and publishes JaCoCo coverage.
 The Build and Test workflow link appears once `.github/workflows/ci.yml` is present.
 Manual test notes in `docs/testing/` are converted by the inherited Python helper.
 The public download keeps the original `GoosePatrol-1.0.0.jar` URL for compatibility;
