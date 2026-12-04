@@ -6,18 +6,18 @@ package uk.ac.york.eng1.goosepatrol.core;
 public enum RoundOutcome {
     CONTINUE,
     VICTORY,
-    OUT_OF_HEALTH,
+    OVERWHELMED,
     TIME_EXPIRED;
 
     public static RoundOutcome evaluate(
-            boolean dead,
+            boolean overwhelmed,
             boolean timeExpired,
             int currentWave,
             int totalWaves,
             int remainingGeese) {
 
-        if (dead) {
-            return OUT_OF_HEALTH;
+        if (overwhelmed) {
+            return OVERWHELMED;
         }
 
         if (timeExpired) {

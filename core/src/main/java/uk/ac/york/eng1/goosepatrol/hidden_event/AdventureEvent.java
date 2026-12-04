@@ -10,7 +10,7 @@ public final class AdventureEvent extends HiddenEvent {
     public enum Type {
         BACKPACK("Lost Backpack: food supplies restored"),
         ANGRY_GEESE("Angry Geese: speed increased"),
-        FIRST_AID("First Aid: health restored"),
+        RELAXATION_BREAK("Relaxation Break: composure restored"),
         RAIN("Sudden Rain: movement slowed"),
         SECRET_DUCK("Secret Duck discovered!");
 
@@ -51,7 +51,7 @@ public final class AdventureEvent extends HiddenEvent {
             case ANGRY_GEESE ->
                 effects.activate(EffectType.GOOSE_BOOST, 10f);
 
-            case FIRST_AID -> vitals.heal(25);
+            case RELAXATION_BREAK -> vitals.restoreComposure(25);
 
             case RAIN ->
                 effects.activate(EffectType.PLAYER_SLOW, 4f);

@@ -8,41 +8,41 @@ class PlayerVitalsTest {
     @Test
     void startsFull() {
         var v = new PlayerVitals();
-        assertEquals(100, v.getHealth());
+        assertEquals(100, v.getComposure());
         assertEquals(100f, v.getStamina());
     }
 
     @Test
     void attackReducesHealth() {
         var v = new PlayerVitals();
-        assertTrue(v.takeDamage(10));
-        assertEquals(90, v.getHealth());
+        assertTrue(v.applyPressure(10));
+        assertEquals(90, v.getComposure());
         assertTrue(v.getHitFlash() > 0);
     }
 
     @Test
     void cooldownPreventsRepeatedDamage() {
         var v = new PlayerVitals();
-        v.takeDamage(10);
-        assertFalse(v.takeDamage(10));
-        assertEquals(90, v.getHealth());
+        v.applyPressure(10);
+        assertFalse(v.applyPressure(10));
+        assertEquals(90, v.getComposure());
     }
 
     @Test
     void damageAllowedAfterCooldown() {
         var v = new PlayerVitals();
-        v.takeDamage(10);
+        v.applyPressure(10);
         v.update(1.5f, false, false, false);
-        assertTrue(v.takeDamage(10));
-        assertEquals(80, v.getHealth());
+        assertTrue(v.applyPressure(10));
+        assertEquals(80, v.getComposure());
     }
 
     @Test
     void lethalDamageClampsHealth() {
         var v = new PlayerVitals();
-        v.takeDamage(150);
-        assertEquals(0, v.getHealth());
-        assertTrue(v.isDead());
+        v.applyPressure(150);
+        assertEquals(0, v.getComposure());
+        assertTrue(v.isOverwhelmed());
     }
 
     @Test
@@ -94,7 +94,7 @@ class PlayerVitalsTest {
     @Test
     void pauseFreezesVitals() {
         var v = new PlayerVitals();
-        v.takeDamage(10);
+        v.applyPressure(10);
         v.update(1f, true, true, false);
 
         float stamina = v.getStamina();
@@ -102,17 +102,17 @@ class PlayerVitalsTest {
         v.update(20f, false, false, true);
 
         assertEquals(stamina, v.getStamina());
-        assertFalse(v.takeDamage(10));
+        assertFalse(v.applyPressure(10));
     }
 
     @Test
     void resetRestoresInitialState() {
         var v = new PlayerVitals();
-        v.takeDamage(10);
+        v.applyPressure(10);
         v.update(4f, true, true, false);
         v.reset();
 
-        assertEquals(100, v.getHealth());
+        assertEquals(100, v.getComposure());
         assertEquals(100f, v.getStamina());
         assertFalse(v.isExhausted());
         assertFalse(v.isSprinting());

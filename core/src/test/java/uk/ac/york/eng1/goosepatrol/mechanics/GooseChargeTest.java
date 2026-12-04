@@ -30,7 +30,7 @@ class GooseChargeTest {
         warning();
         assertEquals(GooseCharge.State.WARNING, charge.getState());
         assertTrue(charge.wingsOpen());
-        assertEquals(100, vitals.getHealth());
+        assertEquals(100, vitals.getComposure());
     }
 
     @Test
@@ -50,31 +50,31 @@ class GooseChargeTest {
     @Test
     void warningCannotDamagePlayer() {
         warning();
-        assertFalse(charge.tryHit(true, vitals));
+        assertFalse(charge.tryApplyPressure(true, vitals));
     }
 
     @Test
     void chargeDealsTwentyDamage() {
         charging();
-        assertTrue(charge.tryHit(true, vitals));
-        assertEquals(80, vitals.getHealth());
+        assertTrue(charge.tryApplyPressure(true, vitals));
+        assertEquals(80, vitals.getComposure());
     }
 
     @Test
     void chargeCannotHitTwice() {
         charging();
-        charge.tryHit(true, vitals);
-        assertFalse(charge.tryHit(true, vitals));
-        assertEquals(80, vitals.getHealth());
+        charge.tryApplyPressure(true, vitals);
+        assertFalse(charge.tryApplyPressure(true, vitals));
+        assertEquals(80, vitals.getComposure());
     }
 
     @Test
     void missedChargeEntersRecovery() {
         charging();
-        assertFalse(charge.tryHit(false, vitals));
+        assertFalse(charge.tryApplyPressure(false, vitals));
         charge.update(GooseCharge.CHARGE_TIME, true, 0, 0, 100, 0);
         assertEquals(GooseCharge.State.RECOVERY, charge.getState());
-        assertEquals(100, vitals.getHealth());
+        assertEquals(100, vitals.getComposure());
     }
 
     @Test
@@ -96,7 +96,7 @@ class GooseChargeTest {
     @Test
     void cooldownPreventsImmediateCharge() {
         charging();
-        charge.tryHit(true, vitals);
+        charge.tryApplyPressure(true, vitals);
         charge.update(GooseCharge.RECOVERY_TIME, true, 0, 0, 100, 0);
         charge.update(1f, true, 0, 0, 100, 0);
         assertEquals(GooseCharge.State.CHASE, charge.getState());

@@ -34,7 +34,7 @@ https://e26180.github.io/ENG1-GoosePatrol-TeamN/
 
 ## Testing
 
-- docs/testing/history/2026-12-04_16-31-21.md
+- docs/testing/history/2026-12-04_17-33-53.md
 - docs/testing/manual/final-regression-2026-12-04.md
 - docs/testing/integrated-evidence.md
 
@@ -63,3 +63,17 @@ Replace development paths with verified public evidence
 URLs in the final reports where required.
 
 Record the final tested revision after integration.
+
+
+## Additional compliance evidence
+
+- docs/requirements/requirements-statements.csv
+- docs/requirements/quality-acceptance-review.md
+- docs/requirements/nonviolence-review.md
+- docs/testing/javadoc-audit.md
+- docs/testing/coverage-interpretation.md
+- docs/architecture/a2/extensibility-review.md
+- https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pull/40
+
+Client acceptance, independent user evaluation and
+final licensing verification remain outstanding.

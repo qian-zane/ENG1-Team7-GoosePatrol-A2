@@ -19,7 +19,7 @@ classDiagram
     GameScreen *-- AreaEffects
     GameScreen *-- FeedingZone
     GameScreen --> AdventureEvent
-    GameScreen --> GooseAttack
+    GameScreen --> GoosePressure
     GameScreen --> GooseCharge
     GameScreen --> RoundResult
 
@@ -59,9 +59,9 @@ classDiagram
 
     GooseWaveManager o-- Geese
     Feedable <|.. Geese
-    GooseAttack --> PlayerVitals
+    GoosePressure --> PlayerVitals
     GooseCharge --> PlayerVitals
-    GooseAttack --> Difficulty
+    GoosePressure --> Difficulty
     GooseCharge --> Difficulty
 
     KeyboardInput --> MovementDirection

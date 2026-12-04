@@ -105,7 +105,21 @@ public final class PauseMenu {
     }
 
     private boolean key(int key) {
-        return Gdx.input.isKeyJustPressed(key);
+        if (Gdx.input.isKeyJustPressed(key)) {
+            return true;
+        }
+
+        return switch (key) {
+            case Input.Keys.UP ->
+                Gdx.input.isKeyJustPressed(Input.Keys.W);
+            case Input.Keys.DOWN ->
+                Gdx.input.isKeyJustPressed(Input.Keys.S);
+            case Input.Keys.LEFT ->
+                Gdx.input.isKeyJustPressed(Input.Keys.A);
+            case Input.Keys.RIGHT ->
+                Gdx.input.isKeyJustPressed(Input.Keys.D);
+            default -> false;
+        };
     }
 
     private boolean click() {
@@ -447,8 +461,10 @@ public final class PauseMenu {
 
         text(game, batch, 16,
                 page == Page.MAIN
-                        ? "ESC / SPACE: Resume"
-                        : "ESC: Back",
+                        ? "W/S or Arrows: Select | ENTER: Confirm | ESC: Resume"
+                        : page == Page.AUDIO
+                        ? "W/S: Select | A/D: Adjust | ENTER: Confirm"
+                        : "W/S or Arrows: Select | ENTER: Confirm | ESC: Back",
                 center() - 205f * scale(),
                 Color.LIGHT_GRAY);
     }

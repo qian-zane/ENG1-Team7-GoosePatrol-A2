@@ -37,13 +37,13 @@ class RoundOutcomeTest {
 
     @Test
     void deathOverridesVictory() {
-        assertEquals(RoundOutcome.OUT_OF_HEALTH,
+        assertEquals(RoundOutcome.OVERWHELMED,
                 RoundOutcome.evaluate(true,false,3,3,0));
     }
 
     @Test
     void deathOverridesTimeout() {
-        assertEquals(RoundOutcome.OUT_OF_HEALTH,
+        assertEquals(RoundOutcome.OVERWHELMED,
                 RoundOutcome.evaluate(true,true,3,3,0));
     }
 
@@ -67,8 +67,8 @@ class RoundOutcomeTest {
 
     @Test
     void deathIsFinishedButNotVictory() {
-        assertTrue(RoundOutcome.OUT_OF_HEALTH.isFinished());
-        assertFalse(RoundOutcome.OUT_OF_HEALTH.isVictory());
+        assertTrue(RoundOutcome.OVERWHELMED.isFinished());
+        assertFalse(RoundOutcome.OVERWHELMED.isVictory());
     }
 
     @Test

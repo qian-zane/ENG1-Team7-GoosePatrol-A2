@@ -24,7 +24,7 @@ on:
       - ".github/workflows/deploy-website.yml"
       - ".github/workflows/ci.yml"
   pull_request:
-    branches: [main]
+    branches: [main, feature/expanded-items]
     paths:
       - "website/**"
       - "docs/**"

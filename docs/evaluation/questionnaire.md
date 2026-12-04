@@ -10,8 +10,8 @@ to 5 (strongly agree).
 2. The controls were easy to learn.
 3. Selecting and using items was straightforward.
 4. The inventory information was clear.
-5. Attack warnings were noticeable.
-6. Health, stamina and timer information were clear.
+5. Goose approach warnings were noticeable.
+6. Composure, stamina and timer information were clear.
 7. The menus were easy to navigate.
 8. The difficulty was appropriate.
 9. I understood the final score.
@@ -26,3 +26,11 @@ Open questions:
 
 For each observed usability problem, ask the participant
 to rate its severity using the agreed evaluation scale.
+
+## Additional questions
+
+- What did you understand the CALM indicator to mean?
+- What happened when geese approached your character?
+- Did any interaction appear violent or harmful?
+- Was the difference between composure and stamina clear?
+- Were the reasons for winning or losing understandable?

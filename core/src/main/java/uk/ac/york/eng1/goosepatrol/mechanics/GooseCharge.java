@@ -14,7 +14,7 @@ public final class GooseCharge {
     public static final float CHARGE_TIME = 0.8f;
     public static final float RECOVERY_TIME = 1.2f;
     public static final float SPEED_MULTIPLIER = 3.5f;
-    public static final int DAMAGE = 20;
+    public static final int PRESSURE = 20;
 
 
     private final uk.ac.york.eng1.goosepatrol.core.Difficulty difficulty;
@@ -25,7 +25,7 @@ public final class GooseCharge {
     private float cooldown;
     private float directionX;
     private float directionY;
-    private boolean hit;
+    private boolean pressureApplied;
 
     public GooseCharge(Random random) {
 
@@ -69,7 +69,7 @@ public final class GooseCharge {
 
                     directionX = dx / distance;
                     directionY = dy / distance;
-                    hit = false;
+                    pressureApplied = false;
                     transition(State.WARNING);
                 }
             }
@@ -100,15 +100,15 @@ public final class GooseCharge {
         elapsed = 0f;
     }
 
-    public boolean tryHit(boolean inRange, PlayerVitals vitals) {
-        if (state != State.CHARGE || hit || !inRange) {
+    public boolean tryApplyPressure(boolean inRange, PlayerVitals vitals) {
+        if (state != State.CHARGE || pressureApplied || !inRange) {
             return false;
         }
 
-        hit = true;
-        boolean damaged = vitals.takeDamage(difficulty.chargeDamage);
+        pressureApplied = true;
+        boolean pressured = vitals.applyPressure(difficulty.rushPressure);
         transition(State.RECOVERY);
-        return damaged;
+        return pressured;
     }
 
     public void cancel() {

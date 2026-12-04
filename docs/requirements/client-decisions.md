@@ -33,3 +33,13 @@ For each confirmed decision, record:
 
 Proposed resolutions must not be represented as confirmed
 client decisions until supporting evidence is available.
+
+## Additional acceptance questions
+
+| ID | Related requirements | Question | Proposed resolution | Status |
+|---|---|---|---|---|
+| CD07 | UR_NONVIOLENT, QR_NO_HARM | Is non-contact composure pressure acceptable? | Retain family-friendly interactions without injury | Pending |
+| CD08 | FR_JUDGEMENT | May composure exhaustion end a round early? | Review early defeat against the inherited outcome rules | Pending |
+| CD09 | UR_DIFFICULTY, FR_LEVELS | Must higher difficulty levels be unlocked? | Retain selectable levels pending confirmation | Pending |
+| CD10 | FR_PICKUP_ITEMS | Must all collectible positions be randomised? | Use valid random positions within the playable area | Pending |
+| CD11 | QR_EXTENSIBLE | Does adding a production item require zero changes to existing classes? | Review catalogue registration and metadata design | Pending |

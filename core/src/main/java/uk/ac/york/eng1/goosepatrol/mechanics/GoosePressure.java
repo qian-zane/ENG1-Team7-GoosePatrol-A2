@@ -1,20 +1,20 @@
 package uk.ac.york.eng1.goosepatrol.mechanics;
 
-/** A2: Timed, avoidable goose attack with a warning phase. */
-public final class GooseAttack {
+/** A2: Timed, avoidable goose approach with a warning phase. */
+public final class GoosePressure {
 
     public static final float WINDUP = 0.6f;
     public static final float RANGE = 24f;
-    public static final int DAMAGE = 10;
+    public static final int PRESSURE = 10;
 
 
     private final uk.ac.york.eng1.goosepatrol.core.Difficulty difficulty;
 
-    public GooseAttack() {
+    public GoosePressure() {
         this(uk.ac.york.eng1.goosepatrol.core.Difficulty.NORMAL);
     }
 
-    public GooseAttack(
+    public GoosePressure(
             uk.ac.york.eng1.goosepatrol.core.Difficulty difficulty) {
         this.difficulty = java.util.Objects.requireNonNull(difficulty);
     }
@@ -25,7 +25,7 @@ public final class GooseAttack {
     public boolean update(float delta, boolean inRange,
                           boolean enabled, PlayerVitals vitals) {
 
-        if (!enabled || !inRange || vitals.isDead()) {
+        if (!enabled || !inRange || vitals.isOverwhelmed()) {
             reset();
             return false;
         }
@@ -40,7 +40,7 @@ public final class GooseAttack {
 
         if (elapsed >= difficulty.windup) {
             reset();
-            return vitals.takeDamage(difficulty.attackDamage);
+            return vitals.applyPressure(difficulty.approachPressure);
         }
 
         return false;

@@ -1,15 +1,15 @@
 package uk.ac.york.eng1.goosepatrol.mechanics;
 
-/** A2: Player health, sprint stamina and damage cooldown. */
+/** A2: Player composure, sprint stamina and pressure cooldown. */
 public final class PlayerVitals {
 
-    public static final int MAX_HEALTH = 100;
+    public static final int MAX_COMPOSURE = 100;
     public static final float MAX_STAMINA = 100f;
     public static final float SPRINT_MULTIPLIER = 2.0f;
 
-    private int health = MAX_HEALTH;
+    private int composure = MAX_COMPOSURE;
     private float stamina = MAX_STAMINA;
-    private float damageCooldown;
+    private float pressureCooldown;
     private float hitFlash;
     private float recoveryDelay;
     private boolean exhausted;
@@ -17,13 +17,13 @@ public final class PlayerVitals {
 
     public void update(float delta, boolean sprintRequested,
                        boolean moving, boolean paused) {
-        if (paused || isDead()) return;
+        if (paused || isOverwhelmed()) return;
 
         if (!Float.isFinite(delta) || delta < 0f) {
             throw new IllegalArgumentException("Invalid delta");
         }
 
-        damageCooldown = Math.max(0f, damageCooldown - delta);
+        pressureCooldown = Math.max(0f, pressureCooldown - delta);
         hitFlash = Math.max(0f, hitFlash - delta);
 
         sprinting = sprintRequested && moving
@@ -53,43 +53,43 @@ public final class PlayerVitals {
         }
     }
 
-    public boolean takeDamage(int amount) {
+    public boolean applyPressure(int amount) {
         if (amount <= 0) {
-            throw new IllegalArgumentException("Invalid damage");
+            throw new IllegalArgumentException("Invalid pressure amount");
         }
 
-        if (damageCooldown > 0f || isDead()) return false;
+        if (pressureCooldown > 0f || isOverwhelmed()) return false;
 
-        health = Math.max(0, health - amount);
-        damageCooldown = 1.5f;
+        composure = Math.max(0, composure - amount);
+        pressureCooldown = 1.5f;
         hitFlash = 0.3f;
 
-        if (isDead()) sprinting = false;
+        if (isOverwhelmed()) sprinting = false;
 
         return true;
     }
 
-    /** A2: Restores health without exceeding maximum HP. */
-    public void heal(int amount) {
+    /** A2: Restores composure without exceeding maximum composure. */
+    public void restoreComposure(int amount) {
         if (amount <= 0) {
             throw new IllegalArgumentException("Invalid healing amount");
         }
 
-        if (!isDead()) {
-            health += Math.min(amount, MAX_HEALTH - health);
+        if (!isOverwhelmed()) {
+            composure += Math.min(amount, MAX_COMPOSURE - composure);
         }
     }
 
-    public int getHealth() {
-        return health;
+    public int getComposure() {
+        return composure;
     }
 
     public float getStamina() {
         return stamina;
     }
 
-    public boolean isDead() {
-        return health == 0;
+    public boolean isOverwhelmed() {
+        return composure == 0;
     }
 
     public boolean isSprinting() {
@@ -107,7 +107,7 @@ public final class PlayerVitals {
 
     /** Checks sprint availability before resolving movement. */
     public boolean canSprint() {
-        return !isDead() && !exhausted && stamina > 0f;
+        return !isOverwhelmed() && !exhausted && stamina > 0f;
     }
 
     public float getSpeedMultiplier() {
@@ -115,9 +115,9 @@ public final class PlayerVitals {
     }
 
     public void reset() {
-        health = MAX_HEALTH;
+        composure = MAX_COMPOSURE;
         stamina = MAX_STAMINA;
-        damageCooldown = 0f;
+        pressureCooldown = 0f;
         hitFlash = 0f;
         recoveryDelay = 0f;
         exhausted = false;
