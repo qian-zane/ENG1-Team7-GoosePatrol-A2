@@ -88,6 +88,8 @@ public class Geese implements Feedable
 
     public void GooseFlyAway()
     {
+        if (hasFlownAway) return;
+
         this.hasFlownAway = true;
         this.Fullness = this.MaxFullness;
         playSound("audio/flap.wav", 1.0f);
@@ -150,6 +152,8 @@ public class Geese implements Feedable
     @Override
     public void feed()
     {
+        if (hasFlownAway) return;
+
 
         playSound("audio/eat.wav", 0.6f);
 

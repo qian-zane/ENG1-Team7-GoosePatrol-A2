@@ -29,21 +29,29 @@ public class GooseWaveManager
         this.waveCount = 0;
     }
 
+    /**
+     * A2: Generates a complete wave before updating round state.
+     * Failed spawning leaves the existing wave unchanged.
+     */
     public void NewWave(CollisionManager collisionManager, PolygonSprite player) {
+        int nextWave = waveCount + 1;
+        int numberOfGeese = 1 + nextWave;
 
-        waveCount++;
+        List<Geese> generated = new java.util.ArrayList<>();
+        List<Geese> occupied = new java.util.ArrayList<>(geese);
 
-        int numberOfGeese = 1 + waveCount;
-
-        for (int i = 0; i < numberOfGeese; i++)
-        {
-
+        for (int i = 0; i < numberOfGeese; i++) {
             Geese newGoose = new Geese();
-            newGoose.placeSpawn(collisionManager, player, geese);
+            newGoose.placeSpawn(collisionManager, player, occupied);
             newGoose.setBatch(batch);
             newGoose.setTexture(gooseTexture);
-            geese.add(newGoose);
+
+            generated.add(newGoose);
+            occupied.add(newGoose);
         }
+
+        geese.addAll(generated);
+        waveCount = nextWave;
     }
 
     public int getWaveCount()
