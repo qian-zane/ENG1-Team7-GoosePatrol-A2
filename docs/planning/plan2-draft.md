@@ -141,3 +141,27 @@ Revised internal targets:
 
 These are proposed internal targets, subject to team
 coordination and participant availability.
+
+## Actual progress against the baseline
+
+| Milestone | Original target | Current position |
+|---|---|---|
+| Design and planning | 6 December | Draft specification and architecture available |
+| Core implementation | 20 December | Evaluation candidate integrated on 4 December |
+| Integration and testing | 27 December | Initial integration complete; final regression pending |
+| User evaluation | 3 January | Preparation prioritised for 7-11 December |
+| Final deliverables | 8 January | Draft reports available; final approval pending |
+
+Early implementation progress does not establish
+completion of all acceptance criteria.
+
+The remaining schedule prioritises independent
+evaluation, corrective changes, final regression,
+licensing verification and report preparation.
+
+Task ownership recorded in GitHub represents planned
+or current allocation, not necessarily completed
+individual contribution.
+
+Actual contributions must be supported by implementation,
+review, documentation or evaluation evidence.

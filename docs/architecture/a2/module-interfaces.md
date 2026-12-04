@@ -67,7 +67,7 @@ Source baseline: d7f3241
 |---|---|---|---|
 | MapManager | GameScreen | getWorldBounds() | Implemented |
 | MapManager | GameScreen | getCollisionManager() | Implemented |
-| MapManager | Future collectible module | createSpawnPositionFinder(Random) | Available; integration pending |
+| MapManager | Collectible system | createSpawnPositionFinder(Random) | Integrated in PR #39 |
 | WorldBounds | GameScreen | clampX(), clampY() | Implemented |
 | WorldBounds | GameScreen | cameraX(), cameraY() | Implemented |
 | CollisionManager | SpawnPositionFinder | collidesWith(Rectangle) | Implemented |
@@ -79,8 +79,8 @@ Source baseline: d7f3241
 | RoundResult | AchievementManager | evaluate(), calculateBonus() | Implemented |
 | RoundResult | ScoreCalculator | calculate(...) | Implemented |
 | GameScreen | CoreMain | showEndScreen(RoundResult) | Implemented |
-| CoreMain | Future leaderboard UI | getLeaderboard() | Backend available |
-| Leaderboard | Future leaderboard UI | qualifies(), submit(), getEntries() | UI integration pending |
+| CoreMain | Leaderboard UI | getLeaderboard() | Backend and UI integrated |
+| Leaderboard | Leaderboard UI | qualifies(), submit(), getEntries() | UI integrated; privacy acceptance pending |
 
 The implemented interfaces were reviewed against the Java
 source signatures. Proposed interfaces remain subject to

@@ -1,0 +1,5 @@
+Deliverable,Inherited document,Updated document,Changed areas,Rationale
+Requirements,docs/assessment1/Req1.pdf,docs/requirements/req2-draft.md,"Requirement scope, acceptance criteria, traceability",Preserve identifiers and extend Assessment 2 scope
+Architecture,docs/assessment1/Arch1.pdf,docs/architecture/a2/arch2-draft.md,"Components, interfaces, behaviour and dependencies",Support new gameplay while retaining inherited structure
+Method and planning,docs/assessment1/Plan1.pdf,docs/planning/plan2-draft.md,"Workflow, allocation, milestones and progress review",Improve visibility of integration and delivery
+Risk management,docs/assessment1/Risk1.pdf,docs/risk/risk2-draft.md,"Risk identification, ratings, mitigation and evidence",Address takeover and expanded implementation risks

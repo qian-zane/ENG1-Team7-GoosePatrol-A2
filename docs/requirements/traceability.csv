@@ -1,6 +1,6 @@
 Requirement ID,Description,Baseline Status,Implementation Reference,Planned Test ID,Verification Status,A2 Implementation Status,Actual Test Evidence
 FR_START_INVENTORY,Initial inventory,Partial,Inventory.java; ItemCatalog.java,TC001,Partial verification; final acceptance pending,Five starting item types implemented,Automated tests available; final gameplay verification pending; Developer-reported integrated regression: REG03
-FR_PICKUP_ITEMS,Collectible map items,Partial,CollectibleManager.java; SpawnPositionFinder.java; GameScreen.java,TC002,Partial verification; final acceptance pending,Five additional collectible item types implemented,CollectibleManagerTest; SpawnPositionFinderTest; Developer-reported integrated regression: REG04
+FR_PICKUP_ITEMS,Collectible map items,Partial,CollectibleManager; SpawnPositionFinder; GameScreen,TC002,Partial verification; random placement criterion outstanding,Five additional collectible item types implemented,CollectibleManagerTest; SpawnPositionFinderTest; REG04
 FR_EVENTS,Hidden events,Partial,AdventureEvent.java; GameScreen.java,TC003,Partial verification; final acceptance pending,Five distinct hidden events implemented,AdventureEventTest; EventInventoryIntegrationTest; Developer-reported integrated regression: REG05
 FR_EVENT_EFFECT,Beneficial and adverse effects,Partial,AdventureEvent.java; EffectManager.java; PlayerVitals.java,TC004,Partial verification; final acceptance pending,Beneficial and adverse event effects implemented,AdventureEventTest; EventInventoryIntegrationTest; Developer-reported integrated regression: REG05
 FR_TIMER,Five-minute countdown,Implemented,GameTimer.java,TC005,Partial verification,Retained,MT03; MT04; MT13
@@ -14,13 +14,13 @@ FR_ACHIEVEMENTS,Achievement system,Missing,AchievementManager.java; Achievement.
 FR_LEADERBOARD,Top-five leaderboard,Missing,Leaderboard.java; DifficultyLeaderboards.java; EndScreen.java,TC013,Backend and developer-reported UI verification; client privacy clarification pending,Session-only difficulty-specific leaderboard and nickname UI implemented,Leaderboard tests; final UI and client privacy approval pending; Developer-reported integrated regression: REG13
 QR_PLATFORM,Cross-platform compatibility,Unverified,Gradle build; desktop launcher,TC014,Three-platform automated build and test passed; interactive runtime verification incomplete,Executable JAR available,"PR39 platform matrix; Ubuntu, Windows and macOS; Temurin Java 17; MT01 macOS runtime"
 QR_STABLE,Gameplay stability,Unverified,Entire application,TC015,Partial verification,Playable build available,MT01-MT15; Developer-reported integrated regression: REG01-REG16
-QR_NO_DATA,Privacy and data storage,Pending clarification,To be assigned,TC016,Pending clarification,Pending review,
+QR_NO_DATA,Privacy and data storage,Pending clarification,Leaderboard; LeaderboardEntry; DifficultyLeaderboards,TC016,Privacy interpretation pending client clarification,Session-only leaderboard implemented,LeaderboardTest; REG13
 QR_LICENSING,Third-party licence compliance,Partial,assets/licenses; docs/licensing/asset-register.csv,TC017,Partial verification; final acceptance pending,Asset register prepared; licence review pending,Inherited notices and asset inventory
 QR_ACCESS_CUES,Accessible gameplay cues,Unverified,HUD.java; GameScreen.java,TC018,Not verified,Pending review,
 QR_OUT_OF_BOUNDS,Map boundaries,Implemented,WorldBounds.java; GameScreen.java,TC019,Passed for tested scenarios,Implemented and tested,WorldBoundsTest; MAP02-MAP05; Developer-reported integrated regression: REG10
 QR_COLLISION,Obstacle collision,Implemented,CollisionManager.java; GameScreen.java,TC020,Passed for tested scenarios,Implemented and tested,CollisionManagerTest; MAP06; Developer-reported integrated regression: REG10
-QR_NO_HARM,Non-violent gameplay,Implemented,GameScreen.java,TC021,Not verified,Pending review,
-QR_DOCUMENTATION,Code documentation,Unverified,All Java classes,TC022,Not verified,Pending review,
+QR_NO_HARM,Non-violent gameplay,Implemented,GameScreen; PlayerVitals; GoosePressure; GooseCharge,TC021,Partial verification; final acceptance pending,Composure-based pressure mechanics implemented,Nonviolence review; pressure tests
+QR_DOCUMENTATION,Code documentation,Unverified,Java source files,TC022,Partial verification,Top-level declaration documentation audited,docs/testing/javadoc-audit.md
 FR_AVATAR,Student avatar,Implemented,Player.java,TC023,Not verified,Pending review,
 FR_CONTROLS,Keyboard and mouse controls,Implemented,KeyboardInput.java; MovementDirection.java; ItemInput.java,TC024,Partial verification; final acceptance pending,"Keyboard, mouse and normalised movement implemented",MovementDirectionTest; final keyboard verification pending
 FR_COUNTERS,Item and event counters,Implemented,HUD.java,TC025,Not verified,Pending review,
@@ -33,16 +33,16 @@ FR_POCKET_MAP,Mini-map,Missing,TacticalOverlay.java; GameScreen.java,TC031,Parti
 FR_REPLAY,Restart game,Implemented,EndScreen.java,TC032,Partial verification,Retained,MT11; MT12; Developer-reported integrated regression: REG14
 FR_LEVELS,Difficulty levels,Missing,Difficulty.java; MainMenuScreen.java; CoreMain.java,TC033,Partial verification; final acceptance pending,"Easy, Normal and Hard implemented",DifficultyTest; balancing verification pending; Developer-reported integrated regression: REG02
 FR_GOOSE_VAR,Goose variation,Partial,Geese.java; GoosePressure.java; GooseCharge.java,TC034,Partial verification; final acceptance pending,Normal and charging goose behaviours implemented,Pressure regression tests; Developer-reported integrated regression: REG08
-FR_BOSS,Boss geese,Missing,To be assigned,TC035,Pending scope review,Pending review,
-FR_TOKENS,Item purchase tokens,Missing,To be assigned,TC036,Pending scope review,Pending review,
+FR_BOSS,Boss geese,Missing,Geese; GooseCharge,TC035,Pending scope and acceptance review,Dedicated boss requirement not confirmed implemented,
+FR_TOKENS,Item purchase tokens,Missing,Not implemented,TC036,Pending scope review,Not implemented,
 FR_MUSIC,Soundtrack and effects,Partial,GameAudio.java; assets/audio,TC037,Partial verification; final acceptance pending,Background audio and sound effects implemented,Final audio and licence verification pending; Developer-reported integrated regression: REG15
 QR_DEV_SOFTWARE,Java 17 Gradle libGDX,Implemented,build.gradle,TC038,Java 17 automated build and test verified,Java 17 CI configured,Build and Test workflow; PR32; PR33
 QR_ALERT,Goose approach warning,Unverified,GoosePressure.java; GooseCharge.java; TacticalOverlay.java,TC039,Partial verification; final acceptance pending,Visual and audio approach warnings implemented,Pressure tests; user evaluation pending; Developer-reported integrated regression: REG08
-QR_NEWBIE,New player learnability,Unverified,Entire application,TC040,Not verified,Pending review,
-QR_WINNABLE,Easy mode win rate,Unverified,Entire application,TC041,Not verified,Pending review,
+QR_NEWBIE,New player learnability,Unverified,Entire application,TC040,Independent evaluation pending,Learnability features available,
+QR_WINNABLE,Easy mode win rate,Unverified,Difficulty; GooseWaveManager; RoundOutcome,TC041,Independent win-rate verification pending,Difficulty settings implemented,
 QR_AVOID_EXTREME,Balanced event and item effects,Unverified,HiddenEvent.java; Item.java,TC042,Not verified,Pending review,
 QR_PROGRESSION,Wave progression conditions,Implemented,GooseWaveManager.java,TC043,Not verified,Pending review,
 QR_OBJECTIVES,Visible game objectives,Unverified,HUD.java,TC044,Not verified,Pending review,
 QR_THEMATIC,University theme,Unverified,MapManager.java; assets,TC045,Not verified,Pending review,
-QR_EXTENSIBLE,Extensible game systems,Unverified,Item.java; HiddenEvent.java,TC046,Not verified,Pending review,
+QR_EXTENSIBLE,Extensible game systems,Unverified,Item; ItemCatalog; Inventory; EffectManager,TC046,Partial verification; strict extension criterion not fully met,Extensible item behaviour with explicit registration,ItemExtensionTest
 QR_BONUS_SCORE,Bonus scoring,Missing,AchievementManager.java; ScoreCalculator.java,TC047,Partial verification; final acceptance pending,Achievement score bonuses implemented,AchievementManagerTest; ScoreCalculatorTest

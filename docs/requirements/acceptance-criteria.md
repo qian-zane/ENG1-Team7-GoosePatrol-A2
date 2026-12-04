@@ -9,8 +9,8 @@ Status: Draft for team review
 
 | Requirement ID | Acceptance Criteria | Verification Method |
 |---|---|---|
-| FR_START_INVENTORY | A new game starts with at least five usable items | Automated test |
-| FR_PICKUP_ITEMS | At least five additional items are available for collection on the map | Integration and manual testing |
+| FR_START_INVENTORY | A new game starts with at least five distinct usable item types | Automated test |
+| FR_PICKUP_ITEMS | At least five additional distinct item types are available for collection; random placement must be verified | Integration and manual testing |
 | FR_EVENTS | At least five distinct hidden event types can be triggered during gameplay | Automated and manual testing |
 | FR_EVENT_EFFECT | Hidden events include beneficial and adverse effects that behave as specified | Automated test |
 | FR_TIMER | The game starts with a five-minute countdown | Automated test |
@@ -34,7 +34,7 @@ Status: Draft for team review
 | QR_ACCESS_CUES | Essential gameplay information is not communicated through colour or sound alone | Manual testing and user evaluation |
 | QR_OUT_OF_BOUNDS | The player cannot move outside the permitted map boundaries | Automated and manual testing |
 | QR_COLLISION | The player cannot pass through designated solid obstacles | Integration test |
-| QR_NO_HARM | Gameplay does not require harming geese | Manual testing |
+| QR_NO_HARM | No gameplay animation depicts injury to any character | Manual testing |
 | QR_DOCUMENTATION | Inherited and extended classes are reviewed against the agreed documentation standard | Code review |
 
 ## Verification Rules
@@ -68,7 +68,7 @@ This document records planned acceptance criteria, not completed test results.
 | FR_TOKENS | If implemented, valid token purchases unlock items and deduct tokens correctly | Automated testing |
 | FR_MUSIC | Sound effects and any implemented soundtrack fit the game theme | Manual testing |
 | QR_DEV_SOFTWARE | The project builds and runs with JDK 17 using Gradle and libGDX | CI and manual testing |
-| QR_ALERT | Every goose attack is preceded by a visual marker and sound | Manual testing |
+| QR_ALERT | Every threatening goose approach covered by the warning requirement is preceded by a visual marker and sound | Manual testing |
 | QR_NEWBIE | All inexperienced testers win on easy mode within two attempts | User evaluation |
 | QR_WINNABLE | The observed easy-mode win rate exceeds 80% | Gameplay testing |
 | QR_AVOID_EXTREME | Adverse event effects do not exceed the specified 50% limit and one item use clears at most ten geese | Automated testing |

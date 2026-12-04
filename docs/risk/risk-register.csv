@@ -2,11 +2,11 @@ ID,Risk,A1 Likelihood,A1 Severity,A2 Likelihood,A2 Severity,Mitigation,Current E
 R1,Requirements misunderstood,M,H,M,H,Review traceability and resolve outstanding client decisions.,Client decisions remain pending.,Pending team allocation,Open
 R2,Project falls behind schedule,H,H,M,H,"Prioritise stable integration, evaluation and submission deliverables.",Core implementation available; evaluation pending.,Pending team allocation,Open
 R3,Technical implementation difficulties,M,M,M,M,"Use prototypes, modular design and targeted tests.",Gameplay logic separated into testable components.,Pending team allocation,Open
-R4,Integration failure,M,H,M,H,"Use pull requests, interface documentation and regression testing.",PR39 is open and ready for review; all five checks passed at c905867. Integration remains pending.,Pending team allocation,Open
-R5,Software defects,M,H,M,H,Run automated and manual regression tests; investigate failures.,377 automated tests passed at 537e5bc; 16 developer-reported integrated regression scenarios passed.,Pending team allocation,Open
+R4,Integration failure,M,H,M,H,"Use pull requests, interface documentation and regression testing.",PR39 integrated; evaluation candidate build and main CI passed. Final release integration remains subject to review.,Pending team allocation,Open
+R5,Software defects,M,H,M,H,Run automated and manual regression tests; investigate failures.,381 automated tests passed on the evaluation candidate. Independent evaluation remains pending.,Pending team allocation,Open
 R6,Team member unavailable,M,M,H,M,Document changes and agree backup responsibilities.,Team availability and ownership require review.,Pending team allocation,Open
 R7,Insufficient testing time,M,H,M,H,Reserve time for final regression and independent evaluation.,Developer testing completed for recorded scenarios.,Pending team allocation,Open
-R8,Incomplete documentation,M,M,H,H,"Synchronise reports, diagrams and implementation evidence.",Nine report previews and four rendered architecture diagrams exist; content reconciliation remains pending.,Pending team allocation,Open
+R8,Incomplete documentation,M,M,H,H,"Synchronise reports, diagrams and implementation evidence.",Nine report previews and four architecture diagrams available; final consistency review ongoing.,Pending team allocation,Open
 R9,Poor communication,M,M,M,H,Maintain shared issues and communicate changes before integration.,Team review remains outstanding.,Pending team allocation,Open
 R10,Version-control problems,M,M,M,M,"Protect main, use feature branches and require CI checks.",Protected main and PR workflow established.,Pending team allocation,Open
 R11,Data loss,L,H,L,H,Push commits regularly and preserve original documents.,Original A1 baseline retained.,Pending team allocation,Open
@@ -15,11 +15,11 @@ R13,Submission process error,L,M,M,H,"Validate final ZIP, JAR, reports and websi
 R14,Legal and licensing issues,L,M,M,H,"Audit assets, dependencies, notices and generated material.",Asset register prepared; audit incomplete.,Pending team allocation,Open
 R15,Inherited code comprehension,-,-,M,H,Preserve baseline and document architectural changes.,Baseline tag and architecture records available.,Pending team allocation,Open
 R16,Regression in inherited functionality,-,-,M,H,Repeat regression tests on integrated release.,Manual regression record available.,Pending team allocation,Open
-R17,Limited automated testability,-,-,H,M,Separate deterministic logic from graphical components.,Overall line coverage is 28.37%; graphical coordination remains weakly covered.,Pending team allocation,Open
+R17,Limited automated testability,-,-,H,M,Separate deterministic logic from graphical components.,Evaluation candidate line coverage 29.22%; branch coverage 29.87%. Graphical coordination remains weakly covered.,Pending team allocation,Open
 R18,Insufficient user evaluation participants,-,-,M,H,Recruit approved participants during practical sessions.,Evaluation recruitment and consent pending.,Pending team allocation,Open
 R19,Privacy and research ethics,-,-,M,H,Use approved consent procedures and anonymised evidence.,Leaderboard privacy clarification pending.,Pending team allocation,Open
-R20,CI or website deployment failure,-,-,M,H,"Verify workflow triggers, artifacts and deployment.",Five PR checks passed at c905867; deployment was skipped as expected before merge.,Pending team allocation,Open
-R21,Gameplay imbalance,-,-,M,H,"Evaluate difficulty, attack warnings and item effectiveness.",Independent usability and win-rate evidence pending.,Pending team allocation,Open
+R20,CI or website deployment failure,-,-,M,H,"Verify workflow triggers, artifacts and deployment.",Main Build and Test run 47393411289 and website deployment run 47393411410 succeeded.,Pending team allocation,Open
+R21,Gameplay imbalance,-,-,M,H,"Evaluate difficulty, attack warnings and item effectiveness.",Difficulty settings and composure-based pressure mechanics implemented; independent balance and learnability evidence pending.,Pending team allocation,Open
 R22,Holiday availability,-,-,H,M,Complete essential evaluation before the holiday period.,December availability requires coordination.,Pending team allocation,Open
 R23,Academic integrity and AI assistance,-,-,M,H,Review course rules and accurately disclose relevant assistance.,Final disclosure review pending.,Pending team allocation,Open
 R24,Cross-platform incompatibility,-,-,M,H,Test packaged JAR on supported platforms and Java 17.,Three-platform automated verification passed; Windows and Linux interactive runtime tests remain pending.,Pending team allocation,Open

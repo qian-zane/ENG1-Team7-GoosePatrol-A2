@@ -55,6 +55,28 @@ graphical compatibility.
 - Build and Test: https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/47393411289
 - Platform Verification: https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/47393136685
 - Website build: https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/47393411410
-- Workflow definitions: .github/workflows/
+- Workflow definitions: https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/main/.github/workflows
 
 Final submission evidence must be updated after integration.
+
+## Pipeline configuration
+
+Build and Test runs on pushes to main, pull requests
+targeting main or feature/expanded-items, and manual
+dispatch. It produces JUnit results, JaCoCo coverage
+and an executable JAR.
+
+Deploy website runs on relevant main-branch changes,
+selected pull request changes and manual dispatch.
+It validates website packaging, builds the game and
+assembles the website artifact. Publication is restricted
+to main outside pull request events.
+
+Platform Verification runs on relevant pull requests
+and manual dispatch. Its matrix uses Ubuntu, Windows
+and macOS with Temurin Java 17. It produces platform
+test reports and executable JAR artifacts.
+
+Workflow definitions:
+
+https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/main/.github/workflows
