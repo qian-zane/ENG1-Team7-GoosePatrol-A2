@@ -114,3 +114,50 @@ owners, mitigation measures and review outcomes.
 The final report must distinguish implemented changes
 from proposals and provide precise links to the
 original and updated documents.
+
+## Requirements-driven corrective development
+
+A review of the inherited non-violence requirements
+identified a discrepancy in the initial A2 implementation.
+
+The first extension introduced health and damage mechanics
+to increase gameplay challenge. However, this approach
+was inconsistent with the inherited design rationale.
+
+The corrective design replaces physical health with
+composure and injury-oriented interactions with goose
+pressure. Player injury feedback was removed.
+
+The change preserves existing movement, stamina, difficulty,
+timing and round-outcome mechanisms, avoiding unnecessary
+replacement of otherwise reusable components.
+
+Affected implementation:
+
+- PlayerVitals
+- GoosePressure
+- GooseCharge
+- PressureRange
+- RoundOutcome
+- AdventureEvent
+- GameScreen
+- StatusPanel
+
+The architecture and related automated tests were updated
+to reflect the revised design.
+
+This demonstrates requirements-driven iteration rather than
+an unrestricted expansion of the inherited product.
+
+## Interface refinement
+
+Developer inspection identified overlapping text in the
+status panel and inconsistent keyboard navigation.
+
+The panel layout was adjusted and WASD navigation was
+added to the pause menu while preserving existing controls.
+
+These changes improve interface consistency without
+introducing additional gameplay complexity.
+
+Independent usability evaluation remains necessary.

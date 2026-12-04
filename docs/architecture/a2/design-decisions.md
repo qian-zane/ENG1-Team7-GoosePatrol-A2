@@ -97,3 +97,58 @@ Evidence: PR #39
 These decisions reflect implemented development changes.
 Client approval, team review and final diagram validation
 remain outstanding.
+
+## ADR-021: Non-contact pressure and player composure
+
+Date: 4 December 2026
+
+Status: Implemented; final acceptance pending.
+
+Context:
+Review of the inherited requirements identified a conflict
+between the initial A2 health and damage design and the
+client's non-violence constraint.
+
+Alternatives considered:
+
+- Remove the additional goose interaction mechanics.
+- Retain physical damage and request a requirement change.
+- Replace injury-oriented feedback with non-contact pressure.
+
+Decision:
+Adopt the third alternative. Retain movement, stamina,
+difficulty and avoidable goose approaches while representing
+the player's state as composure rather than physical health.
+
+Consequences:
+Existing gameplay systems remain reusable. Player injury
+feedback is removed and pressure-related terminology is
+introduced across the implementation.
+
+Verification:
+Automated regression testing, inspection of collision
+behaviour, manual gameplay checks and independent user
+evaluation are required.
+
+The design decision does not override the inherited
+non-violence requirements or constitute client approval.
+
+## ADR-022: Keyboard-accessible pause menu
+
+Date: 4 December 2026
+
+Status: Implemented.
+
+Decision:
+Support W/S navigation and A/D adjustment alongside
+existing arrow-key and mouse controls.
+
+Rationale:
+Consistent keyboard interaction reduces unnecessary
+switching between input devices during gameplay.
+
+The status panel was also widened to prevent the CALM
+label from overlapping its graphical indicator.
+
+Verification:
+Developer-reported interface checks and regression testing.
