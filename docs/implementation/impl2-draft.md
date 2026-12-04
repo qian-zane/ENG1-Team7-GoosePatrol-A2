@@ -13,8 +13,8 @@ with the following functionality:
 - Five distinct starting item types.
 - Five additional collectible item types.
 - Five hidden event types.
-- Player health, stamina and sprinting.
-- Goose attack and charge behaviour.
+- Player composure, stamina and sprinting.
+- Goose pressure and rushing behaviour.
 - Three difficulty settings.
 - Score calculation and achievements.
 - Difficulty-specific top-five leaderboards.
@@ -22,11 +22,11 @@ with the following functionality:
 - Collision-aware movement and collectible placement.
 - Audio controls and temporary gameplay effects.
 
-The integrated implementation is available in PR #39.
+The integrated implementation was merged through PR #39.
 
 ## Verification
 
-The clean-build verification at revision 537e5bc recorded 377 passing automated tests, with no failures, errors or skipped tests.
+The evaluation candidate verification recorded 381 automated tests, with no failures, errors or skipped tests.
 
 Developer-reported manual regression testing covers
 16 integrated gameplay scenarios.

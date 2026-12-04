@@ -13,7 +13,7 @@
 | KeyboardInput | 0 | 64 | 64 | 0.00% |
 | CoreMain | 0 | 61 | 61 | 0.00% |
 | HUD | 0 | 60 | 60 | 0.00% |
-| Geese | 57 | 59 | 116 | 49.14% |
+| Geese | 58 | 58 | 116 | 50.00% |
 | TacticalOverlay | 3 | 57 | 60 | 5.00% |
 | GameAudio | 0 | 49 | 49 | 0.00% |
 | HEGooseSpeed | 0 | 35 | 35 | 0.00% |

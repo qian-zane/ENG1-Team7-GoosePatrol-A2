@@ -1,0 +1,77 @@
+Requirement ID,Related requirements,Test references,Traceability type,Verification interpretation
+FR_ACHIEVEMENTS,UR_RESULT; UR_SCORE,TC012,Direct,See detailed traceability and acceptance records
+FR_AVATAR,UR_AVATAR,TC023,Direct,See detailed traceability and acceptance records
+FR_BOSS,UR_STATS,TC035,Direct,See detailed traceability and acceptance records
+FR_CAMPUS_MAP,UR_MAP; UR_THEME,TC030,Direct,See detailed traceability and acceptance records
+FR_CONTROLS,UR_CONTROLS,TC024,Direct,See detailed traceability and acceptance records
+FR_COUNTERS,UR_COUNTERS,TC025,Direct,See detailed traceability and acceptance records
+FR_ENEMY,UR_GEESE,TC028,Direct,See detailed traceability and acceptance records
+FR_EVENTS,UR_EVENTS,TC003,Direct,See detailed traceability and acceptance records
+FR_EVENT_EFFECT,UR_EVENTS,TC004,Direct,See detailed traceability and acceptance records
+FR_EVENT_HINT,UR_EVENTS,TC029,Direct,See detailed traceability and acceptance records
+FR_GOOSE_VAR,UR_STATS,TC034,Direct,See detailed traceability and acceptance records
+FR_JUDGEMENT,UR_RESULT,TC010,Direct,See detailed traceability and acceptance records
+FR_LEADERBOARD,UR_NO_DATA; UR_SCORE,TC013,Direct,See detailed traceability and acceptance records
+FR_LEVELS,UR_DIFFICULTY,TC033,Direct,See detailed traceability and acceptance records
+FR_MULTI_TARGET,UR_FEED; UR_GROUP,TC027,Direct,See detailed traceability and acceptance records
+FR_MUSIC,UR_MUSIC,TC037,Direct,See detailed traceability and acceptance records
+FR_PAUSE_KEY,UR_PAUSE,TC007,Direct,See detailed traceability and acceptance records
+FR_PICKUP_ITEMS,UR_MAP_ITEMS,TC002,Direct,See detailed traceability and acceptance records
+FR_POCKET_MAP,UR_MAP,TC031,Direct,See detailed traceability and acceptance records
+FR_REPLAY,UR_RESTART,TC032,Direct,See detailed traceability and acceptance records
+FR_SCORE,UR_SCORE,TC011,Direct,See detailed traceability and acceptance records
+FR_SINGLE_TARGET,UR_FEED,TC026,Direct,See detailed traceability and acceptance records
+FR_START_INVENTORY,UR_INVENTORY,TC001,Direct,See detailed traceability and acceptance records
+FR_START_PAUSED,UR_PAUSE,TC006,Direct,See detailed traceability and acceptance records
+FR_TIMER,UR_RESULT; UR_TIMER,TC005,Direct,See detailed traceability and acceptance records
+FR_TOKENS,UR_TOKENS,TC036,Direct,See detailed traceability and acceptance records
+FR_WAVES,UR_WAVES,TC008,Direct,See detailed traceability and acceptance records
+FR_WAVE_COMPLETE,UR_WIN_CONDITION,TC009,Direct,See detailed traceability and acceptance records
+QR_ACCESS_CUES,UR_ACCESS,TC018,Direct,See detailed traceability and acceptance records
+QR_ALERT,UR_ACCESS,TC039,Direct,See detailed traceability and acceptance records
+QR_AVOID_EXTREME,UR_DIFFICULTY; UR_WIN_CONDITION,TC042,Direct,See detailed traceability and acceptance records
+QR_BONUS_SCORE,UR_SCORE,TC047,Direct,See detailed traceability and acceptance records
+QR_COLLISION,UR_BOUNDS,TC020,Direct,See detailed traceability and acceptance records
+QR_DEV_SOFTWARE,UR_PLAYABLE,TC038,Direct,See detailed traceability and acceptance records
+QR_DOCUMENTATION,UR_MAINTENANCE,TC022,Direct,See detailed traceability and acceptance records
+QR_EXTENSIBLE,UR_EVENTS; UR_INVENTORY; UR_STATS,TC046,Direct,See detailed traceability and acceptance records
+QR_LICENSING,UR_PLAYABLE,TC017,Direct,See detailed traceability and acceptance records
+QR_NEWBIE,UR_NO_EXPERIENCE,TC040,Direct,See detailed traceability and acceptance records
+QR_NO_DATA,UR_NO_DATA,TC016,Direct,See detailed traceability and acceptance records
+QR_NO_HARM,UR_NONVIOLENT,TC021,Direct,See detailed traceability and acceptance records
+QR_OBJECTIVES,UR_RESULT; UR_WIN_CONDITION,TC044,Direct,See detailed traceability and acceptance records
+QR_OUT_OF_BOUNDS,UR_BOUNDS,TC019,Direct,See detailed traceability and acceptance records
+QR_PLATFORM,UR_PLAYABLE,TC014,Direct,See detailed traceability and acceptance records
+QR_PROGRESSION,UR_WAVES; UR_WIN_CONDITION,TC043,Direct,See detailed traceability and acceptance records
+QR_STABLE,UR_PLAYABLE,TC015,Direct,See detailed traceability and acceptance records
+QR_THEMATIC,UR_THEME,TC045,Direct,See detailed traceability and acceptance records
+QR_WINNABLE,UR_WIN_CONDITION,TC041,Direct,See detailed traceability and acceptance records
+UR_ACCESS,QR_ACCESS_CUES; QR_ALERT,TC018; TC039,Indirect,See detailed traceability and acceptance records
+UR_AVATAR,FR_AVATAR,TC023,Indirect,See detailed traceability and acceptance records
+UR_BOUNDS,QR_COLLISION; QR_OUT_OF_BOUNDS,TC019; TC020,Indirect,See detailed traceability and acceptance records
+UR_CONTROLS,FR_CONTROLS,TC024,Indirect,See detailed traceability and acceptance records
+UR_COUNTERS,FR_COUNTERS,TC025,Indirect,See detailed traceability and acceptance records
+UR_DIFFICULTY,FR_LEVELS; QR_AVOID_EXTREME; UR_WIN_CONDITION,TC033; TC042,Indirect,See detailed traceability and acceptance records
+UR_EVENTS,FR_EVENTS; FR_EVENT_EFFECT; FR_EVENT_HINT; QR_EXTENSIBLE; UR_INVENTORY; UR_STATS,TC003; TC004; TC029; TC046,Indirect,See detailed traceability and acceptance records
+UR_FEED,FR_MULTI_TARGET; FR_SINGLE_TARGET; UR_GROUP,TC026; TC027,Indirect,See detailed traceability and acceptance records
+UR_GEESE,FR_ENEMY,TC028,Indirect,See detailed traceability and acceptance records
+UR_GROUP,FR_MULTI_TARGET; UR_FEED,TC027,Indirect,See detailed traceability and acceptance records
+UR_INVENTORY,FR_START_INVENTORY; QR_EXTENSIBLE; UR_EVENTS; UR_STATS,TC001; TC046,Indirect,See detailed traceability and acceptance records
+UR_MAINTENANCE,QR_DOCUMENTATION,TC022,Indirect,See detailed traceability and acceptance records
+UR_MAP,FR_CAMPUS_MAP; FR_POCKET_MAP; UR_THEME,TC030; TC031,Indirect,See detailed traceability and acceptance records
+UR_MAP_ITEMS,FR_PICKUP_ITEMS,TC002,Indirect,See detailed traceability and acceptance records
+UR_MUSIC,FR_MUSIC,TC037,Indirect,See detailed traceability and acceptance records
+UR_NONVIOLENT,QR_NO_HARM,TC021,Indirect,See detailed traceability and acceptance records
+UR_NO_DATA,FR_LEADERBOARD; QR_NO_DATA; UR_SCORE,TC013; TC016,Indirect,See detailed traceability and acceptance records
+UR_NO_EXPERIENCE,QR_NEWBIE,TC040,Indirect,See detailed traceability and acceptance records
+UR_PAUSE,FR_PAUSE_KEY; FR_START_PAUSED,TC006; TC007,Indirect,See detailed traceability and acceptance records
+UR_PLAYABLE,QR_DEV_SOFTWARE; QR_LICENSING; QR_PLATFORM; QR_STABLE,TC014; TC015; TC017; TC038,Indirect,See detailed traceability and acceptance records
+UR_RESTART,FR_REPLAY,TC032,Indirect,See detailed traceability and acceptance records
+UR_RESULT,FR_ACHIEVEMENTS; FR_JUDGEMENT; FR_TIMER; QR_OBJECTIVES; UR_SCORE; UR_TIMER; UR_WIN_CONDITION,TC005; TC010; TC012; TC044,Indirect,See detailed traceability and acceptance records
+UR_SCORE,FR_ACHIEVEMENTS; FR_LEADERBOARD; FR_SCORE; QR_BONUS_SCORE; UR_NO_DATA; UR_RESULT,TC011; TC012; TC013; TC047,Indirect,See detailed traceability and acceptance records
+UR_STATS,FR_BOSS; FR_GOOSE_VAR; QR_EXTENSIBLE; UR_EVENTS; UR_INVENTORY,TC034; TC035; TC046,Indirect,See detailed traceability and acceptance records
+UR_THEME,FR_CAMPUS_MAP; QR_THEMATIC; UR_MAP,TC030; TC045,Indirect,See detailed traceability and acceptance records
+UR_TIMER,FR_TIMER; UR_RESULT,TC005,Indirect,See detailed traceability and acceptance records
+UR_TOKENS,FR_TOKENS,TC036,Indirect,See detailed traceability and acceptance records
+UR_WAVES,FR_WAVES; QR_PROGRESSION; UR_WIN_CONDITION,TC008; TC043,Indirect,See detailed traceability and acceptance records
+UR_WIN_CONDITION,FR_WAVE_COMPLETE; QR_AVOID_EXTREME; QR_OBJECTIVES; QR_PROGRESSION; QR_WINNABLE; UR_DIFFICULTY; UR_RESULT; UR_WAVES,TC009; TC041; TC042; TC043; TC044,Indirect,See detailed traceability and acceptance records
