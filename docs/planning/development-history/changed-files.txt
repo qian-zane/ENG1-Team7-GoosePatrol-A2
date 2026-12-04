@@ -27,6 +27,7 @@ A	core/src/main/java/uk/ac/york/eng1/goosepatrol/effects/EffectType.java
 A	core/src/main/java/uk/ac/york/eng1/goosepatrol/effects/FeedingZone.java
 M	core/src/main/java/uk/ac/york/eng1/goosepatrol/geese/Geese.java
 M	core/src/main/java/uk/ac/york/eng1/goosepatrol/geese/GooseWaveManager.java
+A	core/src/main/java/uk/ac/york/eng1/goosepatrol/hidden_event/AdventureEvent.java
 A	core/src/main/java/uk/ac/york/eng1/goosepatrol/item/AreaItem.java
 M	core/src/main/java/uk/ac/york/eng1/goosepatrol/item/Bread.java
 A	core/src/main/java/uk/ac/york/eng1/goosepatrol/item/EffectItem.java
@@ -66,8 +67,11 @@ A	core/src/test/java/uk/ac/york/eng1/goosepatrol/CollisionManagerTest.java
 A	core/src/test/java/uk/ac/york/eng1/goosepatrol/SpawnPositionFinderTest.java
 A	core/src/test/java/uk/ac/york/eng1/goosepatrol/WorldBoundsTest.java
 A	core/src/test/java/uk/ac/york/eng1/goosepatrol/achievement/AchievementManagerTest.java
+A	core/src/test/java/uk/ac/york/eng1/goosepatrol/achievement/DuckAchievementTest.java
 A	core/src/test/java/uk/ac/york/eng1/goosepatrol/effects/EffectManagerTest.java
 A	core/src/test/java/uk/ac/york/eng1/goosepatrol/effects/FeedingZoneTest.java
+A	core/src/test/java/uk/ac/york/eng1/goosepatrol/effects/GooseBoostTest.java
+A	core/src/test/java/uk/ac/york/eng1/goosepatrol/hidden_event/AdventureEventTest.java
 A	core/src/test/java/uk/ac/york/eng1/goosepatrol/item/AreaItemTest.java
 A	core/src/test/java/uk/ac/york/eng1/goosepatrol/item/InventorySelectionTest.java
 M	core/src/test/java/uk/ac/york/eng1/goosepatrol/item/InventoryTest.java
@@ -76,6 +80,7 @@ A	core/src/test/java/uk/ac/york/eng1/goosepatrol/item/StartingInventoryTest.java
 A	core/src/test/java/uk/ac/york/eng1/goosepatrol/leaderboard/LeaderboardTest.java
 A	core/src/test/java/uk/ac/york/eng1/goosepatrol/mechanics/GooseAttackTest.java
 A	core/src/test/java/uk/ac/york/eng1/goosepatrol/mechanics/GooseChargeTest.java
+A	core/src/test/java/uk/ac/york/eng1/goosepatrol/mechanics/HealingTest.java
 A	core/src/test/java/uk/ac/york/eng1/goosepatrol/mechanics/PlayerVitalsTest.java
 A	core/src/test/java/uk/ac/york/eng1/goosepatrol/mechanics/SafeMovementTest.java
 A	core/src/test/java/uk/ac/york/eng1/goosepatrol/pickup/CollectibleManagerTest.java
@@ -102,6 +107,7 @@ A	docs/changes/change2-draft.md
 A	docs/ci/ci2-draft.md
 A	docs/contributions/qian-cao.md
 A	docs/evidence/ui/README.md
+A	docs/planning/development-history/2026-12-04-events-leaderboard.md
 A	docs/planning/development-history/2026-12-04-gameplay-ui.md
 A	docs/planning/development-history/2026-12-04-movement.md
 A	docs/planning/development-history/change-summary.txt
@@ -119,6 +125,8 @@ A	docs/requirements/traceability.csv
 A	docs/testing/baseline-2026-12-04.md
 A	docs/testing/boundary-tests-2026-12-04.md
 A	docs/testing/expanded-items-2026-12-04.md
+A	docs/testing/history/2026-12-04_14-39-26.md
+A	docs/testing/history/2026-12-04_14-40-30.md
 A	docs/testing/inventory-selection-2026-12-04.md
 A	docs/testing/manual/2026-12-04.md
 A	docs/testing/manual/map-2026-12-04.md
@@ -126,6 +134,8 @@ A	docs/testing/map-tests-2026-12-04.md
 A	docs/testing/test2-draft.md
 A	tools/build_site.py
 A	tools/generate_item_icons.py
+A	tools/record_test_results.py
+A	tools/record_test_results.sh
 A	tools/tests/test_build_site.py
 A	tools/update_development_history.sh
 M	website/architecture.html
