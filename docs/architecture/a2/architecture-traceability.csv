@@ -2,9 +2,9 @@ Component,Requirement IDs,Implementation,Verification Evidence,Status
 World boundaries,QR_OUT_OF_BOUNDS,WorldBounds;MapManager;GameScreen,WorldBoundsTest;manual map tests,Implemented
 Collision detection,QR_COLLISION,CollisionManager;GameScreen,CollisionManagerTest;manual map tests,Extended
 Campus environment,FR_CAMPUS_MAP,MapManager,Manual map tests,Inherited and extended
-Pickup positioning,FR_PICKUP_ITEMS,SpawnPositionFinder,SpawnPositionFinderTest,Infrastructure only
+Pickup positioning,FR_PICKUP_ITEMS,SpawnPositionFinder;CollectibleManager;GameScreen,SpawnPositionFinderTest;CollectibleManagerTest;REG04,Integrated; final acceptance pending
 Score calculation,FR_SCORE,RoundStats;ScoreCalculator;RoundResult,ScoreCalculatorTest;RoundBoundaryTest,Implemented provisional rules
 Achievements,FR_ACHIEVEMENTS,AchievementManager;Achievement;RoundResult,AchievementManagerTest;RoundResultTest,Implemented provisional rules
-Leaderboard,FR_LEADERBOARD;QR_NO_DATA,Leaderboard;LeaderboardEntry;CoreMain,LeaderboardTest;RoundBoundaryTest,Backend only
-Round outcome,FR_JUDGEMENT,GameScreen;RoundResult;EndScreen,RoundResultTest;manual acceptance tests,Extended
+Leaderboard,FR_LEADERBOARD;QR_NO_DATA,Leaderboard;LeaderboardEntry;DifficultyLeaderboards;CoreMain;EndScreen,LeaderboardTest;RoundBoundaryTest;REG13,Integrated; privacy clarification pending
+Round outcome,FR_JUDGEMENT,RoundOutcome;GameScreen;RoundResult;EndScreen,RoundOutcomeTest;RoundResultTest;REG12,Extended
 Replay,FR_REPLAY,CoreMain;GameScreen;EndScreen,Manual acceptance tests,Inherited and verified scenarios

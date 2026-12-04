@@ -2,7 +2,7 @@
 
 Project: Goose Patrol
 Team: Team 7 (Nuketown)
-Version: 3.2
+Version: 3.3
 Status: Draft for team review
 
 ## 1. Architectural context
@@ -36,7 +36,7 @@ and the current development status.
 
 ## 3. Structural design
 
-See diagrams/class.mmd and rendered/class.svg.
+See the class and component diagrams in the rendered architecture evidence.
 
 The structural view identifies the principal classes,
 their responsibilities and relevant dependencies.
@@ -95,8 +95,7 @@ GameScreen remains a substantial integration component.
 Further decomposition may improve maintainability,
 but changes must be balanced against regression risk.
 
-Leaderboard persistence and privacy requirements
-remain subject to client clarification.
+Difficulty-specific top-five leaderboards and nickname submission are implemented. Rankings are stored in memory for the current application session. Privacy and persistence requirements remain subject to client clarification.
 
 Architecture diagrams require final source-level
 validation before submission.

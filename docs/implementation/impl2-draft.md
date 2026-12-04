@@ -26,8 +26,7 @@ The integrated implementation is available in PR #39.
 
 ## Verification
 
-The recorded automated test suite contains 361 passing
-tests across 42 suites.
+The clean-build verification at revision 537e5bc recorded 377 passing automated tests, with no failures, errors or skipped tests.
 
 Developer-reported manual regression testing covers
 16 integrated gameplay scenarios.

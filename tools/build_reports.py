@@ -1,6 +1,7 @@
 from pathlib import Path
 from xml.sax.saxutils import escape
 import re
+import csv
 
 from reportlab.platypus import (
     SimpleDocTemplate, Paragraph, Spacer,
@@ -265,6 +266,39 @@ for name, relative in REPORTS.items():
     story.extend(render_markdown(
         source.read_text(encoding="utf-8")
     ))
+
+    if name == "Risk2":
+        story.append(PageBreak())
+        story.append(Paragraph(
+            "Detailed risk register",
+            styles["ReportHeading"]
+        ))
+
+        risk_path = ROOT / "docs/risk/risk-register.csv"
+
+        with risk_path.open(newline="") as f:
+            for risk in csv.DictReader(f):
+                story.append(Paragraph(
+                    inline(risk["ID"] + " - " + risk["Risk"]),
+                    styles["ReportHeading"]
+                ))
+
+                for label, value in [
+                    ("Baseline likelihood / severity",
+                     risk["A1 Likelihood"] + " / " +
+                     risk["A1 Severity"]),
+                    ("Updated likelihood / severity",
+                     risk["A2 Likelihood"] + " / " +
+                     risk["A2 Severity"]),
+                    ("Mitigation", risk["Mitigation"]),
+                    ("Evidence", risk["Current Evidence"]),
+                    ("Owner", risk["Owner"]),
+                    ("Review status", risk["Review Status"])
+                ]:
+                    story.append(Paragraph(
+                        inline("**" + label + ":** " + value),
+                        styles["ReportBody"]
+                    ))
 
     if name == "Arch2":
         add_diagrams(story)
