@@ -87,26 +87,27 @@ public class KeyboardInput implements ControlsInput {
         } else { return false;}
     }
 
+    /**
+     * A2: Resolve simultaneous movement inputs consistently.
+     * Opposite directions cancel and diagonal speed is normalised.
+     */
     public void update(PolygonSprite player, Inventory inventory) {
-        if (processInput(Keys.LEFT, player, inventory)
-            || processInput(Keys.A, player, inventory)) {
-            return;
-        }
+        boolean left = Gdx.input.isKeyPressed(Keys.LEFT)
+                || Gdx.input.isKeyPressed(Keys.A);
+        boolean right = Gdx.input.isKeyPressed(Keys.RIGHT)
+                || Gdx.input.isKeyPressed(Keys.D);
+        boolean up = Gdx.input.isKeyPressed(Keys.UP)
+                || Gdx.input.isKeyPressed(Keys.W);
+        boolean down = Gdx.input.isKeyPressed(Keys.DOWN)
+                || Gdx.input.isKeyPressed(Keys.S);
 
-        if (processInput(Keys.RIGHT, player, inventory)
-            || processInput(Keys.D, player, inventory)) {
-            return;
-        }
+        var movement = MovementDirection.displacement(
+                left, right, up, down,
+                controls.getPlayerVelocity(),
+                Gdx.graphics.getDeltaTime());
 
-        if (processInput(Keys.UP, player, inventory)
-            || processInput(Keys.W, player, inventory)) {
-            return;
-        }
-
-        if (processInput(Keys.DOWN, player, inventory)
-            || processInput(Keys.S, player, inventory)) {
-            return;
-        }
+        player.translateX(movement.x);
+        player.translateY(movement.y);
     }
 
     public boolean cancelInput(int key, PolygonSprite player) {
