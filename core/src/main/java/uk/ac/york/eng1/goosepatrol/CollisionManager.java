@@ -8,6 +8,7 @@ import com.badlogic.gdx.maps.objects.RectangleMapObject;
 import com.badlogic.gdx.maps.tiled.TiledMap;
 
 
+/** Manages collision geometry and map boundary information. */
 public class CollisionManager {
     private final float worldWidth;
     private final float worldHeight;

@@ -7,6 +7,7 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.math.Rectangle;
 
+/** Displays tactical information about the game world. */
 public final class TacticalOverlay {
 
     private final Texture pixel;

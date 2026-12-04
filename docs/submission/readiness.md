@@ -18,7 +18,7 @@ File presence does not establish assessment compliance.
 | Project plan | `docs/planning/plan2-draft.md` | Present |
 | Risk register | `docs/risk/risk-register.csv` | Present |
 | Risk assessment | `docs/risk/risk2-draft.md` | Present |
-| Implementation report | `docs/implementation/impl2-draft.md` | Missing |
+| Implementation report | `docs/implementation/impl2-draft.md` | Present |
 | Change report | `docs/changes/change2-draft.md` | Present |
 | Testing report | `docs/testing/test2-draft.md` | Present |
 | CI report | `docs/ci/ci2-draft.md` | Present |

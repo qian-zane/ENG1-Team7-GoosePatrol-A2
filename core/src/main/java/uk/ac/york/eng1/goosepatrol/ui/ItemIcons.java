@@ -10,6 +10,7 @@ import uk.ac.york.eng1.goosepatrol.item.ItemCatalog;
 import java.util.HashMap;
 import java.util.Map;
 
+/** Manages textures used to display item icons. */
 public final class ItemIcons {
     private final java.util.Map<String, Texture> effectTextures =
             new java.util.HashMap<>();

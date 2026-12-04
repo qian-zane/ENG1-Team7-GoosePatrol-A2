@@ -170,3 +170,29 @@ Integration evidence: Draft PR #39
 The changes remain subject to team review, CI verification,
 final manual regression testing and formal user evaluation.
 AI-assisted development and documentation support were used.
+
+## Integrated verification checkpoint
+
+Date: 4 December 2026
+Contributor: Qian Cao (qian-zane)
+
+- Recorded 361 passing Java automated tests across
+  42 test suites.
+- Recorded zero test failures, errors or skipped tests.
+- Recorded 28.34% overall line coverage.
+- Verified six website packaging tests.
+- Generated a test-suite results register.
+- Audited implementation and test references in
+  the 47-row requirements traceability matrix.
+- Updated the integrated architecture class view.
+- Reviewed report readiness and outstanding compliance work.
+
+Evidence:
+- PR #39.
+- Commit fa91ef0.
+- Commit 2140bee.
+- docs/testing/history/2026-12-04_16-06-24.md.
+- docs/testing/automated/suite-results.csv.
+
+These results describe a development checkpoint,
+not completed formal user evaluation or final acceptance.

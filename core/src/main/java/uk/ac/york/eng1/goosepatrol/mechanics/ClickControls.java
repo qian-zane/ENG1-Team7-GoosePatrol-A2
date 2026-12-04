@@ -8,6 +8,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Window;
 import uk.ac.york.eng1.goosepatrol.item.Inventory;
 import uk.ac.york.eng1.goosepatrol.item.Item;
 
+/** Handles click-based control behaviour. */
 public class ClickControls {
 
     private boolean isBoosted;

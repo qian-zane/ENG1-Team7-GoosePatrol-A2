@@ -9,6 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+/** Manages collectible placement and collection. */
 public final class CollectibleManager {
 
     public record Pickup(Item item, float x, float y) {

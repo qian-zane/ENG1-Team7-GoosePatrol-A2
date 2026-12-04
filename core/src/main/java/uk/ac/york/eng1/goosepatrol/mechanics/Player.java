@@ -10,6 +10,7 @@ import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Matrix4;
 
+/** Represents the player within the game world. */
 public class Player extends PolygonSprite {
 
     Texture playerTexture;

@@ -6,6 +6,7 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.PolygonSprite;
 import uk.ac.york.eng1.goosepatrol.CollisionManager;
 
+/** Manages goose waves and tracks satisfied geese. */
 public class GooseWaveManager
 {
 

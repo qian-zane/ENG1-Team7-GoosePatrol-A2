@@ -10,6 +10,7 @@ import uk.ac.york.eng1.goosepatrol.item.Inventory;
 import uk.ac.york.eng1.goosepatrol.item.Item;
 import uk.ac.york.eng1.goosepatrol.item.ItemCatalog;
 
+/** Renders inventory slots and item interaction feedback. */
 public final class InventoryView {
 
     private final Inventory inventory;

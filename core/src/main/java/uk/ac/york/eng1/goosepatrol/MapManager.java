@@ -6,6 +6,7 @@ import com.badlogic.gdx.maps.tiled.TiledMap;
 import com.badlogic.gdx.maps.tiled.TmxMapLoader;
 import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
 //The purpose of ManagerMap is handling the loading, rendering and camera management of the map.
+/** Manages the game map and associated world services. */
 public class MapManager {
     //map stores the map data, tiles, layers and objects loaded from the TMX file.
     private TiledMap map;

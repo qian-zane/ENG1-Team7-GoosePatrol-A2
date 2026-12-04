@@ -37,9 +37,9 @@ Latest recorded automated verification:
 
 # Automated Test Evidence
 
-Date: 2026-12-04T16:00:20.475034
-Base commit: 2234691
-Uncommitted changes: True
+Date: 2026-12-04T16:06:24.218003
+Base commit: 49bfdde
+Uncommitted changes: False
 
 ## Test results
 
@@ -58,16 +58,26 @@ Uncommitted changes: True
 - CLASS: 52/85 (61.18%)
 
 
+
 ## Manual acceptance testing
 
-Fifteen manual acceptance tests were executed on macOS
-using the packaged game JAR.
+Three development checkpoints recorded:
 
-All fifteen recorded cases passed.
+- Initial acceptance testing: 15 passing cases.
+- Map and collision regression: 8 passing cases.
+- Integrated gameplay regression: 16 passing cases.
 
-The tests covered launch, pause and resume, inventory,
-wave progression, victory, defeat, scoring,
-achievements and restart behaviour.
+These represent 39 recorded passing observations
+across different development revisions, rather
+than 39 independent tests of the final release.
+
+The latest integrated regression covers menus,
+difficulty, inventory, collectibles, hidden events,
+combat, movement, pause behaviour, scoring,
+leaderboards, audio and display settings.
+
+These are developer-reported manual results,
+not independent user evaluation results.
 
 ## Requirements traceability
 

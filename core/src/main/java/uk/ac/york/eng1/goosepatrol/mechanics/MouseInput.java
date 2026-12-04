@@ -3,6 +3,7 @@ package uk.ac.york.eng1.goosepatrol.mechanics;
 import com.badlogic.gdx.graphics.g2d.PolygonSprite;
 import uk.ac.york.eng1.goosepatrol.item.Inventory;
 
+/** Processes mouse input for gameplay. */
 public class MouseInput implements ControlsInput {
 
 

@@ -9,6 +9,7 @@ import uk.ac.york.eng1.goosepatrol.item.Item;
 
 import java.util.ArrayList;
 
+/** Processes keyboard input for gameplay. */
 public class KeyboardInput implements ControlsInput {
 
     enum USER_INPUTS {

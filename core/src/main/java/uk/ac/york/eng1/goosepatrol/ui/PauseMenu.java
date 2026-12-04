@@ -9,6 +9,7 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.utils.Align;
 import uk.ac.york.eng1.goosepatrol.core.CoreMain;
 
+/** Provides controls and navigation while gameplay is paused. */
 public final class PauseMenu {
 
     public enum Action {
