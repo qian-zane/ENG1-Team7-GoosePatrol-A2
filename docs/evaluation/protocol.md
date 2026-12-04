@@ -37,8 +37,8 @@ UE01: Start a new game on Easy difficulty.
 UE02: Identify the main gameplay objective.
 UE03: Select and successfully use a feeding item.
 UE04: Collect an additional item from the map.
-UE05: Identify health, stamina and remaining time.
-UE06: Respond to a goose attack warning.
+UE05: Identify composure, stamina and remaining time.
+UE06: Respond to a goose approach warning.
 UE07: Pause and resume gameplay.
 UE08: Complete or finish a round.
 UE09: Interpret the final score and achievements.
@@ -58,3 +58,23 @@ Developer regression testing is not independent user evaluation.
 
 Use the university's approved information and consent
 forms from the VLE. This protocol does not replace them.
+
+## Additional acceptance observations
+
+For eligible inexperienced participants, record whether
+Easy mode is completed on the first or second attempt.
+
+Record wins, losses, attempts and assistance separately.
+Report the observed win rate with its sample size.
+
+Observe whether goose interactions and feedback are
+understood as non-injurious pressure.
+
+Do not explain the meaning of composure before testing
+whether the participant understands the interface.
+
+Each team member should conduct the required evaluation
+with an eligible participant from another team.
+
+The final recruitment and data collection procedure
+must follow the approved course ethics arrangements.
