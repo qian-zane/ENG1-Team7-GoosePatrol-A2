@@ -1,0 +1,120 @@
+package uk.ac.york.eng1.goosepatrol.item;
+
+import java.util.List;
+import org.junit.jupiter.api.Test;
+import uk.ac.york.eng1.goosepatrol.effects.EffectManager;
+import uk.ac.york.eng1.goosepatrol.effects.EffectType;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+class SpecialItemTest {
+
+    private final EffectManager effects = new EffectManager();
+
+    @Test
+    void energyDrinkBoostsPlayer() {
+        EnergyDrink item = new EnergyDrink(3, effects);
+        assertTrue(item.use(0, 0, List.of()));
+        assertEquals(1.5f, effects.getPlayerSpeedMultiplier());
+        assertEquals(8f, effects.getRemaining(EffectType.PLAYER_BOOST));
+        assertEquals(2, item.getUses());
+    }
+
+    @Test
+    void boostExpiresAfterEightSeconds() {
+        EnergyDrink item = new EnergyDrink(1, effects);
+        item.use(0, 0, List.of());
+        effects.update(8f, false);
+        assertEquals(1f, effects.getPlayerSpeedMultiplier());
+    }
+
+    @Test
+    void immediateRepeatedUseDoesNotWasteItem() {
+        EnergyDrink item = new EnergyDrink(3, effects);
+        assertTrue(item.use(0, 0, List.of()));
+        assertFalse(item.use(0, 0, List.of()));
+        assertEquals(2, item.getUses());
+    }
+
+    @Test
+    void frozenPeasSlowGeese() {
+        FrozenPeas item = new FrozenPeas(2, effects);
+        assertTrue(item.use(0, 0, List.of()));
+        assertEquals(0.5f, effects.getGooseSpeedMultiplier());
+        assertEquals(6f, effects.getRemaining(EffectType.GOOSE_SLOW));
+    }
+
+    @Test
+    void timeWatchFreezesGeese() {
+        TimeWatch item = new TimeWatch(1, effects);
+        assertTrue(item.use(0, 0, List.of()));
+        assertEquals(0f, effects.getGooseSpeedMultiplier());
+        assertEquals(4f, effects.getRemaining(EffectType.GOOSE_FREEZE));
+    }
+
+    @Test
+    void freezeTakesPriorityOverSlow() {
+        new FrozenPeas(1, effects).use(0, 0, List.of());
+        new TimeWatch(1, effects).use(0, 0, List.of());
+
+        assertEquals(0f, effects.getGooseSpeedMultiplier());
+
+        effects.update(4f, false);
+        assertEquals(0.5f, effects.getGooseSpeedMultiplier());
+
+        effects.update(2f, false);
+        assertEquals(1f, effects.getGooseSpeedMultiplier());
+    }
+
+    @Test
+    void pausePreservesItemDuration() {
+        new EnergyDrink(1, effects).use(0, 0, List.of());
+        effects.update(20f, true);
+        assertEquals(8f, effects.getRemaining(EffectType.PLAYER_BOOST));
+    }
+
+    @Test
+    void exhaustedItemCannotActivateEffect() {
+        EnergyDrink item = new EnergyDrink(0, effects);
+        assertFalse(item.use(0, 0, List.of()));
+        assertFalse(effects.isActive(EffectType.PLAYER_BOOST));
+    }
+
+    private static class TestGoose implements Feedable {
+
+        private final float x;
+        private int feeds;
+
+        TestGoose(float x) {
+            this.x = x;
+        }
+
+        public float getX() { return x; }
+        public float getY() { return 0f; }
+        public boolean isHungry() { return feeds < 3; }
+        public void feed() { feeds++; }
+        public float getFeedLevel() { return feeds / 3f; }
+    }
+
+    @Test
+    void goldenCornFullyFeedsNearestGoose() {
+        TestGoose near = new TestGoose(10f);
+        TestGoose far = new TestGoose(20f);
+        GoldenCorn item = new GoldenCorn(2);
+
+        assertTrue(item.use(0, 0, List.of(far, near)));
+        assertFalse(near.isHungry());
+        assertTrue(far.isHungry());
+        assertEquals(1, item.getUses());
+    }
+
+    @Test
+    void goldenCornMissPreservesQuantity() {
+        TestGoose goose = new TestGoose(100f);
+        GoldenCorn item = new GoldenCorn(1);
+
+        assertFalse(item.use(0, 0, List.of(goose)));
+        assertEquals(1, item.getUses());
+        assertTrue(goose.isHungry());
+    }
+}

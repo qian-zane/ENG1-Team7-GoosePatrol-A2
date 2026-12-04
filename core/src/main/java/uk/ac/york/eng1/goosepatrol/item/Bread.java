@@ -28,7 +28,7 @@ public class Bread extends Item {
     }
 
     /**
-     * Feeds all hungry targets within the feeding radius.
+     * Feeds up to ten hungry targets within the feeding radius.
      *
      * @param x world x position
      * @param y world y position
@@ -39,7 +39,7 @@ public class Bread extends Item {
     protected boolean apply(
         float x, float y, List<? extends Feedable> geese
     ) {
-        boolean fed = false;
+        int fed = 0;
         double limit = (double) this.radius * this.radius;
 
         for (Feedable goose : geese) {
@@ -50,12 +50,15 @@ public class Bread extends Item {
 
                 if (dist <= limit) {
                     goose.feed();
-                    fed = true;
+                    fed++;
+                    if (fed >= 10) {
+                        break;
+                    }
                 }
             }
         }
 
         // The parent class spends one use for the whole group.
-        return fed;
+        return fed > 0;
     }
 }

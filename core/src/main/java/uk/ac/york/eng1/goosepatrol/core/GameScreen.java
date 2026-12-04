@@ -1,6 +1,9 @@
 package uk.ac.york.eng1.goosepatrol.core;
 
 import java.util.ArrayList;
+import uk.ac.york.eng1.goosepatrol.effects.AreaEffects;
+import uk.ac.york.eng1.goosepatrol.effects.EffectType;
+import uk.ac.york.eng1.goosepatrol.effects.EffectManager;
 import java.util.List;
 import uk.ac.york.eng1.goosepatrol.score.RoundStats;
 import uk.ac.york.eng1.goosepatrol.score.RoundResult;
@@ -56,6 +59,13 @@ public class GameScreen implements Screen {
     private final Texture gooseTexture;
     private final KeyboardInput keyboard = new KeyboardInput();
 
+    // A2: Each round owns its temporary gameplay effects.
+    private final EffectManager effects = new EffectManager();
+    private final AreaEffects areas = new AreaEffects(effects);
+
+    private final float basePlayerSpeed =
+            keyboard.getControls().getPlayerVelocity();
+
     /** Creates a new round in the paused state.
      *
      * @param game the game managing screens and shared rendering resources */
@@ -80,7 +90,7 @@ public class GameScreen implements Screen {
         this.player.setPosition(800f, 500f);
         this.mapManager.getCamera().zoom = 0.5f;
         this.hud = new HUD();
-        this.bag = new Inventory(this.geese);
+        this.bag = new Inventory(this.geese, effects, areas);
         this.input = new ItemInput(this.bag, this.mapManager.getCamera());
         //goose texture
         gooseTexture = new Texture(Gdx.files.internal("textures/geese/goose.png"));
@@ -119,6 +129,9 @@ public class GameScreen implements Screen {
             float oldX = player.getX();
             float oldY = player.getY();
 
+            // A2: Derive movement speed without accumulating modifiers.
+            keyboard.getControls().setPlayerVelocity(
+                    basePlayerSpeed * effects.getPlayerSpeedMultiplier());
             keyboard.update(player, bag);
 
             // A2: Clamp movement to the actual loaded map dimensions.
@@ -141,9 +154,10 @@ public class GameScreen implements Screen {
                 }
             }
 
+            effects.update(delta, false);
+            areas.removeExpired();
             input.update();
             update(delta);
-            updateHiddenEvents(player);
 
             if (checkEndConditions()) {
                 // The end check will switch screens, so stop drawing this one.
@@ -174,6 +188,8 @@ public class GameScreen implements Screen {
 
     /** Releases the map and HUD resources owned by this screen. */
     @Override public void dispose() {
+        effects.clear();
+        areas.clear();
         mapManager.dispose();
         hud.dispose();
 
@@ -249,9 +265,42 @@ public class GameScreen implements Screen {
             speedEvent2.checkActive(geese);
         }
 
-        // Move active geese towards the player.
+        // A2: Resolve temporary movement targets independently.
+        float playerX = player.getX() + player.getWidth() / 2f;
+        float playerY = player.getY() + player.getHeight() / 2f;
+
+        AreaEffects.Area decoy = areas.getArea(EffectType.DECOY);
+
         for (Geese goose : geese) {
-            goose.GooseMove(player, mapManager.getCollisionManager(), geese);
+            float gooseX = goose.getBoundingRectangle().x
+                    + goose.getBoundingRectangle().width / 2f;
+            float gooseY = goose.getBoundingRectangle().y
+                    + goose.getBoundingRectangle().height / 2f;
+
+            float targetX = playerX;
+            float targetY = playerY;
+
+            if (decoy != null && decoy.contains(gooseX, gooseY)) {
+                targetX = decoy.x();
+                targetY = decoy.y();
+            }
+
+            float dx = gooseX - playerX;
+            float dy = gooseY - playerY;
+
+            if (effects.isActive(EffectType.REPEL)
+                    && dx * dx + dy * dy <= 120f * 120f) {
+                targetX = gooseX + dx;
+                targetY = gooseY + dy;
+            }
+
+            goose.GooseMove(
+                    player,
+                    mapManager.getCollisionManager(),
+                    geese,
+                    targetX,
+                    targetY,
+                    effects.getGooseSpeedMultiplier());
         }
 
         // Start another wave only after the current one is cleared.
@@ -425,8 +474,8 @@ public class GameScreen implements Screen {
                 batch,
                 "Feed all three waves before five minutes run out.\n"
                     + "WASD / Arrow keys: Move\n"
-                    + "1: Select oats    2: Select bread\n"
-                    + "Left click near a goose: Feed\n"
+                    + "1-9 / 0 or Q/E: Select item\n"
+                    + "Left click: Use selected item\n"
                     + "P / Esc: Pause or resume\n"
                     + "Explore to discover hidden events.\n"
                     + "Press SPACE to start or resume.",
@@ -469,7 +518,7 @@ public class GameScreen implements Screen {
         }
 
         game.getFont(16).draw(
-            batch, "Left click near a goose to feed", 20f, 22f
+            batch, "Left click to use selected item", 20f, 22f
         );
 
         batch.end();

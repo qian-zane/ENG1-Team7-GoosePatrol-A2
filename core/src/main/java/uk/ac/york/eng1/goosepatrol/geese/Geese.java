@@ -163,13 +163,33 @@ public class Geese implements Feedable
         }
     }
 
-    public void GooseMove(PolygonSprite player, CollisionManager collisionManager, List<Geese> geese)
-    {
-        if (this.hasFlownAway) {
+    public void GooseMove(
+            PolygonSprite player,
+            CollisionManager collisionManager,
+            List<Geese> geese) {
+
+        GooseMove(player, collisionManager, geese,
+                player.getX() + player.getWidth() / 2f,
+                player.getY() + player.getHeight() / 2f,
+                1f);
+    }
+
+    /**
+     * A2: Moves towards a gameplay target using an independent
+     * temporary speed multiplier.
+     */
+    public void GooseMove(
+            PolygonSprite player,
+            CollisionManager collisionManager,
+            List<Geese> geese,
+            float playerX,
+            float playerY,
+            float speedMultiplier) {
+
+        if (this.hasFlownAway || speedMultiplier <= 0f) {
             return;
         }
-        float playerX = player.getX() + player.getWidth() / 2;
-        float playerY = player.getY() + player.getHeight() / 2;
+
         float dx = playerX - (GooseX + GooseWidth / 2);
         float dy = playerY - (GooseY + GooseHeight / 2);
         float distance = (float) Math.sqrt(dx * dx + dy * dy);
@@ -179,19 +199,22 @@ public class Geese implements Feedable
         }
         dx /= distance;
         dy /= distance;
-        float movement = GooseSpeed * Gdx.graphics.getDeltaTime();
+        float movement = GooseSpeed * speedMultiplier
+                * Gdx.graphics.getDeltaTime();
         float moveX = dx * movement;
         float moveY = dy * movement;
         Rectangle gooseBounds = new Rectangle(GooseX, GooseY, GooseWidth, GooseHeight);
         gooseBounds.setPosition(GooseX + moveX, GooseY);
         if (!collisionManager.collidesWith(gooseBounds) && !gooseBounds.overlaps(player.getBoundingRectangle()) && !overlapsGoose(gooseBounds, geese))
         {
-            GooseX += moveX;
+            GooseX = Math.max(0f,
+                    Math.min(GooseX + moveX, 1600f - GooseWidth));
         }
         gooseBounds.setPosition(GooseX, GooseY + moveY);
         if (!collisionManager.collidesWith(gooseBounds) && !gooseBounds.overlaps(player.getBoundingRectangle()) && !overlapsGoose(gooseBounds, geese))
         {
-            GooseY += moveY;
+            GooseY = Math.max(0f,
+                    Math.min(GooseY + moveY, 1280f - GooseHeight));
         }
     }
 
