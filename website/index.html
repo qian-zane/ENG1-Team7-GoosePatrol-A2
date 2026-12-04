@@ -36,6 +36,52 @@
       <a href="plan.html">Plan<span>Snapshots of the plan (Gantt chart)</span></a>
     </div>
 
+
+    <section class="mini-game" aria-labelledby="mini-title">
+      <div class="mini-heading">
+        <div>
+          <p class="eyebrow">Campus challenge</p>
+          <h2 id="mini-title">Feed the Geese!</h2>
+          <p>A little taste of Goose Patrol.</p>
+        </div>
+        <button id="mini-goose" class="goose-button"
+                aria-label="Feed a goose" disabled>🪿</button>
+      </div>
+
+      <div class="mini-stats">
+        <span>Geese satisfied: <strong id="fed-count">0/5</strong></span>
+        <span>Score: <strong id="mini-score">0</strong></span>
+      </div>
+
+      <progress id="mini-progress" value="0" max="5"
+                aria-label="Feeding progress"></progress>
+
+      <div class="mini-actions">
+        <button id="feed-button" disabled>Feed oats</button>
+        <button id="reset-button" disabled>Restart</button>
+      </div>
+
+      <p id="mini-message" role="status" aria-live="polite">
+        The geese are waiting for you.
+      </p>
+
+      <details class="item-guide">
+        <summary>Explore the inventory</summary>
+        <div class="item-buttons">
+          <button data-tip="Oats: feed a nearby goose.">🌾 Oats</button>
+          <button data-tip="Bread: feed multiple nearby geese.">🍞 Bread</button>
+          <button data-tip="Golden Corn: satisfy a nearby goose.">🌽 Corn</button>
+          <button data-tip="Umbrella: temporarily repel geese.">☂️ Umbrella</button>
+          <button data-tip="Rubber Duck: temporarily attract geese.">🦆 Rubber Duck</button>
+        </div>
+        <p id="item-description" role="status">Choose an item.</p>
+      </details>
+
+      <small>Website mini-game inspired by Goose Patrol.
+      No personal data is collected.</small>
+      <noscript><p>Enable JavaScript to play the mini-game.</p></noscript>
+    </section>
+
     <h2 id="assessment2">Assessment 2 · Team 7 (Nuketown)</h2>
     <p>Documents become available here when published. Pending entries are not yet available.</p>
     <div class="card table-card">
@@ -178,10 +224,13 @@
       <p>Assessment 2 development received AI assistance. The scope of assistance and human verification will be documented in the assessment disclosures.</p>
     </div>
 
-    <footer>Goose Patrol · ENG1 Team 7 (A2) · Original project by Team 2 (A1) · University of York, 2026–27</footer>
+    <footer>Goose Patrol · ENG1 Team 7 (A2) · Original project by Team 2 (A1) · University of York, 2026–27 <button id="secret-duck" aria-label="Discover a hidden duck"
+    title="Something is hiding here..." disabled>🦆</button>
+    <span id="duck-message" role="status"></span></footer>
 
 
 
 </main>
+<script src="mini-game.js" defer></script>
 </body>
 </html>
