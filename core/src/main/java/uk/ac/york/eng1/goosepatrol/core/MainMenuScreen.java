@@ -297,7 +297,7 @@ public final class MainMenuScreen extends ScreenAdapter {
                 "Hold SHIFT: Sprint",
                 "Q / E or number keys: Select item",
                 "Left mouse: Use selected item",
-                "Collect supplies and feed the geese",
+                "TAB: Radar | Collect supplies and feed geese",
                 "SPACE: Start / Resume",
                 "P / ESC: Pause",
                 "While paused: R restart, M main menu"

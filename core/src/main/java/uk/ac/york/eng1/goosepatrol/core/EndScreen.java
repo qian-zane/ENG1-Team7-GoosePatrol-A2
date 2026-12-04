@@ -23,7 +23,30 @@ public class EndScreen implements Screen {
             new OrthographicCamera();
 
     private boolean submitted;
+
+    private final com.badlogic.gdx.graphics.glutils.ShapeRenderer buttons =
+            new com.badlogic.gdx.graphics.glutils.ShapeRenderer();
+
+    private com.badlogic.gdx.math.Rectangle buttonBounds(int index) {
+        float w = camera.viewportWidth;
+        float h = camera.viewportHeight;
+        float bw = Math.min(220f, (w - 60f) / 3f);
+        return new com.badlogic.gdx.math.Rectangle(
+                (w - bw * 3 - 24f) / 2f + index * (bw + 12f),
+                h * 0.025f, bw, 34f);
+    }
+
+    private int hoveredButton() {
+        var mouse = camera.unproject(new com.badlogic.gdx.math.Vector3(
+                Gdx.input.getX(), Gdx.input.getY(), 0));
+        for (int i = 0; i < 3; i++) {
+            if (buttonBounds(i).contains(mouse.x, mouse.y)) return i;
+        }
+        return -1;
+    }
     private boolean enteringName;
+    private String nickname = "";
+    private com.badlogic.gdx.InputProcessor previousInput;
     private String message = "";
 
     public EndScreen(CoreMain game, RoundResult result) {
@@ -64,50 +87,87 @@ public class EndScreen implements Screen {
                     .qualifies(roundResult.score());
     }
 
+    private void closeNameInput() {
+        enteringName = false;
+        Gdx.input.setInputProcessor(previousInput);
+        previousInput = null;
+    }
+
+    private void submitNickname() {
+        try {
+            submitted = game.getLeaderboard()
+                    .submit(nickname.strip(), roundResult.score());
+
+            message = submitted
+                    ? "Score submitted!"
+                    : "Score did not qualify.";
+
+            closeNameInput();
+        } catch (IllegalArgumentException ex) {
+            message = ex.getMessage();
+        }
+    }
+
     private void requestName() {
         if (!canSubmit() || enteringName) return;
 
         enteringName = true;
+        nickname = "";
+        message = "";
+        previousInput = Gdx.input.getInputProcessor();
 
-        Gdx.input.getTextInput(new Input.TextInputListener() {
+        Gdx.input.setInputProcessor(
+                new com.badlogic.gdx.InputAdapter() {
             @Override
-            public void input(String text) {
-                Gdx.app.postRunnable(() -> {
-                    enteringName = false;
-
-                    if (game.getScreen() != EndScreen.this
-                            || !canSubmit()) return;
-
-                    try {
-                        submitted = game.getLeaderboard()
-                                .submit(text, roundResult.score());
-
-                        message = submitted
-                                ? "Score submitted!"
-                                : "Score did not qualify.";
-                    } catch (IllegalArgumentException ex) {
-                        message = ex.getMessage();
+            public boolean keyTyped(char c) {
+                if (c == 8) {
+                    if (!nickname.isEmpty()) {
+                        nickname = nickname.substring(
+                                0, nickname.length() - 1);
                     }
-                });
+                } else if (c >= 32 && c <= 126
+                        && nickname.length() < 20) {
+                    nickname += c;
+                }
+                return true;
             }
-
-            @Override
-            public void canceled() {
-                Gdx.app.postRunnable(() ->
-                        enteringName = false);
-            }
-        }, "Leaderboard nickname", "",
-                "Nickname only, maximum 20 characters");
+        });
     }
 
     @Override
     public void render(float delta) {
+        if (enteringName) {
+            if (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)) {
+                closeNameInput();
+            } else if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER)) {
+                submitNickname();
+            }
+            draw();
+            return;
+        }
+
         uk.ac.york.eng1.goosepatrol.ui.FullscreenToggle.update();
 
         if (!enteringName &&
                 Gdx.input.isKeyJustPressed(Input.Keys.M)) {
             game.showMainMenu();
             return;
+        }
+
+        if (!enteringName &&
+                Gdx.input.isButtonJustPressed(Input.Buttons.LEFT)) {
+            switch (hoveredButton()) {
+                case 0 -> requestName();
+                case 1 -> {
+                    game.startNewGame();
+                    return;
+                }
+                case 2 -> {
+                    game.showMainMenu();
+                    return;
+                }
+                default -> {}
+            }
         }
 
         if (!enteringName) {
@@ -136,6 +196,19 @@ public class EndScreen implements Screen {
 
         float w = camera.viewportWidth;
         float h = camera.viewportHeight;
+
+        buttons.setProjectionMatrix(camera.combined);
+        buttons.begin(
+                com.badlogic.gdx.graphics.glutils.ShapeRenderer.ShapeType.Filled);
+        for (int i = 0; i < 3; i++) {
+            var r = buttonBounds(i);
+            buttons.setColor(i == 0 && !canSubmit()
+                    ? Color.DARK_GRAY
+                    : i == hoveredButton() ? Color.GOLD
+                    : new Color(0.18f, 0.35f, 0.28f, 1f));
+            buttons.rect(r.x, r.y, r.width, r.height);
+        }
+        buttons.end();
 
         batch.begin();
 
@@ -193,18 +266,80 @@ public class EndScreen implements Screen {
                 : "No qualifying score to submit";
 
         game.getFont(16).draw(batch, action,
-                0, h * 0.21f, w, Align.center, false);
+                0, h * 0.22f, w, Align.center, false);
 
         game.getFont(16).draw(batch, message,
                 0, h * 0.16f, w, Align.center, false);
 
         game.getFont(16).draw(batch,
                 "Use a nickname. Scores are kept for this session only.",
-                10, h * 0.11f, w - 20, Align.center, true);
+                10, h * 0.125f, w - 20, Align.center, true);
+
+
+
+        String[] labels = {"Submit [L]", "Play again [R]", "Main menu [M]"};
+        for (int i = 0; i < 3; i++) {
+            var r = buttonBounds(i);
+            game.getFont(16).setColor(
+                    i == hoveredButton() && (i != 0 || canSubmit())
+                    ? Color.BLACK : Color.WHITE);
+            game.getFont(16).draw(batch, labels[i],
+                    r.x, r.y + 24f, r.width, Align.center, false);
+        }
+        game.getFont(16).setColor(Color.WHITE);
+
+        batch.end();
+
+        if (enteringName) {
+            drawNicknameDialog(batch, w, h);
+        }
+    }
+
+    private void drawNicknameDialog(
+            SpriteBatch batch, float w, float h) {
+
+        float panelWidth = Math.min(560f, w - 40f);
+        float x = (w - panelWidth) / 2f;
+        float y = h / 2f - 120f;
+
+        buttons.setProjectionMatrix(camera.combined);
+        buttons.begin(
+                com.badlogic.gdx.graphics.glutils.ShapeRenderer.ShapeType.Filled);
+
+        buttons.setColor(0.04f, 0.07f, 0.06f, 1f);
+        buttons.rect(x, y, panelWidth, 240f);
+
+        buttons.setColor(Color.GOLD);
+        buttons.rect(x + 25, y + 98, panelWidth - 50, 48);
+
+        buttons.setColor(0.12f, 0.19f, 0.16f, 1f);
+        buttons.rect(x + 27, y + 100, panelWidth - 54, 44);
+
+        buttons.end();
+
+        batch.begin();
+
+        game.getFont(24).setColor(Color.GOLD);
+        game.getFont(24).draw(batch, "ENTER YOUR NICKNAME",
+                x, y + 213, panelWidth, Align.center, false);
+        game.getFont(24).setColor(Color.WHITE);
 
         game.getFont(16).draw(batch,
-                "R / ENTER: Play again    M: Main menu",
-                0, h * 0.055f, w, Align.center, false);
+                "Maximum 20 characters",
+                x, y + 176, panelWidth, Align.center, false);
+
+        game.getFont(24).draw(batch, nickname + "|",
+                x + 35, y + 134);
+
+        game.getFont(16).draw(batch,
+                "ENTER: Submit    ESC: Cancel",
+                x, y + 73, panelWidth, Align.center, false);
+
+        game.getFont(16).setColor(Color.SALMON);
+        game.getFont(16).draw(batch, message,
+                x + 10, y + 38, panelWidth - 20,
+                Align.center, true);
+        game.getFont(16).setColor(Color.WHITE);
 
         batch.end();
     }
@@ -224,6 +359,8 @@ public class EndScreen implements Screen {
 
     @Override public void pause() {}
     @Override public void resume() {}
-    @Override public void hide() {}
-    @Override public void dispose() {}
+    @Override public void hide() {
+        if (enteringName) closeNameInput();
+    }
+    @Override public void dispose() { buttons.dispose(); }
 }

@@ -121,6 +121,13 @@ public final class TacticalOverlay {
 
         font.setColor(Color.WHITE);
         font.draw(batch, "RADAR [TAB]", x, y + h + 19);
+        font.setColor(Color.CYAN);
+        font.draw(batch, "You", x, y - 4);
+        font.setColor(Color.RED);
+        font.draw(batch, "Geese", x + 40, y - 4);
+        font.setColor(Color.GOLD);
+        font.draw(batch, "Items", x + 100, y - 4);
+        font.setColor(Color.WHITE);
     }
 
     private void marker(

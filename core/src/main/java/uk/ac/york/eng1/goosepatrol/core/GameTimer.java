@@ -13,7 +13,7 @@ public class GameTimer {
     }
 
     public GameTimer(float durationSeconds) {
-        if (durationSeconds <= 0) {
+        if (!Float.isFinite(durationSeconds) || durationSeconds <= 0) {
             throw new IllegalArgumentException("Time Remaining is non negative");
         } else {
             this.timeRemaining = this.duration = durationSeconds;
@@ -26,7 +26,10 @@ public class GameTimer {
         if (this.isPaused) {
             return;
         }
-        this.timeRemaining -= delta;
+        if (!Float.isFinite(delta) || delta < 0f) {
+            throw new IllegalArgumentException("Invalid delta");
+        }
+        this.timeRemaining = Math.max(0f, this.timeRemaining - delta);
     }
 
     /** Resets to the full duration. */
@@ -48,7 +51,8 @@ public class GameTimer {
 
     /** Remaining time as "m:ss" for the HUD. */
     public String format() {
-        return "Time Remaining: " + Math.floorDiv((int) Math.floor(this.timeRemaining), 60)
-            + ":" + Math.floor(this.timeRemaining % 60);
+        int seconds = (int) Math.ceil(Math.max(0f, timeRemaining));
+        return String.format(java.util.Locale.ROOT,
+                "Time Remaining: %d:%02d", seconds / 60, seconds % 60);
     }
 }
