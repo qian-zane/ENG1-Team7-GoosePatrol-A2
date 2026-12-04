@@ -151,7 +151,7 @@ public class GameScreen implements Screen {
         waveManager = new GooseWaveManager(geese, game.getBatch(), gooseTexture);
         // Create the first goose wave for this round.
         this.waveManager.NewWave(mapManager.getCollisionManager(), player);
-        //Create and register the two hidden events for this round.
+        // A2: Register five distinct hidden events for this round.
 
         hiddenEvents.add(new AdventureEvent(
                 400f, 300f, AdventureEvent.Type.BACKPACK));
@@ -646,11 +646,10 @@ public class GameScreen implements Screen {
             return false;
         }
 
-        state = outcome.isVictory()
-                ? GameState.WON : GameState.LOST;
-
+        boolean won = outcome.isVictory();
+        state = won ? GameState.WON : GameState.LOST;
         timer.isPaused = true;
-        finishRound(outcome.isVictory());
+        finishRound(won);
         return true;
     }
 
