@@ -147,3 +147,26 @@ will be recorded after successful validation.
 - Extended achievements with secret duck discovery.
 - Added event notifications and regression tests.
 - Improved automated test evidence collection.
+
+## Extended gameplay and integration
+
+Contributor: Qian Cao (qian-zane)
+Date: 4 December 2026
+Integration evidence: Draft PR #39
+
+- Expanded starting inventory and collectible item systems.
+- Implemented temporary effects and area-based item behaviour.
+- Added health, stamina, sprinting and goose attack mechanics.
+- Added normal and charging goose behaviour.
+- Integrated five hidden events and secret duck achievements.
+- Added difficulty selection and separate session leaderboards.
+- Extended main menu, pause menu and audio settings.
+- Added tactical radar and gameplay feedback.
+- Improved collision-safe movement and directional controls.
+- Expanded automated regression and boundary testing.
+- Integrated tested round outcome logic into gameplay.
+- Updated requirements traceability and asset documentation.
+
+The changes remain subject to team review, CI verification,
+final manual regression testing and formal user evaluation.
+AI-assisted development and documentation support were used.
