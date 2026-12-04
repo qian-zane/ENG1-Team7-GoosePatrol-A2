@@ -117,3 +117,26 @@ Activities:
 
 Existing documentation paths will not be moved without
 checking website and CI dependencies.
+
+## Schedule revision: 4 December 2026
+
+Core implementation has progressed ahead of the original
+internal milestone targets.
+
+The teaching team's announcement identifies the practical
+sessions during 7-11 December as opportunities for user
+evaluation with HCI support and potential participants.
+
+Revised internal targets:
+
+| Activity | Target |
+|---|---|
+| Integrated build review | 4-6 December |
+| Evaluation preparation and ethics review | 4-6 December |
+| Initial user evaluation | 7-11 December |
+| Usability improvements | 12-20 December |
+| Final integration and regression testing | 27 December |
+| Final reports and website | 8 January |
+
+These are proposed internal targets, subject to team
+coordination and participant availability.

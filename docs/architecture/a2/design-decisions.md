@@ -77,3 +77,23 @@ and prevents unbounded search loops.
 
 ADR012 prevents a missing collision layer from silently
 disabling obstacle collision detection.
+
+## Integrated implementation review
+
+Date: 4 December 2026
+Evidence: PR #39
+
+| ID | Decision | Rationale |
+|---|---|---|
+| ADR013 | Separate timed effects from item implementations | Consistent duration, pause handling and testability |
+| ADR014 | Separate player health and stamina | Independent validation of player state |
+| ADR015 | Separate goose attack and charge logic | Explicit warning and attack states |
+| ADR016 | Use difficulty-specific leaderboard instances | Avoid comparing scores across different difficulty settings |
+| ADR017 | Separate round outcome evaluation | Deterministic victory and defeat precedence |
+| ADR018 | Normalise simultaneous movement inputs | Consistent movement speed in all directions |
+| ADR019 | Retain session-only leaderboard data | Minimise persistent personal data collection |
+| ADR020 | Separate audio settings and playback | Consistent volume and mute controls |
+
+These decisions reflect implemented development changes.
+Client approval, team review and final diagram validation
+remain outstanding.
