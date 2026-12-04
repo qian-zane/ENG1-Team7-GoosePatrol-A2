@@ -66,7 +66,17 @@ public final class EffectManager {
             return 0f;
         }
 
-        return isActive(EffectType.GOOSE_SLOW) ? 0.5f : 1f;
+        float multiplier = 1f;
+
+        if (isActive(EffectType.GOOSE_SLOW)) {
+            multiplier *= 0.5f;
+        }
+
+        if (isActive(EffectType.GOOSE_BOOST)) {
+            multiplier *= 1.3f;
+        }
+
+        return multiplier;
     }
 
     public Map<EffectType, Float> getActiveEffects() {

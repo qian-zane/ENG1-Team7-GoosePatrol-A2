@@ -35,9 +35,8 @@ import uk.ac.york.eng1.goosepatrol.geese.Geese;
 import uk.ac.york.eng1.goosepatrol.item.Inventory;
 import uk.ac.york.eng1.goosepatrol.item.ItemInput;
 import uk.ac.york.eng1.goosepatrol.hidden_event.HiddenEvent;
+import uk.ac.york.eng1.goosepatrol.hidden_event.AdventureEvent;
 import uk.ac.york.eng1.goosepatrol.geese.GooseWaveManager;
-import uk.ac.york.eng1.goosepatrol.hidden_event.HEItems;
-import uk.ac.york.eng1.goosepatrol.hidden_event.HEGooseSpeed;
 import uk.ac.york.eng1.goosepatrol.mechanics.Player;
 import uk.ac.york.eng1.goosepatrol.mechanics.KeyboardInput;
 import uk.ac.york.eng1.goosepatrol.item.Item;
@@ -88,16 +87,15 @@ public class GameScreen implements Screen {
     private final CollectibleManager collectibles =
             new CollectibleManager();
     private float visualTime;
+    private String eventMessage = "";
+    private float eventMessageTime;
+    private boolean duckDiscovered;
+
     private final ItemInput input;
     private GameState state = GameState.PAUSED; // starts paused
     private final Player player;
     private final Texture playerTexture;
     private final GooseWaveManager waveManager;
-    private final HEItems itemEvent1;
-    private final HEItems itemEvent2;
-    private final HEItems itemEvent3;
-    private final HEGooseSpeed speedEvent1;
-    private final HEGooseSpeed speedEvent2;
     private final Texture gooseTexture;
     private final KeyboardInput keyboard = new KeyboardInput();
 
@@ -144,17 +142,21 @@ public class GameScreen implements Screen {
         // Create the first goose wave for this round.
         this.waveManager.NewWave(mapManager.getCollisionManager(), player);
         //Create and register the two hidden events for this round.
-        this.itemEvent1 = new HEItems(400f, 300f);
-        this.itemEvent2 = new HEItems(250f, 850f);
-        this.itemEvent3 = new HEItems(1350f, 850f);
-        this.speedEvent1 = new HEGooseSpeed(1200f, 800f);
-        this.speedEvent2 = new HEGooseSpeed(900f, 400f);
 
-        this.hiddenEvents.add(this.itemEvent1);
-        this.hiddenEvents.add(this.itemEvent2);
-        this.hiddenEvents.add(this.itemEvent3);
-        this.hiddenEvents.add(this.speedEvent1);
-        this.hiddenEvents.add(this.speedEvent2);
+        hiddenEvents.add(new AdventureEvent(
+                400f, 300f, AdventureEvent.Type.BACKPACK));
+
+        hiddenEvents.add(new AdventureEvent(
+                1200f, 800f, AdventureEvent.Type.ANGRY_GEESE));
+
+        hiddenEvents.add(new AdventureEvent(
+                250f, 850f, AdventureEvent.Type.FIRST_AID));
+
+        hiddenEvents.add(new AdventureEvent(
+                900f, 400f, AdventureEvent.Type.RAIN));
+
+        hiddenEvents.add(new AdventureEvent(
+                1350f, 850f, AdventureEvent.Type.SECRET_DUCK));
 
         List<Rectangle> occupied = new ArrayList<>();
         occupied.add(player.getBoundingRectangle());
@@ -209,14 +211,14 @@ public class GameScreen implements Screen {
                     Gdx.input.isKeyPressed(Input.Keys.SHIFT_LEFT)
                     || Gdx.input.isKeyPressed(Input.Keys.SHIFT_RIGHT);
 
-            
+
             damageNumberTime =
                     Math.max(0f, damageNumberTime - delta);
 
             // A2: Derive movement speed without accumulating modifiers.
             keyboard.getControls().setPlayerVelocity(
                     basePlayerSpeed * effects.getPlayerSpeedMultiplier()
-                    
+
 * (sprint && moving && vitals.canSprint()
         ? uk.ac.york.eng1.goosepatrol.mechanics
                 .PlayerVitals.SPRINT_MULTIPLIER
@@ -224,7 +226,7 @@ public class GameScreen implements Screen {
 
             keyboard.update(player, bag);
 
-            
+
             // A2: Resolve the requested movement before consuming stamina.
             float requestedX = player.getX() - oldX;
             float requestedY = player.getY() - oldY;
@@ -273,6 +275,8 @@ public class GameScreen implements Screen {
             effects.update(delta, false);
             areas.removeExpired();
             visualTime += delta;
+            eventMessageTime =
+                    Math.max(0f, eventMessageTime - delta);
             itemEffects.update(delta);
 
             boolean inventoryClick =
@@ -369,9 +373,7 @@ public class GameScreen implements Screen {
         if (state == GameState.RUNNING) {
             state = GameState.PAUSED;
             timer.isPaused = true;
-            // Preserve the remaining duration of the speed event.
-            speedEvent1.onPause();
-            speedEvent2.onPause();
+            // Timed effects advance only during gameplay.
         }
     }
 
@@ -380,9 +382,7 @@ public class GameScreen implements Screen {
         if (state == GameState.PAUSED) {
             state = GameState.RUNNING;
             timer.isPaused = false;
-            // Resume the speed event from its remaining duration.
-            speedEvent1.onResume();
-            speedEvent2.onResume();
+            // Timed effects resume with gameplay.
         }
     }
 
@@ -402,15 +402,6 @@ public class GameScreen implements Screen {
 
         if (timer.isFinished()) {
             return;
-        }
-
-        // Update the triggered speed event and restore speed after it expires.
-        if (speedEvent1.getIsActivated()) {
-            speedEvent1.checkActive(geese);
-        }
-
-        if (speedEvent2.getIsActivated()) {
-            speedEvent2.checkActive(geese);
         }
 
         // A2: Resolve temporary movement targets independently.
@@ -589,9 +580,12 @@ public class GameScreen implements Screen {
         RoundResult result = RoundResult.calculate(
                 createRoundStats(won),
                 hiddenEvents.size(),
-                remaining);
+                remaining, duckDiscovered);
 
-        game.showEndScreen(result);
+        game.showEndScreen(result,
+                won ? "YOU WIN!"
+                : vitals.isDead() ? "OUT OF HEALTH!"
+                : "TIME IS UP!");
     }
 
     private boolean checkEndConditions() {
@@ -634,25 +628,31 @@ public class GameScreen implements Screen {
      *
      * @param player the player sprite used for position checks
      */
+
     private void updateHiddenEvents(PolygonSprite player) {
-        if (player == null || state != GameState.RUNNING || timer.isFinished()) {
+        if (player == null
+                || state != GameState.RUNNING
+                || timer.isFinished()) {
             return;
         }
 
-        // Refill the inventory when the player reaches the item event.
-        if (!itemEvent1.getIsActivated() && itemEvent1.isPlayerInActiveRange(player)) {
-            itemEvent1.trigger(bag);
-        } else if (!itemEvent2.getIsActivated() && itemEvent2.isPlayerInActiveRange(player)) {
-            itemEvent2.trigger(bag);
-        } else if (!itemEvent3.getIsActivated() && itemEvent3.isPlayerInActiveRange(player)) {
-            itemEvent3.trigger(bag);
-        }
+        for (HiddenEvent event : hiddenEvents) {
+            if (event instanceof AdventureEvent adventure
+                    && !event.getIsActivated()
+                    && event.isPlayerInActiveRange(player)) {
 
-        // Activate the temporary speed effect when the player reaches it.
-        if (!speedEvent1.getIsActivated() && speedEvent1.isPlayerInActiveRange(player)) {
-            speedEvent1.trigger(geese);
-        } else if (!speedEvent2.getIsActivated() && speedEvent2.isPlayerInActiveRange(player)) {
-            speedEvent2.trigger(geese);
+                if (adventure.trigger(bag, vitals, effects)) {
+
+                    if (adventure.getType()
+                            == AdventureEvent.Type.SECRET_DUCK) {
+                        duckDiscovered = true;
+                    }
+
+                    eventMessage = adventure.getType().getMessage();
+                    eventMessageTime = 3f;
+                    attackWarning.play(0.35f);
+                }
+            }
         }
     }
 
@@ -909,6 +909,12 @@ public class GameScreen implements Screen {
                     icon = "mystery-potion";
                     duration = 4f;
                 }
+
+                case GOOSE_BOOST -> {
+                    label = "Angry geese";
+                    icon = "energy-drink";
+                    duration = 10f;
+                }
                 case GOOSE_SLOW -> {
                     label = "Goose slow";
                     icon = "frozen-peas";
@@ -956,6 +962,24 @@ public class GameScreen implements Screen {
 
 
 
+
+
+        // A2: Notify the player when a hidden event is discovered.
+        if (eventMessageTime > 0f) {
+            var font = game.getFont(16);
+
+            font.setColor(1f, 0.88f, 0.45f,
+                    Math.min(1f, eventMessageTime * 2f));
+
+            font.draw(batch, eventMessage,
+                    0,
+                    uk.ac.york.eng1.goosepatrol.ui.UiScale.height() - 65f,
+                    uk.ac.york.eng1.goosepatrol.ui.UiScale.width(),
+                    com.badlogic.gdx.utils.Align.center,
+                    true);
+
+            font.setColor(Color.WHITE);
+        }
 
         batch.end();
     }

@@ -25,13 +25,22 @@ public record RoundResult(
             RoundStats stats,
             int totalEvents,
             int geeseRemaining) {
+        return calculate(stats, totalEvents,
+                geeseRemaining, false);
+    }
+
+    public static RoundResult calculate(
+            RoundStats stats,
+            int totalEvents,
+            int geeseRemaining,
+            boolean duckDiscovered) {
 
         AchievementManager manager =
                 new AchievementManager();
 
         Set<Achievement> achievements =
                 manager.evaluate(
-                        stats, totalEvents, geeseRemaining);
+                        stats, totalEvents, geeseRemaining, duckDiscovered);
 
         int bonus = manager.calculateBonus(achievements);
 

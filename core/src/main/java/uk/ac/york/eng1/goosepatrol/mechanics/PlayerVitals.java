@@ -69,6 +69,17 @@ public final class PlayerVitals {
         return true;
     }
 
+    /** A2: Restores health without exceeding maximum HP. */
+    public void heal(int amount) {
+        if (amount <= 0) {
+            throw new IllegalArgumentException("Invalid healing amount");
+        }
+
+        if (!isDead()) {
+            health += Math.min(amount, MAX_HEALTH - health);
+        }
+    }
+
     public int getHealth() {
         return health;
     }

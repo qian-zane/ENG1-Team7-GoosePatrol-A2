@@ -7,6 +7,7 @@ public enum EffectType {
     PLAYER_BOOST,
     PLAYER_SLOW,
     GOOSE_SLOW,
+    GOOSE_BOOST,
     GOOSE_FREEZE,
     DECOY,
     REPEL,

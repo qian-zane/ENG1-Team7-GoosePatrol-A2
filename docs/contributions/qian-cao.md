@@ -136,3 +136,14 @@ will be recorded after successful validation.
 - Integrated the resolver into player and goose movement.
 - Changed sprint stamina accounting to use actual movement.
 - Added directional attack rendering and regression tests.
+
+### Hidden events and leaderboard
+
+- Implemented session-only leaderboard interaction.
+- Distinguished timeout and health-depletion outcomes.
+- Extended the inherited hidden-event system.
+- Unified temporary effects with gameplay-time management.
+- Added healing and goose speed effects.
+- Extended achievements with secret duck discovery.
+- Added event notifications and regression tests.
+- Improved automated test evidence collection.

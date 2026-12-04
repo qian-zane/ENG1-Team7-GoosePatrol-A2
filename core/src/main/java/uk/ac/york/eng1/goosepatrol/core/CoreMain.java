@@ -78,6 +78,10 @@ public class CoreMain extends Game {
 
     /** Called by GameScreen when the round ends. */
     // A2: Pass the completed result to the end screen.
+    public void showEndScreen(RoundResult result, String reason) {
+        switchScreen(new EndScreen(this, result, reason));
+    }
+
     public void showEndScreen(RoundResult result) {
         switchScreen(new EndScreen(this, result));
     }
