@@ -13,7 +13,11 @@ public final class PauseMenu {
 
     public enum Action {
         NONE, RESUME, RESTART, DIFFICULTY,
-        HELP, MAIN_MENU, QUIT
+        HELP, SETTINGS, MAIN_MENU, QUIT
+    }
+
+    private enum Page {
+        MAIN, HELP, AUDIO, CONFIRM
     }
 
     private static final String[] LABELS = {
@@ -21,6 +25,7 @@ public final class PauseMenu {
         "Restart Game",
         "Change Difficulty",
         "How to Play",
+        "Audio Settings",
         "Main Menu",
         "Quit Game"
     };
@@ -28,13 +33,17 @@ public final class PauseMenu {
     private static final Action[] ACTIONS = {
         Action.RESUME, Action.RESTART,
         Action.DIFFICULTY, Action.HELP,
-        Action.MAIN_MENU, Action.QUIT
+        Action.SETTINGS, Action.MAIN_MENU,
+        Action.QUIT
     };
 
     private final Texture pixel;
-    private int selected;
-    private boolean help;
+
+    private Page page = Page.MAIN;
     private Action pending = Action.NONE;
+
+    private int selected;
+    private int dragging = -1;
 
     public PauseMenu() {
         Pixmap p = new Pixmap(1, 1, Pixmap.Format.RGBA8888);
@@ -45,191 +54,402 @@ public final class PauseMenu {
     }
 
     public void reset() {
-        selected = 0;
-        help = false;
+        page = Page.MAIN;
         pending = Action.NONE;
+        selected = 0;
+        dragging = -1;
+    }
+
+    private float scale() {
+        return Math.min(1f, UiScale.height() / 560f);
+    }
+
+    private float center() {
+        return UiScale.height() / 2f;
     }
 
     private float buttonWidth() {
         return Math.min(380f, UiScale.width() - 40f);
     }
 
+    private float left() {
+        return (UiScale.width() - buttonWidth()) / 2f;
+    }
+
+    private float buttonHeight() {
+        return 36f * scale();
+    }
+
     private float buttonY(int index) {
-        return UiScale.height() / 2f + 100f - index * 46f;
+        return center() + (108f - index * 44f) * scale();
+    }
+
+    private float mouseX() {
+        return Gdx.input.getX() * UiScale.width()
+                / Gdx.graphics.getWidth();
+    }
+
+    private float mouseY() {
+        return UiScale.height()
+                - Gdx.input.getY() * UiScale.height()
+                / Gdx.graphics.getHeight();
+    }
+
+    private boolean inside(float x, float y,
+                           float width, float height) {
+        return mouseX() >= x
+                && mouseX() <= x + width
+                && mouseY() >= y
+                && mouseY() <= y + height;
+    }
+
+    private boolean key(int key) {
+        return Gdx.input.isKeyJustPressed(key);
+    }
+
+    private boolean click() {
+        return Gdx.input.isButtonJustPressed(
+                Input.Buttons.LEFT);
     }
 
     private int hovered(int count) {
-        float x = Gdx.input.getX() * UiScale.width()
-                / Gdx.graphics.getWidth();
-
-        float y = UiScale.height()
-                - Gdx.input.getY() * UiScale.height()
-                / Gdx.graphics.getHeight();
-
-        float left = (UiScale.width() - buttonWidth()) / 2f;
-
         for (int i = 0; i < count; i++) {
-            if (x >= left && x <= left + buttonWidth()
-                    && y >= buttonY(i)
-                    && y <= buttonY(i) + 38f) {
+            if (inside(left(), buttonY(i),
+                    buttonWidth(), buttonHeight())) {
                 return i;
             }
         }
-
         return -1;
     }
 
-    public Action update() {
-        boolean back = Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE);
+    private float sliderY(int index) {
+        return center() + (70f - index * 100f) * scale();
+    }
 
-        if (back && (help || pending != Action.NONE)) {
+    private float sliderValue() {
+        float value = (mouseX() - left()) / buttonWidth();
+        return Math.max(0f, Math.min(1f, value));
+    }
+
+    private void updateAudio(CoreMain game) {
+        var audio = game.getAudio();
+        var settings = audio.getSettings();
+
+        if (key(Input.Keys.ESCAPE)) {
             reset();
+            return;
+        }
+
+        if (click()) {
+            for (int i = 0; i < 2; i++) {
+                if (inside(left(), sliderY(i) - 12f,
+                        buttonWidth(), 38f)) {
+                    dragging = i;
+                    selected = i;
+                }
+            }
+
+            if (inside(left(), buttonY(5),
+                    buttonWidth(), buttonHeight())) {
+                settings.toggleMute();
+                audio.refresh();
+            }
+
+            if (inside(left(), buttonY(6),
+                    buttonWidth(), buttonHeight())) {
+                reset();
+                return;
+            }
+
+            if (inside(left(), buttonY(4),
+                    buttonWidth(), buttonHeight())) {
+                uk.ac.york.eng1.goosepatrol.audio.GameAudio
+                        .playSound("audio/eat.wav", 0.6f);
+            }
+        }
+
+        if (dragging >= 0) {
+            if (Gdx.input.isButtonPressed(Input.Buttons.LEFT)) {
+                if (dragging == 0) {
+                    settings.setMusicVolume(sliderValue());
+                } else {
+                    settings.setSoundVolume(sliderValue());
+                }
+                audio.refresh();
+            } else {
+                dragging = -1;
+            }
+        }
+
+        if (key(Input.Keys.UP)) {
+            selected = (selected + 4) % 5;
+        }
+
+        if (key(Input.Keys.DOWN)) {
+            selected = (selected + 1) % 5;
+        }
+
+        float change = key(Input.Keys.LEFT) ? -0.05f
+                : key(Input.Keys.RIGHT) ? 0.05f : 0f;
+
+        if (change != 0f) {
+            if (selected == 0) {
+                settings.setMusicVolume(
+                        settings.getMusicVolume() + change);
+            } else if (selected == 1) {
+                settings.setSoundVolume(
+                        settings.getSoundVolume() + change);
+            }
+            audio.refresh();
+        }
+
+        if (key(Input.Keys.ENTER)) {
+            switch (selected) {
+                case 2 -> uk.ac.york.eng1.goosepatrol.audio.GameAudio
+                        .playSound("audio/eat.wav", 0.6f);
+                case 3 -> {
+                    settings.toggleMute();
+                    audio.refresh();
+                }
+                case 4 -> reset();
+                default -> {}
+            }
+        }
+    }
+
+    public Action update(CoreMain game) {
+        if (page == Page.AUDIO) {
+            updateAudio(game);
             return Action.NONE;
         }
 
-        if (back
-                || Gdx.input.isKeyJustPressed(Input.Keys.SPACE)
-                || Gdx.input.isKeyJustPressed(Input.Keys.P)) {
+        if (key(Input.Keys.ESCAPE)) {
+            if (page != Page.MAIN) {
+                reset();
+                return Action.NONE;
+            }
             reset();
             return Action.RESUME;
         }
 
-        int count = help ? 1 : pending != Action.NONE ? 2 : LABELS.length;
+        if (page == Page.MAIN &&
+                (key(Input.Keys.SPACE) || key(Input.Keys.P))) {
+            reset();
+            return Action.RESUME;
+        }
 
-        if (Gdx.input.isKeyJustPressed(Input.Keys.UP)) {
+        if (page == Page.HELP) {
+            if (key(Input.Keys.ENTER)
+                    || (click() && inside(left(), buttonY(6),
+                    buttonWidth(), buttonHeight()))) {
+                reset();
+            }
+            return Action.NONE;
+        }
+
+        int count = page == Page.CONFIRM ? 2 : LABELS.length;
+
+        if (key(Input.Keys.UP)) {
             selected = (selected + count - 1) % count;
         }
 
-        if (Gdx.input.isKeyJustPressed(Input.Keys.DOWN)) {
+        if (key(Input.Keys.DOWN)) {
             selected = (selected + 1) % count;
         }
 
         int hover = hovered(count);
-
-        boolean clicked = hover >= 0 &&
-                Gdx.input.isButtonJustPressed(Input.Buttons.LEFT);
+        boolean clicked = hover >= 0 && click();
 
         if (clicked) selected = hover;
 
-        if (!clicked &&
-                !Gdx.input.isKeyJustPressed(Input.Keys.ENTER)) {
+        if (!clicked && !key(Input.Keys.ENTER)) {
             return Action.NONE;
         }
 
-        if (help) {
-            reset();
-            return Action.NONE;
-        }
-
-        if (pending != Action.NONE) {
-            Action result = selected == 0 ? pending : Action.NONE;
+        if (page == Page.CONFIRM) {
+            Action result = selected == 0
+                    ? pending : Action.NONE;
             reset();
             return result;
         }
 
         Action action = ACTIONS[selected];
 
-        if (action == Action.RESUME) {
-            reset();
-            return action;
+        switch (action) {
+            case RESUME -> {
+                reset();
+                return Action.RESUME;
+            }
+            case HELP -> {
+                page = Page.HELP;
+                selected = 0;
+            }
+            case SETTINGS -> {
+                page = Page.AUDIO;
+                selected = 0;
+            }
+            default -> {
+                pending = action;
+                page = Page.CONFIRM;
+                selected = 1;
+            }
         }
 
-        if (action == Action.HELP) {
-            help = true;
-            selected = 0;
-            return Action.NONE;
-        }
-
-        pending = action;
-        selected = 1;
         return Action.NONE;
     }
 
+    private void rect(SpriteBatch batch, Color color,
+                      float x, float y, float w, float h) {
+        batch.setColor(color);
+        batch.draw(pixel, x, y, w, h);
+        batch.setColor(Color.WHITE);
+    }
+
     private void text(CoreMain game, SpriteBatch batch,
-                      int size, String text, float y, Color color) {
+                      int size, String value, float y,
+                      Color color) {
         var font = game.getFont(size);
         font.setColor(color);
-        font.draw(batch, text, 20f, y,
-                UiScale.width() - 40f, Align.center, true);
+        font.draw(batch, value, 20f, y,
+                UiScale.width() - 40f,
+                Align.center, true);
         font.setColor(Color.WHITE);
+    }
+
+    private void button(CoreMain game, SpriteBatch batch,
+                        String label, int row,
+                        boolean active) {
+
+        float y = buttonY(row);
+
+        rect(batch,
+                active ? Color.GOLD
+                        : new Color(0.25f, 0.40f, 0.32f, 1f),
+                left(), y, buttonWidth(), buttonHeight());
+
+        rect(batch,
+                new Color(0.09f, 0.22f, 0.16f, 1f),
+                left() + 2f, y + 2f,
+                buttonWidth() - 4f, buttonHeight() - 4f);
+
+        text(game, batch, 24, label,
+                y + buttonHeight() / 2f + 10f,
+                active ? Color.GOLD : Color.WHITE);
+    }
+
+    private void slider(CoreMain game, SpriteBatch batch,
+                        String label, float value, int index) {
+
+        float y = sliderY(index);
+
+        text(game, batch, 24,
+                label + ": " + Math.round(value * 100f) + "%",
+                y + 45f * scale(),
+                selected == index ? Color.GOLD : Color.WHITE);
+
+        rect(batch, new Color(0.20f, 0.30f, 0.25f, 1f),
+                left(), y, buttonWidth(), 14f);
+
+        rect(batch, new Color(0.36f, 0.72f, 0.43f, 1f),
+                left(), y, buttonWidth() * value, 14f);
+
+        rect(batch, Color.GOLD,
+                left() + buttonWidth() * value - 5f,
+                y - 5f, 10f, 24f);
     }
 
     public void draw(CoreMain game, SpriteBatch batch,
                      boolean started) {
+
         float w = UiScale.width();
         float h = UiScale.height();
+        float panelWidth = Math.min(540f, w - 20f);
 
-        batch.setColor(0.02f, 0.05f, 0.04f, 0.78f);
-        batch.draw(pixel, 0, 0, w, h);
+        rect(batch, new Color(0.02f, 0.05f, 0.04f, 0.78f),
+                0, 0, w, h);
 
-        float panelWidth = Math.min(520f, w - 20f);
+        rect(batch, new Color(0.05f, 0.13f, 0.10f, 0.98f),
+                (w - panelWidth) / 2f,
+                center() - 250f * scale(),
+                panelWidth, 500f * scale());
 
-        batch.setColor(0.07f, 0.14f, 0.11f, 0.97f);
-        batch.draw(pixel, (w - panelWidth) / 2f,
-                h / 2f - 190f, panelWidth, 400f);
-
-        batch.setColor(Color.WHITE);
-
-        String title = help ? "HOW TO PLAY"
-                : pending != Action.NONE ? "LEAVE THIS ROUND?"
-                : started ? "GAME PAUSED" : "READY TO PLAY";
+        String title = switch (page) {
+            case MAIN -> started ? "GAME PAUSED" : "READY TO PLAY";
+            case HELP -> "HOW TO PLAY";
+            case AUDIO -> "AUDIO SETTINGS";
+            case CONFIRM -> "LEAVE THIS ROUND?";
+        };
 
         text(game, batch, 32, title,
-                h / 2f + 185f, Color.GOLD);
+                center() + 225f * scale(), Color.GOLD);
 
         text(game, batch, 16,
                 game.getDifficulty().name() + " DIFFICULTY",
-                h / 2f + 145f, Color.LIGHT_GRAY);
+                center() + 181f * scale(), Color.LIGHT_GRAY);
 
-        String[] labels = help
-                ? new String[]{"Back"}
-                : pending != Action.NONE
-                    ? new String[]{"Confirm", "Cancel"}
-                    : LABELS;
+        switch (page) {
+            case MAIN -> {
+                for (int i = 0; i < LABELS.length; i++) {
+                    button(game, batch, LABELS[i], i,
+                            i == selected);
+                }
+            }
 
-        for (int i = 0; i < labels.length; i++) {
-            float x = (w - buttonWidth()) / 2f;
-            float y = buttonY(i);
+            case AUDIO -> {
+                var settings = game.getAudio().getSettings();
 
-            batch.setColor(i == selected
-                    ? Color.GOLD
-                    : new Color(0.25f, 0.38f, 0.31f, 1f));
+                slider(game, batch, "Music",
+                        settings.getMusicVolume(), 0);
 
-            batch.draw(pixel, x, y, buttonWidth(), 38f);
+                slider(game, batch, "Sound effects",
+                        settings.getSoundVolume(), 1);
 
-            batch.setColor(0.10f, 0.21f, 0.16f, 1f);
-            batch.draw(pixel, x + 2, y + 2,
-                    buttonWidth() - 4, 34f);
+                button(game, batch, "Preview sound", 4,
+                        selected == 2);
 
-            batch.setColor(Color.WHITE);
+                button(game, batch,
+                        settings.isMuted()
+                                ? "Unmute audio" : "Mute audio",
+                        5, selected == 3);
 
-            text(game, batch, 24, labels[i],
-                    y + 29f,
-                    i == selected ? Color.GOLD : Color.WHITE);
-        }
+                button(game, batch, "Back", 6,
+                        selected == 4);
+            }
 
-        if (help) {
-            text(game, batch, 16,
-                    "WASD / Arrows: Move\n"
-                    + "SHIFT: Sprint\n"
-                    + "Q / E or 1-9 / 0: Select item\n"
-                    + "Left click: Use item\n"
-                    + "Feed all three waves within five minutes.\n"
-                    + "Explore to find supplies and hidden events.",
-                    h / 2f + 75f, Color.WHITE);
-        }
+            case HELP -> {
+                text(game, batch, 16,
+                        "WASD / Arrows: Move\n\n"
+                        + "SHIFT: Sprint\n\n"
+                        + "Q / E or 1-9 / 0: Select item\n\n"
+                        + "Left click: Use item\n\n"
+                        + "Feed all three waves in five minutes.\n\n"
+                        + "Explore to find supplies and events.",
+                        center() + 120f * scale(),
+                        Color.WHITE);
 
-        if (pending != Action.NONE) {
-            text(game, batch, 16,
-                    "Current round progress will be lost.",
-                    h / 2f - 10f, Color.SALMON);
+                button(game, batch, "Back", 6, true);
+            }
+
+            case CONFIRM -> {
+                button(game, batch, "Confirm", 0,
+                        selected == 0);
+
+                button(game, batch, "Cancel", 1,
+                        selected == 1);
+
+                text(game, batch, 16,
+                        "Current round progress will be lost.",
+                        center() - 20f * scale(),
+                        Color.SALMON);
+            }
         }
 
         text(game, batch, 16,
-                "ESC / SPACE: Resume",
-                h / 2f - 155f, Color.LIGHT_GRAY);
-
-        batch.setColor(Color.WHITE);
+                page == Page.MAIN
+                        ? "ESC / SPACE: Resume"
+                        : "ESC: Back",
+                center() - 205f * scale(),
+                Color.LIGHT_GRAY);
     }
 
     public void dispose() {

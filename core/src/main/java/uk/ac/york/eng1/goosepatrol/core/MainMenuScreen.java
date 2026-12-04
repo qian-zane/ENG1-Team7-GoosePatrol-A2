@@ -63,6 +63,12 @@ public final class MainMenuScreen extends ScreenAdapter {
             };
             case HELP -> new String[] {"Back"};
             case SETTINGS -> new String[] {
+                "Music: " + Math.round(game.getAudio()
+                        .getSettings().getMusicVolume() * 100) + "%",
+                "Sound effects: " + Math.round(game.getAudio()
+                        .getSettings().getSoundVolume() * 100) + "%",
+                game.getAudio().getSettings().isMuted()
+                        ? "Unmute audio" : "Mute audio",
                 "Toggle fullscreen", "Back"
             };
         };
@@ -103,6 +109,10 @@ public final class MainMenuScreen extends ScreenAdapter {
         return -1;
     }
 
+    private float nextVolume(float current) {
+        return ((Math.round(current * 10f) + 1) % 11) / 10f;
+    }
+
     private boolean activate() {
         switch (page) {
             case MAIN -> {
@@ -137,11 +147,20 @@ public final class MainMenuScreen extends ScreenAdapter {
             }
             case HELP -> open(Page.MAIN);
             case SETTINGS -> {
-                if (selected == 0) {
-                    FullscreenToggle.toggle();
-                } else {
-                    open(Page.MAIN);
+                var audio = game.getAudio();
+                var settings = audio.getSettings();
+
+                switch (selected) {
+                    case 0 -> settings.setMusicVolume(
+                            nextVolume(settings.getMusicVolume()));
+                    case 1 -> settings.setSoundVolume(
+                            nextVolume(settings.getSoundVolume()));
+                    case 2 -> settings.toggleMute();
+                    case 3 -> FullscreenToggle.toggle();
+                    case 4 -> open(Page.MAIN);
                 }
+
+                audio.refresh();
             }
         }
         return false;

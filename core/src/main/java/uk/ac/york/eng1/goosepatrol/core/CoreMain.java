@@ -28,6 +28,13 @@ public class CoreMain extends Game {
         this.difficulty = java.util.Objects.requireNonNull(difficulty);
     }
 
+    private final uk.ac.york.eng1.goosepatrol.audio.GameAudio audio =
+            new uk.ac.york.eng1.goosepatrol.audio.GameAudio();
+
+    public uk.ac.york.eng1.goosepatrol.audio.GameAudio getAudio() {
+        return audio;
+    }
+
     private SpriteBatch batch;
 
     // A2: shared across rounds, without persistent storage.
@@ -62,7 +69,20 @@ public class CoreMain extends Game {
         fonts.put(32, createFont(generator, 32));
         fonts.put(48, createFont(generator, 48));
         generator.dispose();
+        audio.initialise();
         showMainMenu();
+    }
+
+    @Override
+    public void pause() {
+        audio.pause();
+        super.pause();
+    }
+
+    @Override
+    public void resume() {
+        super.resume();
+        audio.resume();
     }
 
     // NOTE: no render() override. Game.render() calls the current screen's render(delta).
@@ -72,6 +92,7 @@ public class CoreMain extends Game {
      */
     @Override
     public void dispose() {
+        audio.dispose();
         if (getScreen() != null) {
             getScreen().dispose();
         }

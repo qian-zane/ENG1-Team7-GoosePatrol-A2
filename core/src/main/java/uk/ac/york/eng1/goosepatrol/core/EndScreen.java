@@ -49,6 +49,10 @@ public class EndScreen implements Screen {
 
     @Override
     public void show() {
+        uk.ac.york.eng1.goosepatrol.audio.GameAudio.playSound(
+                won ? "audio/win.wav" : "audio/lose.wav",
+                0.8f);
+
         resize(Gdx.graphics.getWidth(),
                 Gdx.graphics.getHeight());
     }

@@ -1,6 +1,5 @@
 package uk.ac.york.eng1.goosepatrol.geese;
 
-import com.badlogic.gdx.audio.Sound;
 import uk.ac.york.eng1.goosepatrol.item.Feedable;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.PolygonSprite;
@@ -20,10 +19,10 @@ public class Geese implements Feedable
     private float GooseX;
     private float GooseY;
     private float Fullness = 0;
-    private final float DefaultGooseSpeed = 50;
+    private final float DefaultGooseSpeed = 65f;
     private float GooseSpeed = DefaultGooseSpeed;
-    private float GooseWidth = 28f;
-    private float GooseHeight = 32f;
+    private float GooseWidth = 38f;
+    private float GooseHeight = 44f;
     private final float MaxFullness = 12;
     private boolean hasFlownAway = false;
     private SpriteBatch batch;
@@ -73,9 +72,7 @@ public class Geese implements Feedable
     } // constructor ends here
 
     protected void playSound(String path, float vol) {
-        Sound sound = Gdx.audio.newSound(Gdx.files.internal(path));
-        sound.play(1.0f);
-        sound.dispose();
+        uk.ac.york.eng1.goosepatrol.audio.GameAudio.playSound(path, vol);
     }
 
     public void SetGooseSpeed(float imp)
@@ -258,19 +255,19 @@ public class Geese implements Feedable
 
         try {
             if (charging) {
-                for (int i = 3; i >= 1; i--) {
-                    batch.setColor(1f, 1f, 1f, 0.12f * (4 - i));
+                for (int i = 5; i >= 1; i--) {
+                    batch.setColor(1f, 1f, 1f, 0.09f * (6 - i));
 
                     batch.draw(texture,
-                            GooseX - dx * i * 9f,
-                            GooseY - dy * i * 9f,
+                            GooseX - dx * i * 14f,
+                            GooseY - dy * i * 14f,
                             GooseWidth, GooseHeight);
                 }
             }
 
             batch.setColor(1f, 0.92f, 0.85f, 1f);
 
-            float stretch = charging ? 1.18f : 1.08f;
+            float stretch = charging ? 1.35f : 1.12f + 0.06f * (float) Math.sin(System.nanoTime() / 100000000.0);
 
             batch.draw(texture,
                     GooseX - GooseWidth * (stretch - 1f) / 2f,

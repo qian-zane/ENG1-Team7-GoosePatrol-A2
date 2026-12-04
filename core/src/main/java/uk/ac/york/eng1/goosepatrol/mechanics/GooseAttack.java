@@ -4,7 +4,7 @@ package uk.ac.york.eng1.goosepatrol.mechanics;
 public final class GooseAttack {
 
     public static final float WINDUP = 0.6f;
-    public static final float RANGE = 12f;
+    public static final float RANGE = 24f;
     public static final int DAMAGE = 10;
 
 

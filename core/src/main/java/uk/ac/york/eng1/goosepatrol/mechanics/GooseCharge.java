@@ -9,11 +9,11 @@ public final class GooseCharge {
         CHASE, WARNING, CHARGE, RECOVERY
     }
 
-    public static final float TRIGGER_RANGE = 160f;
-    public static final float WARNING_TIME = 0.8f;
-    public static final float CHARGE_TIME = 0.45f;
-    public static final float RECOVERY_TIME = 1f;
-    public static final float SPEED_MULTIPLIER = 2.5f;
+    public static final float TRIGGER_RANGE = 260f;
+    public static final float WARNING_TIME = 1.0f;
+    public static final float CHARGE_TIME = 0.8f;
+    public static final float RECOVERY_TIME = 1.2f;
+    public static final float SPEED_MULTIPLIER = 3.5f;
     public static final int DAMAGE = 20;
 
 

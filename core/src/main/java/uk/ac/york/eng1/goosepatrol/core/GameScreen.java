@@ -59,8 +59,7 @@ public class GameScreen implements Screen {
     private final java.util.Random attackRandom =
             new java.util.Random();
 
-    private final com.badlogic.gdx.audio.Sound attackWarning =
-            Gdx.audio.newSound(Gdx.files.internal("audio/honk.wav"));
+
 
     private float damageNumberTime;
     private int lastDamage;
@@ -197,7 +196,7 @@ public class GameScreen implements Screen {
         }
 
         if (state == GameState.PAUSED) {
-            switch (pauseMenu.update()) {
+            switch (pauseMenu.update(game)) {
                 case RESUME -> {
                     resumeGame();
                     draw();
@@ -370,7 +369,6 @@ public class GameScreen implements Screen {
         mapManager.dispose();
         hud.dispose();
         statusPanel.dispose();
-        attackWarning.dispose();
         gooseAttacks.clear();
         gooseCharges.clear();
 
@@ -519,7 +517,7 @@ public class GameScreen implements Screen {
                 if (previous != current && charge.wingsOpen()) {
                     if (current == uk.ac.york.eng1.goosepatrol
                             .mechanics.GooseCharge.State.WARNING) {
-                        attackWarning.play(0.55f);
+                        uk.ac.york.eng1.goosepatrol.audio.GameAudio.playSound("audio/honk.wav", 0.55f);
                     }
                 }
 
@@ -534,7 +532,7 @@ public class GameScreen implements Screen {
                                 + charge.getDirectionX() * 1000f;
                         targetY = gooseY
                                 + charge.getDirectionY() * 1000f;
-                        speed *= 2.5f;
+                        speed *= uk.ac.york.eng1.goosepatrol.mechanics.GooseCharge.SPEED_MULTIPLIER;
                         specialAttack = true;
                     }
 
@@ -550,9 +548,7 @@ public class GameScreen implements Screen {
             var pb = player.getBoundingRectangle();
 
             boolean inRange =
-                    uk.ac.york.eng1.goosepatrol.mechanics.GooseAttack
-                            .withinRange(gb.x, gb.y, gb.width, gb.height,
-                                    pb.x, pb.y, pb.width, pb.height);
+                    uk.ac.york.eng1.goosepatrol.mechanics.CombatRange.normalHit(gb, pb);
 
             int oldHealth = vitals.getHealth();
 
@@ -560,7 +556,10 @@ public class GameScreen implements Screen {
                 attack.reset();
 
                 if (charge != null) {
-                    charge.tryHit(inRange, vitals);
+                    charge.tryHit(
+        uk.ac.york.eng1.goosepatrol.mechanics
+            .CombatRange.chargeHit(gb, pb),
+        vitals);
                 }
             } else {
                 boolean wasWarning = attack.isWarning();
@@ -568,7 +567,7 @@ public class GameScreen implements Screen {
                 attack.update(delta, inRange, canAttack, vitals);
 
                 if (!wasWarning && attack.isWarning()) {
-                    attackWarning.play(0.35f);
+                    uk.ac.york.eng1.goosepatrol.audio.GameAudio.playSound("audio/honk.wav", 0.35f);
                 }
             }
 
@@ -687,7 +686,7 @@ public class GameScreen implements Screen {
 
                     eventMessage = adventure.getType().getMessage();
                     eventMessageTime = 3f;
-                    attackWarning.play(0.35f);
+                    uk.ac.york.eng1.goosepatrol.audio.GameAudio.playSound("audio/event.wav", 0.65f);
                 }
             }
         }
@@ -801,7 +800,7 @@ public class GameScreen implements Screen {
                 game.getFont(16).setColor(Color.RED);
                 game.getFont(16).draw(batch, "!",
                         goose.getTargetX() - 3f,
-                        goose.getY() + 46f);
+                        goose.getY() + goose.getBoundingRectangle().height + 18f);
                 game.getFont(16).setColor(Color.WHITE);
             }
         }

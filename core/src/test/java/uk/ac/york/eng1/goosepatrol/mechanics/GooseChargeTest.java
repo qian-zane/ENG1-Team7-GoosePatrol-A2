@@ -17,7 +17,7 @@ class GooseChargeTest {
 
     private void charging() {
         warning();
-        charge.update(0.8f, true, 0, 0, 100, 0);
+        charge.update(GooseCharge.WARNING_TIME, true, 0, 0, 100, 0);
     }
 
     @Test
@@ -35,14 +35,14 @@ class GooseChargeTest {
 
     @Test
     void distantPlayerDoesNotTriggerCharge() {
-        charge.update(10f, true, 0, 0, 161, 0);
+        charge.update(10f, true, 0, 0, 261, 0);
         assertEquals(GooseCharge.State.CHASE, charge.getState());
     }
 
     @Test
     void directionLocksDuringWarning() {
         warning();
-        charge.update(0.8f, true, 0, 0, 0, 100);
+        charge.update(GooseCharge.WARNING_TIME, true, 0, 0, 0, 100);
         assertEquals(1f, charge.getDirectionX());
         assertEquals(0f, charge.getDirectionY());
     }
@@ -72,7 +72,7 @@ class GooseChargeTest {
     void missedChargeEntersRecovery() {
         charging();
         assertFalse(charge.tryHit(false, vitals));
-        charge.update(0.45f, true, 0, 0, 100, 0);
+        charge.update(GooseCharge.CHARGE_TIME, true, 0, 0, 100, 0);
         assertEquals(GooseCharge.State.RECOVERY, charge.getState());
         assertEquals(100, vitals.getHealth());
     }
@@ -80,8 +80,8 @@ class GooseChargeTest {
     @Test
     void recoveryReturnsToChase() {
         charging();
-        charge.update(0.45f, true, 0, 0, 100, 0);
-        charge.update(1f, true, 0, 0, 100, 0);
+        charge.update(GooseCharge.CHARGE_TIME, true, 0, 0, 100, 0);
+        charge.update(GooseCharge.RECOVERY_TIME, true, 0, 0, 100, 0);
         assertEquals(GooseCharge.State.CHASE, charge.getState());
     }
 
@@ -97,7 +97,7 @@ class GooseChargeTest {
     void cooldownPreventsImmediateCharge() {
         charging();
         charge.tryHit(true, vitals);
-        charge.update(1f, true, 0, 0, 100, 0);
+        charge.update(GooseCharge.RECOVERY_TIME, true, 0, 0, 100, 0);
         charge.update(1f, true, 0, 0, 100, 0);
         assertEquals(GooseCharge.State.CHASE, charge.getState());
     }

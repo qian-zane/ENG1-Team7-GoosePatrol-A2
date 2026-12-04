@@ -28,12 +28,11 @@ public class HUD {
     private final ShapeRenderer shapeRenderer;
 
     //Sound effects for the warnings (sound is used together with text and colour)
-    private final Sound honkSound;
-    private final Sound eatSound;
-    private final Sound eventSound;
-    private final Sound winSound;
-    private final Sound loseSound;
-    private final Sound waveSound;
+
+
+
+
+
 
     //true after the "Hurry!" honk has played, so it plays only once
     private boolean hurryPlayed = false;
@@ -53,12 +52,12 @@ public class HUD {
         //Tool for drawing simple shapes, used for the goose feed bars
         shapeRenderer= new ShapeRenderer();
         //Load the sound files from assets/audio
-        honkSound = Gdx.audio.newSound(Gdx.files.internal("audio/honk.wav"));
-        eatSound = Gdx.audio.newSound(Gdx.files.internal("audio/eat.wav"));
-        eventSound = Gdx.audio.newSound(Gdx.files.internal("audio/event.wav"));
-        winSound = Gdx.audio.newSound(Gdx.files.internal("audio/win.wav"));
-        loseSound = Gdx.audio.newSound(Gdx.files.internal("audio/lose.wav"));
-        waveSound = Gdx.audio.newSound(Gdx.files.internal("audio/wave.wav"));
+
+
+
+
+
+
     }
 
     /**
@@ -75,13 +74,13 @@ public class HUD {
 
         //Play a sound when an item has just been used
         if (itemsUsed > lastItemsUsed) {
-            eatSound.play();
+            uk.ac.york.eng1.goosepatrol.audio.GameAudio.playSound("audio/eat.wav", 1f);
         }
         lastItemsUsed = itemsUsed;
 
         //Play a sound when a hidden event has just been triggered
         if (eventsTriggered > lastEventsTriggered) {
-            eventSound.play();
+            uk.ac.york.eng1.goosepatrol.audio.GameAudio.playSound("audio/event.wav", 1f);
         }
         lastEventsTriggered = eventsTriggered;
 
@@ -91,7 +90,7 @@ public class HUD {
         // Preserve the original audible timer warning.
         if (secondsLeft <= 30f) {
             if (!hurryPlayed) {
-                honkSound.play();
+                uk.ac.york.eng1.goosepatrol.audio.GameAudio.playSound("audio/honk.wav", 1f);
                 hurryPlayed = true;
             }
         } else {
@@ -164,17 +163,17 @@ public class HUD {
 
     /** Plays the win sound. Call this once when the win screen appears */
     public void playWin() {
-        winSound.play();
+        uk.ac.york.eng1.goosepatrol.audio.GameAudio.playSound("audio/win.wav", 1f);
     }
 
     /** Plays the lose sound. Call this once when the lose screen appears */
     public void playLose() {
-        loseSound.play();
+        uk.ac.york.eng1.goosepatrol.audio.GameAudio.playSound("audio/lose.wav", 1f);
     }
 
     /** Plays the wave sound. Call this once when a new wave starts */
     public void playWave() {
-        waveSound.play();
+        uk.ac.york.eng1.goosepatrol.audio.GameAudio.playSound("audio/wave.wav", 1f);
     }
 
     /**
@@ -202,12 +201,12 @@ public class HUD {
         //the shape renderer also uses video memory
         shapeRenderer.dispose();
         //sounds also use memory, so they must be freed too
-        honkSound.dispose();
-        eatSound.dispose();
-        eventSound.dispose();
-        winSound.dispose();
-        loseSound.dispose();
-        waveSound.dispose();
+
+
+
+
+
+
     }
 
 }

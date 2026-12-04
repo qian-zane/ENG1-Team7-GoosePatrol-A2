@@ -51,7 +51,7 @@ class PlayerVitalsTest {
         v.update(1f, true, true, false);
         assertEquals(75f, v.getStamina());
         assertTrue(v.isSprinting());
-        assertEquals(1.6f, v.getSpeedMultiplier());
+        assertEquals(2.0f, v.getSpeedMultiplier());
     }
 
     @Test

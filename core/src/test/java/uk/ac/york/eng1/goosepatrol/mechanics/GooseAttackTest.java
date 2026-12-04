@@ -65,12 +65,12 @@ class GooseAttackTest {
     @Test
     void attackCannotReachBeyondBoundary() {
         assertFalse(GooseAttack.withinRange(
-                0, 0, 32, 32, 45, 0, 32, 32));
+                0, 0, 32, 32, 57, 0, 32, 32));
     }
 
     @Test
     void diagonalDistanceIsRespected() {
         assertFalse(GooseAttack.withinRange(
-                0, 0, 32, 32, 42, 42, 32, 32));
+                0, 0, 32, 32, 50, 50, 32, 32));
     }
 }

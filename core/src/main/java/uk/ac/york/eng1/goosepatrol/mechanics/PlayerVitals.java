@@ -5,7 +5,7 @@ public final class PlayerVitals {
 
     public static final int MAX_HEALTH = 100;
     public static final float MAX_STAMINA = 100f;
-    public static final float SPRINT_MULTIPLIER = 1.6f;
+    public static final float SPRINT_MULTIPLIER = 2.0f;
 
     private int health = MAX_HEALTH;
     private float stamina = MAX_STAMINA;
