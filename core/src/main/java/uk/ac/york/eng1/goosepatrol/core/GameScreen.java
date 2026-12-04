@@ -558,7 +558,7 @@ public class GameScreen implements Screen {
             var pb = player.getBoundingRectangle();
 
             boolean inRange =
-                    uk.ac.york.eng1.goosepatrol.mechanics.CombatRange.normalHit(gb, pb);
+                    uk.ac.york.eng1.goosepatrol.mechanics.PressureRange.normalPressureRange(gb, pb);
 
             int oldComposure = vitals.getComposure();
 
@@ -568,7 +568,7 @@ public class GameScreen implements Screen {
                 if (charge != null) {
                     charge.tryApplyPressure(
         uk.ac.york.eng1.goosepatrol.mechanics
-            .CombatRange.chargeHit(gb, pb),
+            .PressureRange.rushPressureRange(gb, pb),
         vitals);
                 }
             } else {
