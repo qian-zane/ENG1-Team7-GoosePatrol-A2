@@ -1,0 +1,37 @@
+3ce1189 | 2026-11-30 12:01:05 +0000 | Qian Cao | Add A2 continuous integration and JaCoCo coverage
+a0945b2 | 2026-11-30 12:27:21 +0000 | Qian Cao | Extend inherited website for Team 7 Assessment 2
+7ba3e09 | 2026-12-01 09:47:03 +0000 | Qian Cao | Merge pull request #1 from qian-zane/setup/ci
+4f73853 | 2026-12-01 09:49:17 +0000 | Qian Cao | Merge branch 'main' into feature/a2-website
+89d9494 | 2026-12-01 09:50:35 +0000 | Qian Cao | Merge pull request #2 from qian-zane/feature/a2-website
+58b7c1a | 2026-12-01 10:23:52 +0000 | Qian Cao | Establish A2 requirements register and traceability
+329468c | 2026-12-01 10:27:16 +0000 | Qian Cao | Define proposed A2 architecture and module responsibilities
+0c1ee0b | 2026-12-01 10:30:43 +0000 | Qian Cao | Document proposed module integration contracts
+d0c24c9 | 2026-12-01 10:35:28 +0000 | Qian Cao | Implement scoring and achievement systems with unit tests
+c5d0d07 | 2026-12-01 10:36:44 +0000 | Qian Cao | Implement top-five leaderboard with validation and unit tests
+8043403 | 2026-12-01 10:52:38 +0000 | Qian Cao | Integrate round scoring and achievements into gameplay
+daad982 | 2026-12-02 11:20:24 +0000 | Qian Cao | Merge pull request #3 from qian-zane/docs/requirements-a2
+d793cb0 | 2026-12-02 11:21:23 +0000 | Qian Cao | Merge branch 'main' into docs/architecture-a2
+f025854 | 2026-12-02 11:22:24 +0000 | Qian Cao | Merge pull request #4 from qian-zane/docs/architecture-a2
+063aa06 | 2026-12-02 11:24:29 +0000 | Qian Cao | Merge branch 'main' into feature/scoring-achievements
+7c66362 | 2026-12-02 11:25:57 +0000 | Qian Cao | Merge pull request #30 from qian-zane/feature/scoring-achievements
+23d1b22 | 2026-12-04 09:44:46 +0000 | Qian Cao | Record A2 integration baseline and December progress review
+d8cfb43 | 2026-12-04 09:46:54 +0000 | Qian Cao | Expand scoring achievement and leaderboard boundary tests
+105eb8a | 2026-12-04 09:47:08 +0000 | Qian Cao | Merge pull request #31 from qian-zane/docs/a2-progress-evidence
+a0ca635 | 2026-12-04 09:47:11 +0000 | Qian Cao | Merge remote-tracking branch 'origin/main' into test/scoring-achievement-boundaries
+3b0c61a | 2026-12-04 09:48:35 +0000 | Qian Cao | Merge pull request #32 from qian-zane/test/scoring-achievement-boundaries
+776ad1e | 2026-12-04 09:49:01 +0000 | Qian Cao | Draft A2 planning CI and change reports with test evidence
+83efd38 | 2026-12-04 09:58:10 +0000 | Qian Cao | Merge pull request #33 from qian-zane/docs/a2-report-drafts
+a6c7541 | 2026-12-04 10:01:26 +0000 | Qian Cao | Link verified requirements to test evidence and document leaderboard handover
+71832ea | 2026-12-04 10:03:54 +0000 | Qian Cao | Merge pull request #34 from qian-zane/docs/a2-traceability-handover
+9fe9833 | 2026-12-04 10:04:38 +0000 | Qian Cao | Record manual acceptance testing and A2 contribution evidence
+ee4358c | 2026-12-04 10:10:01 +0000 | Qian Cao | Merge pull request #35 from qian-zane/docs/a2-testing-contribution-evidence
+70501e9 | 2026-12-04 10:17:07 +0000 | Qian Cao | Implement dynamic map boundaries and safe spawn infrastructure
+d7f3241 | 2026-12-04 10:19:18 +0000 | Qian Cao | Merge pull request #36 from qian-zane/feature/map-boundaries-spawn
+7e86aa5 | 2026-12-04 10:28:56 +0000 | Qian Cao | Document A2 architecture evolution and implemented interfaces
+9b04d60 | 2026-12-04 10:31:09 +0000 | Qian Cao | Merge pull request #37 from qian-zane/docs/architecture2-development
+3e6cbc3 | 2026-12-04 10:32:54 +0000 | Qian Cao | Extend inventory selection and add regression tests
+c0c4297 | 2026-12-04 10:36:43 +0000 | Qian Cao | Merge pull request #38 from qian-zane/feature/inventory-selection
+c9d7305 | 2026-12-04 13:44:40 +0000 | Qian Cao | Implement expanded inventory and temporary gameplay effects
+bdd7698 | 2026-12-04 14:22:44 +0000 | Qian Cao | Implement expanded items, goose attacks, player vitals and responsive HUD
+36e1116 | 2026-12-04 14:24:22 +0000 | Qian Cao | Document gameplay and UI design iterations
+70cae2a | 2026-12-04 14:29:34 +0000 | Qian Cao | Add gameplay screenshot capture and evidence documentation
