@@ -49,3 +49,30 @@ for subsequent team development.
 This record describes contributions to date and does
 not claim exclusive ownership of team deliverables
 or determine individual assessment marks.
+
+## Additional map and collision development
+
+Date: 4 December 2026
+Contributor: Qian Cao (qian-zane)
+Related issue: #18
+
+- Implemented dynamic world boundary management.
+- Integrated map-derived movement and camera constraints.
+- Implemented random pickup position selection.
+- Added world boundary and spawn position tests.
+- Strengthened collision-layer validation.
+- Added collision regression tests.
+- Documented map architecture and integration interfaces.
+
+This work extends the inherited map implementation.
+Final integration and team review remain outstanding.
+
+### Map verification
+
+- Added 29 automated map and collision tests.
+- All 73 automated tests passed.
+- Completed eight manual map regression tests.
+- Analysed all 24 collision rectangles.
+- Verified reachability of 79,731 sampled
+  collision-free player positions.
+- Documented limitations and integration requirements.

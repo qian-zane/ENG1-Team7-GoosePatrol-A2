@@ -1,6 +1,6 @@
 Requirement ID,Description,Baseline Status,Implementation Reference,Planned Test ID,Verification Status,A2 Implementation Status,Actual Test Evidence
 FR_START_INVENTORY,Initial inventory,Partial,Inventory.java,TC001,Not verified,Pending review,
-FR_PICKUP_ITEMS,Collectible map items,Partial,GameScreen.java,TC002,Not verified,Pending review,
+FR_PICKUP_ITEMS,Collectible map items,Partial,SpawnPositionFinder.java; MapManager.java,TC002,Partially verified,Spawn infrastructure implemented,SpawnPositionFinderTest; static reachability analysis; collection pending
 FR_EVENTS,Hidden events,Partial,HiddenEvent.java,TC003,Not verified,Pending review,
 FR_EVENT_EFFECT,Beneficial and adverse effects,Partial,HEGooseSpeed.java; HEItems.java,TC004,Not verified,Pending review,
 FR_TIMER,Five-minute countdown,Implemented,GameTimer.java,TC005,Partial verification,Retained,MT03; MT04; MT13
@@ -17,8 +17,8 @@ QR_STABLE,Gameplay stability,Unverified,Entire application,TC015,Partial verific
 QR_NO_DATA,Privacy and data storage,Pending clarification,To be assigned,TC016,Pending clarification,Pending review,
 QR_LICENSING,Third-party licence compliance,Partial,assets/licenses,TC017,Not verified,Pending review,
 QR_ACCESS_CUES,Accessible gameplay cues,Unverified,HUD.java; GameScreen.java,TC018,Not verified,Pending review,
-QR_OUT_OF_BOUNDS,Map boundaries,Implemented,GameScreen.java,TC019,Not verified,Pending review,
-QR_COLLISION,Obstacle collision,Implemented,CollisionManager.java,TC020,Not verified,Pending review,
+QR_OUT_OF_BOUNDS,Map boundaries,Implemented,WorldBounds.java; GameScreen.java,TC019,Passed for tested scenarios,Implemented and tested,WorldBoundsTest; MAP02-MAP05
+QR_COLLISION,Obstacle collision,Implemented,CollisionManager.java; GameScreen.java,TC020,Passed for tested scenarios,Implemented and tested,CollisionManagerTest; MAP06
 QR_NO_HARM,Non-violent gameplay,Implemented,GameScreen.java,TC021,Not verified,Pending review,
 QR_DOCUMENTATION,Code documentation,Unverified,All Java classes,TC022,Not verified,Pending review,
 FR_AVATAR,Student avatar,Implemented,Player.java,TC023,Not verified,Pending review,
@@ -28,7 +28,7 @@ FR_SINGLE_TARGET,Single goose feeding,Implemented,Oats.java,TC026,Passed,Retaine
 FR_MULTI_TARGET,Group feeding,Implemented,Bread.java,TC027,Passed,Retained,InventoryTest.breadFeedsGroupOnce
 FR_ENEMY,Goose behaviour,Implemented,Geese.java,TC028,Not verified,Pending review,
 FR_EVENT_HINT,Hidden event hints,Unverified,HiddenEvent.java,TC029,Not verified,Pending review,
-FR_CAMPUS_MAP,Campus East map,Implemented,MapManager.java,TC030,Not verified,Pending review,
+FR_CAMPUS_MAP,Campus East map,Implemented,MapManager.java; WorldBounds.java,TC030,Partially verified,Inherited map extended,MAP01; MAP07; static reachability analysis
 FR_POCKET_MAP,Mini-map,Missing,To be assigned,TC031,Pending scope review,Pending review,
 FR_REPLAY,Restart game,Implemented,EndScreen.java,TC032,Partial verification,Retained,MT11; MT12
 FR_LEVELS,Difficulty levels,Missing,To be assigned,TC033,Pending scope review,Pending review,
