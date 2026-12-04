@@ -635,39 +635,23 @@ public class GameScreen implements Screen {
     }
 
     private boolean checkEndConditions() {
-        if (vitals.isDead()) {
-            state = GameState.LOST;
-            timer.isPaused = true;
-            finishRound(false);
-            return true;
+        RoundOutcome outcome = RoundOutcome.evaluate(
+                vitals.isDead(),
+                timer.isFinished(),
+                waveManager.getWaveCount(),
+                TOTAL_WAVES,
+                geese.size());
+
+        if (!outcome.isFinished()) {
+            return false;
         }
 
-        if (hasWon()) {
-            state = GameState.WON;
-            timer.isPaused = true;
+        state = outcome.isVictory()
+                ? GameState.WON : GameState.LOST;
 
-            // Avoid displaying a negative time after the final timer update.
-            finishRound(true);
-
-            return true;
-        }
-
-        if (timer.isFinished()) {
-            state = GameState.LOST;
-            timer.isPaused = true;
-
-            finishRound(false);
-
-            return true;
-        }
-
-        // It will let render() continue drawing this screen while the round is running.
-        return false;
-    }
-
-    /** Returns whether all three waves were cleared before time expired. */
-    private boolean hasWon() {
-        return !timer.isFinished() && waveManager.getWaveCount() >= TOTAL_WAVES && geese.isEmpty();
+        timer.isPaused = true;
+        finishRound(outcome.isVictory());
+        return true;
     }
 
     /** Triggers each hidden event once when the player enters its range.
