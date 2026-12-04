@@ -1,0 +1,97 @@
+# Assessment 2 Project Management Plan
+
+Project: Goose Patrol
+Team: Team 7 (Nuketown)
+Version: 0.1
+Date: 4 December 2026
+Status: Working draft
+
+## 1. Development approach
+
+The team adopts an iterative development approach,
+building upon the inherited Team N project.
+
+Development is organised around requirements,
+implementation, integration, testing, user evaluation
+and final delivery.
+
+GitHub Issues and milestones provide a central record
+of tasks, responsibilities and progress.
+
+## 2. Tools and working practices
+
+| Tool | Purpose |
+|---|---|
+| GitHub Issues | Task allocation and progress tracking |
+| GitHub Milestones | Internal delivery targets |
+| Git branches | Isolated development |
+| Pull requests | Integration and change history |
+| GitHub Actions | Automated build and verification |
+| JUnit | Automated testing |
+| JaCoCo | Test coverage measurement |
+| GitHub Pages | Publication of project deliverables |
+
+## 3. Schedule
+
+| Milestone | Target | Issues |
+|---|---|---:|
+| Design and Planning | 6 Dec 2026 | 3 |
+| Core Implementation | 20 Dec 2026 | 12 |
+| Integration and Testing | 27 Dec 2026 | 3 |
+| User Evaluation | 3 Jan 2027 | 1 |
+| Final Deliverables | 8 Jan 2027 | 6 |
+
+Official submission deadline: 11 January 2027.
+
+Internal dates are planning targets and may be revised
+following team progress reviews.
+
+## 4. Task allocation
+
+Responsibilities are recorded through GitHub Issues.
+
+Each member should implement and test their allocated
+features and contribute to the relevant documentation.
+
+Task allocations remain provisional until confirmed
+by the relevant team members.
+
+## 5. Integration procedure
+
+1. Select an allocated GitHub issue.
+2. Update the local main branch.
+3. Create a dedicated development branch.
+4. Implement and test the change.
+5. Open a pull request linked to the issue.
+6. Resolve failed automated checks.
+7. Review the change where appropriate.
+8. Merge the verified change into main.
+9. Update requirements and testing evidence.
+10. Close the issue after its acceptance criteria are met.
+
+## 6. Monitoring and control
+
+The team should review outstanding issues, milestone
+progress, dependencies and integration risks regularly.
+
+Changes to scope, responsibilities or deadlines should
+be documented with their rationale.
+
+## 7. Current limitations
+
+Four repository invitations were pending at the
+4 December progress review.
+
+Client clarification is still required for scoring,
+achievements and leaderboard privacy.
+
+The current milestone schedule has not yet been
+validated against actual implementation progress.
+
+## Evidence
+
+- GitHub Issues:
+  https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/issues
+- GitHub Milestones:
+  https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/milestones
+- Progress review: docs/planning/progress-2026-12-04.md
