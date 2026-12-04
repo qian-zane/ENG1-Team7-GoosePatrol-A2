@@ -17,8 +17,9 @@ public class CollisionManager {
         //Checks whether the collision layer exists
         if(layer == null){
             //Displays a warning message.
-            System.out.println("Warning: collision layer not found.");
-            return;
+            // A2: Reject maps without required collision data.
+            throw new IllegalArgumentException(
+                    "Required Collision layer is missing");
         }
         //Iterates every object stored in the collision layer.
         for(MapObject object: layer.getObjects()){

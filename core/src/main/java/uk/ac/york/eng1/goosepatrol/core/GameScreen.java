@@ -121,7 +121,12 @@ public class GameScreen implements Screen {
 
             keyboard.update(player, bag);
 
-            player.setPosition(Math.max(0f, Math.min(player.getX(), 1600f - player.getWidth())),Math.max(0f, Math.min(player.getY(), 1280f - player.getHeight())));
+            // A2: Clamp movement to the actual loaded map dimensions.
+            player.setPosition(
+                    mapManager.getWorldBounds().clampX(
+                            player.getX(), player.getWidth()),
+                    mapManager.getWorldBounds().clampY(
+                            player.getY(), player.getHeight()));
 
             if (mapManager.getCollisionManager().collidesWith(player.getBoundingRectangle())) {
                 player.setPosition(oldX, oldY);
@@ -376,8 +381,8 @@ public class GameScreen implements Screen {
         float playerCenterY = player.getY() + player.getHeight() / 2f;
 
         camera.position.set(
-            Math.max(halfWidth, Math.min(playerCenterX, 1600f - halfWidth)),
-            Math.max(halfHeight, Math.min(playerCenterY, 1280f - halfHeight)),
+            mapManager.getWorldBounds().cameraX(playerCenterX, halfWidth),
+            mapManager.getWorldBounds().cameraY(playerCenterY, halfHeight),
             0f
         );
 

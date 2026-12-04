@@ -16,16 +16,30 @@ public class MapManager {
     //collisionManager is for detecting collision between the player and objects.
     private CollisionManager collisionManager;
 
+    // A2: Dimensions derived from the loaded TMX map.
+    private final WorldBounds worldBounds;
+
 
     public MapManager(){
         //Uses libGDX for loading TMX file and covert it to a TiledMap object.
         map = new TmxMapLoader().load("maps/Campus-Goose Patrol.tmx");
+
+        int columns = map.getProperties().get("width", Integer.class);
+        int rows = map.getProperties().get("height", Integer.class);
+        int tileWidth = map.getProperties().get("tilewidth", Integer.class);
+        int tileHeight = map.getProperties().get("tileheight", Integer.class);
+
+        worldBounds = new WorldBounds(
+                (float) columns * tileWidth,
+                (float) rows * tileHeight);
         //Creates a renderer for the loaded orthogonal tile map.
         mapRenderer = new OrthogonalTiledMapRenderer(map);
         //Creates a camera that can view the game world without perspective distortion.
         camera = new OrthographicCamera();
         //Configures the camera to view world-unit area.
-        camera.setToOrtho(false, 1600, 1280);
+        camera.setToOrtho(false,
+                worldBounds.getWidth(),
+                worldBounds.getHeight());
         //Updates the internal matrices of the camera.
         camera.update();
 
@@ -46,6 +60,16 @@ public class MapManager {
         return collisionManager;
     }
     //Releases the resources when they are no longer needed.
+    public WorldBounds getWorldBounds() {
+        return worldBounds;
+    }
+
+    public SpawnPositionFinder createSpawnPositionFinder(
+            java.util.Random random) {
+        return new SpawnPositionFinder(
+                worldBounds, collisionManager, random);
+    }
+
     public void dispose(){
         mapRenderer.dispose();
         map.dispose();
