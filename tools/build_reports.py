@@ -167,8 +167,22 @@ def render_markdown(source):
             ))
 
         else:
+            paragraph_lines = [line]
+
+            while i + 1 < len(lines):
+                following = lines[i + 1].strip()
+
+                if (
+                    not following
+                    or following.startswith(("#", "|", "- "))
+                ):
+                    break
+
+                paragraph_lines.append(following)
+                i += 1
+
             story.append(Paragraph(
-                inline(line),
+                inline(" ".join(paragraph_lines)),
                 styles["ReportBody"]
             ))
 
