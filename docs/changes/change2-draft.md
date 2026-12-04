@@ -2,7 +2,7 @@
 
 Project: Goose Patrol
 Team: Team 7 (Nuketown)
-Version: 0.1
+Version: 0.2
 Date: 4 December 2026
 Status: Working draft
 
@@ -28,7 +28,7 @@ integration and verification.
 The inherited requirements register has been extended
 to address the full product brief.
 
-Major proposed changes include:
+Major implemented changes awaiting final acceptance include:
 
 - Expanded starting inventory.
 - Additional collectible map items.
@@ -56,8 +56,16 @@ consistent inputs for scoring and achievement evaluation.
 
 This separation supports deterministic unit testing.
 
-Further architecture changes concerning collectibles,
-inventory and timed events remain proposed.
+The integrated implementation also introduces dedicated
+collectible placement, temporary effects, player health
+and stamina, goose attack states, difficulty-specific
+rankings and independent round outcome evaluation.
+
+These changes separate testable gameplay rules from
+graphical presentation where practical.
+
+The expanded menu, inventory and feedback components
+support the additional gameplay features.
 
 ## 4. Project management changes
 
@@ -96,7 +104,7 @@ owners, mitigation measures and review outcomes.
 ## 7. Outstanding work
 
 - Confirm outstanding client decisions.
-- Complete remaining gameplay implementation.
+- Review integrated gameplay and address verified defects.
 - Finalise updated architecture diagrams.
 - Review and update the risk assessment.
 - Verify requirement-to-test traceability.

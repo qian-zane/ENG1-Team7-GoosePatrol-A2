@@ -2,7 +2,7 @@
 
 Project: Goose Patrol
 Team: Team 7 (Nuketown)
-Version: 0.1
+Version: 0.2
 Date: 4 December 2026
 Status: Working draft
 
@@ -26,35 +26,37 @@ and produces build and coverage evidence.
 Manual acceptance testing verifies observable gameplay
 behaviour using the packaged executable JAR.
 
-## Automated testing results
+## Automated testing and coverage results
 
-| Test suite | Tests |
-|---|---:|
-| InventoryTest | 7 |
-| ScoreCalculatorTest | 7 |
-| AchievementManagerTest | 7 |
-| LeaderboardTest | 8 |
-| RoundResultTest | 3 |
-| RoundBoundaryTest | 12 |
-| Total | 44 |
+The integrated test suite covers inventory, collectible
+placement, temporary effects, hidden events, movement,
+collision, combat, difficulty, scoring, achievements,
+leaderboards, audio settings and round outcomes.
 
-Failures: 0
-Errors: 0
-Skipped: 0
+Latest recorded automated verification:
 
-## Coverage results
+# Automated Test Evidence
 
-| Module | Line coverage | Branch coverage |
-|---|---:|---:|
-| Scoring | 96.43% | 75.00% |
-| Achievements | 100.00% | 93.75% |
-| Leaderboard | 96.15% | 94.44% |
-| Overall project | 15.71% | 19.71% |
+Date: 2026-12-04T16:00:20.475034
+Base commit: 2234691
+Uncommitted changes: True
 
-The new gameplay logic has substantially higher coverage
-than the overall inherited application.
+## Test results
 
-Further tests are required for the remaining modules.
+- tests: 361
+- failures: 0
+- errors: 0
+- skipped: 0
+
+## Coverage
+
+- INSTRUCTION: 3848/14166 (27.16%)
+- BRANCH: 410/1408 (29.12%)
+- LINE: 815/2876 (28.34%)
+- COMPLEXITY: 377/1212 (31.11%)
+- METHOD: 201/474 (42.41%)
+- CLASS: 52/85 (61.18%)
+
 
 ## Manual acceptance testing
 

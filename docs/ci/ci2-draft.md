@@ -2,7 +2,7 @@
 
 Project: Goose Patrol
 Team: Team 7 (Nuketown)
-Version: 0.1
+Version: 0.2
 Date: 4 December 2026
 Status: Working draft
 
@@ -46,18 +46,40 @@ directly from pull requests.
 
 ## Current verification evidence
 
-The 4 December baseline recorded 32 passing tests.
+The original 32-test and 44-test results are retained
+as historical development checkpoints.
 
-A subsequent boundary-test branch recorded 44 passing
-tests with no failures, errors or skipped tests.
+The expanded integrated implementation is reviewed
+through PR #39.
 
-Module coverage:
+Latest local verification record:
 
-| Module | Line | Branch |
-|---|---:|---:|
-| Scoring | 96.43% | 75.00% |
-| Leaderboard | 96.15% | 94.44% |
-| Achievements | 100.00% | 93.75% |
+# Automated Test Evidence
+
+Date: 2026-12-04T16:00:20.475034
+Base commit: 2234691
+Uncommitted changes: True
+
+## Test results
+
+- tests: 361
+- failures: 0
+- errors: 0
+- skipped: 0
+
+## Coverage
+
+- INSTRUCTION: 3848/14166 (27.16%)
+- BRANCH: 410/1408 (29.12%)
+- LINE: 815/2876 (28.34%)
+- COMPLEXITY: 377/1212 (31.11%)
+- METHOD: 201/474 (42.41%)
+- CLASS: 52/85 (61.18%)
+
+
+Local test results and GitHub Actions results are
+recorded separately. Final CI evidence must correspond
+to the integrated submission version.
 
 ## Limitations
 
