@@ -27,13 +27,27 @@ public class ItemInput {
     }
 
     /**
-     * Checks keys 1 to 9 for selection and left clicks for item use.
+     * Handles numeric selection, cyclic selection and left-click item use.
      */
     public void update() {
         for (int i = 0; i < 9; i++) {
             if (Gdx.input.isKeyJustPressed(Input.Keys.NUM_1 + i)) {
                 this.bag.select(i);
             }
+        }
+
+        // A2: allow direct selection of the tenth inventory slot.
+        if (Gdx.input.isKeyJustPressed(Input.Keys.NUM_0)) {
+            this.bag.select(9);
+        }
+
+        // A2: cyclic selection supports inventories of any size.
+        if (Gdx.input.isKeyJustPressed(Input.Keys.Q)) {
+            this.bag.selectPrevious();
+        }
+
+        if (Gdx.input.isKeyJustPressed(Input.Keys.E)) {
+            this.bag.selectNext();
         }
 
         if (Gdx.input.isButtonJustPressed(Input.Buttons.LEFT)) {

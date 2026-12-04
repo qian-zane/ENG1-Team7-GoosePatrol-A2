@@ -90,6 +90,29 @@ public class Inventory {
     }
 
     /**
+     * Returns the zero-based selected inventory slot.
+     *
+     * @return selected slot index
+     */
+    public int getSelectedIndex() {
+        return this.slot;
+    }
+
+    /**
+     * Selects the next item, wrapping around at the end.
+     */
+    public void selectNext() {
+        this.slot = (this.slot + 1) % this.items.size();
+    }
+
+    /**
+     * Selects the previous item, wrapping around at the beginning.
+     */
+    public void selectPrevious() {
+        this.slot = Math.floorMod(this.slot - 1, this.items.size());
+    }
+
+    /**
      * Uses the selected item at a world position.
      *
      * @param x world x position
