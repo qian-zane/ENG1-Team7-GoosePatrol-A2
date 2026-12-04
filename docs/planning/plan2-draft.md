@@ -95,3 +95,25 @@ validated against actual implementation progress.
 - GitHub Milestones:
   https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/milestones
 - Progress review: docs/planning/progress-2026-12-04.md
+
+## Final documentation organisation
+
+Target internal completion: 8 January 2027.
+
+A dedicated documentation organisation branch will be used
+after major feature integration.
+
+Activities:
+
+- Preserve inherited Assessment 1 deliverables.
+- Separate development evidence from final deliverables.
+- Consolidate duplicate documentation where appropriate.
+- Provide clear documentation indexes.
+- Validate architecture diagrams and requirement traceability.
+- Produce final assessment PDFs.
+- Verify website navigation and downloadable resources.
+- Preserve accurate contribution and testing records.
+- Validate the final submission archive.
+
+Existing documentation paths will not be moved without
+checking website and CI dependencies.

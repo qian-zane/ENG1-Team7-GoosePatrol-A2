@@ -11,3 +11,18 @@ Original Assessment 1 architecture documents remain unchanged.
 
 The final A2 architecture must reflect the actual implemented
 classes, relationships and gameplay behaviour.
+
+## Version 3.1 development snapshot
+
+Date: 4 December 2026
+
+Source baseline: d7f3241
+
+- Implemented scoring and achievement systems.
+- Implemented in-memory leaderboard data management.
+- Integrated round result calculation with EndScreen.
+- Introduced WorldBounds and SpawnPositionFinder.
+- Updated map and collision validation.
+- Retained proposed status for unimplemented features.
+
+Status: Development snapshot; final team review pending.

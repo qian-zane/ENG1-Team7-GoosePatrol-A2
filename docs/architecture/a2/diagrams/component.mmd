@@ -1,0 +1,74 @@
+flowchart TB
+    subgraph GM["Game Manager"]
+        CoreMain
+        GameScreen
+        GameState
+    end
+
+    subgraph PC["Player Control"]
+        KeyboardInput
+        ItemInput
+        Player
+    end
+
+    subgraph GW["Game World"]
+        MapManager
+        CollisionManager
+        WorldBounds
+        SpawnPositionFinder
+        Geese
+        GooseWaveManager
+    end
+
+    subgraph GL["Game Logic"]
+        Inventory
+        Item
+        HiddenEvent
+        GameTimer
+        RoundStats
+        RoundResult
+        ScoreCalculator
+        AchievementManager
+    end
+
+    subgraph UF["User Feedback"]
+        HUD
+        EndScreen
+        Leaderboard
+        LeaderboardEntry
+    end
+
+    CoreMain --> GameScreen
+    CoreMain --> EndScreen
+    CoreMain --> Leaderboard
+    GameScreen --> GameState
+    GameScreen --> KeyboardInput
+    GameScreen --> ItemInput
+    GameScreen --> Player
+    GameScreen --> MapManager
+    GameScreen --> GooseWaveManager
+    GameScreen --> Inventory
+    GameScreen --> HiddenEvent
+    GameScreen --> GameTimer
+    GameScreen --> HUD
+
+    MapManager --> CollisionManager
+    MapManager --> WorldBounds
+    MapManager --> SpawnPositionFinder
+    SpawnPositionFinder --> WorldBounds
+    SpawnPositionFinder --> CollisionManager
+
+    GooseWaveManager --> Geese
+    ItemInput --> Inventory
+    Inventory --> Item
+
+    GameScreen --> RoundStats
+    GameScreen --> RoundResult
+    RoundResult --> RoundStats
+    RoundResult --> ScoreCalculator
+    RoundResult --> AchievementManager
+    EndScreen --> RoundResult
+    Leaderboard --> LeaderboardEntry
+
+    classDef added fill:#dbeafe,stroke:#2563eb,color:#172554
+    class WorldBounds,SpawnPositionFinder,RoundStats,RoundResult,ScoreCalculator,AchievementManager,Leaderboard,LeaderboardEntry added

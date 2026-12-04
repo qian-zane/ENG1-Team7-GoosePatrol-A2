@@ -1,15 +1,15 @@
-Module,Existing Classes,Proposed Extensions,Requirements,Proposed Owner
-Game Manager,CoreMain;GameScreen;GameState,Round coordination,FR_JUDGEMENT;FR_WAVE_COMPLETE,Qian
-Player Control,KeyboardInput;MouseInput;ItemInput,Expanded item selection,FR_CONTROLS,Yimou
-Player System,Player;PlayerMovement,Movement effects,FR_AVATAR,Youcef
-Game Environment,MapManager;CollisionManager,Valid pickup locations,FR_CAMPUS_MAP;QR_COLLISION;QR_OUT_OF_BOUNDS,Youcef
-Goose System,Geese;GooseWaveManager,Wave balancing,FR_ENEMY;FR_WAVES;QR_WINNABLE,Henry
-Inventory System,Inventory;Item;Oats;Bread;Feedable,Additional item implementations,FR_START_INVENTORY;FR_SINGLE_TARGET;FR_MULTI_TARGET,Saeed
-Collectible System,None,CollectibleItem;CollectibleManager,FR_PICKUP_ITEMS,Yimou
-Hidden Event System,HiddenEvent;HEItems;HEGooseSpeed,Additional events and effect management,FR_EVENTS;FR_EVENT_EFFECT,Batuhan
-Time Limit System,GameTimer,Pause consistency,FR_TIMER;FR_PAUSE_KEY,Qian
-Score System,None,RoundStats;ScoreCalculator,FR_SCORE,Qian
-Achievement System,None,AchievementManager,FR_ACHIEVEMENTS,Qian
-Leaderboard Data,None,Leaderboard;LeaderboardEntry,FR_LEADERBOARD;QR_NO_DATA,Qian
-User Interface,HUD;EndScreen,Score and achievement display;LeaderboardScreen,FR_JUDGEMENT;QR_ACCESS_CUES,Kevin
-Audio System,HUD;Geese;HiddenEvent,Review existing sound cues,QR_ALERT;FR_MUSIC,Kevin
+Module,Existing Classes,Proposed Extensions,Requirements,Proposed Owner,A2 Implementation Status
+Game Manager,CoreMain;GameScreen;GameState,Round result coordination,FR_JUDGEMENT;FR_WAVE_COMPLETE,Qian,Extended
+Player Control,KeyboardInput;MouseInput;ItemInput,Expanded item selection,FR_CONTROLS,Yimou,Inherited; further review pending
+Player System,Player;PlayerMovement,Movement effects,FR_AVATAR,Youcef,Inherited; further review pending
+Game Environment,MapManager;CollisionManager;WorldBounds;SpawnPositionFinder,Collectible integration,FR_CAMPUS_MAP;QR_COLLISION;QR_OUT_OF_BOUNDS,Youcef,Extended; pickup integration pending
+Goose System,Geese;GooseWaveManager,Wave balancing,FR_ENEMY;FR_WAVES;QR_WINNABLE,Henry,Inherited; further review pending
+Inventory System,Inventory;Item;Oats;Bread;Feedable,Additional item implementations,FR_START_INVENTORY;FR_SINGLE_TARGET;FR_MULTI_TARGET,Saeed,Inherited; further review pending
+Collectible System,None,CollectibleItem;CollectibleManager,FR_PICKUP_ITEMS,Yimou,Proposed
+Hidden Event System,HiddenEvent;HEItems;HEGooseSpeed,Additional events and effect management,FR_EVENTS;FR_EVENT_EFFECT,Batuhan,Inherited; further review pending
+Time Limit System,GameTimer,Pause consistency,FR_TIMER;FR_PAUSE_KEY,Qian,Inherited; further review pending
+Score System,RoundStats;ScoreCalculator;RoundResult,Final balance review,FR_SCORE,Qian,Implemented; provisional scoring rules
+Achievement System,Achievement;AchievementManager,Additional achievements,FR_ACHIEVEMENTS,Qian,Implemented; further scope pending
+Leaderboard Data,Leaderboard;LeaderboardEntry,UI integration and privacy confirmation,FR_LEADERBOARD;QR_NO_DATA,Qian,Backend implemented
+User Interface,HUD;EndScreen,Leaderboard UI and expanded inventory display,FR_JUDGEMENT;QR_ACCESS_CUES,Kevin,Partially extended
+Audio System,HUD;Geese;HiddenEvent,Review existing sound cues,QR_ALERT;FR_MUSIC,Kevin,Inherited; further review pending
