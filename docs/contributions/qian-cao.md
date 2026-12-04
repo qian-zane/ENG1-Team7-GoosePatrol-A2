@@ -122,3 +122,10 @@ remain outstanding.
 
 Final integration, graphical verification and test evidence
 will be recorded after successful validation.
+
+### Gameplay evidence tooling
+
+- Implemented timestamped gameplay screenshot capture.
+- Established a repository structure for selected UI evidence.
+- Documented the distinction between developer observations
+  and formal user evaluation.

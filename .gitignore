@@ -136,3 +136,6 @@ $RECYCLE.BIN/
 /_site/
 __pycache__/
 *.pyc
+
+# Local gameplay screenshots
+screenshots/

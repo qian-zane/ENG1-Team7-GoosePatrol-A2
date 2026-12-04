@@ -269,6 +269,7 @@ public class GameScreen implements Screen {
         }
 
         draw();
+        uk.ac.york.eng1.goosepatrol.ui.ScreenshotCapture.update();
     }
 
     @Override public void resize(int width, int height) {

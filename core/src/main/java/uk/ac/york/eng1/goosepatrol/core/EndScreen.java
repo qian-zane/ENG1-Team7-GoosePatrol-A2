@@ -53,6 +53,7 @@ public class EndScreen implements Screen {
         }
 
         draw();
+        uk.ac.york.eng1.goosepatrol.ui.ScreenshotCapture.update();
     }
 
     /** Updates the camera to match the window dimensions.

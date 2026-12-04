@@ -63,3 +63,11 @@ graphical or gameplay requirement has been satisfied.
 - docs/testing/expanded-items-2026-12-04.md
 - docs/contributions/qian-cao.md
 - assets/assets.txt
+
+## Screenshot evidence tooling
+
+- Added F12 screenshot capture.
+- Timestamped PNG filenames prevent accidental overwrites.
+- Local screenshots are excluded from version control.
+- Selected evidence is retained under docs/evidence/ui.
+- Manual verification is pending.
