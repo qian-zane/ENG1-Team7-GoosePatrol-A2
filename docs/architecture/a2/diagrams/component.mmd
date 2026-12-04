@@ -1,14 +1,20 @@
 flowchart TB
-    subgraph GM["Game Manager"]
+    subgraph GM["Game Management"]
         CoreMain
+        MainMenuScreen
         GameScreen
         GameState
+        Difficulty
+        RoundOutcome
     end
 
     subgraph PC["Player Control"]
         KeyboardInput
-        ItemInput
+        MovementDirection
         Player
+        PlayerVitals
+        SafeMovement
+        ItemInput
     end
 
     subgraph GW["Game World"]
@@ -16,59 +22,85 @@ flowchart TB
         CollisionManager
         WorldBounds
         SpawnPositionFinder
+        CollectibleManager
         Geese
         GooseWaveManager
+        GooseAttack
+        GooseCharge
     end
 
-    subgraph GL["Game Logic"]
+    subgraph GL["Gameplay Logic"]
         Inventory
+        ItemCatalog
         Item
-        HiddenEvent
+        AdventureEvent
+        EffectManager
+        AreaEffects
+        FeedingZone
         GameTimer
+    end
+
+    subgraph RS["Round Results"]
         RoundStats
         RoundResult
         ScoreCalculator
         AchievementManager
+        DifficultyLeaderboards
+        Leaderboard
     end
 
     subgraph UF["User Feedback"]
         HUD
+        StatusPanel
+        InventoryView
+        TacticalOverlay
+        ItemUseEffects
+        PauseMenu
         EndScreen
-        Leaderboard
-        LeaderboardEntry
+        GameAudio
+        AudioSettings
     end
 
+    CoreMain --> MainMenuScreen
     CoreMain --> GameScreen
     CoreMain --> EndScreen
-    CoreMain --> Leaderboard
+    CoreMain --> DifficultyLeaderboards
     GameScreen --> GameState
+    GameScreen --> Difficulty
+    GameScreen --> RoundOutcome
     GameScreen --> KeyboardInput
-    GameScreen --> ItemInput
-    GameScreen --> Player
+    KeyboardInput --> MovementDirection
+    GameScreen --> PlayerVitals
+    GameScreen --> SafeMovement
     GameScreen --> MapManager
+    GameScreen --> CollectibleManager
     GameScreen --> GooseWaveManager
-    GameScreen --> Inventory
-    GameScreen --> HiddenEvent
-    GameScreen --> GameTimer
-    GameScreen --> HUD
-
+    GameScreen --> GooseAttack
+    GameScreen --> GooseCharge
     MapManager --> CollisionManager
     MapManager --> WorldBounds
     MapManager --> SpawnPositionFinder
-    SpawnPositionFinder --> WorldBounds
-    SpawnPositionFinder --> CollisionManager
-
+    CollectibleManager --> SpawnPositionFinder
     GooseWaveManager --> Geese
+    GameScreen --> Inventory
     ItemInput --> Inventory
     Inventory --> Item
-
+    CollectibleManager --> Item
+    GameScreen --> AdventureEvent
+    GameScreen --> EffectManager
+    GameScreen --> AreaEffects
+    GameScreen --> FeedingZone
+    GameScreen --> GameTimer
     GameScreen --> RoundStats
     GameScreen --> RoundResult
-    RoundResult --> RoundStats
     RoundResult --> ScoreCalculator
     RoundResult --> AchievementManager
+    DifficultyLeaderboards --> Leaderboard
     EndScreen --> RoundResult
-    Leaderboard --> LeaderboardEntry
-
-    classDef added fill:#dbeafe,stroke:#2563eb,color:#172554
-    class WorldBounds,SpawnPositionFinder,RoundStats,RoundResult,ScoreCalculator,AchievementManager,Leaderboard,LeaderboardEntry added
+    GameScreen --> HUD
+    GameScreen --> StatusPanel
+    GameScreen --> InventoryView
+    GameScreen --> TacticalOverlay
+    GameScreen --> ItemUseEffects
+    GameScreen --> PauseMenu
+    GameAudio --> AudioSettings
