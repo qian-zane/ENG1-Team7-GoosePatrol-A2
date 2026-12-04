@@ -92,6 +92,11 @@ public class GameScreen implements Screen {
     private boolean duckDiscovered;
 
     private final ItemInput input;
+    private final uk.ac.york.eng1.goosepatrol.ui.PauseMenu pauseMenu =
+            new uk.ac.york.eng1.goosepatrol.ui.PauseMenu();
+
+    private boolean started;
+
     private GameState state = GameState.PAUSED; // starts paused
     private final Player player;
     private final Texture playerTexture;
@@ -191,7 +196,35 @@ public class GameScreen implements Screen {
             return;
         }
 
-        handlePauseInput();
+        if (state == GameState.PAUSED) {
+            switch (pauseMenu.update()) {
+                case RESUME -> {
+                    resumeGame();
+                    draw();
+                    return;
+                }
+                case RESTART -> {
+                    game.startNewGame();
+                    return;
+                }
+                case DIFFICULTY -> {
+                    game.showDifficultyMenu();
+                    return;
+                }
+                case MAIN_MENU -> {
+                    game.showMainMenu();
+                    return;
+                }
+                case QUIT -> {
+                    Gdx.app.exit();
+                    return;
+                }
+                default -> {}
+            }
+        } else {
+            handlePauseInput();
+        }
+
 
         if (state == GameState.RUNNING) {
             float oldX = player.getX();
@@ -326,6 +359,7 @@ public class GameScreen implements Screen {
 
     /** Releases the map and HUD resources owned by this screen. */
     @Override public void dispose() {
+        pauseMenu.dispose();
         itemEffects.dispose();
         inventoryView.dispose();
         itemIcons.dispose();
@@ -372,6 +406,7 @@ public class GameScreen implements Screen {
     public void pauseGame() {
         if (state == GameState.RUNNING) {
             state = GameState.PAUSED;
+            pauseMenu.reset();
             timer.isPaused = true;
             // Timed effects advance only during gameplay.
         }
@@ -381,6 +416,7 @@ public class GameScreen implements Screen {
     public void resumeGame() {
         if (state == GameState.PAUSED) {
             state = GameState.RUNNING;
+            started = true;
             timer.isPaused = false;
             // Timed effects resume with gameplay.
         }
@@ -452,19 +488,20 @@ public class GameScreen implements Screen {
 
             var attack = gooseAttacks.computeIfAbsent(
                     goose, g -> new uk.ac.york.eng1.goosepatrol
-                            .mechanics.GooseAttack());
+                            .mechanics.GooseAttack(game.getDifficulty()));
 
             boolean chargeCapable =
                     (waveManager.getWaveCount() == 2 && index == 0)
                     || (waveManager.getWaveCount() >= 3 && index < 2);
 
-            float speed = effects.getGooseSpeedMultiplier();
+            float speed = effects.getGooseSpeedMultiplier()
+                    * game.getDifficulty().gooseSpeed;
 
             var charge = gooseCharges.get(goose);
 
             if (chargeCapable && charge == null) {
                 charge = new uk.ac.york.eng1.goosepatrol
-                        .mechanics.GooseCharge(attackRandom);
+                        .mechanics.GooseCharge(attackRandom, game.getDifficulty());
 
                 gooseCharges.put(goose, charge);
             }
@@ -844,30 +881,6 @@ public class GameScreen implements Screen {
 
         batch.begin();
 
-        // Show instructions while the game is paused.
-        if (state == GameState.PAUSED) {
-            game.getFont(24).draw(
-                batch,
-                "HOW TO PLAY",
-                20f, height / 2f + 190f,
-                Math.max(1f, width - 40f), Align.center, true
-            );
-
-            game.getFont(16).draw(
-                batch,
-                "Feed all three waves before five minutes run out.\n"
-                    + "WASD / Arrow keys: Move\n"
-                    + "Hold SHIFT: Sprint (limited stamina)\n"
-                    + "1-9 / 0 or Q/E: Select item\n"
-                    + "Left click: Use selected item\n"
-                    + "P / Esc: Pause or resume\n"
-                    + "Explore to discover hidden events.\n"
-                    + "Press SPACE to start or resume.",
-                20f, height / 2f + 150f,
-                Math.max(1f, width - 40f), Align.center, true
-            );
-        }
-
         statusPanel.drawPlayer(
                 batch, game.getFont(16), vitals, height,
                 Math.max(0, (int) Math.ceil(timer.getRemaining())),
@@ -979,6 +992,10 @@ public class GameScreen implements Screen {
                     true);
 
             font.setColor(Color.WHITE);
+        }
+
+        if (state == GameState.PAUSED) {
+            pauseMenu.draw(game, batch, started);
         }
 
         batch.end();

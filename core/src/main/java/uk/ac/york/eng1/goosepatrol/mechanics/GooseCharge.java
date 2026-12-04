@@ -16,6 +16,8 @@ public final class GooseCharge {
     public static final float SPEED_MULTIPLIER = 2.5f;
     public static final int DAMAGE = 20;
 
+
+    private final uk.ac.york.eng1.goosepatrol.core.Difficulty difficulty;
     private final Random random;
     private State state = State.CHASE;
 
@@ -26,12 +28,20 @@ public final class GooseCharge {
     private boolean hit;
 
     public GooseCharge(Random random) {
+
+        this(random,
+            uk.ac.york.eng1.goosepatrol.core.Difficulty.NORMAL);
+    }
+
+    public GooseCharge(Random random,
+            uk.ac.york.eng1.goosepatrol.core.Difficulty difficulty) {
+        this.difficulty = java.util.Objects.requireNonNull(difficulty);
         this.random = random;
         cooldown = nextCooldown();
     }
 
     private float nextCooldown() {
-        return 6f + random.nextFloat() * 4f;
+        return difficulty.chargeCooldown + random.nextFloat() * 4f;
     }
 
     public void update(float delta, boolean enabled,
@@ -96,7 +106,7 @@ public final class GooseCharge {
         }
 
         hit = true;
-        boolean damaged = vitals.takeDamage(DAMAGE);
+        boolean damaged = vitals.takeDamage(difficulty.chargeDamage);
         transition(State.RECOVERY);
         return damaged;
     }

@@ -16,6 +16,10 @@ public final class FullscreenToggle {
             return;
         }
 
+        toggle();
+    }
+
+    public static void toggle() {
         if (Gdx.graphics.isFullscreen()) {
             Gdx.graphics.setWindowedMode(
                     windowWidth, windowHeight);

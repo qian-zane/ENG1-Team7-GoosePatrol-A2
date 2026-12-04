@@ -100,6 +100,12 @@ public class EndScreen implements Screen {
     public void render(float delta) {
         uk.ac.york.eng1.goosepatrol.ui.FullscreenToggle.update();
 
+        if (!enteringName &&
+                Gdx.input.isKeyJustPressed(Input.Keys.M)) {
+            game.showMainMenu();
+            return;
+        }
+
         if (!enteringName) {
             if (Gdx.input.isKeyJustPressed(Input.Keys.L)) {
                 requestName();
@@ -157,7 +163,7 @@ public class EndScreen implements Screen {
         game.getFont(24).setColor(Color.GOLD);
 
         game.getFont(24).draw(batch,
-                "TOP 5 LEADERBOARD",
+                game.getDifficulty().name() + " - TOP 5",
                 0, h * 0.61f, w, Align.center, false);
 
         game.getFont(24).setColor(Color.WHITE);
@@ -193,7 +199,7 @@ public class EndScreen implements Screen {
                 10, h * 0.11f, w - 20, Align.center, true);
 
         game.getFont(16).draw(batch,
-                "R / ENTER: Play again",
+                "R / ENTER: Play again    M: Main menu",
                 0, h * 0.055f, w, Align.center, false);
 
         batch.end();

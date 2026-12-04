@@ -7,6 +7,18 @@ public final class GooseAttack {
     public static final float RANGE = 12f;
     public static final int DAMAGE = 10;
 
+
+    private final uk.ac.york.eng1.goosepatrol.core.Difficulty difficulty;
+
+    public GooseAttack() {
+        this(uk.ac.york.eng1.goosepatrol.core.Difficulty.NORMAL);
+    }
+
+    public GooseAttack(
+            uk.ac.york.eng1.goosepatrol.core.Difficulty difficulty) {
+        this.difficulty = java.util.Objects.requireNonNull(difficulty);
+    }
+
     private float elapsed;
     private boolean warning;
 
@@ -26,9 +38,9 @@ public final class GooseAttack {
 
         elapsed += delta;
 
-        if (elapsed >= WINDUP) {
+        if (elapsed >= difficulty.windup) {
             reset();
-            return vitals.takeDamage(DAMAGE);
+            return vitals.takeDamage(difficulty.attackDamage);
         }
 
         return false;
@@ -39,7 +51,7 @@ public final class GooseAttack {
     }
 
     public float getProgress() {
-        return Math.min(1f, elapsed / WINDUP);
+        return Math.min(1f, elapsed / difficulty.windup);
     }
 
     public void reset() {
