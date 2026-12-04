@@ -49,20 +49,20 @@ import uk.ac.york.eng1.goosepatrol.item.Item;
 public class GameScreen implements Screen {
 
     private final java.util.Map<Geese,
-            uk.ac.york.eng1.goosepatrol.mechanics.GooseAttack>
-            gooseAttacks = new java.util.IdentityHashMap<>();
+            uk.ac.york.eng1.goosepatrol.mechanics.GoosePressure>
+            goosePressureStates = new java.util.IdentityHashMap<>();
 
     private final java.util.Map<Geese,
             uk.ac.york.eng1.goosepatrol.mechanics.GooseCharge>
             gooseCharges = new java.util.IdentityHashMap<>();
 
-    private final java.util.Random attackRandom =
+    private final java.util.Random rushRandom =
             new java.util.Random();
 
 
 
-    private float damageNumberTime;
-    private int lastDamage;
+    private float pressureNumberTime;
+    private int lastPressure;
 
 
     private final uk.ac.york.eng1.goosepatrol.mechanics.PlayerVitals vitals =
@@ -87,7 +87,7 @@ public class GameScreen implements Screen {
             new CollectibleManager();
     private float visualTime;
 
-    // A2: Optional tactical radar and attack warnings.
+    // A2: Optional tactical radar and approach warnings.
     private final uk.ac.york.eng1.goosepatrol.ui.TacticalOverlay tactical =
             new uk.ac.york.eng1.goosepatrol.ui.TacticalOverlay();
 
@@ -160,7 +160,7 @@ public class GameScreen implements Screen {
                 1200f, 800f, AdventureEvent.Type.ANGRY_GEESE));
 
         hiddenEvents.add(new AdventureEvent(
-                250f, 850f, AdventureEvent.Type.FIRST_AID));
+                250f, 850f, AdventureEvent.Type.RELAXATION_BREAK));
 
         hiddenEvents.add(new AdventureEvent(
                 900f, 400f, AdventureEvent.Type.RAIN));
@@ -253,8 +253,8 @@ public class GameScreen implements Screen {
                     || Gdx.input.isKeyPressed(Input.Keys.SHIFT_RIGHT);
 
 
-            damageNumberTime =
-                    Math.max(0f, damageNumberTime - delta);
+            pressureNumberTime =
+                    Math.max(0f, pressureNumberTime - delta);
 
             // A2: Derive movement speed without accumulating modifiers.
             keyboard.getControls().setPlayerVelocity(
@@ -379,7 +379,7 @@ public class GameScreen implements Screen {
         mapManager.dispose();
         hud.dispose();
         statusPanel.dispose();
-        gooseAttacks.clear();
+        goosePressureStates.clear();
         gooseCharges.clear();
 
         if (gooseTexture != null)
@@ -454,7 +454,7 @@ public class GameScreen implements Screen {
 
         AreaEffects.Area decoy = areas.getArea(EffectType.DECOY);
 
-        gooseAttacks.keySet().retainAll(geese);
+        goosePressureStates.keySet().retainAll(geese);
         gooseCharges.keySet().retainAll(geese);
 
         int gooseIndex = 0;
@@ -490,13 +490,13 @@ public class GameScreen implements Screen {
             boolean repelled = effects.isActive(EffectType.REPEL)
                     && dx * dx + dy * dy <= 120f * 120f;
 
-            boolean canAttack = goose.isHungry()
+            boolean canApplyPressure = goose.isHungry()
                     && !effects.isActive(EffectType.GOOSE_FREEZE)
                     && !repelled && !distracted;
 
-            var attack = gooseAttacks.computeIfAbsent(
+            var approach = goosePressureStates.computeIfAbsent(
                     goose, g -> new uk.ac.york.eng1.goosepatrol
-                            .mechanics.GooseAttack(game.getDifficulty()));
+                            .mechanics.GoosePressure(game.getDifficulty()));
 
             boolean chargeCapable =
                     (waveManager.getWaveCount() == 2 && index == 0)
@@ -509,17 +509,17 @@ public class GameScreen implements Screen {
 
             if (chargeCapable && charge == null) {
                 charge = new uk.ac.york.eng1.goosepatrol
-                        .mechanics.GooseCharge(attackRandom, game.getDifficulty());
+                        .mechanics.GooseCharge(rushRandom, game.getDifficulty());
 
                 gooseCharges.put(goose, charge);
             }
 
-            boolean specialAttack = false;
+            boolean specialApproach = false;
 
             if (charge != null) {
                 var previous = charge.getState();
 
-                charge.update(delta, canAttack,
+                charge.update(delta, canApplyPressure,
                         gooseX, gooseY, playerX, playerY);
 
                 var current = charge.getState();
@@ -534,7 +534,7 @@ public class GameScreen implements Screen {
                 switch (current) {
                     case WARNING, RECOVERY -> {
                         speed = 0f;
-                        specialAttack = true;
+                        specialApproach = true;
                     }
 
                     case CHARGE -> {
@@ -543,7 +543,7 @@ public class GameScreen implements Screen {
                         targetY = gooseY
                                 + charge.getDirectionY() * 1000f;
                         speed *= uk.ac.york.eng1.goosepatrol.mechanics.GooseCharge.SPEED_MULTIPLIER;
-                        specialAttack = true;
+                        specialApproach = true;
                     }
 
                     default -> {}
@@ -560,30 +560,30 @@ public class GameScreen implements Screen {
             boolean inRange =
                     uk.ac.york.eng1.goosepatrol.mechanics.CombatRange.normalHit(gb, pb);
 
-            int oldHealth = vitals.getHealth();
+            int oldComposure = vitals.getComposure();
 
-            if (specialAttack) {
-                attack.reset();
+            if (specialApproach) {
+                approach.reset();
 
                 if (charge != null) {
-                    charge.tryHit(
+                    charge.tryApplyPressure(
         uk.ac.york.eng1.goosepatrol.mechanics
             .CombatRange.chargeHit(gb, pb),
         vitals);
                 }
             } else {
-                boolean wasWarning = attack.isWarning();
+                boolean wasWarning = approach.isWarning();
 
-                attack.update(delta, inRange, canAttack, vitals);
+                approach.update(delta, inRange, canApplyPressure, vitals);
 
-                if (!wasWarning && attack.isWarning()) {
+                if (!wasWarning && approach.isWarning()) {
                     uk.ac.york.eng1.goosepatrol.audio.GameAudio.playSound("audio/honk.wav", 0.35f);
                 }
             }
 
-            if (vitals.getHealth() < oldHealth) {
-                lastDamage = oldHealth - vitals.getHealth();
-                damageNumberTime = 0.8f;
+            if (vitals.getComposure() < oldComposure) {
+                lastPressure = oldComposure - vitals.getComposure();
+                pressureNumberTime = 0.8f;
             }
         }
 
@@ -630,13 +630,13 @@ public class GameScreen implements Screen {
 
         game.showEndScreen(result,
                 won ? "YOU WIN!"
-                : vitals.isDead() ? "OUT OF HEALTH!"
+                : vitals.isOverwhelmed() ? "OUT OF COMPOSURE!"
                 : "TIME IS UP!");
     }
 
     private boolean checkEndConditions() {
         RoundOutcome outcome = RoundOutcome.evaluate(
-                vitals.isDead(),
+                vitals.isOverwhelmed(),
                 timer.isFinished(),
                 waveManager.getWaveCount(),
                 TOTAL_WAVES,
@@ -730,27 +730,7 @@ public class GameScreen implements Screen {
         updateWorldCamera();
 
         mapManager.render();
-        if (vitals.getHitFlash() > 0f) {
-            player.setColor(Color.RED);
-        }
-
-        float renderX = player.getX();
-        float renderY = player.getY();
-
-        // Visual-only shake; restore the actual collision position.
-        if (vitals.getHitFlash() > 0.1f) {
-            float shake = (float) Math.sin(
-                    vitals.getHitFlash() * 120f) * 3f;
-
-            player.setPosition(renderX + shake, renderY);
-        }
-
-        try {
-            player.draw(camera.combined);
-        } finally {
-            player.setPosition(renderX, renderY);
-            player.setColor(Color.WHITE);
-        }
+        player.draw(camera.combined);
 
         SpriteBatch batch = game.getBatch();
 
@@ -767,7 +747,7 @@ public class GameScreen implements Screen {
 
         for (Geese goose : geese) {
             var charge = gooseCharges.get(goose);
-            var attack = gooseAttacks.get(goose);
+            var approach = goosePressureStates.get(goose);
 
             if (charge != null && charge.getState() ==
                     uk.ac.york.eng1.goosepatrol.mechanics
@@ -783,14 +763,14 @@ public class GameScreen implements Screen {
             }
 
             boolean warning = (charge != null && charge.wingsOpen())
-                    || (attack != null && attack.isWarning());
+                    || (approach != null && approach.isWarning());
 
             if (warning) {
-                batch.setColor(1f, 0.72f, 0.65f, 1f);
+                batch.setColor(1f, 0.88f, 0.65f, 1f);
             }
 
             if (charge != null && charge.wingsOpen()) {
-                goose.drawAttack(
+                goose.drawApproach(
                         charge.getState() ==
                             uk.ac.york.eng1.goosepatrol.mechanics
                                 .GooseCharge.State.CHARGE,
@@ -803,7 +783,7 @@ public class GameScreen implements Screen {
             batch.setColor(Color.WHITE);
 
             if (warning) {
-                game.getFont(16).setColor(Color.RED);
+                game.getFont(16).setColor(Color.ORANGE);
                 game.getFont(16).draw(batch, "!",
                         goose.getBoundingRectangle().x + goose.getBoundingRectangle().width / 2f - 3f,
                         goose.getY() + goose.getBoundingRectangle().height + 18f);
@@ -811,13 +791,13 @@ public class GameScreen implements Screen {
             }
         }
 
-        if (damageNumberTime > 0f) {
-            game.getFont(16).setColor(Color.RED);
+        if (pressureNumberTime > 0f) {
+            game.getFont(16).setColor(Color.ORANGE);
             game.getFont(16).draw(batch,
-                    "-" + lastDamage + " HP",
+                    "-" + lastPressure + " CALM",
                     player.getX(),
                     player.getY() + 42f
-                            + (0.8f - damageNumberTime) * 25f);
+                            + (0.8f - pressureNumberTime) * 25f);
             game.getFont(16).setColor(Color.WHITE);
         }
 

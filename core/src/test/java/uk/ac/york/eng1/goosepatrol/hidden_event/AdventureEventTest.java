@@ -22,21 +22,21 @@ class AdventureEventTest {
 
     @Test
     void medicalEventRestoresHealth() {
-        vitals.takeDamage(40);
-        event(AdventureEvent.Type.FIRST_AID)
+        vitals.applyPressure(40);
+        event(AdventureEvent.Type.RELAXATION_BREAK)
                 .trigger(null, vitals, effects);
-        assertEquals(85, vitals.getHealth());
+        assertEquals(85, vitals.getComposure());
     }
 
     @Test
     void eventCannotTriggerTwice() {
-        var event = event(AdventureEvent.Type.FIRST_AID);
+        var event = event(AdventureEvent.Type.RELAXATION_BREAK);
 
-        vitals.takeDamage(60);
+        vitals.applyPressure(60);
 
         assertTrue(event.trigger(null, vitals, effects));
         assertFalse(event.trigger(null, vitals, effects));
-        assertEquals(65, vitals.getHealth());
+        assertEquals(65, vitals.getComposure());
     }
 
     @Test

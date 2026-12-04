@@ -5,7 +5,7 @@ import java.util.Random;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class CombatBalanceTest {
+class PressureBalanceTest {
 
     @Test
     void chargeTriggersAtNewBoundary() {
@@ -44,13 +44,13 @@ class CombatBalanceTest {
 
     @Test
     void normalAttackIncludesNewBoundary() {
-        assertTrue(GooseAttack.withinRange(
+        assertTrue(GoosePressure.withinRange(
                 0, 0, 32, 32, 56, 0, 32, 32));
     }
 
     @Test
     void normalAttackRejectsBeyondNewBoundary() {
-        assertFalse(GooseAttack.withinRange(
+        assertFalse(GoosePressure.withinRange(
                 0, 0, 32, 32, 57, 0, 32, 32));
     }
 

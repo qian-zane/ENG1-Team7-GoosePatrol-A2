@@ -7,17 +7,17 @@ public enum Difficulty {
     HARD(1.2f, 15, 25, 0.45f, 4f);
 
     public final float gooseSpeed;
-    public final int attackDamage;
-    public final int chargeDamage;
+    public final int approachPressure;
+    public final int rushPressure;
     public final float windup;
     public final float chargeCooldown;
 
-    Difficulty(float gooseSpeed, int attackDamage,
-               int chargeDamage, float windup,
+    Difficulty(float gooseSpeed, int approachPressure,
+               int rushPressure, float windup,
                float chargeCooldown) {
         this.gooseSpeed = gooseSpeed;
-        this.attackDamage = attackDamage;
-        this.chargeDamage = chargeDamage;
+        this.approachPressure = approachPressure;
+        this.rushPressure = rushPressure;
         this.windup = windup;
         this.chargeCooldown = chargeCooldown;
     }

@@ -254,8 +254,8 @@ public class Geese implements Feedable
     }
 
 
-    /** A2: Visual-only attack pose and charge afterimages. */
-    public void drawAttack(boolean charging, float dx, float dy) {
+    /** A2: Visual-only approach pose and charge afterimages. */
+    public void drawApproach(boolean charging, float dx, float dy) {
         if (batch == null || texture == null || hasFlownAway) {
             return;
         }

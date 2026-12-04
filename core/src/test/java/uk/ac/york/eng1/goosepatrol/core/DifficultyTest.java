@@ -50,12 +50,12 @@ class DifficultyTest {
     private void verifyAttack(Difficulty difficulty,
                               int expectedHealth) {
         PlayerVitals vitals = new PlayerVitals();
-        GooseAttack attack = new GooseAttack(difficulty);
+        GoosePressure approach = new GoosePressure(difficulty);
 
-        assertFalse(attack.update(0f, true, true, vitals));
-        assertTrue(attack.update(
+        assertFalse(approach.update(0f, true, true, vitals));
+        assertTrue(approach.update(
                 difficulty.windup, true, true, vitals));
 
-        assertEquals(expectedHealth, vitals.getHealth());
+        assertEquals(expectedHealth, vitals.getComposure());
     }
 }

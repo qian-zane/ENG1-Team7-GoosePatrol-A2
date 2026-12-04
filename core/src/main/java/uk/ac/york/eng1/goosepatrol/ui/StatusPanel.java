@@ -18,8 +18,8 @@ public final class StatusPanel {
     private static final Color TRACK =
             new Color(0.20f, 0.23f, 0.21f, 1f);
 
-    private static final Color HEALTH =
-            new Color(0.82f, 0.35f, 0.36f, 1f);
+    private static final Color COMPOSURE =
+            new Color(0.20f, 0.72f, 0.85f, 1f);
 
     private static final Color STAMINA =
             new Color(0.42f, 0.74f, 0.39f, 1f);
@@ -60,32 +60,32 @@ public final class StatusPanel {
         float x = 10f;
         float y = height - 96f;
 
-        rect(batch, x, y, 180f, 86f, PANEL);
+        rect(batch, x, y, 210f, 86f, PANEL);
 
         font.setColor(Color.WHITE);
 
-        font.draw(batch, "HP", x + 8, y + 77);
+        font.draw(batch, "CALM", x + 8, y + 77);
 
-        bar(batch, x + 40, y + 62, 132, 12,
-                vitals.getHealth() / 100f, HEALTH);
+        bar(batch, x + 60, y + 62, 142, 12,
+                vitals.getComposure() / 100f, COMPOSURE);
 
-        font.draw(batch, vitals.getHealth() + "/100",
-                x + 80, y + 75);
+        font.draw(batch, vitals.getComposure() + "/100",
+                x + 95, y + 75);
 
         font.draw(batch, "STA", x + 8, y + 55);
 
-        bar(batch, x + 40, y + 40, 132, 12,
+        bar(batch, x + 60, y + 40, 142, 12,
                 vitals.getStamina() / 100f, STAMINA);
 
         font.draw(batch, (int) vitals.getStamina() + "/100",
-                x + 80, y + 53);
+                x + 95, y + 53);
 
         String time = String.format("%02d:%02d",
                 seconds / 60, seconds % 60);
 
         font.draw(batch, time, x + 8, y + 30);
 
-        bar(batch, x + 72, y + 17, 100, 8,
+        bar(batch, x + 72, y + 17, 130, 8,
                 seconds / 300f, GOLD);
     }
 
