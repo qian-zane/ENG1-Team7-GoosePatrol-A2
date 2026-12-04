@@ -99,7 +99,7 @@ owners, mitigation measures and review outcomes.
 | Requirements | Req1.pdf | docs/requirements/ |
 | Architecture | Arch1.pdf | docs/architecture/a2/ |
 | Project management | Plan1.pdf | docs/planning/ |
-| Risk management | Risk1.pdf | Risk2 pending |
+| Risk management | Risk1.pdf | docs/risk/risk2-draft.md |
 
 ## 7. Outstanding work
 

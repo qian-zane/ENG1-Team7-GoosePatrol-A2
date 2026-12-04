@@ -116,3 +116,23 @@ establish complete requirement satisfaction.
 
 The current results represent an intermediate
 development baseline, not final product verification.
+
+
+## Integrated regression verification
+
+The expanded implementation has 361 passing automated
+tests across 42 test suites, with no failures, errors
+or skipped tests.
+
+The latest developer-reported manual regression
+covers 16 scenarios, including difficulty selection,
+collectibles, hidden events, combat, stamina, pause,
+scoring, leaderboard interaction and audio settings.
+
+Evidence:
+- docs/testing/automated/suite-results.csv
+- docs/testing/manual/final-regression-2026-12-04.md
+- docs/testing/history/2026-12-04_16-06-24.md
+
+These results do not replace independent user evaluation
+or cross-platform compatibility testing.

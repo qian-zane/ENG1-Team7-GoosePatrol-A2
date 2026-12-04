@@ -3,95 +3,60 @@
 Project: Goose Patrol
 Team: Team 7 (Nuketown)
 Date: 4 December 2026
-Status: Working draft for team review
+Status: Working draft
 
-## Implementation overview
+## Implementation status
 
-The implementation extends the inherited Team N
-Java and libGDX project.
+The inherited Team N implementation has been extended
+with the following functionality:
 
-The original repository state is preserved through
-the a1-baseline tag and inherited documentation.
-
-The extended implementation includes:
-
-- Five starting item types and five additional
-  collectible item types.
-- Collision-aware collectible placement.
-- Inventory selection and graphical item feedback.
-- Temporary gameplay effects and area-based items.
+- Five distinct starting item types.
+- Five additional collectible item types.
+- Five hidden event types.
 - Player health, stamina and sprinting.
-- Normal and charging goose attacks.
-- Five hidden events with positive and negative effects.
-- Score calculation and gameplay achievements.
-- Difficulty selection and session-based top-five rankings.
-- Main menu, pause menu and audio settings.
-- Tactical radar and improved gameplay feedback.
-- Collision-safe movement and round outcome handling.
+- Goose attack and charge behaviour.
+- Three difficulty settings.
+- Score calculation and achievements.
+- Difficulty-specific top-five leaderboards.
+- Expanded inventory, menus and gameplay feedback.
+- Collision-aware movement and collectible placement.
+- Audio controls and temporary gameplay effects.
 
-The implementation is available through PR #39.
-Final acceptance remains subject to integrated testing,
-team review and outstanding client decisions.
+The integrated implementation is available in PR #39.
 
-## Executable and source code
+## Verification
 
-The Gradle wrapper builds the executable desktop JAR:
+The recorded automated test suite contains 361 passing
+tests across 42 suites.
 
-./gradlew lwjgl3:jar
+Developer-reported manual regression testing covers
+16 integrated gameplay scenarios.
 
-The source repository contains the implementation,
-automated tests, assets and build configuration.
+The executable JAR has been built and its archive
+integrity checked.
 
-The packaged JAR has been launched on macOS and
-its archive integrity has been checked.
+## Outstanding limitations
 
-Java 17 runtime and additional operating-system
-compatibility require final verification.
+- Client confirmation of scoring and privacy decisions.
+- Independent user evaluation and gameplay balancing.
+- Windows and Linux runtime compatibility.
+- Final Java 17 runtime verification.
+- Final dependency and asset licensing review.
+- Complete requirement acceptance and integration review.
 
-## Licensing and attribution
+Leaderboards currently use session-only storage.
 
-Inherited third-party libraries, assets and notices
-are retained and reviewed against their licence terms.
+## Third-party software and assets
 
-The asset register identifies known sources and
-outstanding redistribution obligations.
+Inherited attribution and licence notices are retained.
 
-The Cozy World Kit licence restricts standalone
-asset redistribution. Public source distribution
-requires further clarification.
+The updated asset register and preliminary licensing
+review are available under docs/licensing.
 
-The Ranitaya asset licence and modified audio
-provenance also require confirmation.
+New item icon and background music generation scripts
+are retained under tools.
 
-Additional item icons and music generation tooling
-are retained as development evidence.
+AI-assisted development must be disclosed accurately
+in accordance with the assessment requirements.
 
-See docs/licensing/asset-register.csv and
-docs/licensing/review.md for detailed evidence.
-
-## Outstanding requirements and limitations
-
-- Client approval of leaderboard privacy and scoring.
-- Complete requirement-level acceptance verification.
-- Cross-platform executable compatibility.
-- Final asset licensing and redistribution review.
-- Formal user evaluation and resulting improvements.
-
-Session-based rankings do not establish persistent
-leaderboard functionality across application restarts.
-
-## Development assistance
-
-AI-assisted programming, testing and documentation
-support were used during development.
-
-The final submission must accurately describe this
-assistance in accordance with the module guidance.
-
-## Evidence
-
-Repository:
-https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2
-
-Integrated implementation:
-https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pull/39
+Final licensing compliance remains subject to review.
