@@ -123,3 +123,24 @@ Workflow:
 
 Results remain pending until workflow execution
 has completed successfully.
+
+
+## Verified platform results
+
+On 4 December 2026, PR #39 successfully completed
+five automated checks at revision d4474cd:
+
+- Main Java build and automated tests.
+- Website build.
+- Ubuntu Java 17 build and tests.
+- Windows Java 17 build and tests.
+- macOS Java 17 build and tests.
+
+The deployment job was skipped as expected because
+the changes had not been merged into main.
+
+No checks failed or remained pending.
+
+The platform matrix verifies automated build and
+test compatibility, rather than interactive graphical
+runtime compatibility.

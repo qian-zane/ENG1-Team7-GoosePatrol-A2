@@ -1,0 +1,278 @@
+from pathlib import Path
+from xml.sax.saxutils import escape
+import re
+
+from reportlab.platypus import (
+    SimpleDocTemplate, Paragraph, Spacer,
+    PageBreak, Table, TableStyle, Image
+)
+from reportlab.lib.styles import (
+    getSampleStyleSheet, ParagraphStyle
+)
+from reportlab.lib import colors
+from reportlab.lib.pagesizes import A4
+from reportlab.lib.units import cm
+from PIL import Image as PILImage
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "docs/report-previews"
+OUT.mkdir(parents=True, exist_ok=True)
+
+REPORTS = {
+    "Req2": "docs/requirements/req2-draft.md",
+    "Arch2": "docs/architecture/a2/arch2-draft.md",
+    "Plan2": "docs/planning/plan2-draft.md",
+    "Risk2": "docs/risk/risk2-draft.md",
+    "Change2": "docs/changes/change2-draft.md",
+    "Impl2": "docs/implementation/impl2-draft.md",
+    "Test2": "docs/testing/test2-draft.md",
+    "CI2": "docs/ci/ci2-draft.md",
+    "Eval2": "docs/evaluation/eval2-draft.md",
+}
+
+MEMBERS = [
+    "Saeed Al-Korbi",
+    "Qian Cao",
+    "Henry Hull",
+    "Batuhan Kantas",
+    "Kevin Munikumar",
+    "Youcef Sahraoui",
+    "Yimou Wang",
+]
+
+styles = getSampleStyleSheet()
+
+styles.add(ParagraphStyle(
+    name="ReportBody",
+    fontName="Helvetica",
+    fontSize=11,
+    leading=13,
+    spaceAfter=5
+))
+
+styles.add(ParagraphStyle(
+    name="ReportTable",
+    fontName="Helvetica",
+    fontSize=10,
+    leading=12
+))
+
+styles.add(ParagraphStyle(
+    name="ReportHeading",
+    fontName="Helvetica-Bold",
+    fontSize=13,
+    leading=15,
+    spaceBefore=9,
+    spaceAfter=5,
+    keepWithNext=True
+))
+
+def inline(text):
+    text = escape(text)
+    text = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", text)
+    text = re.sub(
+        r"`([^`]+)`",
+        r'<font name="Courier">\1</font>',
+        text
+    )
+    return text
+
+def footer(canvas, doc):
+    canvas.saveState()
+    canvas.setFont("Helvetica", 9)
+    canvas.drawString(
+        1.5 * cm, 0.8 * cm,
+        "Team 7 | Goose Patrol | Review draft"
+    )
+    canvas.drawRightString(
+        A4[0] - 1.5 * cm,
+        0.8 * cm,
+        str(doc.page)
+    )
+    canvas.restoreState()
+
+def render_markdown(source):
+    story = []
+    lines = source.splitlines()
+    i = 0
+
+    while i < len(lines):
+        line = lines[i].strip()
+
+        if not line:
+            i += 1
+            continue
+
+        if line.startswith("|"):
+            rows = []
+
+            while i < len(lines):
+                raw = lines[i].strip()
+
+                if not raw.startswith("|"):
+                    break
+
+                cells = raw.strip("|").split("|")
+
+                if not all(
+                    re.fullmatch(r"[:\-\s]+", c)
+                    for c in cells
+                ):
+                    rows.append([
+                        Paragraph(
+                            inline(c.strip()),
+                            styles["ReportTable"]
+                        )
+                        for c in cells
+                    ])
+
+                i += 1
+
+            if rows:
+                width = A4[0] - 3 * cm
+                table = Table(
+                    rows,
+                    colWidths=[width / len(rows[0])]
+                    * len(rows[0]),
+                    repeatRows=1
+                )
+
+                table.setStyle(TableStyle([
+                    ("BACKGROUND", (0,0), (-1,0),
+                     colors.HexColor("#e6edf3")),
+                    ("VALIGN", (0,0), (-1,-1), "TOP"),
+                    ("GRID", (0,0), (-1,-1), 0.3,
+                     colors.HexColor("#c4cbd2")),
+                    ("TOPPADDING", (0,0), (-1,-1), 4),
+                    ("BOTTOMPADDING", (0,0), (-1,-1), 4),
+                ]))
+
+                story.append(table)
+                story.append(Spacer(1, 6))
+
+            continue
+
+        if line.startswith("#"):
+            story.append(Paragraph(
+                inline(line.lstrip("#").strip()),
+                styles["ReportHeading"]
+            ))
+
+        elif line.startswith("- "):
+            story.append(Paragraph(
+                inline(line[2:]),
+                styles["ReportBody"],
+                bulletText="•"
+            ))
+
+        else:
+            story.append(Paragraph(
+                inline(line),
+                styles["ReportBody"]
+            ))
+
+        i += 1
+
+    return story
+
+def add_diagrams(story):
+    diagrams = ROOT / "docs/architecture/a2/rendered"
+
+    for name in [
+        "component", "class",
+        "activity", "scoring-sequence"
+    ]:
+        path = diagrams / f"{name}.png"
+
+        if not path.exists():
+            continue
+
+        story.append(PageBreak())
+
+        story.append(Paragraph(
+            name.replace("-", " ").title(),
+            styles["ReportHeading"]
+        ))
+
+        with PILImage.open(path) as img:
+            w, h = img.size
+
+        scale = min(
+            (A4[0] - 3 * cm) / w,
+            (A4[1] - 5 * cm) / h
+        )
+
+        story.append(Image(
+            str(path),
+            width=w * scale,
+            height=h * scale
+        ))
+
+for name, relative in REPORTS.items():
+    source = ROOT / relative
+
+    if not source.exists():
+        print("MISSING:", source)
+        continue
+
+    output = OUT / f"{name}-preview.pdf"
+
+    doc = SimpleDocTemplate(
+        str(output),
+        pagesize=A4,
+        leftMargin=1.5 * cm,
+        rightMargin=1.5 * cm,
+        topMargin=1.5 * cm,
+        bottomMargin=1.5 * cm
+    )
+
+    story = [
+        Spacer(1, 3 * cm),
+        Paragraph(
+            "GOOSE PATROL",
+            styles["Title"]
+        ),
+        Paragraph(
+            f"{name} | Assessment 2",
+            styles["Heading1"]
+        ),
+        Spacer(1, 0.7 * cm),
+        Paragraph(
+            "Team 7 (Nuketown)",
+            styles["ReportBody"]
+        ),
+        Paragraph(
+            "University of York | Engineering 1",
+            styles["ReportBody"]
+        ),
+        Spacer(1, 0.7 * cm),
+    ]
+
+    for member in MEMBERS:
+        story.append(Paragraph(
+            member, styles["ReportBody"]
+        ))
+
+    story.extend([
+        Spacer(1, 1 * cm),
+        Paragraph(
+            "REVIEW DRAFT - NOT FOR SUBMISSION",
+            styles["ReportHeading"]
+        ),
+        PageBreak()
+    ])
+
+    story.extend(render_markdown(
+        source.read_text(encoding="utf-8")
+    ))
+
+    if name == "Arch2":
+        add_diagrams(story)
+
+    doc.build(
+        story,
+        onFirstPage=footer,
+        onLaterPages=footer
+    )
+
+    print("GENERATED:", output.name)

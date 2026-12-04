@@ -136,3 +136,36 @@ Evidence:
 
 These results do not replace independent user evaluation
 or cross-platform compatibility testing.
+
+
+## Integrated clean-build results
+
+Date: 4 December 2026
+Tested revision: 537e5bc
+Working tree: clean
+
+| Metric | Result |
+|---|---:|
+| Automated tests | 377 |
+| Passed | 377 |
+| Failed | 0 |
+| Errors | 0 |
+| Skipped | 0 |
+| Instruction coverage | 27.20% |
+| Branch coverage | 29.19% |
+| Line coverage | 28.37% |
+| Method coverage | 42.62% |
+| Class coverage | 61.18% |
+
+The automated suite completed without failures.
+
+Coverage remains incomplete, particularly for
+rendering, screen coordination and interactive
+gameplay paths. Developer regression testing
+provides complementary evidence for these areas.
+
+Passing tests do not establish that every requirement
+has been fully verified.
+
+Evidence:
+docs/testing/history/2026-12-04_16-31-21.md
