@@ -77,8 +77,7 @@ Pull requests and automated checks support integration.
 Progress reviews record completed work, unresolved
 dependencies and current blockers.
 
-The actual effectiveness of these practices will be
-evaluated after further development.
+PR39 integration and successful main CI provide initial evidence of the integration process. Team review and issue closure remain outstanding.
 
 ## 5. Risk management changes
 
@@ -171,8 +170,7 @@ but did not fully describe the expanded Assessment 2
 product scope. Existing requirement identifiers were
 retained to preserve traceability.
 
-Replacing the specification entirely was considered
-less suitable because it would obscure the relationship
+Replacing the specification entirely would be less suitable because it would obscure the relationship
 between inherited requirements and new implementation.
 
 The updated specification distinguishes implementation,

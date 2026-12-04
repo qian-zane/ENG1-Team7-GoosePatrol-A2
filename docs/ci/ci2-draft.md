@@ -16,8 +16,8 @@ untested code and supports targeted regression testing.
 
 | Pipeline | Triggers | Inputs | Outputs |
 |---|---|---|---|
-| Build and Test | Main push, pull request, manual | Java source, tests, Gradle configuration | Test reports, coverage and executable JAR |
-| Platform Verification | Relevant pull requests, manual | Java source, tests and build configuration | Platform-specific test reports and JARs |
+| Build and Test | Main push; PR to main or feature/expanded-items; manual | Java source, tests, Gradle configuration | Test reports, coverage and executable JAR |
+| Platform Verification | Relevant PRs; manual | Java source, tests and build configuration | Platform-specific test reports and JARs |
 | Website | Relevant repository changes, manual | Website, documents, source and packaging tools | Validated website artifact and main deployment |
 
 Separating software verification from website publication
@@ -58,25 +58,3 @@ graphical compatibility.
 - Workflow definitions: https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/main/.github/workflows
 
 Final submission evidence must be updated after integration.
-
-## Pipeline configuration
-
-Build and Test runs on pushes to main, pull requests
-targeting main or feature/expanded-items, and manual
-dispatch. It produces JUnit results, JaCoCo coverage
-and an executable JAR.
-
-Deploy website runs on relevant main-branch changes,
-selected pull request changes and manual dispatch.
-It validates website packaging, builds the game and
-assembles the website artifact. Publication is restricted
-to main outside pull request events.
-
-Platform Verification runs on relevant pull requests
-and manual dispatch. Its matrix uses Ubuntu, Windows
-and macOS with Temurin Java 17. It produces platform
-test reports and executable JAR artifacts.
-
-Workflow definitions:
-
-https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/main/.github/workflows

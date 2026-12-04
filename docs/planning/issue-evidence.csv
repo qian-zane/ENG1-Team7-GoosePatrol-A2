@@ -1,0 +1,26 @@
+Issue,Scope,Evidence,Current status
+5,Requirements approval,PR3; PR41,Draft available; team approval pending
+6,Leaderboard privacy,Client decision register,Implementation available; client clarification pending
+7,Architecture interfaces,PR4; PR37; PR41,Architecture documented; team review pending
+8,Starting inventory,PR39,Implemented; acceptance pending
+9,Map collectibles,PR36; PR39,Partial; random placement review
+10,Inventory selection,PR38; PR39,Implemented
+11,Hidden events,PR39,Integrated; acceptance pending
+12,Pause and resume,PR39,Integrated; regression review
+13,Scoring,PR30; PR32; PR39,Implemented provisional rules
+14,Achievements,PR30; PR39,Implemented
+15,Leaderboard,PR30; PR39,Implemented; privacy pending
+16,HUD,PR39; PR40,Implemented; usability review pending
+17,End screen,PR39,Implemented; usability review pending
+18,Map boundaries,PR36,Implemented
+19,Goose behaviour,PR39; PR40,Integrated; balance review pending
+20,Automated tests,PR32; PR39; PR40,381 passing; coverage review
+21,Executable integration,PR39,Evaluation build verified
+22,Licensing,Licensing review,Unresolved
+23,User evaluation,Evaluation protocol,Participants pending
+24,Requirements report,PR41,Draft
+25,Architecture report,PR37; PR41,Draft
+26,Risk report,PR41,Draft
+27,Implementation report,PR41,Draft
+28,Testing report,PR41,Draft
+29,Final submission,PR41,Pending
