@@ -97,3 +97,15 @@ the resulting changes.
 
 Final diagram validation, integration and team review
 remain outstanding.
+
+### Extended inventory selection
+
+- Contributor: Qian Cao (qian-zane).
+- Added cyclic inventory selection and tenth-slot support.
+- Preserved existing item consumption and selection behaviour.
+- Added nine automated regression tests.
+- Recorded 82 passing automated tests with no failures.
+- Inventory line coverage: 90.91%.
+- Inventory branch coverage: 80.00%.
+- AI-assisted implementation and test development.
+- Full expanded-inventory integration remains pending.

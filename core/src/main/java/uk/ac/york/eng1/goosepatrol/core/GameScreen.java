@@ -452,7 +452,7 @@ public class GameScreen implements Screen {
         float inventoryY = 50f + bag.getItems().size() * 22f;
 
         game.getFont(16).draw(
-            batch, "Inventory (1/2 to select)", 20f, inventoryY
+            batch, "Inventory (1-9, 0 or Q/E)", 20f, inventoryY
         );
 
         for (int i = 0; i < bag.getItems().size(); i++) {
