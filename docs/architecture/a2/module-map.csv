@@ -1,7 +1,7 @@
 Module,Existing Classes,Proposed Extensions,Requirements,Proposed Owner,A2 Implementation Status
 Game Manager,CoreMain;GameScreen;GameState;RoundOutcome,Round result coordination,FR_JUDGEMENT;FR_WAVE_COMPLETE,Qian,Integrated round lifecycle and outcome evaluation
 Player Control,KeyboardInput;MouseInput;ItemInput;MovementDirection,Expanded item selection,FR_CONTROLS,Yimou,Extended directional and inventory controls
-Player System,Player;PlayerMovement;PlayerVitals;SafeMovement,Movement effects,FR_AVATAR,Youcef,"Health, stamina and collision-safe movement implemented"
+Player System,Player;PlayerMovement;PlayerVitals;SafeMovement,Movement effects,FR_AVATAR,Youcef,"Composure, stamina and collision-safe movement implemented"
 Game Environment,MapManager;CollisionManager;WorldBounds;SpawnPositionFinder,Collectible integration,FR_CAMPUS_MAP;QR_COLLISION;QR_OUT_OF_BOUNDS,Youcef,Map bounds and collectible placement integrated
 Goose System,Geese;GooseWaveManager;GoosePressure;GooseCharge,Wave balancing,FR_ENEMY;FR_WAVES;QR_WINNABLE,Henry,Wave progression and attack behaviours implemented
 Inventory System,Inventory;Item;Oats;Bread;Feedable;ItemCatalog,Additional item implementations,FR_START_INVENTORY;FR_SINGLE_TARGET;FR_MULTI_TARGET,Saeed,Ten item types supported

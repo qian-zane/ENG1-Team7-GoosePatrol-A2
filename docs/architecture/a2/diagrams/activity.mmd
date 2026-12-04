@@ -13,8 +13,8 @@ flowchart TD
     J --> K[Update geese attacks and timed effects]
     K --> L[Process events, item use and pickups]
     L --> M[Update wave progression]
-    M --> N{Health depleted?}
-    N -->|Yes| O[Defeat: health depleted]
+    M --> N{Composure depleted?}
+    N -->|Yes| O[Defeat: overwhelmed]
     N -->|No| P{Time expired?}
     P -->|Yes| Q[Defeat: timeout]
     P -->|No| R{Final wave cleared?}
