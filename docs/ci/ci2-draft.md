@@ -101,3 +101,25 @@ be expanded as additional modules are implemented.
   https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/main/.github/workflows/deploy-website.yml
 - Workflow execution history:
   https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions
+
+
+## Cross-platform verification
+
+A separate Platform Verification workflow extends
+automated build and test verification to Ubuntu,
+Windows and macOS using Temurin Java 17.
+
+The workflow uses an operating-system matrix and
+retains platform-specific test reports and JAR files.
+
+Successful execution establishes build and automated
+test compatibility for the tested environments.
+
+It does not establish graphical runtime compatibility,
+which requires separate executable testing.
+
+Workflow:
+.github/workflows/platform-verification.yml
+
+Results remain pending until workflow execution
+has completed successfully.
