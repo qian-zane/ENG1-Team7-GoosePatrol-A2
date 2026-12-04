@@ -14,7 +14,7 @@ public class GameTimer {
 
     public GameTimer(float durationSeconds) {
         if (!Float.isFinite(durationSeconds) || durationSeconds <= 0) {
-            throw new IllegalArgumentException("Time Remaining is non negative");
+            throw new IllegalArgumentException("Duration must be positive and finite");
         } else {
             this.timeRemaining = this.duration = durationSeconds;
 
@@ -38,7 +38,17 @@ public class GameTimer {
     }
 
     public void addTime(float timeAdded) {
-        this.timeRemaining += timeAdded;
+        if (!Float.isFinite(timeAdded)) {
+            throw new IllegalArgumentException("Invalid time adjustment");
+        }
+
+        float adjusted = this.timeRemaining + timeAdded;
+
+        if (!Float.isFinite(adjusted)) {
+            throw new IllegalArgumentException("Time adjustment overflow");
+        }
+
+        this.timeRemaining = Math.max(0f, adjusted);
     }
 
     public boolean isFinished() {

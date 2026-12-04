@@ -44,7 +44,13 @@ public class Geese implements Feedable
 
             Rectangle spawnBounds = getBoundingRectangle();
 
-            if (!collisionManager.collidesWith(spawnBounds) && !spawnBounds.overlaps(player.getBoundingRectangle()) && !overlapsGoose(spawnBounds, geese)) {
+            if (spawnBounds.x >= 0f
+                    && spawnBounds.y >= 0f
+                    && spawnBounds.x + spawnBounds.width
+                        <= collisionManager.getWorldWidth()
+                    && spawnBounds.y + spawnBounds.height
+                        <= collisionManager.getWorldHeight()
+                    && !collisionManager.collidesWith(spawnBounds) && !spawnBounds.overlaps(player.getBoundingRectangle()) && !overlapsGoose(spawnBounds, geese)) {
                 return;
             }
         }
@@ -217,8 +223,8 @@ public class Geese implements Feedable
                         bounds ->
                             bounds.x < 0f
                             || bounds.y < 0f
-                            || bounds.x + bounds.width > 1600f
-                            || bounds.y + bounds.height > 1280f
+                            || bounds.x + bounds.width > collisionManager.getWorldWidth()
+                            || bounds.y + bounds.height > collisionManager.getWorldHeight()
                             || collisionManager.collidesWith(bounds)
                             || bounds.overlaps(
                                 player.getBoundingRectangle())
