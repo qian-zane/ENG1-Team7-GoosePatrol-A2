@@ -1,0 +1,108 @@
+# Assessment 2 Change Report
+
+Project: Goose Patrol
+Team: Team 7 (Nuketown)
+Version: 0.1
+Date: 4 December 2026
+Status: Working draft
+
+## 1. Processes, tools and conventions
+
+The inherited Team N project is maintained in a
+separate Team 7 repository.
+
+The original Assessment 1 documents are preserved
+under docs/assessment1.
+
+The a1-baseline tag identifies the inherited repository
+state used for development.
+
+GitHub Issues, milestones, branches and pull requests
+support task management and change tracking.
+
+GitHub Actions, JUnit and JaCoCo support repeatable
+integration and verification.
+
+## 2. Requirements changes
+
+The inherited requirements register has been extended
+to address the full product brief.
+
+Major proposed changes include:
+
+- Expanded starting inventory.
+- Additional collectible map items.
+- Additional hidden events.
+- Final score calculation.
+- Gameplay achievements.
+- Top-five leaderboard.
+
+The requirements register, acceptance criteria and
+traceability records provide supporting evidence.
+
+Leaderboard privacy and detailed scoring rules
+remain subject to client clarification.
+
+## 3. Architecture changes
+
+The inherited architecture is retained where practical.
+
+New scoring, achievement and leaderboard components
+separate gameplay calculations and data management
+from rendering.
+
+Immutable round statistics and round results provide
+consistent inputs for scoring and achievement evaluation.
+
+This separation supports deterministic unit testing.
+
+Further architecture changes concerning collectibles,
+inventory and timed events remain proposed.
+
+## 4. Project management changes
+
+GitHub Issues and milestones provide a centralised
+record of task allocation and planned delivery dates.
+
+Pull requests and automated checks support integration.
+
+Progress reviews record completed work, unresolved
+dependencies and current blockers.
+
+The actual effectiveness of these practices will be
+evaluated after further development.
+
+## 5. Risk management changes
+
+The inherited risk assessment requires revision to
+address Assessment 2 risks.
+
+Relevant areas include inherited-code comprehension,
+regression defects, integration dependencies,
+repository access, privacy, licensing and testing.
+
+The final Risk2 document will record risk ratings,
+owners, mitigation measures and review outcomes.
+
+## 6. Change evidence
+
+| Area | Original | Current working evidence |
+|---|---|---|
+| Requirements | Req1.pdf | docs/requirements/ |
+| Architecture | Arch1.pdf | docs/architecture/a2/ |
+| Project management | Plan1.pdf | docs/planning/ |
+| Risk management | Risk1.pdf | Risk2 pending |
+
+## 7. Outstanding work
+
+- Confirm outstanding client decisions.
+- Complete remaining gameplay implementation.
+- Finalise updated architecture diagrams.
+- Review and update the risk assessment.
+- Verify requirement-to-test traceability.
+- Conduct user evaluation.
+- Finalise all assessment reports and website links.
+
+The final report must distinguish implemented changes
+from proposals and provide precise links to the
+original and updated documents.
