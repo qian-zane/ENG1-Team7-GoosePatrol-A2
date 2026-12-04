@@ -1,5 +1,6 @@
 package uk.ac.york.eng1.goosepatrol;
 //GDX- Needed to know the size of the window
+import uk.ac.york.eng1.goosepatrol.ui.UiScale;
 import com.badlogic.gdx.Gdx;
 //OrthographicCamera- 2D camera for HUD
 import com.badlogic.gdx.graphics.OrthographicCamera;
@@ -86,37 +87,25 @@ public class HUD {
 
         //Tell the batch to draw in HUD (screen) coordinates, not game world coordinates
         batch.setProjectionMatrix(camera.combined);
-        //Small gap from the left edge
-        float x= 10;
-        //Full height minus a small gap
-        float y= camera.viewportHeight - 10;
-        //Start drawing (every begin() needs an end())
-        batch.begin();
-        //Show a warning when 30 sec or less are left
-        if ((int) secondsLeft <= 30){
-            //Play the honk only once, when the warning first appears
+        // A2: StatusPanel renders the graphical counters.
+        // Preserve the original audible timer warning.
+        if (secondsLeft <= 30f) {
             if (!hurryPlayed) {
                 honkSound.play();
                 hurryPlayed = true;
             }
-            //Warning colour for the timer
-            font.setColor(Color.RED);
-            //Draw the timer in red
-            font.draw(batch, "Time: " + formatTime(secondsLeft), x, y);
-            //Show a text warning, so the warning does not rely on colour alone
-            font.draw(batch, "Hurry!", x+120, y);
         } else {
-            //More than 30 seconds again (e.g. a new game), so the honk can play next time
             hurryPlayed = false;
-            //Normal timer in white
-            font.draw(batch, "Time: " + formatTime(secondsLeft), x, y);
         }
-        //Reset the colour, so the rest of the HUD text is white again
-        font.setColor(Color.WHITE);
-        //Number of items the player has used, one line below the timer
-        font.draw(batch, "Items used: " + itemsUsed, x, y- 20);
-        //Number of hidden events triggered, one more line below
-        font.draw(batch, "Events triggered: "+ eventsTriggered, x, y- 40);
+
+        batch.begin();
+
+        if (secondsLeft <= 30f) {
+            font.setColor(Color.RED);
+            font.draw(batch, "HURRY!", 20f,
+                    camera.viewportHeight - 150f);
+            font.setColor(Color.WHITE);
+        }
 
         //Show a clear text message when the game is paused
         if (paused) {
@@ -138,7 +127,7 @@ public class HUD {
      */
     public void resize(int width, int height) {
         //Set the camera up again with the new window size
-        camera.setToOrtho(false, width, height);
+        camera.setToOrtho(false, UiScale.width(), UiScale.height());
     }
 
     /**

@@ -44,6 +44,7 @@ public class EndScreen implements Screen {
 
     /** Checks restart key, then draws win or lose message. */
     @Override public void render(float delta) {
+        uk.ac.york.eng1.goosepatrol.ui.FullscreenToggle.update();
         if (Gdx.input.isKeyJustPressed(Input.Keys.R) || Gdx.input.isKeyJustPressed(Input.Keys.ENTER)) {
             game.startNewGame();
 

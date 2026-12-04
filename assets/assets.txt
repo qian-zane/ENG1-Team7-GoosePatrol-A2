@@ -57,5 +57,12 @@ textures/events/duck.png
 textures/geese/goose.png
 textures/items/bread.png
 textures/items/energy-drink.png
+textures/items/frozen-peas.png
+textures/items/golden-corn.png
+textures/items/mystery-potion.png
 textures/items/oats.png
+textures/items/picnic-basket.png
+textures/items/rubber-duck.png
+textures/items/time-watch.png
+textures/items/umbrella.png
 textures/player/student.png

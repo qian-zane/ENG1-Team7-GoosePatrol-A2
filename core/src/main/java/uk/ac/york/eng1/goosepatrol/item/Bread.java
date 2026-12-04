@@ -44,8 +44,8 @@ public class Bread extends Item {
 
         for (Feedable goose : geese) {
             if (goose.isHungry()) {
-                double dx = (double) goose.getX() - x;
-                double dy = (double) goose.getY() - y;
+                double dx = (double) goose.getTargetX() - x;
+                double dy = (double) goose.getTargetY() - y;
                 double dist = dx * dx + dy * dy;
 
                 if (dist <= limit) {
@@ -60,5 +60,10 @@ public class Bread extends Item {
 
         // The parent class spends one use for the whole group.
         return fed > 0;
+    }
+
+    /** Returns the actual item targeting radius. */
+    public float getTargetRadius() {
+        return radius;
     }
 }

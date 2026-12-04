@@ -237,6 +237,43 @@ public class Geese implements Feedable
         this.texture = texture;
     }
 
+
+    /** A2: Visual-only attack pose and charge afterimages. */
+    public void drawAttack(boolean charging, float dx, float dy) {
+        if (batch == null || texture == null || hasFlownAway) {
+            return;
+        }
+
+        com.badlogic.gdx.graphics.Color previous =
+                new com.badlogic.gdx.graphics.Color(batch.getColor());
+
+        try {
+            if (charging) {
+                for (int i = 3; i >= 1; i--) {
+                    batch.setColor(1f, 1f, 1f, 0.12f * (4 - i));
+
+                    batch.draw(texture,
+                            GooseX - dx * i * 9f,
+                            GooseY - dy * i * 9f,
+                            GooseWidth, GooseHeight);
+                }
+            }
+
+            batch.setColor(1f, 0.92f, 0.85f, 1f);
+
+            float stretch = charging ? 1.18f : 1.08f;
+
+            batch.draw(texture,
+                    GooseX - GooseWidth * (stretch - 1f) / 2f,
+                    GooseY,
+                    GooseWidth * stretch,
+                    GooseHeight);
+
+        } finally {
+            batch.setColor(previous);
+        }
+    }
+
     public void draw()
     {
         if (batch == null || texture == null || hasFlownAway)
@@ -248,4 +285,16 @@ public class Geese implements Feedable
 
 
 
+
+    @Override
+    public float getTargetX() {
+        return getBoundingRectangle().x
+                + getBoundingRectangle().width / 2f;
+    }
+
+    @Override
+    public float getTargetY() {
+        return getBoundingRectangle().y
+                + getBoundingRectangle().height / 2f;
+    }
 }

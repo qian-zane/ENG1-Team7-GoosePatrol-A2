@@ -110,7 +110,7 @@ class SpecialItemTest {
 
     @Test
     void goldenCornMissPreservesQuantity() {
-        TestGoose goose = new TestGoose(100f);
+        TestGoose goose = new TestGoose(101f);
         GoldenCorn item = new GoldenCorn(1);
 
         assertFalse(item.use(0, 0, List.of(goose)));

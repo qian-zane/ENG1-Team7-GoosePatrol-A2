@@ -1,0 +1,126 @@
+package uk.ac.york.eng1.goosepatrol.mechanics;
+
+import java.util.Random;
+
+/** A2: Telegraph, charge and recovery behaviour. */
+public final class GooseCharge {
+
+    public enum State {
+        CHASE, WARNING, CHARGE, RECOVERY
+    }
+
+    public static final float TRIGGER_RANGE = 160f;
+    public static final float WARNING_TIME = 0.8f;
+    public static final float CHARGE_TIME = 0.45f;
+    public static final float RECOVERY_TIME = 1f;
+    public static final float SPEED_MULTIPLIER = 2.5f;
+    public static final int DAMAGE = 20;
+
+    private final Random random;
+    private State state = State.CHASE;
+
+    private float elapsed;
+    private float cooldown;
+    private float directionX;
+    private float directionY;
+    private boolean hit;
+
+    public GooseCharge(Random random) {
+        this.random = random;
+        cooldown = nextCooldown();
+    }
+
+    private float nextCooldown() {
+        return 6f + random.nextFloat() * 4f;
+    }
+
+    public void update(float delta, boolean enabled,
+                       float gooseX, float gooseY,
+                       float playerX, float playerY) {
+
+        if (!enabled) {
+            cancel();
+            return;
+        }
+
+        elapsed += delta;
+
+        switch (state) {
+            case CHASE -> {
+                cooldown = Math.max(0f, cooldown - delta);
+
+                float dx = playerX - gooseX;
+                float dy = playerY - gooseY;
+                float distance =
+                        (float) Math.sqrt(dx * dx + dy * dy);
+
+                if (cooldown <= 0f && distance > 0f
+                        && distance <= TRIGGER_RANGE) {
+
+                    directionX = dx / distance;
+                    directionY = dy / distance;
+                    hit = false;
+                    transition(State.WARNING);
+                }
+            }
+
+            case WARNING -> {
+                if (elapsed >= WARNING_TIME) {
+                    transition(State.CHARGE);
+                }
+            }
+
+            case CHARGE -> {
+                if (elapsed >= CHARGE_TIME) {
+                    transition(State.RECOVERY);
+                }
+            }
+
+            case RECOVERY -> {
+                if (elapsed >= RECOVERY_TIME) {
+                    cooldown = nextCooldown();
+                    transition(State.CHASE);
+                }
+            }
+        }
+    }
+
+    private void transition(State next) {
+        state = next;
+        elapsed = 0f;
+    }
+
+    public boolean tryHit(boolean inRange, PlayerVitals vitals) {
+        if (state != State.CHARGE || hit || !inRange) {
+            return false;
+        }
+
+        hit = true;
+        boolean damaged = vitals.takeDamage(DAMAGE);
+        transition(State.RECOVERY);
+        return damaged;
+    }
+
+    public void cancel() {
+        if (state != State.CHASE) {
+            cooldown = nextCooldown();
+            transition(State.CHASE);
+        }
+    }
+
+    public State getState() {
+        return state;
+    }
+
+    public float getDirectionX() {
+        return directionX;
+    }
+
+    public float getDirectionY() {
+        return directionY;
+    }
+
+    public boolean wingsOpen() {
+        return state == State.WARNING || state == State.CHARGE;
+    }
+}

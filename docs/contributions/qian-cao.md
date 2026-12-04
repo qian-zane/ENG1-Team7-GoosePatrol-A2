@@ -109,3 +109,16 @@ remain outstanding.
 - Inventory branch coverage: 80.00%.
 - AI-assisted implementation and test development.
 - Full expanded-inventory integration remains pending.
+
+## Expanded item system development
+
+- Expanded starting inventory and additional item behaviours.
+- Temporary effect duration and pause handling.
+- Periodic feeding zone and target limits.
+- Collision-aware collectible placement and collection.
+- Shared item metadata and texture management.
+- Visual inventory, hover descriptions and input isolation.
+- Automated gameplay and collectible regression tests.
+
+Final integration, graphical verification and test evidence
+will be recorded after successful validation.

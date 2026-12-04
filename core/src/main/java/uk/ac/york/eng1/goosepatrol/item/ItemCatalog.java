@@ -77,4 +77,26 @@ public final class ItemCatalog {
         "textures/items/mystery-potion.png",
         "Click to discover its effect."
     );
+
+    /**
+     * A2: Shared metadata lookup for inventory and world pickups.
+     */
+    public static ItemMetadata forItem(Item item) {
+        if (item instanceof Oats) return OATS;
+        if (item instanceof Bread) return BREAD;
+        if (item instanceof EnergyDrink) return ENERGY_DRINK;
+        if (item instanceof RubberDuck) return RUBBER_DUCK;
+        if (item instanceof FrozenPeas) return FROZEN_PEAS;
+        if (item instanceof GoldenCorn) return GOLDEN_CORN;
+        if (item instanceof Umbrella) return UMBRELLA;
+        if (item instanceof TimeWatch) return TIME_WATCH;
+        if (item instanceof PicnicBasket) return PICNIC_BASKET;
+        if (item instanceof MysteryPotion) return MYSTERY_POTION;
+
+        return new ItemMetadata(
+                item.getName(),
+                "Use this item during the round.",
+                "",
+                "Left click to use.");
+    }
 }
