@@ -93,6 +93,12 @@ public final class PlayerVitals {
         return hitFlash;
     }
 
+
+    /** Checks sprint availability before resolving movement. */
+    public boolean canSprint() {
+        return !isDead() && !exhausted && stamina > 0f;
+    }
+
     public float getSpeedMultiplier() {
         return sprinting ? SPRINT_MULTIPLIER : 1f;
     }

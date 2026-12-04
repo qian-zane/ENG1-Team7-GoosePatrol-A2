@@ -129,3 +129,10 @@ will be recorded after successful validation.
 - Established a repository structure for selected UI evidence.
 - Documented the distinction between developer observations
   and formal user evaluation.
+
+### Movement and collision refinement
+
+- Introduced reusable collision-checked movement.
+- Integrated the resolver into player and goose movement.
+- Changed sprint stamina accounting to use actual movement.
+- Added directional attack rendering and regression tests.

@@ -209,35 +209,65 @@ public class GameScreen implements Screen {
                     Gdx.input.isKeyPressed(Input.Keys.SHIFT_LEFT)
                     || Gdx.input.isKeyPressed(Input.Keys.SHIFT_RIGHT);
 
-            vitals.update(delta, sprint, moving, false);
+            
             damageNumberTime =
                     Math.max(0f, damageNumberTime - delta);
 
             // A2: Derive movement speed without accumulating modifiers.
             keyboard.getControls().setPlayerVelocity(
                     basePlayerSpeed * effects.getPlayerSpeedMultiplier()
-                    * vitals.getSpeedMultiplier());
+                    
+* (sprint && moving && vitals.canSprint()
+        ? uk.ac.york.eng1.goosepatrol.mechanics
+                .PlayerVitals.SPRINT_MULTIPLIER
+        : 1f));
+
             keyboard.update(player, bag);
 
-            // A2: Clamp movement to the actual loaded map dimensions.
-            player.setPosition(
-                    mapManager.getWorldBounds().clampX(
-                            player.getX(), player.getWidth()),
-                    mapManager.getWorldBounds().clampY(
-                            player.getY(), player.getHeight()));
+            
+            // A2: Resolve the requested movement before consuming stamina.
+            float requestedX = player.getX() - oldX;
+            float requestedY = player.getY() - oldY;
 
-            if (mapManager.getCollisionManager().collidesWith(player.getBoundingRectangle())) {
-                player.setPosition(oldX, oldY);
-            }
+            player.setPosition(oldX, oldY);
 
-            // Reject player movement into an active goose.
-            for (Geese goose : geese) {
-                if (!goose.getFlownAway()
-                    && player.getBoundingRectangle().overlaps(goose.getBoundingRectangle())) {
-                    player.setPosition(oldX, oldY);
-                    break;
-                }
-            }
+            var resolved = uk.ac.york.eng1.goosepatrol.mechanics
+                    .SafeMovement.resolve(
+                        player.getBoundingRectangle(),
+                        requestedX, requestedY,
+                        bounds -> {
+                            var world = mapManager.getWorldBounds();
+
+                            if (world.clampX(bounds.x, bounds.width)
+                                    != bounds.x
+                                    || world.clampY(bounds.y, bounds.height)
+                                    != bounds.y) {
+                                return true;
+                            }
+
+                            if (mapManager.getCollisionManager()
+                                    .collidesWith(bounds)) {
+                                return true;
+                            }
+
+                            for (Geese goose : geese) {
+                                if (!goose.getFlownAway()
+                                        && bounds.overlaps(
+                                            goose.getBoundingRectangle())) {
+                                    return true;
+                                }
+                            }
+
+                            return false;
+                        });
+
+            player.setPosition(resolved.x, resolved.y);
+
+            boolean actuallyMoved =
+                    Math.abs(player.getX() - oldX) > 0.001f
+                    || Math.abs(player.getY() - oldY) > 0.001f;
+
+            vitals.update(delta, sprint, actuallyMoved, false);
 
             update(delta);
             effects.update(delta, false);

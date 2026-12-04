@@ -199,23 +199,32 @@ public class Geese implements Feedable
         }
         dx /= distance;
         dy /= distance;
-        float movement = GooseSpeed * speedMultiplier
-                * Gdx.graphics.getDeltaTime();
+
+        // A2: Prevent overshooting the movement target.
+        float movement = Math.min(distance,
+                GooseSpeed * speedMultiplier
+                * Gdx.graphics.getDeltaTime());
+
         float moveX = dx * movement;
         float moveY = dy * movement;
-        Rectangle gooseBounds = new Rectangle(GooseX, GooseY, GooseWidth, GooseHeight);
-        gooseBounds.setPosition(GooseX + moveX, GooseY);
-        if (!collisionManager.collidesWith(gooseBounds) && !gooseBounds.overlaps(player.getBoundingRectangle()) && !overlapsGoose(gooseBounds, geese))
-        {
-            GooseX = Math.max(0f,
-                    Math.min(GooseX + moveX, 1600f - GooseWidth));
-        }
-        gooseBounds.setPosition(GooseX, GooseY + moveY);
-        if (!collisionManager.collidesWith(gooseBounds) && !gooseBounds.overlaps(player.getBoundingRectangle()) && !overlapsGoose(gooseBounds, geese))
-        {
-            GooseY = Math.max(0f,
-                    Math.min(GooseY + moveY, 1280f - GooseHeight));
-        }
+
+        Rectangle resolved =
+                uk.ac.york.eng1.goosepatrol.mechanics
+                    .SafeMovement.resolve(
+                        getBoundingRectangle(),
+                        moveX, moveY,
+                        bounds ->
+                            bounds.x < 0f
+                            || bounds.y < 0f
+                            || bounds.x + bounds.width > 1600f
+                            || bounds.y + bounds.height > 1280f
+                            || collisionManager.collidesWith(bounds)
+                            || bounds.overlaps(
+                                player.getBoundingRectangle())
+                            || overlapsGoose(bounds, geese));
+
+        GooseX = resolved.x;
+        GooseY = resolved.y;
     }
 
     public boolean getFlownAway() {
@@ -267,7 +276,10 @@ public class Geese implements Feedable
                     GooseX - GooseWidth * (stretch - 1f) / 2f,
                     GooseY,
                     GooseWidth * stretch,
-                    GooseHeight);
+                    GooseHeight,
+                    0, 0,
+                    texture.getWidth(), texture.getHeight(),
+                    dx < 0f, false);
 
         } finally {
             batch.setColor(previous);
