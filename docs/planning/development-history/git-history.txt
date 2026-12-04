@@ -35,3 +35,5 @@ c9d7305 | 2026-12-04 13:44:40 +0000 | Qian Cao | Implement expanded inventory an
 bdd7698 | 2026-12-04 14:22:44 +0000 | Qian Cao | Implement expanded items, goose attacks, player vitals and responsive HUD
 36e1116 | 2026-12-04 14:24:22 +0000 | Qian Cao | Document gameplay and UI design iterations
 70cae2a | 2026-12-04 14:29:34 +0000 | Qian Cao | Add gameplay screenshot capture and evidence documentation
+0e32a50 | 2026-12-04 14:31:44 +0000 | Qian Cao | Automate cumulative A2 development history
+02da7ab | 2026-12-04 14:34:22 +0000 | Qian Cao | Improve movement collision, sprint stamina and attack direction

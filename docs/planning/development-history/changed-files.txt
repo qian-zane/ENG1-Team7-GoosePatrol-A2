@@ -50,6 +50,7 @@ A	core/src/main/java/uk/ac/york/eng1/goosepatrol/leaderboard/LeaderboardEntry.ja
 A	core/src/main/java/uk/ac/york/eng1/goosepatrol/mechanics/GooseAttack.java
 A	core/src/main/java/uk/ac/york/eng1/goosepatrol/mechanics/GooseCharge.java
 A	core/src/main/java/uk/ac/york/eng1/goosepatrol/mechanics/PlayerVitals.java
+A	core/src/main/java/uk/ac/york/eng1/goosepatrol/mechanics/SafeMovement.java
 A	core/src/main/java/uk/ac/york/eng1/goosepatrol/pickup/CollectibleManager.java
 A	core/src/main/java/uk/ac/york/eng1/goosepatrol/score/RoundResult.java
 A	core/src/main/java/uk/ac/york/eng1/goosepatrol/score/RoundStats.java
@@ -76,6 +77,7 @@ A	core/src/test/java/uk/ac/york/eng1/goosepatrol/leaderboard/LeaderboardTest.jav
 A	core/src/test/java/uk/ac/york/eng1/goosepatrol/mechanics/GooseAttackTest.java
 A	core/src/test/java/uk/ac/york/eng1/goosepatrol/mechanics/GooseChargeTest.java
 A	core/src/test/java/uk/ac/york/eng1/goosepatrol/mechanics/PlayerVitalsTest.java
+A	core/src/test/java/uk/ac/york/eng1/goosepatrol/mechanics/SafeMovementTest.java
 A	core/src/test/java/uk/ac/york/eng1/goosepatrol/pickup/CollectibleManagerTest.java
 A	core/src/test/java/uk/ac/york/eng1/goosepatrol/score/RoundBoundaryTest.java
 A	core/src/test/java/uk/ac/york/eng1/goosepatrol/score/RoundResultTest.java
@@ -101,6 +103,11 @@ A	docs/ci/ci2-draft.md
 A	docs/contributions/qian-cao.md
 A	docs/evidence/ui/README.md
 A	docs/planning/development-history/2026-12-04-gameplay-ui.md
+A	docs/planning/development-history/2026-12-04-movement.md
+A	docs/planning/development-history/change-summary.txt
+A	docs/planning/development-history/changed-files.txt
+A	docs/planning/development-history/git-history.txt
+A	docs/planning/development-history/source-checkpoint.txt
 A	docs/planning/plan2-draft.md
 A	docs/planning/progress-2026-12-04.md
 A	docs/requirements/acceptance-criteria.md
@@ -120,6 +127,7 @@ A	docs/testing/test2-draft.md
 A	tools/build_site.py
 A	tools/generate_item_icons.py
 A	tools/tests/test_build_site.py
+A	tools/update_development_history.sh
 M	website/architecture.html
 M	website/index.html
 M	website/plan.html
