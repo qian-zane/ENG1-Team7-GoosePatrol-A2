@@ -58,3 +58,43 @@ redistribution obligations require final verification.
 
 The asset inventory has been established.
 Full licence compliance has not yet been confirmed.
+
+## Inherited implementation evidence
+
+Source: docs/assessment1/Impl1.pdf.
+
+The inherited team reported the following:
+
+- Liberation Sans: SIL OFL 1.1.
+- libGDX and StartupHelper: Apache 2.0.
+- LWJGL: BSD 3-Clause.
+- GLFW: zlib.
+- jemalloc: BSD 2-Clause.
+- stb: MIT or Unlicense.
+- OpenAL Soft: LGPL 2.0.
+- JLayer and JOrbis: LGPL 2.0 or later.
+- Player, item and event graphics were produced
+  using AI-assisted Python generation scripts.
+- Six original sound effects were generated
+  mathematically without external recordings.
+
+These are inherited provenance statements,
+not independent verification of every current file.
+
+## Distribution review
+
+The Cozy World licence permits integration into
+games but prohibits standalone asset redistribution.
+
+The treatment of raw assets in a public source
+repository requires clarification.
+
+The Mini Nature local licence explicitly permits
+use, modification and redistribution.
+
+Ranitaya original licence verification remains pending.
+
+LGPL source availability and replacement obligations
+must be reviewed before final distribution.
+
+QR_LICENSING remains partially verified.
