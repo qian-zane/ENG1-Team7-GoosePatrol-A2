@@ -86,6 +86,12 @@ public class GameScreen implements Screen {
     private final CollectibleManager collectibles =
             new CollectibleManager();
     private float visualTime;
+
+    // A2: Optional tactical radar and attack warnings.
+    private final uk.ac.york.eng1.goosepatrol.ui.TacticalOverlay tactical =
+            new uk.ac.york.eng1.goosepatrol.ui.TacticalOverlay();
+
+    private boolean radarVisible = true;
     private String eventMessage = "";
     private float eventMessageTime;
     private boolean duckDiscovered;
@@ -226,6 +232,9 @@ public class GameScreen implements Screen {
 
 
         if (state == GameState.RUNNING) {
+            if (Gdx.input.isKeyJustPressed(Input.Keys.TAB)) {
+                radarVisible = !radarVisible;
+            }
             float oldX = player.getX();
             float oldY = player.getY();
 
@@ -359,6 +368,7 @@ public class GameScreen implements Screen {
     /** Releases the map and HUD resources owned by this screen. */
     @Override public void dispose() {
         pauseMenu.dispose();
+        tactical.dispose();
         itemEffects.dispose();
         inventoryView.dispose();
         itemIcons.dispose();
@@ -776,6 +786,19 @@ public class GameScreen implements Screen {
             var charge = gooseCharges.get(goose);
             var attack = gooseAttacks.get(goose);
 
+            if (charge != null && charge.getState() ==
+                    uk.ac.york.eng1.goosepatrol.mechanics
+                        .GooseCharge.State.WARNING) {
+                Rectangle bounds = goose.getBoundingRectangle();
+
+                tactical.drawChargeWarning(batch,
+                        bounds.x + bounds.width / 2f,
+                        bounds.y + bounds.height / 2f,
+                        charge.getDirectionX(),
+                        charge.getDirectionY(),
+                        182f * game.getDifficulty().gooseSpeed);
+            }
+
             boolean warning = (charge != null && charge.wingsOpen())
                     || (attack != null && attack.isWarning());
 
@@ -799,7 +822,7 @@ public class GameScreen implements Screen {
             if (warning) {
                 game.getFont(16).setColor(Color.RED);
                 game.getFont(16).draw(batch, "!",
-                        goose.getTargetX() - 3f,
+                        goose.getBoundingRectangle().x + goose.getBoundingRectangle().width / 2f - 3f,
                         goose.getY() + goose.getBoundingRectangle().height + 18f);
                 game.getFont(16).setColor(Color.WHITE);
             }
@@ -895,6 +918,29 @@ public class GameScreen implements Screen {
                 waveManager.getWaveCount(), TOTAL_WAVES, geese.size());
 
         inventoryView.draw(batch, game.getFont(16));
+
+        if (radarVisible && state == GameState.RUNNING) {
+            List<Rectangle> gooseMarkers = new ArrayList<>();
+            List<Rectangle> pickupMarkers = new ArrayList<>();
+
+            for (Geese goose : geese) {
+                if (!goose.getFlownAway()) {
+                    gooseMarkers.add(goose.getBoundingRectangle());
+                }
+            }
+
+            for (var pickup : collectibles.getPickups()) {
+                pickupMarkers.add(new Rectangle(
+                        pickup.x(), pickup.y(), 32f, 32f));
+            }
+
+            tactical.drawMap(batch, game.getFont(16),
+                    20f, 220f, 150f, 120f,
+                    mapManager.getWorldBounds().getWidth(),
+                    mapManager.getWorldBounds().getHeight(),
+                    player.getBoundingRectangle(),
+                    gooseMarkers, pickupMarkers);
+        }
 
         itemEffects.drawStatus(
                 batch, game.getFont(16), 20f, 168f);
