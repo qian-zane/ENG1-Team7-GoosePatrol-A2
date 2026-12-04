@@ -103,3 +103,16 @@ remain outstanding.
 Final public links to detailed test results, coverage
 reports and manual test cases must be verified before
 submission.
+
+## Direct access to test evidence
+
+- [Automated test results](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/testing/automated/index.html)
+- [JaCoCo coverage report](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/testing/coverage/index.html)
+- [Manual test cases and results](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/testing/index.html)
+- [Evaluation version verification](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/testing/evaluation-v1-verification.html)
+- [Evaluation version source](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/a2-evaluation-v1)
+
+The published reports may be refreshed by subsequent
+CI runs. The tagged evaluation version and its recorded
+verification results identify the baseline used for
+the initial user evaluation.

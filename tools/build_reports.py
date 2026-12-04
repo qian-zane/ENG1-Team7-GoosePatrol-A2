@@ -69,14 +69,74 @@ styles.add(ParagraphStyle(
 ))
 
 def inline(text):
-    text = escape(text)
-    text = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", text)
-    text = re.sub(
-        r"`([^`]+)`",
-        r'<font name="Courier">\1</font>',
-        text
+    pattern = re.compile(
+        r"\[([^\]]+)\]\((https?://[^)\s]+)\)"
+        r"|(https?://[^\s<>]+)"
+        r"|\*\*(.+?)\*\*"
+        r"|`([^`]+)`"
     )
-    return text
+
+    parts = []
+    cursor = 0
+
+    def link(label, url):
+        safe = escape(url, {'"': '&quot;'})
+        return (
+            f'<link href="{safe}" color="#24558A">'
+            f'{escape(label)}</link>'
+        )
+
+    for match in pattern.finditer(text):
+        parts.append(escape(text[cursor:match.start()]))
+
+        if match.group(1):
+            parts.append(link(match.group(1), match.group(2)))
+        elif match.group(3):
+            raw = match.group(3)
+            url = raw.rstrip(".,;)")
+            parts.append(link(url, url))
+            parts.append(escape(raw[len(url):]))
+        elif match.group(4):
+            parts.append("<b>" + escape(match.group(4)) + "</b>")
+        else:
+            parts.append(
+                '<font name="Courier">'
+                + escape(match.group(5))
+                + '</font>'
+            )
+
+        cursor = match.end()
+
+    parts.append(escape(text[cursor:]))
+    return "".join(parts)
+
+
+def table_widths(rows, width):
+    headers = [
+        cell.getPlainText().strip().lower()
+        for cell in rows[0]
+    ]
+
+    weights = []
+
+    for header in headers:
+        if header in ("id", "requirement id"):
+            weight = 1.8
+        elif any(x in header for x in (
+            "description", "statement", "requirement",
+            "rationale", "mitigation", "evidence"
+        )):
+            weight = 3.2
+        elif "priority" in header:
+            weight = 0.9
+        else:
+            weight = 1.4
+
+        weights.append(weight)
+
+    total = sum(weights)
+    return [width * w / total for w in weights]
+
 
 def footer(canvas, doc):
     canvas.saveState()
@@ -130,11 +190,10 @@ def render_markdown(source):
                 i += 1
 
             if rows:
-                width = A4[0] - 3 * cm
+                width = A4[0] - 3 * cm - 12
                 table = Table(
                     rows,
-                    colWidths=[width / len(rows[0])]
-                    * len(rows[0]),
+                    colWidths=table_widths(rows, width),
                     repeatRows=1
                 )
 
@@ -144,8 +203,8 @@ def render_markdown(source):
                     ("VALIGN", (0,0), (-1,-1), "TOP"),
                     ("GRID", (0,0), (-1,-1), 0.3,
                      colors.HexColor("#c4cbd2")),
-                    ("TOPPADDING", (0,0), (-1,-1), 4),
-                    ("BOTTOMPADDING", (0,0), (-1,-1), 4),
+                    ("TOPPADDING", (0,0), (-1,-1), 3),
+                    ("BOTTOMPADDING", (0,0), (-1,-1), 3),
                 ]))
 
                 story.append(table)
