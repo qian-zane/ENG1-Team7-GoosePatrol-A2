@@ -1,0 +1,26 @@
+Issue,Area,Current status,Outstanding verification
+5,Requirements review,Review pending,Team agreement
+6,Leaderboard privacy,Pending,Client clarification
+7,Architecture,Implemented draft,Source and team review
+8,Starting items,Implemented,Final acceptance
+9,Collectibles,Implemented,Final acceptance
+10,Inventory,Implemented,Final acceptance
+11,Hidden events,Implemented,Final acceptance
+12,Pause behaviour,Implemented,Integrated verification
+13,Scoring,Implemented,Client rules and acceptance
+14,Achievements,Implemented,Client rules and acceptance
+15,Leaderboard,Implemented,Privacy and persistence decision
+16,HUD,Implemented,User evaluation
+17,End screen,Implemented,User evaluation
+18,Map boundaries,Implemented,Final acceptance
+19,Goose behaviour,Implemented,Balance evaluation
+20,Automated testing,In progress,Coverage and final regression
+21,Integration,In progress,Merge and release verification
+22,Licensing,In progress,Redistribution review
+23,User evaluation,Pending,Approved participant sessions
+24,Req2,Draft,Final document
+25,Arch2,Draft,Final document
+26,Risk2,Draft,Final document
+27,Impl2,Draft,Final document
+28,Test2,Draft,Final document
+29,Final submission,In progress,PDF website and ZIP
