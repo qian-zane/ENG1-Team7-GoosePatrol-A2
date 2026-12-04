@@ -54,3 +54,38 @@ the final assessment deliverables.
 - [Submission readiness](submission/) — 2 files
 
 <!-- DOCUMENT-INDEX-END -->
+
+## Assessment 2 report directory
+
+The following files are working report sources,
+not approved final submissions.
+
+| Report | Draft source |
+|---|---|
+| Requirements | [Req2](requirements/req2-draft.md) |
+| Architecture | [Arch2](architecture/a2/arch2-draft.md) |
+| Project management | [Plan2](planning/plan2-draft.md) |
+| Risk assessment | [Risk2](risk/risk2-draft.md) |
+| Change report | [Change2](changes/change2-draft.md) |
+| Implementation | [Impl2](implementation/impl2-draft.md) |
+| Testing | [Test2](testing/test2-draft.md) |
+| Continuous integration | [CI2](ci/ci2-draft.md) |
+| User evaluation | [Eval2](evaluation/eval2-draft.md) |
+
+## Supporting evidence
+
+- [Submission readiness](submission/readiness.md)
+- [Evidence index](submission/evidence-index.md)
+- [Issue evidence](planning/issue-evidence.csv)
+- [Evaluation baseline](testing/evaluation-v1-verification.md)
+- [Historical test records](testing/history/)
+- [Licence review](licensing/review.md)
+
+## Inherited material
+
+The original Assessment 1 reports remain in
+`assessment1/`. Earlier architecture diagrams,
+meeting records and planning images are retained
+as historical project evidence.
+
+Final approved PDFs belong in `assessment2/`.
