@@ -1,0 +1,154 @@
+classDiagram
+    direction TB
+
+    class CoreMain {
+        +startNewGame()
+        +showEndScreen(RoundResult result)
+        +getLeaderboard() Leaderboard
+    }
+
+    class GameScreen {
+        +pauseGame()
+        +resumeGame()
+        -createRoundStats(boolean won) RoundStats
+        -finishRound(boolean won)
+        -checkEndConditions() boolean
+    }
+
+    class MapManager {
+        +render()
+        +getWorldBounds() WorldBounds
+        +getCollisionManager() CollisionManager
+        +createSpawnPositionFinder(Random random) SpawnPositionFinder
+    }
+
+    class WorldBounds {
+        +getWidth() float
+        +getHeight() float
+        +contains(Rectangle bounds) boolean
+        +clampX(float x, float objectWidth) float
+        +clampY(float y, float objectHeight) float
+        +cameraX(float center, float halfViewport) float
+        +cameraY(float center, float halfViewport) float
+    }
+
+    class CollisionManager {
+        +collidesWith(Rectangle bounds) boolean
+    }
+
+    class SpawnPositionFinder {
+        +isValid(Rectangle candidate, List occupied) boolean
+        +find(float width, float height, List occupied, int maxAttempts) Optional
+    }
+
+    class Inventory {
+        +addItem(Item item)
+        +select(int slot) boolean
+        +use(float x, float y) boolean
+        +getUsed() int
+        +getSelected() Item
+    }
+
+    class Item {
+        <<abstract>>
+        +getName() String
+        +getUses() int
+        +canUse() boolean
+        +addUses(int amount)
+    }
+
+    class Oats
+    class Bread
+
+    class Feedable {
+        <<interface>>
+    }
+
+    class Geese {
+        +feed()
+        +isHungry() boolean
+        +getFlownAway() boolean
+    }
+
+    class GooseWaveManager {
+        +getGeeseSatisfied() int
+        +getWaveCount() int
+        +removeFlownGeese()
+    }
+
+    class RoundStats {
+        <<record>>
+        +won() boolean
+        +remainingSeconds() int
+        +geeseSatisfied() int
+        +completedWaves() int
+        +triggeredEvents() int
+        +itemsUsed() int
+    }
+
+    class RoundResult {
+        <<record>>
+        +stats() RoundStats
+        +achievements() Set
+        +score() int
+    }
+
+    class ScoreCalculator {
+        +calculate(RoundStats stats, int achievementBonus) int
+    }
+
+    class AchievementManager {
+        +evaluate(RoundStats stats, int totalEvents, int geeseRemaining) Set
+        +calculateBonus(Set achievements) int
+    }
+
+    class Achievement {
+        <<enumeration>>
+        +getBonus() int
+    }
+
+    class Leaderboard {
+        +submit(String name, int score) boolean
+        +qualifies(int score) boolean
+        +getEntries() List
+    }
+
+    class LeaderboardEntry {
+        <<record>>
+        +name() String
+        +score() int
+    }
+
+    class EndScreen
+
+    CoreMain --> GameScreen : creates
+    CoreMain --> EndScreen : creates
+    CoreMain *-- Leaderboard
+
+    GameScreen *-- MapManager
+    GameScreen *-- Inventory
+    GameScreen *-- GooseWaveManager
+    GameScreen ..> RoundStats
+    GameScreen ..> RoundResult
+
+    MapManager *-- WorldBounds
+    MapManager *-- CollisionManager
+    MapManager ..> SpawnPositionFinder : creates
+    SpawnPositionFinder --> WorldBounds
+    SpawnPositionFinder --> CollisionManager
+
+    Inventory o-- Item
+    Inventory --> Feedable
+    Item <|-- Oats
+    Item <|-- Bread
+    Feedable <|.. Geese
+    GooseWaveManager --> Geese
+
+    RoundResult --> RoundStats
+    RoundResult ..> ScoreCalculator
+    RoundResult ..> AchievementManager
+    AchievementManager ..> Achievement
+    RoundResult --> Achievement
+    EndScreen --> RoundResult
+
+    Leaderboard *-- LeaderboardEntry

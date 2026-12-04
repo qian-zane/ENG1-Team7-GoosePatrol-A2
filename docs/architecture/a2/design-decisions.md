@@ -44,3 +44,36 @@ practical to minimise unnecessary changes and regression risks.
 These decisions describe the proposed architecture.
 They do not establish that the corresponding features have
 already been implemented or approved by the client.
+
+## Implementation review: 4 December 2026
+
+Baseline: d7f3241
+
+| Decision | Current implementation status | Evidence |
+|---|---|---|
+| ADR001 | Inherited structure retained | Current source tree |
+| ADR002 | Spawn infrastructure implemented; collectible integration pending | PR #36 |
+| ADR003 | Further inventory extension pending | Issues #8–10 |
+| ADR004 | Scoring implemented independently of rendering | PR #30, #32 |
+| ADR005 | Achievement evaluation implemented | PR #30, #32 |
+| ADR006 | In-memory leaderboard backend implemented; UI and privacy pending | PR #30, #34 |
+| ADR007 | Gameplay-time event redesign pending | Issues #11–12 |
+| ADR008 | Scoring and map rules extracted from GameScreen; further review required | PR #30, #36 |
+| ADR009 | Existing Feedable abstraction retained | Inventory regression tests |
+| ADR010 | Dynamic map dimensions centralised in WorldBounds | PR #36 |
+| ADR011 | Spawn selection separated from rendering with bounded attempts | PR #36 |
+| ADR012 | Missing collision layer rejected explicitly | PR #36 |
+
+Implementation status does not imply final client approval.
+
+## Additional design rationale
+
+ADR010 removes duplicated world dimensions and supports
+different map sizes without changing movement constants.
+
+ADR011 separates geometric spawn validation from rendering,
+allows deterministic testing through injected randomness,
+and prevents unbounded search loops.
+
+ADR012 prevents a missing collision layer from silently
+disabling obstacle collision detection.

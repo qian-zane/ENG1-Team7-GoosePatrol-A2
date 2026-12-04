@@ -57,3 +57,31 @@ Version: 0.1
 
 Exact Java method signatures will be agreed after reviewing
 the existing classes and their dependencies.
+
+## Implemented interface review
+
+Date: 4 December 2026
+Source baseline: d7f3241
+
+| Provider | Consumer | Implemented interface | Status |
+|---|---|---|---|
+| MapManager | GameScreen | getWorldBounds() | Implemented |
+| MapManager | GameScreen | getCollisionManager() | Implemented |
+| MapManager | Future collectible module | createSpawnPositionFinder(Random) | Available; integration pending |
+| WorldBounds | GameScreen | clampX(), clampY() | Implemented |
+| WorldBounds | GameScreen | cameraX(), cameraY() | Implemented |
+| CollisionManager | SpawnPositionFinder | collidesWith(Rectangle) | Implemented |
+| WorldBounds | SpawnPositionFinder | contains(Rectangle) | Implemented |
+| Inventory | GameScreen | getUsed() | Implemented |
+| GooseWaveManager | GameScreen | getGeeseSatisfied(), getWaveCount() | Implemented |
+| GameTimer | GameScreen | getRemaining() | Implemented |
+| GameScreen | RoundResult | calculate(...) | Implemented |
+| RoundResult | AchievementManager | evaluate(), calculateBonus() | Implemented |
+| RoundResult | ScoreCalculator | calculate(...) | Implemented |
+| GameScreen | CoreMain | showEndScreen(RoundResult) | Implemented |
+| CoreMain | Future leaderboard UI | getLeaderboard() | Backend available |
+| Leaderboard | Future leaderboard UI | qualifies(), submit(), getEntries() | UI integration pending |
+
+The implemented interfaces were reviewed against the Java
+source signatures. Proposed interfaces remain subject to
+implementation and team review.

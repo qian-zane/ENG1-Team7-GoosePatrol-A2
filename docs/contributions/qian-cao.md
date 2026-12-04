@@ -76,3 +76,24 @@ Final integration and team review remain outstanding.
 - Verified reachability of 79,731 sampled
   collision-free player positions.
 - Documented limitations and integration requirements.
+
+## Architecture development
+
+Date: 4 December 2026
+Contributor: Qian Cao (qian-zane)
+Related issue: #25
+
+- Reviewed inherited and extended Java architecture.
+- Updated the 14-module architecture register.
+- Updated architecture decisions and implementation status.
+- Documented implemented module interfaces.
+- Prepared component, class, activity and sequence diagrams.
+- Established architecture-to-requirement traceability.
+- Created an architecture documentation index.
+
+AI-assisted drafting and implementation support were used.
+The contributor is responsible for reviewing and verifying
+the resulting changes.
+
+Final diagram validation, integration and team review
+remain outstanding.
