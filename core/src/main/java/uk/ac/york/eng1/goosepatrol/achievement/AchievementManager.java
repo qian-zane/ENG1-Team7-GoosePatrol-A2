@@ -11,6 +11,15 @@ public final class AchievementManager {
             RoundStats stats,
             int totalEvents,
             int geeseRemaining) {
+        return evaluate(stats, totalEvents,
+                geeseRemaining, false);
+    }
+
+    public Set<Achievement> evaluate(
+            RoundStats stats,
+            int totalEvents,
+            int geeseRemaining,
+            boolean duckDiscovered) {
 
         if (totalEvents < 0 || geeseRemaining < 0) {
             throw new IllegalArgumentException(
@@ -31,6 +40,10 @@ public final class AchievementManager {
 
         if (stats.won() && stats.remainingSeconds() >= 180) {
             unlocked.add(Achievement.SPEED_RUNNER);
+        }
+
+        if (duckDiscovered) {
+            unlocked.add(Achievement.DUCK_DISCOVERER);
         }
 
         return Set.copyOf(unlocked);

@@ -13,6 +13,20 @@ public class Inventory {
     private final List<Item> items;
     private final List<? extends Feedable> geese;
 
+    /**
+     * A2: Creates the expanded starting inventory for a round.
+     */
+    public Inventory(
+            List<? extends Feedable> geese,
+            uk.ac.york.eng1.goosepatrol.effects.EffectManager effects,
+            uk.ac.york.eng1.goosepatrol.effects.AreaEffects areas) {
+        this(geese);
+        addItem(new EnergyDrink(3, effects));
+        addItem(new RubberDuck(3, areas));
+        addItem(new FrozenPeas(3, effects));
+    }
+
+
     private int slot;
     private int used;
 
@@ -32,8 +46,8 @@ public class Inventory {
         this.used = 0;
 
         // Starting quantities and distances can be adjusted here.
-        this.items.add(new Oats(20, 32));
-        this.items.add(new Bread(10, 100));
+        this.items.add(new Oats(20, 56));
+        this.items.add(new Bread(10, 130));
     }
 
     /**

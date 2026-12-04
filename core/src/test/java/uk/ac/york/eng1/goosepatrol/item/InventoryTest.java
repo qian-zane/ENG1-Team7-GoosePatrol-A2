@@ -107,8 +107,8 @@ class InventoryTest {
     @Test
     void breadFeedsGroupOnce() {
         Goose first = new Goose(0, 0);
-        Goose edge = new Goose(60, 80);
-        Goose outside = new Goose(101, 0);
+        Goose edge = new Goose(50, 120);
+        Goose outside = new Goose(131, 0);
         Inventory bag = new Inventory(List.of(first, edge, outside));
 
         assertTrue(bag.select(1));

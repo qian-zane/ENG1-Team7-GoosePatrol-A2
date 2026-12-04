@@ -2,7 +2,7 @@
 
 Project: Goose Patrol
 Team: Team 7 (Nuketown)
-Version: 0.1
+Version: 0.2
 Date: 4 December 2026
 Status: Working draft
 
@@ -28,7 +28,7 @@ integration and verification.
 The inherited requirements register has been extended
 to address the full product brief.
 
-Major proposed changes include:
+Major implemented changes awaiting final acceptance include:
 
 - Expanded starting inventory.
 - Additional collectible map items.
@@ -56,8 +56,16 @@ consistent inputs for scoring and achievement evaluation.
 
 This separation supports deterministic unit testing.
 
-Further architecture changes concerning collectibles,
-inventory and timed events remain proposed.
+The integrated implementation also introduces dedicated
+collectible placement, temporary effects, player health
+and stamina, goose attack states, difficulty-specific
+rankings and independent round outcome evaluation.
+
+These changes separate testable gameplay rules from
+graphical presentation where practical.
+
+The expanded menu, inventory and feedback components
+support the additional gameplay features.
 
 ## 4. Project management changes
 
@@ -91,12 +99,12 @@ owners, mitigation measures and review outcomes.
 | Requirements | Req1.pdf | docs/requirements/ |
 | Architecture | Arch1.pdf | docs/architecture/a2/ |
 | Project management | Plan1.pdf | docs/planning/ |
-| Risk management | Risk1.pdf | Risk2 pending |
+| Risk management | Risk1.pdf | docs/risk/risk2-draft.md |
 
 ## 7. Outstanding work
 
 - Confirm outstanding client decisions.
-- Complete remaining gameplay implementation.
+- Review integrated gameplay and address verified defects.
 - Finalise updated architecture diagrams.
 - Review and update the risk assessment.
 - Verify requirement-to-test traceability.
@@ -106,3 +114,50 @@ owners, mitigation measures and review outcomes.
 The final report must distinguish implemented changes
 from proposals and provide precise links to the
 original and updated documents.
+
+## Requirements-driven corrective development
+
+A review of the inherited non-violence requirements
+identified a discrepancy in the initial A2 implementation.
+
+The first extension introduced health and damage mechanics
+to increase gameplay challenge. However, this approach
+was inconsistent with the inherited design rationale.
+
+The corrective design replaces physical health with
+composure and injury-oriented interactions with goose
+pressure. Player injury feedback was removed.
+
+The change preserves existing movement, stamina, difficulty,
+timing and round-outcome mechanisms, avoiding unnecessary
+replacement of otherwise reusable components.
+
+Affected implementation:
+
+- PlayerVitals
+- GoosePressure
+- GooseCharge
+- PressureRange
+- RoundOutcome
+- AdventureEvent
+- GameScreen
+- StatusPanel
+
+The architecture and related automated tests were updated
+to reflect the revised design.
+
+This demonstrates requirements-driven iteration rather than
+an unrestricted expansion of the inherited product.
+
+## Interface refinement
+
+Developer inspection identified overlapping text in the
+status panel and inconsistent keyboard navigation.
+
+The panel layout was adjusted and WASD navigation was
+added to the pause menu while preserving existing controls.
+
+These changes improve interface consistency without
+introducing additional gameplay complexity.
+
+Independent usability evaluation remains necessary.

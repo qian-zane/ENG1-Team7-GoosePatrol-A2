@@ -1,32 +1,29 @@
 sequenceDiagram
     participant G as GameScreen
-    participant T as GameTimer
-    participant W as GooseWaveManager
-    participant I as Inventory
+    participant O as RoundOutcome
     participant R as RoundResult
     participant A as AchievementManager
     participant S as ScoreCalculator
     participant C as CoreMain
     participant E as EndScreen
+    participant L as Leaderboard
 
-    G->>G: Determine victory or defeat
-    G->>T: getRemaining()
-    T-->>G: Remaining time
-    G->>W: getGeeseSatisfied()
-    W-->>G: Satisfied geese
-    G->>W: getWaveCount()
-    W-->>G: Wave count
-    G->>I: getUsed()
-    I-->>G: Successful item uses
-    G->>G: Create RoundStats
-    G->>R: calculate(stats, totalEvents, remainingGeese)
-    R->>A: evaluate(stats, totalEvents, remainingGeese)
-    A-->>R: Achievements
-    R->>A: calculateBonus(achievements)
-    A-->>R: Achievement bonus
-    R->>S: calculate(stats, achievementBonus)
+    G->>O: Evaluate composure, timer and wave state
+    O-->>G: Round outcome
+    G->>G: Capture RoundStats and duck discovery
+    G->>R: Calculate round result
+    R->>A: Evaluate achievements
+    A-->>R: Achievement set
+    R->>A: Calculate achievement bonus
+    A-->>R: Bonus
+    R->>S: Calculate score
     S-->>R: Final score
     R-->>G: RoundResult
-    G->>C: showEndScreen(result)
-    C->>E: Create EndScreen
-    E->>E: Display score and achievements
+    G->>C: Display result and outcome reason
+    C->>E: Create results screen
+    E->>L: Check score qualification
+    L-->>E: Qualification result
+    opt Player submits nickname
+        E->>L: Submit nickname and score
+        L-->>E: Updated ranking
+    end

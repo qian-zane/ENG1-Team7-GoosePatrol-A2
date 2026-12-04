@@ -4,7 +4,8 @@ package uk.ac.york.eng1.goosepatrol.achievement;
 public enum Achievement {
     EVENT_EXPLORER(200),
     SO_CLOSE(100),
-    SPEED_RUNNER(300);
+    SPEED_RUNNER(300),
+    DUCK_DISCOVERER(250);
 
     private final int bonus;
 

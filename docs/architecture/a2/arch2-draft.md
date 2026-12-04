@@ -1,0 +1,111 @@
+# Assessment 2 Software Architecture
+
+Project: Goose Patrol
+Team: Team 7 (Nuketown)
+Version: 3.3
+Status: Draft for team review
+
+## 1. Architectural context
+
+The Assessment 2 implementation extends the inherited
+Team N architecture while retaining the Java and libGDX
+technology stack.
+
+The original architecture is preserved in Arch1.pdf.
+
+The extended design separates gameplay rules, world
+management, scoring, player feedback and application
+navigation where practical.
+
+## 2. System decomposition
+
+The main architectural responsibilities are:
+
+- Application and screen management.
+- Player movement and combat state.
+- World boundaries and collision detection.
+- Goose behaviour and wave management.
+- Inventory and collectible management.
+- Temporary effects and hidden events.
+- Round outcomes, scoring and achievements.
+- Difficulty-specific leaderboard management.
+- User interface and audio feedback.
+
+The module map records implementation references
+and the current development status.
+
+## 3. Structural design
+
+See the class and component diagrams in the rendered architecture evidence.
+
+The structural view identifies the principal classes,
+their responsibilities and relevant dependencies.
+
+Independent gameplay components support deterministic
+testing without requiring the complete graphical game.
+
+## 4. Behavioural design
+
+See diagrams/activity.mmd and rendered/activity.svg.
+
+A round begins in a paused state.
+
+During active gameplay, player movement, inventory
+actions, effects, goose behaviour and the timer are
+updated.
+
+Round outcome evaluation determines whether gameplay
+continues or transitions to the end screen.
+
+## 5. Scoring and result processing
+
+See diagrams/scoring-sequence.mmd and
+rendered/scoring-sequence.svg.
+
+Round statistics provide the inputs for score
+calculation and achievement evaluation.
+
+The result is presented through the end screen.
+
+Qualifying scores may be submitted to the leaderboard
+associated with the selected difficulty.
+
+## 6. Architectural decisions
+
+The design decision register records the rationale
+for retaining inherited components and introducing
+additional modules.
+
+Key considerations include testability, separation
+of responsibilities, compatibility, privacy and
+implementation complexity.
+
+## 7. Requirements traceability
+
+The architecture traceability matrix links the
+principal design components to relevant requirements.
+
+Implementation and verification evidence is recorded
+separately in the requirements traceability matrix.
+
+## 8. Known limitations
+
+GameScreen remains a substantial integration component.
+
+Further decomposition may improve maintainability,
+but changes must be balanced against regression risk.
+
+Difficulty-specific top-five leaderboards and nickname submission are implemented. Rankings are stored in memory for the current application session. Privacy and persistence requirements remain subject to client clarification.
+
+Architecture diagrams require final source-level
+validation before submission.
+
+## Supporting evidence
+
+- module-map.csv
+- module-interfaces.md
+- architecture-traceability.csv
+- design-decisions.md
+- version-history.md
+- diagrams/
+- rendered/

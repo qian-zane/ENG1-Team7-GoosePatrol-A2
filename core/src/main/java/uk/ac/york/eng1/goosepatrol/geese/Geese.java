@@ -1,6 +1,5 @@
 package uk.ac.york.eng1.goosepatrol.geese;
 
-import com.badlogic.gdx.audio.Sound;
 import uk.ac.york.eng1.goosepatrol.item.Feedable;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.PolygonSprite;
@@ -20,10 +19,10 @@ public class Geese implements Feedable
     private float GooseX;
     private float GooseY;
     private float Fullness = 0;
-    private final float DefaultGooseSpeed = 50;
+    private final float DefaultGooseSpeed = 65f;
     private float GooseSpeed = DefaultGooseSpeed;
-    private float GooseWidth = 28f;
-    private float GooseHeight = 32f;
+    private float GooseWidth = 38f;
+    private float GooseHeight = 44f;
     private final float MaxFullness = 12;
     private boolean hasFlownAway = false;
     private SpriteBatch batch;
@@ -45,7 +44,13 @@ public class Geese implements Feedable
 
             Rectangle spawnBounds = getBoundingRectangle();
 
-            if (!collisionManager.collidesWith(spawnBounds) && !spawnBounds.overlaps(player.getBoundingRectangle()) && !overlapsGoose(spawnBounds, geese)) {
+            if (spawnBounds.x >= 0f
+                    && spawnBounds.y >= 0f
+                    && spawnBounds.x + spawnBounds.width
+                        <= collisionManager.getWorldWidth()
+                    && spawnBounds.y + spawnBounds.height
+                        <= collisionManager.getWorldHeight()
+                    && !collisionManager.collidesWith(spawnBounds) && !spawnBounds.overlaps(player.getBoundingRectangle()) && !overlapsGoose(spawnBounds, geese)) {
                 return;
             }
         }
@@ -73,9 +78,7 @@ public class Geese implements Feedable
     } // constructor ends here
 
     protected void playSound(String path, float vol) {
-        Sound sound = Gdx.audio.newSound(Gdx.files.internal(path));
-        sound.play(1.0f);
-        sound.dispose();
+        uk.ac.york.eng1.goosepatrol.audio.GameAudio.playSound(path, vol);
     }
 
     public void SetGooseSpeed(float imp)
@@ -91,6 +94,8 @@ public class Geese implements Feedable
 
     public void GooseFlyAway()
     {
+        if (hasFlownAway) return;
+
         this.hasFlownAway = true;
         this.Fullness = this.MaxFullness;
         playSound("audio/flap.wav", 1.0f);
@@ -153,6 +158,8 @@ public class Geese implements Feedable
     @Override
     public void feed()
     {
+        if (hasFlownAway) return;
+
 
         playSound("audio/eat.wav", 0.6f);
 
@@ -163,13 +170,33 @@ public class Geese implements Feedable
         }
     }
 
-    public void GooseMove(PolygonSprite player, CollisionManager collisionManager, List<Geese> geese)
-    {
-        if (this.hasFlownAway) {
+    public void GooseMove(
+            PolygonSprite player,
+            CollisionManager collisionManager,
+            List<Geese> geese) {
+
+        GooseMove(player, collisionManager, geese,
+                player.getX() + player.getWidth() / 2f,
+                player.getY() + player.getHeight() / 2f,
+                1f);
+    }
+
+    /**
+     * A2: Moves towards a gameplay target using an independent
+     * temporary speed multiplier.
+     */
+    public void GooseMove(
+            PolygonSprite player,
+            CollisionManager collisionManager,
+            List<Geese> geese,
+            float playerX,
+            float playerY,
+            float speedMultiplier) {
+
+        if (this.hasFlownAway || speedMultiplier <= 0f) {
             return;
         }
-        float playerX = player.getX() + player.getWidth() / 2;
-        float playerY = player.getY() + player.getHeight() / 2;
+
         float dx = playerX - (GooseX + GooseWidth / 2);
         float dy = playerY - (GooseY + GooseHeight / 2);
         float distance = (float) Math.sqrt(dx * dx + dy * dy);
@@ -179,20 +206,32 @@ public class Geese implements Feedable
         }
         dx /= distance;
         dy /= distance;
-        float movement = GooseSpeed * Gdx.graphics.getDeltaTime();
+
+        // A2: Prevent overshooting the movement target.
+        float movement = Math.min(distance,
+                GooseSpeed * speedMultiplier
+                * Gdx.graphics.getDeltaTime());
+
         float moveX = dx * movement;
         float moveY = dy * movement;
-        Rectangle gooseBounds = new Rectangle(GooseX, GooseY, GooseWidth, GooseHeight);
-        gooseBounds.setPosition(GooseX + moveX, GooseY);
-        if (!collisionManager.collidesWith(gooseBounds) && !gooseBounds.overlaps(player.getBoundingRectangle()) && !overlapsGoose(gooseBounds, geese))
-        {
-            GooseX += moveX;
-        }
-        gooseBounds.setPosition(GooseX, GooseY + moveY);
-        if (!collisionManager.collidesWith(gooseBounds) && !gooseBounds.overlaps(player.getBoundingRectangle()) && !overlapsGoose(gooseBounds, geese))
-        {
-            GooseY += moveY;
-        }
+
+        Rectangle resolved =
+                uk.ac.york.eng1.goosepatrol.mechanics
+                    .SafeMovement.resolve(
+                        getBoundingRectangle(),
+                        moveX, moveY,
+                        bounds ->
+                            bounds.x < 0f
+                            || bounds.y < 0f
+                            || bounds.x + bounds.width > collisionManager.getWorldWidth()
+                            || bounds.y + bounds.height > collisionManager.getWorldHeight()
+                            || collisionManager.collidesWith(bounds)
+                            || bounds.overlaps(
+                                player.getBoundingRectangle())
+                            || overlapsGoose(bounds, geese));
+
+        GooseX = resolved.x;
+        GooseY = resolved.y;
     }
 
     public boolean getFlownAway() {
@@ -214,6 +253,46 @@ public class Geese implements Feedable
         this.texture = texture;
     }
 
+
+    /** A2: Visual-only approach pose and charge afterimages. */
+    public void drawApproach(boolean charging, float dx, float dy) {
+        if (batch == null || texture == null || hasFlownAway) {
+            return;
+        }
+
+        com.badlogic.gdx.graphics.Color previous =
+                new com.badlogic.gdx.graphics.Color(batch.getColor());
+
+        try {
+            if (charging) {
+                for (int i = 5; i >= 1; i--) {
+                    batch.setColor(1f, 1f, 1f, 0.09f * (6 - i));
+
+                    batch.draw(texture,
+                            GooseX - dx * i * 14f,
+                            GooseY - dy * i * 14f,
+                            GooseWidth, GooseHeight);
+                }
+            }
+
+            batch.setColor(1f, 0.92f, 0.85f, 1f);
+
+            float stretch = charging ? 1.35f : 1.12f + 0.06f * (float) Math.sin(System.nanoTime() / 100000000.0);
+
+            batch.draw(texture,
+                    GooseX - GooseWidth * (stretch - 1f) / 2f,
+                    GooseY,
+                    GooseWidth * stretch,
+                    GooseHeight,
+                    0, 0,
+                    texture.getWidth(), texture.getHeight(),
+                    dx < 0f, false);
+
+        } finally {
+            batch.setColor(previous);
+        }
+    }
+
     public void draw()
     {
         if (batch == null || texture == null || hasFlownAway)
@@ -225,4 +304,16 @@ public class Geese implements Feedable
 
 
 
+
+    @Override
+    public float getTargetX() {
+        return getBoundingRectangle().x
+                + getBoundingRectangle().width / 2f;
+    }
+
+    @Override
+    public float getTargetY() {
+        return getBoundingRectangle().y
+                + getBoundingRectangle().height / 2f;
+    }
 }

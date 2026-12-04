@@ -70,9 +70,7 @@ public class HiddenEvent {
      */
 
     protected void playSound() {
-        Sound sound = Gdx.audio.newSound(Gdx.files.internal("audio/event.wav"));
-        sound.play(1.0f);
-        sound.dispose();
+        uk.ac.york.eng1.goosepatrol.audio.GameAudio.playSound("audio/event.wav", 1f);
     }
 
     /*

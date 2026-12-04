@@ -109,3 +109,90 @@ remain outstanding.
 - Inventory branch coverage: 80.00%.
 - AI-assisted implementation and test development.
 - Full expanded-inventory integration remains pending.
+
+## Expanded item system development
+
+- Expanded starting inventory and additional item behaviours.
+- Temporary effect duration and pause handling.
+- Periodic feeding zone and target limits.
+- Collision-aware collectible placement and collection.
+- Shared item metadata and texture management.
+- Visual inventory, hover descriptions and input isolation.
+- Automated gameplay and collectible regression tests.
+
+Final integration, graphical verification and test evidence
+will be recorded after successful validation.
+
+### Gameplay evidence tooling
+
+- Implemented timestamped gameplay screenshot capture.
+- Established a repository structure for selected UI evidence.
+- Documented the distinction between developer observations
+  and formal user evaluation.
+
+### Movement and collision refinement
+
+- Introduced reusable collision-checked movement.
+- Integrated the resolver into player and goose movement.
+- Changed sprint stamina accounting to use actual movement.
+- Added directional attack rendering and regression tests.
+
+### Hidden events and leaderboard
+
+- Implemented session-only leaderboard interaction.
+- Distinguished timeout and health-depletion outcomes.
+- Extended the inherited hidden-event system.
+- Unified temporary effects with gameplay-time management.
+- Added healing and goose speed effects.
+- Extended achievements with secret duck discovery.
+- Added event notifications and regression tests.
+- Improved automated test evidence collection.
+
+## Extended gameplay and integration
+
+Contributor: Qian Cao (qian-zane)
+Date: 4 December 2026
+Integration evidence: Draft PR #39
+
+- Expanded starting inventory and collectible item systems.
+- Implemented temporary effects and area-based item behaviour.
+- Added health, stamina, sprinting and goose attack mechanics.
+- Added normal and charging goose behaviour.
+- Integrated five hidden events and secret duck achievements.
+- Added difficulty selection and separate session leaderboards.
+- Extended main menu, pause menu and audio settings.
+- Added tactical radar and gameplay feedback.
+- Improved collision-safe movement and directional controls.
+- Expanded automated regression and boundary testing.
+- Integrated tested round outcome logic into gameplay.
+- Updated requirements traceability and asset documentation.
+
+The changes remain subject to team review, CI verification,
+final manual regression testing and formal user evaluation.
+AI-assisted development and documentation support were used.
+
+## Integrated verification checkpoint
+
+Date: 4 December 2026
+Contributor: Qian Cao (qian-zane)
+
+- Recorded 361 passing Java automated tests across
+  42 test suites.
+- Recorded zero test failures, errors or skipped tests.
+- Recorded 28.34% overall line coverage.
+- Verified six website packaging tests.
+- Generated a test-suite results register.
+- Audited implementation and test references in
+  the 47-row requirements traceability matrix.
+- Updated the integrated architecture class view.
+- Reviewed report readiness and outstanding compliance work.
+
+Evidence:
+- PR #39.
+- Commit fa91ef0.
+- Commit 2140bee.
+- docs/testing/history/2026-12-04_16-06-24.md.
+- docs/testing/automated/suite-results.csv.
+
+These results describe a development checkpoint,
+not completed formal user evaluation or final acceptance.

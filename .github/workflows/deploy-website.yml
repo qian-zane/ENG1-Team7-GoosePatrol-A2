@@ -10,11 +10,7 @@ on:
     branches: [main]
     paths:
       - "website/**"
-      - "docs/assessment1/**"
-      - "docs/assessment2/**"
-      - "docs/architecture/**"
-      - "docs/plan/**"
-      - "docs/testing/**"
+      - "docs/**"
       - "tools/**"
       - "core/**"
       - "build.gradle"
@@ -28,7 +24,7 @@ on:
       - ".github/workflows/deploy-website.yml"
       - ".github/workflows/ci.yml"
   pull_request:
-    branches: [main]
+    branches: [main, feature/expanded-items]
     paths:
       - "website/**"
       - "docs/**"

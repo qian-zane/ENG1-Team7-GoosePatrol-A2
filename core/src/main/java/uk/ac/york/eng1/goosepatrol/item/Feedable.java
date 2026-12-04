@@ -36,4 +36,12 @@ public interface Feedable {
      * @return a value from 0 (empty) to 1 (full)
      */
     float getFeedLevel();
+
+    default float getTargetX() {
+        return getX();
+    }
+
+    default float getTargetY() {
+        return getY();
+    }
 }

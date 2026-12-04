@@ -8,10 +8,42 @@ import com.badlogic.gdx.maps.objects.RectangleMapObject;
 import com.badlogic.gdx.maps.tiled.TiledMap;
 
 
+/** Manages collision geometry and map boundary information. */
 public class CollisionManager {
+    private final float worldWidth;
+    private final float worldHeight;
+
+    public float getWorldWidth() {
+        return worldWidth;
+    }
+
+    public float getWorldHeight() {
+        return worldHeight;
+    }
+
+    private static float mapDimension(
+            TiledMap map, String countKey,
+            String sizeKey, float fallback) {
+        Object count = map.getProperties().get(countKey);
+        Object size = map.getProperties().get(sizeKey);
+
+        if (count instanceof Number c
+                && size instanceof Number t) {
+            float result = c.floatValue() * t.floatValue();
+            if (Float.isFinite(result) && result > 0f) {
+                return result;
+            }
+        }
+        return fallback;
+    }
+
     private final Array<Rectangle> collisionAreas = new Array<>();
     //Constructor that receives the loaded Tiled map.
     public CollisionManager(TiledMap map){
+        worldWidth = mapDimension(
+                map, "width", "tilewidth", 1600f);
+        worldHeight = mapDimension(
+                map, "height", "tileheight", 1280f);
         //Searches the map's layers and retrieves the related layer.
         MapLayer layer = map.getLayers().get("Collision");
         //Checks whether the collision layer exists

@@ -13,6 +13,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 
+/** Manages player movement behaviour. */
 public class PlayerMovement {
 
     private float playerVelocity;

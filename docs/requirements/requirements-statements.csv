@@ -1,0 +1,77 @@
+ID,Requirement,Priority,A1 Reported,A2 Decision
+UR_AVATAR,Control an avatar representing a University of York student.,Must,Yes,Retain
+UR_GEESE,Deal with hungry geese approaching the player.,Must,Yes,Retain
+UR_INVENTORY,Use inventory items during gameplay to disperse geese.,Must,Yes,Extend
+UR_FEED,Feed geese to satisfy their hunger.,Must,Yes,Retain
+UR_GROUP,Interact with individual geese and groups.,Must,Yes,Retain
+UR_WIN_CONDITION,Satisfy all required geese within the time limit.,Must,Yes,Review
+UR_TIMER,View the remaining time of the five-minute session.,Must,Yes,Retain
+UR_RESULT,Receive a win or loss outcome within five minutes.,Must,Yes,Extend
+UR_PAUSE,Pause gameplay at any time and start in a paused state.,Must,Yes,Retain
+UR_COUNTERS,View item-use and triggered-event counts.,Must,Yes,Retain
+UR_CONTROLS,Control the avatar using keyboard and mouse.,Must,Yes,Review
+UR_MAP,Explore a map resembling Campus East.,Must,Yes,Retain
+UR_BOUNDS,Remain within map boundaries and respect solid obstacles and geese.,Must,Yes,Retain
+UR_EVENTS,Discover hidden events affecting the player or geese.,Must,Yes,Extend
+UR_WAVES,Experience multiple waves of geese.,Must,Yes,Retain
+UR_ACCESS,Understand gameplay without relying solely on colour or sound.,Must,Yes,Review
+UR_NO_EXPERIENCE,Complete the game without prior genre experience.,Must,Yes,Review
+UR_NONVIOLENT,Interact with geese without violence.,Must,Yes,Retain
+UR_PLAYABLE,"Play on Windows, macOS and Linux without obvious defects.",Must,Yes,Verify
+UR_NO_DATA,Avoid saving or transmitting personal data; inherited requirement excludes leaderboards.,Must,Yes,Pending clarification
+UR_THEME,"Experience a humorous, family-friendly university theme.",Should,Yes,Retain
+UR_MAINTENANCE,Support maintenance and patches after release.,Should,Yes,Review
+UR_RESTART,Restart after winning or losing.,Should,No,Verify
+UR_STATS,Encounter geese with different characteristics.,Should,No,Review
+UR_DIFFICULTY,Start at low difficulty with possible higher-level unlocking.,Should,No,Review
+UR_SCORE,Receive a score after each game.,Must,No,Implement
+UR_MAP_ITEMS,Collect usable items from the map.,Must,No,Implement
+UR_TOKENS,Optionally receive tokens for purchasing items.,Could,No,Review
+UR_MUSIC,Experience appropriate music and sound effects.,Could,No,Review
+FR_AVATAR,Provide a controllable character avatar.,Must,Yes,Retain
+FR_CONTROLS,Support WASD movement and mouse-based item use.,Must,Yes,Review
+FR_START_PAUSED,Start each session paused until the player is ready.,Must,Yes,Retain
+FR_PAUSE_KEY,Provide a pause control that freezes gameplay and its timer.,Must,Yes,Verify
+FR_TIMER,Display a five-minute countdown.,Must,Yes,Retain
+FR_COUNTERS,Display the number of items used and events triggered.,Must,Yes,Retain
+FR_START_INVENTORY,Provide at least five initial item types under the proposed A2 extension.,Must,Yes,Extend
+FR_SINGLE_TARGET,Provide an item that satisfies one goose.,Must,Yes,Retain
+FR_MULTI_TARGET,Provide an item that satisfies multiple geese.,Must,Yes,Retain
+FR_ENEMY,Simulate hungry geese approaching the player for food.,Must,Yes,Retain
+FR_WAVES,Provide a predetermined number of goose waves.,Must,Yes,Retain
+FR_WAVE_COMPLETE,Detect when all geese in a wave are satisfied.,Must,Yes,Verify
+FR_JUDGEMENT,Display victory when the objective is met or defeat when time expires; early composure-based defeat requires review.,Must,Yes,Extend
+FR_EVENTS,Provide at least five distinct hidden events under the proposed A2 extension.,Must,Yes,Extend
+FR_EVENT_EFFECT,Provide beneficial and adverse hidden-event effects.,Must,Yes,Extend
+FR_EVENT_HINT,Allow hints without revealing the event effect.,Should,No,Review
+FR_CAMPUS_MAP,Provide a map resembling Campus East.,Must,Yes,Review
+FR_POCKET_MAP,Display a mini-map.,Should,No,Review
+FR_REPLAY,Allow another game after a win or loss.,Should,No,Verify
+FR_PICKUP_ITEMS,"Provide randomly spawned collectible items, including at least five additional types under the proposed A2 extension.",Must,No,Implement
+FR_SCORE,"Calculate a score using remaining time, item use and event management.",Must,No,Implement
+FR_LEVELS,Provide selectable difficulty levels.,Should,No,Review
+FR_GOOSE_VAR,"Vary goose speed, hunger, size and resistance.",Should,No,Review
+FR_BOSS,Provide geese with substantially higher statistics.,Should,No,Review
+FR_TOKENS,Optionally provide tokens that unlock items.,Could,No,Review
+FR_MUSIC,Provide playful music and sound effects.,Could,No,Review
+QR_PLATFORM,"Run from one executable JAR on Windows, macOS and Linux.",Must,Yes,Verify
+QR_DEV_SOFTWARE,"Use JDK 17, Gradle and libGDX.",Must,Yes,Verify
+QR_STABLE,Complete normal gameplay without crashing.,Must,Yes,Verify
+QR_NO_DATA,Avoid save files and network connections containing user data; leaderboard reconciliation remains pending.,Must,Yes,Pending clarification
+QR_LICENSING,Use properly licensed third-party assets.,Must,Yes,Review
+QR_ALERT,Provide visual and audible warnings before threatening goose approaches; revised terminology requires review.,Must,Yes,Verify
+QR_ACCESS_CUES,"Communicate important cues using at least two of colour, sound and text.",Must,Yes,Verify
+QR_NEWBIE,Enable inexperienced players to win easy mode within two attempts.,Must,Yes,Verify
+QR_WINNABLE,Achieve an observed easy-mode win rate above 80 percent.,Must,Yes,Verify
+QR_AVOID_EXTREME,Limit adverse event effects to 50 percent and single item use to at most ten geese.,Must,Yes,Verify
+QR_PROGRESSION,Advance waves after clearance or a specified countdown.,Must,Yes,Verify
+QR_OBJECTIVES,Display remaining waves and geese in bold text above font size 15.,Should,Yes,Verify
+QR_OUT_OF_BOUNDS,Prevent movement beyond the playable area.,Must,Yes,Verify
+QR_COLLISION,"Prevent movement through buildings, obstacles and geese.",Must,Yes,Verify
+QR_THEMATIC,Maintain university-themed sprites and environments.,Should,Yes,Verify
+QR_NO_HARM,Ensure no animation depicts injury to any character.,Must,Yes,Verify
+QR_EXTENSIBLE,"Support new items, events and goose types; adding an item should require only one new class.",Must,Yes,Review
+QR_DOCUMENTATION,"Document classes and methods using Javadoc, with class headers for all classes.",Must,Yes,Review
+QR_BONUS_SCORE,"Reward effective item and event use, combinations, early completion and wave clearance.",Could,No,Review
+FR_ACHIEVEMENTS,Detect defined achievements and apply specified score adjustments.,Must,N/A,Proposed
+FR_LEADERBOARD,"Display the five highest scores and player-selected names, subject to privacy clarification.",Must,N/A,Pending clarification

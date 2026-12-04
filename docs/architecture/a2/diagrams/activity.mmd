@@ -1,29 +1,33 @@
 flowchart TD
-    A([Start new round]) --> B[Initialise map, player, inventory, timer and waves]
-    B --> C[Paused state]
-    C --> D{Start or resume?}
-    D -->|No| C
-    D -->|Yes| E[Running state]
-    E --> F{Pause requested?}
-    F -->|Yes| C
-    F -->|No| G[Process player movement]
-    G --> H[Clamp movement to world bounds]
-    H --> I{Collision detected?}
-    I -->|Yes| J[Restore previous position]
-    I -->|No| K[Process item input]
-    J --> K
-    K --> L[Update timer, geese, waves and hidden events]
-    L --> M{All waves cleared before timeout?}
-    M -->|Yes| N[Victory]
-    M -->|No| O{Time expired?}
-    O -->|No| E
-    O -->|Yes| P[Defeat]
-    N --> Q[Capture RoundStats]
-    P --> Q
-    Q --> R[Evaluate achievements]
-    R --> S[Calculate final score]
-    S --> T[Display EndScreen]
-    T --> U{Restart?}
-    U -->|Yes| A
-    U -->|No| V[Remain on EndScreen]
-    V --> U
+    A([Launch game]) --> B[Main menu]
+    B --> C[Select difficulty and start]
+    C --> D[Initialise round]
+    D --> E[Initially paused]
+    E --> F{Resume?}
+    F -->|No| E
+    F -->|Yes| G[Running]
+    G --> H{Pause requested?}
+    H -->|Yes| E
+    H -->|No| I[Process movement and collisions]
+    I --> J[Update stamina and gameplay timer]
+    J --> K[Update geese attacks and timed effects]
+    K --> L[Process events, item use and pickups]
+    L --> M[Update wave progression]
+    M --> N{Composure depleted?}
+    N -->|Yes| O[Defeat: overwhelmed]
+    N -->|No| P{Time expired?}
+    P -->|Yes| Q[Defeat: timeout]
+    P -->|No| R{Final wave cleared?}
+    R -->|No| G
+    R -->|Yes| S[Victory]
+    O --> T[Capture round statistics]
+    Q --> T
+    S --> T
+    T --> U[Evaluate achievements and score]
+    U --> V[Display results]
+    V --> W{Qualifying score?}
+    W -->|Yes| X[Optional nickname submission]
+    W -->|No| Y[End screen navigation]
+    X --> Y
+    Y -->|Restart| D
+    Y -->|Main menu| B

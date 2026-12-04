@@ -1,80 +1,59 @@
 # Assessment 2 Continuous Integration
 
-Project: Goose Patrol
-Team: Team 7 (Nuketown)
-Version: 0.1
-Date: 4 December 2026
-Status: Working draft
+Status: Draft for team review.
 
 ## 6a. Continuous integration approach
 
-GitHub Actions was selected to integrate automated
-verification with the team's existing GitHub repository.
+GitHub Actions was selected because the inherited project
+already uses GitHub and Gradle. Repository-integrated
+automation reduces additional infrastructure and
+provides visible feedback on proposed changes.
 
-The Gradle wrapper provides a consistent build process,
-while Java 17 matches the project's target environment.
+The Gradle wrapper standardises the build procedure.
+Temurin Java 17 matches the target Java environment.
+JUnit verifies gameplay logic, while JaCoCo identifies
+untested code and supports targeted regression testing.
 
-JUnit supports repeatable automated testing and JaCoCo
-provides measurable coverage evidence.
-
-Two workflows separate software verification from
-website packaging and publication.
-
-| Pipeline | Trigger | Inputs | Outputs |
+| Pipeline | Triggers | Inputs | Outputs |
 |---|---|---|---|
-| Build and Test | Push to main, PR to main, manual | Source, Gradle configuration, tests | Test reports, coverage, JAR |
-| Deploy website | Relevant main changes, selected PR changes, manual | Website, documents, source, packaging scripts | Website artifact and main-branch deployment |
+| Build and Test | Main push, pull request, manual | Java source, tests, Gradle configuration | Test reports, coverage and executable JAR |
+| Platform Verification | Configured repository events | Java source, tests and build configuration | Platform-specific test reports and JARs |
+| Website | Relevant repository changes, manual | Website, documents, source and packaging tools | Validated website artifact and main deployment |
 
-Automated checks provide early feedback on integration
-problems and reduce reliance on manual build procedures.
+Separating software verification from website publication
+allows proposed changes to be checked without publishing
+unreviewed development versions.
+
+Automated verification complements rather than replaces
+manual gameplay testing and independent user evaluation.
 
 ## 6b. Implemented infrastructure
 
-The Build and Test workflow uses an Ubuntu runner
-with Temurin Java 17 and Gradle.
+The main build workflow uses Ubuntu, Temurin Java 17
+and the Gradle wrapper. It executes automated tests,
+generates coverage reports and packages the executable
+JAR. Test reports are retained for investigation.
 
-It executes the automated tests, generates JaCoCo
-coverage reports and builds the executable game JAR.
+Platform Verification extends automated verification
+to Ubuntu, Windows and macOS.
 
-Test reports are uploaded even when earlier steps fail.
+The website workflow tests the packaging scripts,
+builds the game and assembles the project website.
+Deployment is restricted to the main branch.
 
-The website workflow checks the packaging scripts,
-runs game tests, builds the JAR and assembles the site.
+At revision c905867, all five PR39 checks passed:
+the main build, website build and three platform jobs.
+The deployment job was skipped as expected.
 
-Publication is restricted to main and does not occur
-directly from pull requests.
+This establishes successful automated builds and tests
+in the selected environments, not complete interactive
+graphical compatibility.
 
-## Current verification evidence
+## Infrastructure evidence
 
-The 4 December baseline recorded 32 passing tests.
+- Build and Test: https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/47377884542
+- Platform Verification: https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/47377884750
+- Website build: https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/47377884547
+- Workflow definitions: .github/workflows/
 
-A subsequent boundary-test branch recorded 44 passing
-tests with no failures, errors or skipped tests.
-
-Module coverage:
-
-| Module | Line | Branch |
-|---|---:|---:|
-| Scoring | 96.43% | 75.00% |
-| Leaderboard | 96.15% | 94.44% |
-| Achievements | 100.00% | 93.75% |
-
-## Limitations
-
-The automated pipeline does not establish complete
-gameplay correctness, usability or cross-platform
-compatibility.
-
-Manual testing and user evaluation remain necessary.
-
-Overall project coverage remains limited and must
-be expanded as additional modules are implemented.
-
-## Infrastructure links
-
-- Build and Test:
-  https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/main/.github/workflows/ci.yml
-- Website workflow:
-  https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/main/.github/workflows/deploy-website.yml
-- Workflow execution history:
-  https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions
+Final submission evidence must be updated after integration.

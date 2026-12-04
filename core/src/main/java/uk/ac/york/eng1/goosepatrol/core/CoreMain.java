@@ -17,13 +17,34 @@ import java.util.Map;
  */
 public class CoreMain extends Game {
 
+
+    private Difficulty difficulty = Difficulty.NORMAL;
+
+    public Difficulty getDifficulty() {
+        return difficulty;
+    }
+
+    public void setDifficulty(Difficulty difficulty) {
+        this.difficulty = java.util.Objects.requireNonNull(difficulty);
+    }
+
+    private final uk.ac.york.eng1.goosepatrol.audio.GameAudio audio =
+            new uk.ac.york.eng1.goosepatrol.audio.GameAudio();
+
+    public uk.ac.york.eng1.goosepatrol.audio.GameAudio getAudio() {
+        return audio;
+    }
+
     private SpriteBatch batch;
 
     // A2: shared across rounds, without persistent storage.
-    private final Leaderboard leaderboard = new Leaderboard();
+    private final uk.ac.york.eng1.goosepatrol.leaderboard
+            .DifficultyLeaderboards leaderboards =
+            new uk.ac.york.eng1.goosepatrol.leaderboard
+                    .DifficultyLeaderboards();
 
     public Leaderboard getLeaderboard() {
-        return leaderboard;
+        return leaderboards.get(difficulty);
     }
     private final Map<Integer, BitmapFont> fonts = new HashMap<>();
 
@@ -48,7 +69,20 @@ public class CoreMain extends Game {
         fonts.put(32, createFont(generator, 32));
         fonts.put(48, createFont(generator, 48));
         generator.dispose();
-        startNewGame();
+        audio.initialise();
+        showMainMenu();
+    }
+
+    @Override
+    public void pause() {
+        audio.pause();
+        super.pause();
+    }
+
+    @Override
+    public void resume() {
+        super.resume();
+        audio.resume();
     }
 
     // NOTE: no render() override. Game.render() calls the current screen's render(delta).
@@ -58,6 +92,7 @@ public class CoreMain extends Game {
      */
     @Override
     public void dispose() {
+        audio.dispose();
         if (getScreen() != null) {
             getScreen().dispose();
         }
@@ -71,6 +106,18 @@ public class CoreMain extends Game {
     }
 
     /** Starts a fresh round (also used for restart). Round begins PAUSED. */
+    public Leaderboard getLeaderboard(Difficulty difficulty) {
+        return leaderboards.get(difficulty);
+    }
+
+    public void showDifficultyMenu() {
+        switchScreen(new MainMenuScreen(this, true));
+    }
+
+    public void showMainMenu() {
+        switchScreen(new MainMenuScreen(this));
+    }
+
     public void startNewGame() {
         //Calls switchScreen method to the starting (pause) screen
         switchScreen(new GameScreen(this));
@@ -78,6 +125,10 @@ public class CoreMain extends Game {
 
     /** Called by GameScreen when the round ends. */
     // A2: Pass the completed result to the end screen.
+    public void showEndScreen(RoundResult result, String reason) {
+        switchScreen(new EndScreen(this, result, reason));
+    }
+
     public void showEndScreen(RoundResult result) {
         switchScreen(new EndScreen(this, result));
     }

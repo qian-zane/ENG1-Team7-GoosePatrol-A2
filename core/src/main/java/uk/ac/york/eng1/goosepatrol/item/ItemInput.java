@@ -14,6 +14,18 @@ public class ItemInput {
     private final Camera cam;
     private final Vector3 pos;
 
+    public record UseFeedback(
+            Item item, float x, float y,
+            boolean successful) {}
+
+    private UseFeedback feedback;
+
+    public UseFeedback pollFeedback() {
+        UseFeedback result = feedback;
+        feedback = null;
+        return result;
+    }
+
     /**
      * Creates input handling for the inventory.
      *
@@ -29,7 +41,12 @@ public class ItemInput {
     /**
      * Handles numeric selection, cyclic selection and left-click item use.
      */
-    public void update() {
+
+public void update() {
+        update(false);
+    }
+
+    public void update(boolean blockWorldClick) {
         for (int i = 0; i < 9; i++) {
             if (Gdx.input.isKeyJustPressed(Input.Keys.NUM_1 + i)) {
                 this.bag.select(i);
@@ -50,13 +67,21 @@ public class ItemInput {
             this.bag.selectNext();
         }
 
-        if (Gdx.input.isButtonJustPressed(Input.Buttons.LEFT)) {
+
+if (!blockWorldClick
+                && Gdx.input.isButtonJustPressed(Input.Buttons.LEFT)) {
             this.pos.set(Gdx.input.getX(), Gdx.input.getY(), 0);
 
             // Convert the screen position to map coordinates.
             this.cam.unproject(this.pos);
 
-            this.bag.use(this.pos.x, this.pos.y);
+
+            Item selected = bag.getSelected();
+            boolean successful = bag.use(pos.x, pos.y);
+
+            feedback = new UseFeedback(
+                    selected, pos.x, pos.y, successful);
+
         }
     }
 }

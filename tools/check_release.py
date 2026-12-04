@@ -1,0 +1,96 @@
+from pathlib import Path
+import csv
+import zipfile
+import xml.etree.ElementTree as ET
+
+root = Path(__file__).resolve().parents[1]
+errors = []
+
+required = [
+    "docs/assessment1/Req1.pdf",
+    "docs/assessment1/Arch1.pdf",
+    "docs/assessment1/Plan1.pdf",
+    "docs/assessment1/Risk1.pdf",
+    "docs/assessment1/Impl1.pdf",
+    "docs/requirements/requirements-register.csv",
+    "docs/requirements/traceability.csv",
+    "docs/architecture/a2/arch2-draft.md",
+    "docs/requirements/req2-draft.md",
+    "docs/implementation/impl2-draft.md",
+    "docs/testing/test2-draft.md",
+    "docs/ci/ci2-draft.md",
+    "docs/changes/change2-draft.md",
+    "docs/planning/plan2-draft.md",
+    "docs/risk/risk2-draft.md",
+    "docs/evaluation/eval2-draft.md",
+    "docs/licensing/asset-register.csv"
+]
+
+print("===== DEVELOPMENT DOCUMENTS =====")
+
+for name in required:
+    p = root / name
+    if p.is_file() and p.stat().st_size:
+        print("PASS", name)
+    else:
+        print("MISSING", name)
+        errors.append(name)
+
+print("\n===== AUTOMATED TESTS =====")
+
+totals = dict.fromkeys(
+    ["tests", "failures", "errors", "skipped"], 0
+)
+
+reports = list(
+    root.glob("core/build/test-results/test/TEST-*.xml")
+)
+
+for p in reports:
+    r = ET.parse(p).getroot()
+    for key in totals:
+        totals[key] += int(r.get(key, 0))
+
+print(totals)
+
+if not reports or totals["tests"] == 0:
+    errors.append("No test results")
+elif totals["failures"] or totals["errors"]:
+    errors.append("Automated test failures")
+
+print("\n===== EXECUTABLE JAR =====")
+
+jars = list(root.glob("lwjgl3/build/libs/*.jar"))
+
+if not jars:
+    errors.append("Missing JAR")
+
+for jar in jars:
+    with zipfile.ZipFile(jar) as z:
+        bad = z.testzip()
+        print(jar.name, jar.stat().st_size, "bytes")
+        print("Archive integrity:", "PASS" if not bad else bad)
+        if bad:
+            errors.append(str(jar))
+
+print("\n===== LICENSING REVIEW =====")
+
+with (root / "docs/licensing/asset-register.csv").open() as f:
+    rows = list(csv.DictReader(f))
+
+for row in rows:
+    status = row["Review status"]
+    if any(x in status.lower() for x in
+           ["pending", "required", "clarification"]):
+        print("REVIEW:", row["Asset"], status)
+
+print("\n===== RESULT =====")
+print("Development checks failed:", len(errors))
+
+for e in errors:
+    print("ERROR:", e)
+
+print("Final acceptance, licensing, runtime compatibility")
+print("and independent user evaluation require separate review.")
+
+raise SystemExit(bool(errors))

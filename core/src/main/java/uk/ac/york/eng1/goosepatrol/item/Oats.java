@@ -44,8 +44,8 @@ public class Oats extends Item {
 
         for (Feedable goose : geese) {
             if (goose.isHungry()) {
-                double dx = (double) goose.getX() - x;
-                double dy = (double) goose.getY() - y;
+                double dx = (double) goose.getTargetX() - x;
+                double dy = (double) goose.getTargetY() - y;
                 double dist = dx * dx + dy * dy;
 
                 // Keep the nearest hungry target inside the feeding range.
@@ -62,5 +62,10 @@ public class Oats extends Item {
 
         target.feed();
         return true;
+    }
+
+    /** Returns the actual item targeting radius. */
+    public float getTargetRadius() {
+        return reach;
     }
 }

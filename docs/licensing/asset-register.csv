@@ -1,0 +1,69 @@
+Asset,Category,Origin,Licence evidence,Review status
+assets/assets.txt,.txt,Project asset manifest,Repository history,"Manifest, not third-party artwork"
+assets/audio/background.wav,.wav,A2 project-generated audio,tools/generate_background_music.py,Generation provenance recorded
+assets/audio/eat.wav,.wav,Source to verify,Pending source confirmation,Pending review
+assets/audio/event.wav,.wav,Source to verify,Pending source confirmation,Pending review
+assets/audio/flap.wav,.wav,Source to verify,Pending source confirmation,Pending review
+assets/audio/honk.wav,.wav,Source to verify,Pending source confirmation,Pending review
+assets/audio/lose.wav,.wav,Source to verify,Pending source confirmation,Pending review
+assets/audio/wave.wav,.wav,Source to verify,Pending source confirmation,Pending review
+assets/audio/win.wav,.wav,Source to verify,Pending source confirmation,Pending review
+assets/font/font.ttf,.ttf,Source to verify,Pending source confirmation,Pending review
+assets/libgdx.png,.png,Source to verify,Pending source confirmation,Pending review
+assets/licenses/Apache-2.0.txt,.txt,Third-party licence notice,assets/licenses/Apache-2.0.txt,Notice retained; dependency obligations pending
+assets/licenses/GLFW-zlib.txt,.txt,Third-party licence notice,assets/licenses/GLFW-zlib.txt,Notice retained; dependency obligations pending
+assets/licenses/LGPL-2.0.txt,.txt,Third-party licence notice,assets/licenses/LGPL-2.0.txt,Notice retained; dependency obligations pending
+assets/licenses/LGPL-2.1.txt,.txt,Third-party licence notice,assets/licenses/LGPL-2.1.txt,Notice retained; dependency obligations pending
+assets/licenses/LWJGL-BSD-3-Clause.txt,.txt,Third-party licence notice,assets/licenses/LWJGL-BSD-3-Clause.txt,Notice retained; dependency obligations pending
+assets/licenses/OFL-1.1.txt,.txt,Third-party licence notice,assets/licenses/OFL-1.1.txt,Notice retained; dependency obligations pending
+assets/licenses/jemalloc-BSD-2-Clause.txt,.txt,Third-party licence notice,assets/licenses/jemalloc-BSD-2-Clause.txt,Notice retained; dependency obligations pending
+assets/licenses/stb-MIT-or-Unlicense.txt,.txt,Third-party licence notice,assets/licenses/stb-MIT-or-Unlicense.txt,Notice retained; dependency obligations pending
+assets/maps/Buildingsss.tsx,.tsx,Source to verify,Pending source confirmation,Pending review
+assets/maps/Campus-Goose Patrol.tmx,.tmx,Source to verify,Pending source confirmation,Pending review
+assets/maps/Cozy_World.tsx,.tsx,Source to verify,Pending source confirmation,Pending review
+assets/maps/Mini Nature Tileset Free/readme.txt.txt,.txt,Inherited Mini Nature Tileset,Local readme,Local redistribution terms reviewed
+assets/maps/Mini Nature Tileset Free/tiles/stone1.png,.png,Inherited Mini Nature Tileset,Local readme,Local redistribution terms reviewed
+assets/maps/Ranitaya’s 50+ City Essential Assets Pack/Buildings/Pngs/Building1.png,.png,Inherited Ranitaya asset pack,Original terms require confirmation,Original licence verification required
+assets/maps/Ranitaya’s 50+ City Essential Assets Pack/Buildings/Pngs/Building2.png,.png,Inherited Ranitaya asset pack,Original terms require confirmation,Original licence verification required
+assets/maps/Ranitaya’s 50+ City Essential Assets Pack/Buildings/Pngs/Building4.png,.png,Inherited Ranitaya asset pack,Original terms require confirmation,Original licence verification required
+assets/maps/Ranitaya’s 50+ City Essential Assets Pack/Buildings/Pngs/Building6.png,.png,Inherited Ranitaya asset pack,Original terms require confirmation,Original licence verification required
+assets/maps/Ranitaya’s 50+ City Essential Assets Pack/Buildings/Pngs/Building7.png,.png,Inherited Ranitaya asset pack,Original terms require confirmation,Original licence verification required
+assets/maps/cozy_world_kit_32_free/LICENSE.txt,.txt,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
+assets/maps/cozy_world_kit_32_free/README.txt,.txt,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
+assets/maps/cozy_world_kit_32_free/fills/grass/grass_fill_04.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
+assets/maps/cozy_world_kit_32_free/fills/grass/grass_variant_10.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
+assets/maps/cozy_world_kit_32_free/fills/grass/grass_variant_13.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
+assets/maps/cozy_world_kit_32_free/fills/grass/grass_variant_15.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
+assets/maps/cozy_world_kit_32_free/fills/grass/grass_variant_16.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
+assets/maps/cozy_world_kit_32_free/props/props_32/berry_bush.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
+assets/maps/cozy_world_kit_32_free/props/props_32/blue_flowers_patch.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
+assets/maps/cozy_world_kit_32_free/props/props_32/red_mushrooms.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
+assets/maps/cozy_world_kit_32_free/props/props_32/small_rocks_cluster.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
+assets/maps/cozy_world_kit_32_free/props/props_32/small_round_bush.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
+assets/maps/cozy_world_kit_32_free/props/props_32/street_lamp_post.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
+assets/maps/cozy_world_kit_32_free/props/props_32/tall_grass_tuft.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
+assets/maps/cozy_world_kit_32_free/props/props_32/wooden_bench.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
+assets/maps/cozy_world_kit_32_free/props/props_32/yellow_flowers_patch.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
+assets/maps/cozy_world_kit_32_free/props/props_64/large_oak_tree.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
+assets/maps/cozy_world_kit_32_free/props/props_64/large_willow_tree.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
+assets/maps/cozy_world_kit_32_free/props/water_64/cattail_reeds_bank.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
+assets/maps/cozy_world_kit_32_free/props/water_64/lily_pads_lotus.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
+assets/maps/cozy_world_kit_32_free/props/water_64/small_wooden_rowboat_floating.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
+assets/maps/cozy_world_kit_32_free/terrain/grass_dirt/grass_dirt_uuuu.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
+assets/maps/cozy_world_kit_32_free/terrain/grass_water/grass_water_llll.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
+assets/maps/cozy_world_kit_32_free/terrain/grass_water/grass_water_uuuu.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
+assets/maps/stone1.tsx,.tsx,Source to verify,Pending source confirmation,Pending review
+assets/textures/events/backpack.png,.png,Source to verify,Pending source confirmation,Pending review
+assets/textures/events/duck.png,.png,Source to verify,Pending source confirmation,Pending review
+assets/textures/geese/goose.png,.png,Source to verify,Pending source confirmation,Pending review
+assets/textures/items/bread.png,.png,Source to verify,Pending source confirmation,Pending review
+assets/textures/items/energy-drink.png,.png,Source to verify,Pending source confirmation,Pending review
+assets/textures/items/frozen-peas.png,.png,A2 project-generated icon,tools/generate_item_icons.py,Generation provenance recorded
+assets/textures/items/golden-corn.png,.png,A2 project-generated icon,tools/generate_item_icons.py,Generation provenance recorded
+assets/textures/items/mystery-potion.png,.png,A2 project-generated icon,tools/generate_item_icons.py,Generation provenance recorded
+assets/textures/items/oats.png,.png,Source to verify,Pending source confirmation,Pending review
+assets/textures/items/picnic-basket.png,.png,A2 project-generated icon,tools/generate_item_icons.py,Generation provenance recorded
+assets/textures/items/rubber-duck.png,.png,A2 project-generated icon,tools/generate_item_icons.py,Generation provenance recorded
+assets/textures/items/time-watch.png,.png,A2 project-generated icon,tools/generate_item_icons.py,Generation provenance recorded
+assets/textures/items/umbrella.png,.png,A2 project-generated icon,tools/generate_item_icons.py,Generation provenance recorded
+assets/textures/player/student.png,.png,Source to verify,Pending source confirmation,Pending review

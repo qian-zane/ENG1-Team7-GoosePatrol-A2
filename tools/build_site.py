@@ -71,7 +71,11 @@ def build_site(root, jar):
             available[key] = (f"{public_path}/index.html", label)
 
     testing = root / "docs/testing"
-    notes = sorted(testing.glob("*.md"))
+    notes = sorted(
+        list(testing.glob("*.md"))
+        + list((testing / "manual").glob("*.md"))
+        + list((testing / "history").glob("*.md"))
+    )
     if testing.is_dir():
         # Include attachments used by Markdown notes, but do not publish raw notes.
         shutil.copytree(testing, output / "testing", dirs_exist_ok=True,
@@ -80,10 +84,10 @@ def build_site(root, jar):
     if notes:
         links = []
         for note in notes:
-            filename = note.stem + ".html"
+            filename = "-".join(note.relative_to(testing).with_suffix(".html").parts)
             subprocess.run([sys.executable, str(root / "tools/md_page.py"),
                             str(note), str(output / "testing" / filename)], check=True)
-            links.append(f'<li><a href="{quote(filename)}">{html.escape(note.stem)}</a></li>')
+            links.append(f'<li><a href="{quote(filename)}">{html.escape(note.relative_to(testing).as_posix())}</a></li>')
         (output / "testing/index.html").write_text(
             '<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width, initial-scale=1">'
