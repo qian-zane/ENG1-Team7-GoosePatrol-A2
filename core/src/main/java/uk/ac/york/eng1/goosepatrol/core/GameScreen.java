@@ -1,45 +1,53 @@
 package uk.ac.york.eng1.goosepatrol.core;
 
-import uk.ac.york.eng1.goosepatrol.ui.UiScale;
 import java.util.ArrayList;
-import java.util.Random;
-import uk.ac.york.eng1.goosepatrol.ui.ItemUseEffects;
-import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.math.Vector3;
-import uk.ac.york.eng1.goosepatrol.ui.InventoryView;
-import uk.ac.york.eng1.goosepatrol.ui.ItemIcons;
-import uk.ac.york.eng1.goosepatrol.pickup.CollectibleManager;
-import uk.ac.york.eng1.goosepatrol.item.*;
-import com.badlogic.gdx.math.Rectangle;
-import uk.ac.york.eng1.goosepatrol.effects.AreaEffects;
-import uk.ac.york.eng1.goosepatrol.effects.FeedingZone;
-import uk.ac.york.eng1.goosepatrol.effects.EffectType;
-import uk.ac.york.eng1.goosepatrol.effects.EffectManager;
 import java.util.List;
-import uk.ac.york.eng1.goosepatrol.score.RoundStats;
-import uk.ac.york.eng1.goosepatrol.score.RoundResult;
+import java.util.Random;
+
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.Screen;
-import com.badlogic.gdx.graphics.g2d.PolygonSprite;
-import com.badlogic.gdx.utils.ScreenUtils;
-import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import com.badlogic.gdx.utils.Align;
-import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.graphics.g2d.TextureRegion;
-import com.badlogic.gdx.graphics.g2d.PolygonRegion;
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.OrthographicCamera;
-import uk.ac.york.eng1.goosepatrol.MapManager;
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.PolygonRegion;
+import com.badlogic.gdx.graphics.g2d.PolygonSprite;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
+import com.badlogic.gdx.math.Rectangle;
+import com.badlogic.gdx.math.Vector3;
+import com.badlogic.gdx.utils.ScreenUtils;
+
 import uk.ac.york.eng1.goosepatrol.HUD;
+import uk.ac.york.eng1.goosepatrol.MapManager;
+import uk.ac.york.eng1.goosepatrol.effects.AreaEffects;
+import uk.ac.york.eng1.goosepatrol.effects.EffectManager;
+import uk.ac.york.eng1.goosepatrol.effects.EffectType;
+import uk.ac.york.eng1.goosepatrol.effects.FeedingZone;
 import uk.ac.york.eng1.goosepatrol.geese.Geese;
-import uk.ac.york.eng1.goosepatrol.item.Inventory;
-import uk.ac.york.eng1.goosepatrol.item.ItemInput;
-import uk.ac.york.eng1.goosepatrol.hidden_event.HiddenEvent;
-import uk.ac.york.eng1.goosepatrol.hidden_event.AdventureEvent;
 import uk.ac.york.eng1.goosepatrol.geese.GooseWaveManager;
-import uk.ac.york.eng1.goosepatrol.mechanics.Player;
-import uk.ac.york.eng1.goosepatrol.mechanics.KeyboardInput;
+import uk.ac.york.eng1.goosepatrol.hidden_event.AdventureEvent;
+import uk.ac.york.eng1.goosepatrol.hidden_event.HiddenEvent;
+import uk.ac.york.eng1.goosepatrol.item.Bread;
+import uk.ac.york.eng1.goosepatrol.item.GoldenCorn;
+import uk.ac.york.eng1.goosepatrol.item.Inventory;
 import uk.ac.york.eng1.goosepatrol.item.Item;
+import uk.ac.york.eng1.goosepatrol.item.ItemInput;
+import uk.ac.york.eng1.goosepatrol.item.MysteryPotion;
+import uk.ac.york.eng1.goosepatrol.item.Oats;
+import uk.ac.york.eng1.goosepatrol.item.PicnicBasket;
+import uk.ac.york.eng1.goosepatrol.item.RubberDuck;
+import uk.ac.york.eng1.goosepatrol.item.TimeWatch;
+import uk.ac.york.eng1.goosepatrol.item.Umbrella;
+import uk.ac.york.eng1.goosepatrol.mechanics.KeyboardInput;
+import uk.ac.york.eng1.goosepatrol.mechanics.Player;
+import uk.ac.york.eng1.goosepatrol.pickup.CollectibleManager;
+import uk.ac.york.eng1.goosepatrol.score.RoundResult;
+import uk.ac.york.eng1.goosepatrol.score.RoundStats;
+import uk.ac.york.eng1.goosepatrol.ui.InventoryView;
+import uk.ac.york.eng1.goosepatrol.ui.ItemIcons;
+import uk.ac.york.eng1.goosepatrol.ui.ItemUseEffects;
+import uk.ac.york.eng1.goosepatrol.ui.UiScale;
 
 /**
  * Gameplay screen. Holds everything belonging to one round
@@ -502,7 +510,7 @@ public class GameScreen implements Screen {
                     (waveManager.getWaveCount() == 2 && index == 0)
                     || (waveManager.getWaveCount() >= 3 && index < 2);
 
-            float speed = effects.getGooseSpeedMultiplier()
+            float speed = effects.getGooseSpeedMultiplier(dx, dy)
                     * game.getDifficulty().gooseSpeed;
 
             var charge = gooseCharges.get(goose);

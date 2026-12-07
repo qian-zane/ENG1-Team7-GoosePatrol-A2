@@ -10,8 +10,7 @@ import java.util.Objects;
  */
 public final class EffectManager {
 
-    private final Map<EffectType, Float> remaining =
-            new EnumMap<>(EffectType.class);
+    private final Map<EffectType, Float> remaining = new EnumMap<>(EffectType.class);
 
     public void activate(EffectType type, float duration) {
         Objects.requireNonNull(type);
@@ -74,6 +73,17 @@ public final class EffectManager {
 
         if (isActive(EffectType.GOOSE_BOOST)) {
             multiplier *= 1.3f;
+        }
+
+        return multiplier;
+    }
+
+    public float getGooseSpeedMultiplier(float dx, float dy) {
+        float multiplier = getGooseSpeedMultiplier();
+
+        if (isActive(EffectType.GOOSE_SLOW)
+                && dx * dx + dy * dy > 120f * 120f) {
+            multiplier *= 2f;
         }
 
         return multiplier;
