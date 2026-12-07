@@ -36,6 +36,9 @@ jobs:
       - name: Build executable JAR
         run: ./gradlew --no-daemon lwjgl3:jar
 
+      - name: Verify development release
+        run: python3 tools/check_release.py
+
       - name: Upload test reports
         if: always()
         uses: actions/upload-artifact@v4

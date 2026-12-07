@@ -119,4 +119,50 @@ class WaveGenerationTest {
                     .overlaps(player.getBoundingRectangle()));
         }
     }
+
+
+    @Test
+    void bossAppearsOnlyInConfiguredFinalWave() {
+        var geese = new ArrayList<Geese>();
+        var manager = new GooseWaveManager(geese, null, null);
+        manager.configureBoss(3, 10);
+
+        for (int wave = 1; wave <= 3; wave++) {
+            geese.clear();
+            manager.NewWave(map(false), player());
+            assertEquals(wave + 1, geese.size());
+            assertEquals(wave == 3 ? 1L : 0L,
+                    geese.stream().filter(Geese::isBoss).count());
+        }
+    }
+
+    @Test
+    void finalWaveBossDoesNotOverlapOtherGeese() {
+        var geese = new ArrayList<Geese>();
+        var manager = new GooseWaveManager(geese, null, null);
+        manager.configureBoss(3, 15);
+        for (int wave = 1; wave <= 3; wave++) {
+            geese.clear();
+            manager.NewWave(map(false), player());
+        }
+        for (int i = 0; i < geese.size(); i++) {
+            assertFalse(geese.get(i).getBoundingRectangle()
+                    .overlaps(player().getBoundingRectangle()));
+            for (int j = i + 1; j < geese.size(); j++) {
+                assertFalse(geese.get(i).getBoundingRectangle()
+                        .overlaps(geese.get(j).getBoundingRectangle()));
+            }
+        }
+    }
+
+    @Test
+    void invalidBossConfigurationIsRejected() {
+        var manager = new GooseWaveManager(
+                new ArrayList<Geese>(), null, null);
+        assertThrows(IllegalArgumentException.class,
+                () -> manager.configureBoss(0, 6));
+        assertThrows(IllegalArgumentException.class,
+                () -> manager.configureBoss(3, 0));
+    }
+
 }
