@@ -117,4 +117,17 @@ class PlayerVitalsTest {
         assertFalse(v.isExhausted());
         assertFalse(v.isSprinting());
     }
+
+    @Test
+    void stackedGoosePressureClampsAtZero() {
+        var v = new PlayerVitals();
+
+        assertTrue(v.applyGoosePressure(60));
+        assertTrue(v.applyGoosePressure(60));
+
+        assertEquals(0, v.getComposure());
+        assertTrue(v.isOverwhelmed());
+        assertFalse(v.applyGoosePressure(10));
+    }
+
 }

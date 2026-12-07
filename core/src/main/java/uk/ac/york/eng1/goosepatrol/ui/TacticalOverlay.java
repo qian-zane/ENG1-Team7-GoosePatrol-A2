@@ -44,6 +44,41 @@ public final class TacticalOverlay {
         batch.setColor(Color.WHITE);
     }
 
+    /** Displays feeding progress above a boss goose. */
+    /** Displays feeding progress above a normal goose. */
+    public void drawFeedingProgress(
+            SpriteBatch batch, Rectangle bounds, float progress) {
+
+        float width = Math.max(26f, bounds.width);
+        float x = bounds.x + (bounds.width - width) / 2f;
+        float y = bounds.y + bounds.height + 23f;
+        float level = Math.max(0f, Math.min(1f, progress));
+
+        rect(batch, x - 1, y - 1, width + 2, 7, Color.BLACK);
+        rect(batch, x, y, width, 5, Color.DARK_GRAY);
+        rect(batch, x, y, width * level, 5, Color.LIME);
+    }
+
+    public void drawBossProgress(
+            SpriteBatch batch, BitmapFont font,
+            Rectangle bounds, float progress) {
+
+        float width = Math.max(48f, bounds.width);
+        float x = bounds.x + (bounds.width - width) / 2f;
+        float y = bounds.y + bounds.height + 23f;
+        float level = Math.max(0f, Math.min(1f, progress));
+
+        rect(batch, x - 1, y - 1, width + 2, 8, Color.GOLD);
+        rect(batch, x, y, width, 6, Color.DARK_GRAY);
+        rect(batch, x, y, width * level, 6, Color.LIME);
+
+        font.setColor(Color.GOLD);
+        font.draw(batch, "BOSS", x, y + 24f,
+                width, com.badlogic.gdx.utils.Align.center, false);
+        font.setColor(Color.WHITE);
+    }
+
+
     public void drawChargeWarning(
             SpriteBatch batch, float x, float y,
             float dx, float dy, float length) {

@@ -20,10 +20,23 @@ public final class GoosePressure {
     }
 
     private float elapsed;
+    private float attackCooldown;
+    private boolean boss;
+
+    public void setBoss(boolean boss) {
+        this.boss = boss;
+    }
     private boolean warning;
 
     public boolean update(float delta, boolean inRange,
                           boolean enabled, PlayerVitals vitals) {
+
+        attackCooldown = Math.max(0f, attackCooldown - delta);
+
+        if (attackCooldown > 0f) {
+            reset();
+            return false;
+        }
 
         if (!enabled || !inRange || vitals.isOverwhelmed()) {
             reset();
@@ -40,7 +53,11 @@ public final class GoosePressure {
 
         if (elapsed >= difficulty.windup) {
             reset();
-            return vitals.applyPressure(difficulty.approachPressure);
+            attackCooldown = Math.max(0f, 1.5f - difficulty.windup);
+            int amount = boss
+                    ? Math.round(difficulty.approachPressure * 1.5f)
+                    : difficulty.approachPressure;
+            return vitals.applyGoosePressure(amount);
         }
 
         return false;
