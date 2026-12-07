@@ -167,7 +167,10 @@ public final class InventoryView {
                     x + 10, y + 74,
                     width - 20, 8, true);
 
-            font.draw(batch, metadata.usageHint(),
+            font.draw(batch,
+                    item.getUses() <= 0
+                            ? "Unavailable"
+                            : metadata.usageHint(),
                     x + 10, y + 32,
                     width - 20, 8, true);
         }
