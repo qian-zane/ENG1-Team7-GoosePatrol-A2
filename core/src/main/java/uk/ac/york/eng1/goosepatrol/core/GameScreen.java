@@ -636,6 +636,10 @@ public class GameScreen implements Screen {
                 hiddenEvents.size(),
                 remaining, duckDiscovered);
 
+        result = new RoundResult(
+                result.stats(), result.achievements(),
+                result.score(), timer.getElapsedSeconds());
+
         game.showEndScreen(result,
                 won ? "YOU WIN!"
                 : vitals.isOverwhelmed() ? "OUT OF COMPOSURE!"
