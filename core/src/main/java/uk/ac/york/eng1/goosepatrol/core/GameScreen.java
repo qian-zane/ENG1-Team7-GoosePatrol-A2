@@ -1,45 +1,53 @@
 package uk.ac.york.eng1.goosepatrol.core;
 
-import uk.ac.york.eng1.goosepatrol.ui.UiScale;
 import java.util.ArrayList;
-import java.util.Random;
-import uk.ac.york.eng1.goosepatrol.ui.ItemUseEffects;
-import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.math.Vector3;
-import uk.ac.york.eng1.goosepatrol.ui.InventoryView;
-import uk.ac.york.eng1.goosepatrol.ui.ItemIcons;
-import uk.ac.york.eng1.goosepatrol.pickup.CollectibleManager;
-import uk.ac.york.eng1.goosepatrol.item.*;
-import com.badlogic.gdx.math.Rectangle;
-import uk.ac.york.eng1.goosepatrol.effects.AreaEffects;
-import uk.ac.york.eng1.goosepatrol.effects.FeedingZone;
-import uk.ac.york.eng1.goosepatrol.effects.EffectType;
-import uk.ac.york.eng1.goosepatrol.effects.EffectManager;
 import java.util.List;
-import uk.ac.york.eng1.goosepatrol.score.RoundStats;
-import uk.ac.york.eng1.goosepatrol.score.RoundResult;
+import java.util.Random;
+
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.Screen;
-import com.badlogic.gdx.graphics.g2d.PolygonSprite;
-import com.badlogic.gdx.utils.ScreenUtils;
-import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import com.badlogic.gdx.utils.Align;
-import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.graphics.g2d.TextureRegion;
-import com.badlogic.gdx.graphics.g2d.PolygonRegion;
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.OrthographicCamera;
-import uk.ac.york.eng1.goosepatrol.MapManager;
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.PolygonRegion;
+import com.badlogic.gdx.graphics.g2d.PolygonSprite;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
+import com.badlogic.gdx.math.Rectangle;
+import com.badlogic.gdx.math.Vector3;
+import com.badlogic.gdx.utils.ScreenUtils;
+
 import uk.ac.york.eng1.goosepatrol.HUD;
+import uk.ac.york.eng1.goosepatrol.MapManager;
+import uk.ac.york.eng1.goosepatrol.effects.AreaEffects;
+import uk.ac.york.eng1.goosepatrol.effects.EffectManager;
+import uk.ac.york.eng1.goosepatrol.effects.EffectType;
+import uk.ac.york.eng1.goosepatrol.effects.FeedingZone;
 import uk.ac.york.eng1.goosepatrol.geese.Geese;
-import uk.ac.york.eng1.goosepatrol.item.Inventory;
-import uk.ac.york.eng1.goosepatrol.item.ItemInput;
-import uk.ac.york.eng1.goosepatrol.hidden_event.HiddenEvent;
-import uk.ac.york.eng1.goosepatrol.hidden_event.AdventureEvent;
 import uk.ac.york.eng1.goosepatrol.geese.GooseWaveManager;
-import uk.ac.york.eng1.goosepatrol.mechanics.Player;
-import uk.ac.york.eng1.goosepatrol.mechanics.KeyboardInput;
+import uk.ac.york.eng1.goosepatrol.hidden_event.AdventureEvent;
+import uk.ac.york.eng1.goosepatrol.hidden_event.HiddenEvent;
+import uk.ac.york.eng1.goosepatrol.item.Bread;
+import uk.ac.york.eng1.goosepatrol.item.GoldenCorn;
+import uk.ac.york.eng1.goosepatrol.item.Inventory;
 import uk.ac.york.eng1.goosepatrol.item.Item;
+import uk.ac.york.eng1.goosepatrol.item.ItemInput;
+import uk.ac.york.eng1.goosepatrol.item.MysteryPotion;
+import uk.ac.york.eng1.goosepatrol.item.Oats;
+import uk.ac.york.eng1.goosepatrol.item.PicnicBasket;
+import uk.ac.york.eng1.goosepatrol.item.RubberDuck;
+import uk.ac.york.eng1.goosepatrol.item.TimeWatch;
+import uk.ac.york.eng1.goosepatrol.item.Umbrella;
+import uk.ac.york.eng1.goosepatrol.mechanics.KeyboardInput;
+import uk.ac.york.eng1.goosepatrol.mechanics.Player;
+import uk.ac.york.eng1.goosepatrol.pickup.CollectibleManager;
+import uk.ac.york.eng1.goosepatrol.score.RoundResult;
+import uk.ac.york.eng1.goosepatrol.score.RoundStats;
+import uk.ac.york.eng1.goosepatrol.ui.InventoryView;
+import uk.ac.york.eng1.goosepatrol.ui.ItemIcons;
+import uk.ac.york.eng1.goosepatrol.ui.ItemUseEffects;
+import uk.ac.york.eng1.goosepatrol.ui.UiScale;
 
 /**
  * Gameplay screen. Holds everything belonging to one round
@@ -48,29 +56,18 @@ import uk.ac.york.eng1.goosepatrol.item.Item;
  */
 public class GameScreen implements Screen {
 
-    private final java.util.Map<Geese,
-            uk.ac.york.eng1.goosepatrol.mechanics.GoosePressure>
-            goosePressureStates = new java.util.IdentityHashMap<>();
+    private final java.util.Map<Geese, uk.ac.york.eng1.goosepatrol.mechanics.GoosePressure> goosePressureStates = new java.util.IdentityHashMap<>();
 
-    private final java.util.Map<Geese,
-            uk.ac.york.eng1.goosepatrol.mechanics.GooseCharge>
-            gooseCharges = new java.util.IdentityHashMap<>();
+    private final java.util.Map<Geese, uk.ac.york.eng1.goosepatrol.mechanics.GooseCharge> gooseCharges = new java.util.IdentityHashMap<>();
 
-    private final java.util.Random rushRandom =
-            new java.util.Random();
-
-
+    private final java.util.Random rushRandom = new java.util.Random();
 
     private float pressureNumberTime;
     private int lastPressure;
 
+    private final uk.ac.york.eng1.goosepatrol.mechanics.PlayerVitals vitals = new uk.ac.york.eng1.goosepatrol.mechanics.PlayerVitals();
 
-    private final uk.ac.york.eng1.goosepatrol.mechanics.PlayerVitals vitals =
-            new uk.ac.york.eng1.goosepatrol.mechanics.PlayerVitals();
-
-    private final uk.ac.york.eng1.goosepatrol.ui.StatusPanel statusPanel =
-            new uk.ac.york.eng1.goosepatrol.ui.StatusPanel();
-
+    private final uk.ac.york.eng1.goosepatrol.ui.StatusPanel statusPanel = new uk.ac.york.eng1.goosepatrol.ui.StatusPanel();
 
     private static final int TOTAL_WAVES = 3;
     private final CoreMain game;
@@ -83,13 +80,11 @@ public class GameScreen implements Screen {
     private final ItemIcons itemIcons;
     private final ItemUseEffects itemEffects;
     private final InventoryView inventoryView;
-    private final CollectibleManager collectibles =
-            new CollectibleManager();
+    private final CollectibleManager collectibles = new CollectibleManager();
     private float visualTime;
 
     // A2: Optional tactical radar and approach warnings.
-    private final uk.ac.york.eng1.goosepatrol.ui.TacticalOverlay tactical =
-            new uk.ac.york.eng1.goosepatrol.ui.TacticalOverlay();
+    private final uk.ac.york.eng1.goosepatrol.ui.TacticalOverlay tactical = new uk.ac.york.eng1.goosepatrol.ui.TacticalOverlay();
 
     private boolean radarVisible = true;
     private String eventMessage = "";
@@ -97,8 +92,7 @@ public class GameScreen implements Screen {
     private boolean duckDiscovered;
 
     private final ItemInput input;
-    private final uk.ac.york.eng1.goosepatrol.ui.PauseMenu pauseMenu =
-            new uk.ac.york.eng1.goosepatrol.ui.PauseMenu();
+    private final uk.ac.york.eng1.goosepatrol.ui.PauseMenu pauseMenu = new uk.ac.york.eng1.goosepatrol.ui.PauseMenu();
 
     private boolean started;
 
@@ -114,30 +108,28 @@ public class GameScreen implements Screen {
     private final AreaEffects areas = new AreaEffects(effects);
     private final FeedingZone feedingZone = new FeedingZone();
 
-    private final float basePlayerSpeed =
-            keyboard.getControls().getPlayerVelocity();
+    private final float basePlayerSpeed = keyboard.getControls().getPlayerVelocity();
 
-    /** Creates a new round in the paused state.
+    /**
+     * Creates a new round in the paused state.
      *
-     * @param game the game managing screens and shared rendering resources */
+     * @param game the game managing screens and shared rendering resources
+     */
     public GameScreen(CoreMain game) {
         this.game = game;
         this.timer = new GameTimer();
         this.mapManager = new MapManager();
         this.playerTexture = new Texture(
-            Gdx.files.internal("textures/player/student.png")
-        );
+                Gdx.files.internal("textures/player/student.png"));
 
         TextureRegion playerFrame = new TextureRegion(
-            this.playerTexture, 0, 0, 32, 32
-        );
+                this.playerTexture, 0, 0, 32, 32);
 
-        float[] vertices = {0, 0, 32, 0, 32, 32, 0, 32};
-        short[] triangles = {0, 1, 2, 2, 3, 0};
+        float[] vertices = { 0, 0, 32, 0, 32, 32, 0, 32 };
+        short[] triangles = { 0, 1, 2, 2, 3, 0 };
 
         this.player = new Player(
-            new PolygonRegion(playerFrame, vertices, triangles)
-        );
+                new PolygonRegion(playerFrame, vertices, triangles));
         this.player.setPosition(800f, 500f);
         this.mapManager.getCamera().zoom = 0.5f;
         this.hud = new HUD();
@@ -146,7 +138,7 @@ public class GameScreen implements Screen {
         this.itemEffects = new ItemUseEffects(itemIcons);
         this.inventoryView = new InventoryView(bag, itemIcons);
         this.input = new ItemInput(this.bag, this.mapManager.getCamera());
-        //goose texture
+        // goose texture
         gooseTexture = new Texture(Gdx.files.internal("textures/geese/goose.png"));
         waveManager = new GooseWaveManager(geese, game.getBatch(), gooseTexture);
         // Create the first goose wave for this round.
@@ -177,25 +169,25 @@ public class GameScreen implements Screen {
 
         collectibles.spawn(
                 List.of(
-                    new GoldenCorn(3),
-                    new Umbrella(2, effects),
-                    new TimeWatch(2, effects),
-                    new PicnicBasket(2, areas),
-                    new MysteryPotion(3, effects, new Random())
-                ),
+                        new GoldenCorn(3),
+                        new Umbrella(2, effects),
+                        new TimeWatch(2, effects),
+                        new PicnicBasket(2, areas),
+                        new MysteryPotion(3, effects, new Random())),
                 mapManager.createSpawnPositionFinder(new Random()),
                 occupied);
-
-
 
     }
 
     // --- Screen lifecycle ---
 
-    @Override public void show() { }
+    @Override
+    public void show() {
+    }
 
     /** Pause input -> if RUNNING: item input, update, end checks -> draw. */
-    @Override public void render(float delta) {
+    @Override
+    public void render(float delta) {
         uk.ac.york.eng1.goosepatrol.ui.FullscreenToggle.update();
         if (state == GameState.WON || state == GameState.LOST) {
             return;
@@ -224,12 +216,12 @@ public class GameScreen implements Screen {
                     Gdx.app.exit();
                     return;
                 }
-                default -> {}
+                default -> {
+                }
             }
         } else {
             handlePauseInput();
         }
-
 
         if (state == GameState.RUNNING) {
             if (Gdx.input.isKeyJustPressed(Input.Keys.TAB)) {
@@ -238,8 +230,7 @@ public class GameScreen implements Screen {
             float oldX = player.getX();
             float oldY = player.getY();
 
-            boolean moving =
-                    Gdx.input.isKeyPressed(Input.Keys.W)
+            boolean moving = Gdx.input.isKeyPressed(Input.Keys.W)
                     || Gdx.input.isKeyPressed(Input.Keys.A)
                     || Gdx.input.isKeyPressed(Input.Keys.S)
                     || Gdx.input.isKeyPressed(Input.Keys.D)
@@ -248,25 +239,20 @@ public class GameScreen implements Screen {
                     || Gdx.input.isKeyPressed(Input.Keys.LEFT)
                     || Gdx.input.isKeyPressed(Input.Keys.RIGHT);
 
-            boolean sprint =
-                    Gdx.input.isKeyPressed(Input.Keys.SHIFT_LEFT)
+            boolean sprint = Gdx.input.isKeyPressed(Input.Keys.SHIFT_LEFT)
                     || Gdx.input.isKeyPressed(Input.Keys.SHIFT_RIGHT);
 
-
-            pressureNumberTime =
-                    Math.max(0f, pressureNumberTime - delta);
+            pressureNumberTime = Math.max(0f, pressureNumberTime - delta);
 
             // A2: Derive movement speed without accumulating modifiers.
             keyboard.getControls().setPlayerVelocity(
                     basePlayerSpeed * effects.getPlayerSpeedMultiplier()
 
-* (sprint && moving && vitals.canSprint()
-        ? uk.ac.york.eng1.goosepatrol.mechanics
-                .PlayerVitals.SPRINT_MULTIPLIER
-        : 1f));
+                            * (sprint && moving && vitals.canSprint()
+                                    ? uk.ac.york.eng1.goosepatrol.mechanics.PlayerVitals.SPRINT_MULTIPLIER
+                                    : 1f));
 
             keyboard.update(player, bag);
-
 
             // A2: Resolve the requested movement before consuming stamina.
             float requestedX = player.getX() - oldX;
@@ -274,40 +260,36 @@ public class GameScreen implements Screen {
 
             player.setPosition(oldX, oldY);
 
-            var resolved = uk.ac.york.eng1.goosepatrol.mechanics
-                    .SafeMovement.resolve(
-                        player.getBoundingRectangle(),
-                        requestedX, requestedY,
-                        bounds -> {
-                            var world = mapManager.getWorldBounds();
+            var resolved = uk.ac.york.eng1.goosepatrol.mechanics.SafeMovement.resolve(
+                    player.getBoundingRectangle(),
+                    requestedX, requestedY,
+                    bounds -> {
+                        var world = mapManager.getWorldBounds();
 
-                            if (world.clampX(bounds.x, bounds.width)
-                                    != bounds.x
-                                    || world.clampY(bounds.y, bounds.height)
-                                    != bounds.y) {
-                                return true;
-                            }
+                        if (world.clampX(bounds.x, bounds.width) != bounds.x
+                                || world.clampY(bounds.y, bounds.height) != bounds.y) {
+                            return true;
+                        }
 
-                            if (mapManager.getCollisionManager()
-                                    .collidesWith(bounds)) {
-                                return true;
-                            }
+                        if (mapManager.getCollisionManager()
+                                .collidesWith(bounds)) {
+                            return true;
+                        }
 
-                            for (Geese goose : geese) {
-                                if (!goose.getFlownAway()
-                                        && bounds.overlaps(
+                        for (Geese goose : geese) {
+                            if (!goose.getFlownAway()
+                                    && bounds.overlaps(
                                             goose.getBoundingRectangle())) {
-                                    return true;
-                                }
+                                return true;
                             }
+                        }
 
-                            return false;
-                        });
+                        return false;
+                    });
 
             player.setPosition(resolved.x, resolved.y);
 
-            boolean actuallyMoved =
-                    Math.abs(player.getX() - oldX) > 0.001f
+            boolean actuallyMoved = Math.abs(player.getX() - oldX) > 0.001f
                     || Math.abs(player.getY() - oldY) > 0.001f;
 
             vitals.update(delta, sprint, actuallyMoved, false);
@@ -316,12 +298,10 @@ public class GameScreen implements Screen {
             effects.update(delta, false);
             areas.removeExpired();
             visualTime += delta;
-            eventMessageTime =
-                    Math.max(0f, eventMessageTime - delta);
+            eventMessageTime = Math.max(0f, eventMessageTime - delta);
             itemEffects.update(delta);
 
-            boolean inventoryClick =
-                    inventoryView.hoveredSlot() >= 0;
+            boolean inventoryClick = inventoryView.hoveredSlot() >= 0;
 
             if (inventoryClick &&
                     Gdx.input.isButtonJustPressed(Input.Buttons.LEFT)) {
@@ -347,26 +327,32 @@ public class GameScreen implements Screen {
         uk.ac.york.eng1.goosepatrol.ui.ScreenshotCapture.update();
     }
 
-    @Override public void resize(int width, int height) {
+    @Override
+    public void resize(int width, int height) {
         if (width > 0 && height > 0) {
             hud.resize(width, height);
         }
     }
 
     /** Window lost focus: pause the game. */
-    @Override public void pause() {
+    @Override
+    public void pause() {
         pauseGame();
     }
 
     /** Stay paused; player resumes manually. */
-    @Override public void resume() {
+    @Override
+    public void resume() {
         // Wait for the player's resume input
     }
 
-    @Override public void hide() { }
+    @Override
+    public void hide() {
+    }
 
     /** Releases the map and HUD resources owned by this screen. */
-    @Override public void dispose() {
+    @Override
+    public void dispose() {
         pauseMenu.dispose();
         tactical.dispose();
         itemEffects.dispose();
@@ -382,8 +368,7 @@ public class GameScreen implements Screen {
         goosePressureStates.clear();
         gooseCharges.clear();
 
-        if (gooseTexture != null)
-        {
+        if (gooseTexture != null) {
             gooseTexture.dispose();
         }
         player.dispose();
@@ -433,8 +418,7 @@ public class GameScreen implements Screen {
     // --- Update ---
 
     /** Updates the timer, checks the speed effect and starts waves when needed. */
-    private void update(float delta)
-    {
+    private void update(float delta) {
         timer.update(delta);
         if (!timer.isFinished()) {
             feedingZone.update(
@@ -483,7 +467,6 @@ public class GameScreen implements Screen {
                 targetY = gooseY + dy;
             }
 
-
             boolean distracted = decoy != null
                     && decoy.contains(gooseX, gooseY);
 
@@ -495,21 +478,18 @@ public class GameScreen implements Screen {
                     && !repelled && !distracted;
 
             var approach = goosePressureStates.computeIfAbsent(
-                    goose, g -> new uk.ac.york.eng1.goosepatrol
-                            .mechanics.GoosePressure(game.getDifficulty()));
+                    goose, g -> new uk.ac.york.eng1.goosepatrol.mechanics.GoosePressure(game.getDifficulty()));
 
-            boolean chargeCapable =
-                    (waveManager.getWaveCount() == 2 && index == 0)
+            boolean chargeCapable = (waveManager.getWaveCount() == 2 && index == 0)
                     || (waveManager.getWaveCount() >= 3 && index < 2);
 
-            float speed = effects.getGooseSpeedMultiplier()
+            float speed = effects.getGooseSpeedMultiplier(dx, dy)
                     * game.getDifficulty().gooseSpeed;
-
+            
             var charge = gooseCharges.get(goose);
 
             if (chargeCapable && charge == null) {
-                charge = new uk.ac.york.eng1.goosepatrol
-                        .mechanics.GooseCharge(rushRandom, game.getDifficulty());
+                charge = new uk.ac.york.eng1.goosepatrol.mechanics.GooseCharge(rushRandom, game.getDifficulty());
 
                 gooseCharges.put(goose, charge);
             }
@@ -525,8 +505,7 @@ public class GameScreen implements Screen {
                 var current = charge.getState();
 
                 if (previous != current && charge.wingsOpen()) {
-                    if (current == uk.ac.york.eng1.goosepatrol
-                            .mechanics.GooseCharge.State.WARNING) {
+                    if (current == uk.ac.york.eng1.goosepatrol.mechanics.GooseCharge.State.WARNING) {
                         uk.ac.york.eng1.goosepatrol.audio.GameAudio.playSound("audio/honk.wav", 0.55f);
                     }
                 }
@@ -546,7 +525,8 @@ public class GameScreen implements Screen {
                         specialApproach = true;
                     }
 
-                    default -> {}
+                    default -> {
+                    }
                 }
             }
 
@@ -557,8 +537,7 @@ public class GameScreen implements Screen {
             var gb = goose.getBoundingRectangle();
             var pb = player.getBoundingRectangle();
 
-            boolean inRange =
-                    uk.ac.york.eng1.goosepatrol.mechanics.PressureRange.normalPressureRange(gb, pb);
+            boolean inRange = uk.ac.york.eng1.goosepatrol.mechanics.PressureRange.normalPressureRange(gb, pb);
 
             int oldComposure = vitals.getComposure();
 
@@ -567,9 +546,8 @@ public class GameScreen implements Screen {
 
                 if (charge != null) {
                     charge.tryApplyPressure(
-        uk.ac.york.eng1.goosepatrol.mechanics
-            .PressureRange.rushPressureRange(gb, pb),
-        vitals);
+                            uk.ac.york.eng1.goosepatrol.mechanics.PressureRange.rushPressureRange(gb, pb),
+                            vitals);
                 }
             } else {
                 boolean wasWarning = approach.isWarning();
@@ -598,7 +576,7 @@ public class GameScreen implements Screen {
     private RoundStats createRoundStats(boolean won) {
         int completedWaves = Math.max(
                 0, waveManager.getWaveCount()
-                - (geese.isEmpty() ? 0 : 1));
+                        - (geese.isEmpty() ? 0 : 1));
 
         int remainingSeconds = Math.max(
                 0, Math.min(300, (int) timer.getRemaining()));
@@ -609,8 +587,7 @@ public class GameScreen implements Screen {
                 waveManager.getGeeseSatisfied(),
                 completedWaves,
                 getTriggeredEventCount(),
-                bag.getUsed()
-        );
+                bag.getUsed());
     }
 
     // A2: Calculate the final result before disposing the game screen.
@@ -618,8 +595,7 @@ public class GameScreen implements Screen {
         int remaining = geese.size();
 
         // Include geese in waves that have not yet spawned.
-        for (int wave = waveManager.getWaveCount() + 1;
-                wave <= TOTAL_WAVES; wave++) {
+        for (int wave = waveManager.getWaveCount() + 1; wave <= TOTAL_WAVES; wave++) {
             remaining += 1 + wave;
         }
 
@@ -630,8 +606,8 @@ public class GameScreen implements Screen {
 
         game.showEndScreen(result,
                 won ? "YOU WIN!"
-                : vitals.isOverwhelmed() ? "OUT OF COMPOSURE!"
-                : "TIME IS UP!");
+                        : vitals.isOverwhelmed() ? "OUT OF COMPOSURE!"
+                                : "TIME IS UP!");
     }
 
     private boolean checkEndConditions() {
@@ -653,7 +629,8 @@ public class GameScreen implements Screen {
         return true;
     }
 
-    /** Triggers each hidden event once when the player enters its range.
+    /**
+     * Triggers each hidden event once when the player enters its range.
      *
      * @param player the player sprite used for position checks
      */
@@ -672,8 +649,7 @@ public class GameScreen implements Screen {
 
                 if (adventure.trigger(bag, vitals, effects)) {
 
-                    if (adventure.getType()
-                            == AdventureEvent.Type.SECRET_DUCK) {
+                    if (adventure.getType() == AdventureEvent.Type.SECRET_DUCK) {
                         duckDiscovered = true;
                     }
 
@@ -713,11 +689,9 @@ public class GameScreen implements Screen {
         float playerCenterY = player.getY() + player.getHeight() / 2f;
 
         camera.position.set(
-            mapManager.getWorldBounds().cameraX(playerCenterX, halfWidth),
-            mapManager.getWorldBounds().cameraY(playerCenterY, halfHeight),
-            0f
-        );
-
+                mapManager.getWorldBounds().cameraX(playerCenterX, halfWidth),
+                mapManager.getWorldBounds().cameraY(playerCenterY, halfHeight),
+                0f);
 
         camera.update();
     }
@@ -749,9 +723,8 @@ public class GameScreen implements Screen {
             var charge = gooseCharges.get(goose);
             var approach = goosePressureStates.get(goose);
 
-            if (charge != null && charge.getState() ==
-                    uk.ac.york.eng1.goosepatrol.mechanics
-                        .GooseCharge.State.WARNING) {
+            if (charge != null
+                    && charge.getState() == uk.ac.york.eng1.goosepatrol.mechanics.GooseCharge.State.WARNING) {
                 Rectangle bounds = goose.getBoundingRectangle();
 
                 tactical.drawChargeWarning(batch,
@@ -771,9 +744,7 @@ public class GameScreen implements Screen {
 
             if (charge != null && charge.wingsOpen()) {
                 goose.drawApproach(
-                        charge.getState() ==
-                            uk.ac.york.eng1.goosepatrol.mechanics
-                                .GooseCharge.State.CHARGE,
+                        charge.getState() == uk.ac.york.eng1.goosepatrol.mechanics.GooseCharge.State.CHARGE,
                         charge.getDirectionX(),
                         charge.getDirectionY());
             } else {
@@ -852,14 +823,12 @@ public class GameScreen implements Screen {
 
         itemEffects.draw(batch);
 
-
         batch.end();
 
         // Switch to screen coordinates for the interface.
         hud.draw(
-            batch, timer.getRemaining(), state == GameState.PAUSED,
-            bag.getUsed(), getTriggeredEventCount()
-        );
+                batch, timer.getRemaining(), state == GameState.PAUSED,
+                bag.getUsed(), getTriggeredEventCount());
 
         float width = UiScale.width();
         float height = UiScale.height();
@@ -870,7 +839,6 @@ public class GameScreen implements Screen {
                 batch, game.getFont(16), vitals, height,
                 Math.max(0, (int) Math.ceil(timer.getRemaining())),
                 bag.getUsed(), getTriggeredEventCount());
-
 
         statusPanel.drawCounters(
                 batch, game.getFont(16), width, height,
@@ -908,12 +876,12 @@ public class GameScreen implements Screen {
         itemEffects.drawStatus(
                 batch, game.getFont(16), 20f, 168f);
 
-
         // A2: Graphical timed-effect indicators.
         float effectY = height - 124f;
 
         for (var type : EffectType.values()) {
-            if (!effects.isActive(type)) continue;
+            if (!effects.isActive(type))
+                continue;
 
             String label;
             String icon;
@@ -971,7 +939,7 @@ public class GameScreen implements Screen {
             statusPanel.drawEffect(
                     batch, game.getFont(16),
                     itemIcons.getByPath(
-                        "textures/items/" + icon + ".png"),
+                            "textures/items/" + icon + ".png"),
                     label,
                     effects.getRemaining(type),
                     duration,
@@ -980,10 +948,6 @@ public class GameScreen implements Screen {
 
             effectY -= 49f;
         }
-
-
-
-
 
         // A2: Notify the player when a hidden event is discovered.
         if (eventMessageTime > 0f) {
