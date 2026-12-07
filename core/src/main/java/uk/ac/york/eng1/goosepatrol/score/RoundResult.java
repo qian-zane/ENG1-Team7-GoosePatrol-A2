@@ -10,12 +10,27 @@ import uk.ac.york.eng1.goosepatrol.achievement.AchievementManager;
 public record RoundResult(
         RoundStats stats,
         Set<Achievement> achievements,
-        int score) {
+        int score,
+        double elapsedSeconds) {
+
+    public RoundResult(RoundStats stats,
+                       Set<Achievement> achievements,
+                       int score) {
+        this(stats, achievements, score, 0);
+    }
+
+    public String formattedPlayTime() {
+        long seconds = (long) elapsedSeconds;
+        return String.format(java.util.Locale.ROOT,
+                "%02d:%02d", seconds / 60, seconds % 60);
+    }
 
     public RoundResult {
         achievements = Set.copyOf(achievements);
 
-        if (stats == null || score < 0) {
+        if (stats == null || score < 0
+                || !Double.isFinite(elapsedSeconds)
+                || elapsedSeconds < 0) {
             throw new IllegalArgumentException(
                     "Invalid round result");
         }

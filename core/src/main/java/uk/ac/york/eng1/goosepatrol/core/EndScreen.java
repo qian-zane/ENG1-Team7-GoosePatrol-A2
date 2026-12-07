@@ -225,6 +225,10 @@ public class EndScreen implements Screen {
                     "Score: " + roundResult.score(),
                     0, h * 0.81f, w, Align.center, false);
 
+            game.getFont(16).draw(batch,
+                    "Time Played: " + roundResult.formattedPlayTime(),
+                    0, h * 0.745f, w, Align.center, false);
+
             String achievements =
                     roundResult.achievements().isEmpty()
                     ? "None"
@@ -233,7 +237,7 @@ public class EndScreen implements Screen {
 
             game.getFont(16).draw(batch,
                     "Achievements: " + achievements,
-                    20, h * 0.72f, w - 40,
+                    20, h * 0.695f, w - 40,
                     Align.center, true);
         }
 
