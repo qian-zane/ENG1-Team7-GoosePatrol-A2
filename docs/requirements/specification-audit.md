@@ -179,7 +179,7 @@ Records: 47
 | FR_REPLAY | Restart game | Implemented | EndScreen.java | TC032 | Partial verification | Retained | MT11; MT12; Developer-reported integrated regression: REG14 |
 | FR_LEVELS | Difficulty levels | Missing | Difficulty.java; MainMenuScreen.java; CoreMain.java | TC033 | Partial verification; final acceptance pending | Easy, Normal and Hard implemented | DifficultyTest; balancing verification pending; Developer-reported integrated regression: REG02 |
 | FR_GOOSE_VAR | Goose variation | Partial | Geese.java; GoosePressure.java; GooseCharge.java | TC034 | Partial verification; final acceptance pending | Normal and charging goose behaviours implemented | Combat regression tests; Developer-reported integrated regression: REG08 |
-| FR_BOSS | Boss geese | Missing | To be assigned | TC035 | Pending scope review | Pending review |  |
+| FR_BOSS | Boss geese | Implemented | Geese; GooseWaveManager; Difficulty; GooseCharge | TC035 | Automated verification | Formal acceptance and balance review pending | |
 | FR_TOKENS | Item purchase tokens | Missing | To be assigned | TC036 | Pending scope review | Pending review |  |
 | FR_MUSIC | Soundtrack and effects | Partial | GameAudio.java; assets/audio | TC037 | Partial verification; final acceptance pending | Background audio and sound effects implemented | Final audio and licence verification pending; Developer-reported integrated regression: REG15 |
 | QR_DEV_SOFTWARE | Java 17 Gradle libGDX | Implemented | build.gradle | TC038 | Java 17 automated build and test verified | Java 17 CI configured | Build and Test workflow; PR32; PR33 |
