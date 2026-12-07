@@ -276,3 +276,38 @@ Implementation and documentation were AI-assisted.
 Developer testing and automated regression evidence are recorded.
 Independent evaluation is not claimed as an individual contribution
 until the relevant work has actually been completed.
+
+
+## Second quality improvement batch
+
+### Implementation
+- Centralised boss feeding requirements in Difficulty.
+- Added an optional metadata extension hook to Item.
+- Preserved existing catalogue behaviour and gameplay settings.
+- Prevented integer overflow in item quantities.
+- Added six targeted extension and integration tests.
+
+### Actual verification
+- Java 17 clean build.
+- Tests: 411
+- Failures: 0
+- Errors: 0
+- Skipped: 0
+- Development release checks passed.
+- JAR SHA-256: `63d05aee6f66ae51b0b254a088a441c8001650cf5bb29cf602dbda7c51b00825`
+
+### Coverage
+- INSTRUCTION: 28.83%
+- BRANCH: 30.93%
+- LINE: 29.96%
+- COMPLEXITY: 32.48%
+- METHOD: 44.35%
+- CLASS: 63.53%
+
+### Limitations
+- Metadata extensibility improved; complete one-class integration
+  across icons, pickups and rendering is not yet demonstrated.
+- Graphical runtime integration and independent evaluation remain pending.
+- Licensing findings remain unresolved.
+- AI-assisted implementation executed locally by Qian Cao.
+- Remote CI and peer review remain pending.

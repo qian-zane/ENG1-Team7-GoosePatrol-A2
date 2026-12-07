@@ -82,6 +82,9 @@ public final class ItemCatalog {
      * A2: Shared metadata lookup for inventory and world pickups.
      */
     public static ItemMetadata forItem(Item item) {
+        ItemMetadata custom = item.customMetadata();
+        if (custom != null) return custom;
+
         if (item instanceof Oats) return OATS;
         if (item instanceof Bread) return BREAD;
         if (item instanceof EnergyDrink) return ENERGY_DRINK;
