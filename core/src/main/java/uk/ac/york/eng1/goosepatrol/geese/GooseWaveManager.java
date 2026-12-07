@@ -12,6 +12,16 @@ public class GooseWaveManager
 
     private List<Geese> geese;
     private int waveCount;
+    private int bossWave = -1;
+    private int bossFeeds = 6;
+
+    public void configureBoss(int finalWave, int requiredFeeds) {
+        if (finalWave <= 0 || requiredFeeds <= 0) {
+            throw new IllegalArgumentException("Invalid boss configuration");
+        }
+        bossWave = finalWave;
+        bossFeeds = requiredFeeds;
+    }
 
     // A2: cumulative number of satisfied geese in this round.
     private int geeseSatisfied;
@@ -42,7 +52,9 @@ public class GooseWaveManager
         List<Geese> occupied = new java.util.ArrayList<>(geese);
 
         for (int i = 0; i < numberOfGeese; i++) {
-            Geese newGoose = new Geese();
+            Geese newGoose = nextWave == bossWave && i == numberOfGeese - 1
+                    ? new Geese(bossFeeds, true)
+                    : new Geese();
             newGoose.placeSpawn(collisionManager, player, occupied);
             newGoose.setBatch(batch);
             newGoose.setTexture(gooseTexture);

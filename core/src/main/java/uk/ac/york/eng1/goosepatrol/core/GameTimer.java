@@ -7,6 +7,11 @@ public class GameTimer {
     public float duration = DEFAULT_DURATION;
     public float timeRemaining = DEFAULT_DURATION;
     public boolean isPaused = true;
+    private double elapsedSeconds;
+
+    public double getElapsedSeconds() {
+        return elapsedSeconds;
+    }
 
     public GameTimer() {
         this(DEFAULT_DURATION);
@@ -29,12 +34,14 @@ public class GameTimer {
         if (!Float.isFinite(delta) || delta < 0f) {
             throw new IllegalArgumentException("Invalid delta");
         }
+        elapsedSeconds += Math.min(delta, Math.max(0f, timeRemaining));
         this.timeRemaining = Math.max(0f, this.timeRemaining - delta);
     }
 
     /** Resets to the full duration. */
     public void reset() {
         this.timeRemaining = this.duration;
+        elapsedSeconds = 0;
     }
 
     public void addTime(float timeAdded) {

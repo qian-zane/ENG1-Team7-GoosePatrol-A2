@@ -1,8 +1,10 @@
 package uk.ac.york.eng1.goosepatrol.effects;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.Test;
-
-import static org.junit.jupiter.api.Assertions.*;
 
 class EffectManagerTest {
 
@@ -104,6 +106,22 @@ class EffectManagerTest {
         effects.update(4f, false);
 
         assertEquals(0.5f, effects.getGooseSpeedMultiplier());
+    }
+
+    @Test
+    void gooseSlowExpires() {
+        effects.activate(EffectType.GOOSE_SLOW, 6f);
+        effects.update(6f, false);
+
+        assertEquals(1f, effects.getGooseSpeedMultiplier());
+    }
+
+    @Test
+    void gooseSlowOnlyAffectsNearbyGeese() {
+        effects.activate(EffectType.GOOSE_SLOW, 6f);
+
+        assertEquals(0.5f, effects.getGooseSpeedMultiplier(50f, 0f));
+        assertEquals(1f, effects.getGooseSpeedMultiplier(200f, 0f));
     }
 
     @Test

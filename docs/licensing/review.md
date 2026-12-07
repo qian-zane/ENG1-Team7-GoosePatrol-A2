@@ -102,7 +102,7 @@ repository requires clarification.
 The Mini Nature local licence explicitly permits
 use, modification and redistribution.
 
-Ranitaya original licence verification remains pending.
+The team licensing review identifies Ranitaya as CC BY 4.0; attribution and modification notices remain to be checked.
 
 LGPL source availability and replacement obligations
 must be reviewed before final distribution.

@@ -19,14 +19,15 @@ expanded inventory, menus, tactical radar and audio controls.
 PR39 integrates these changes, including the corrective
 non-violence design from PR40.
 
-The evaluation candidate passed 381 automated tests.
+The PR 48 evaluation candidate passed 398 automated tests.
 Its executable JAR was built and archive integrity verified.
 Detailed verification evidence is provided in Test2.
 
 ## Incomplete requirements
 
 - FR_PICKUP_ITEMS: random placement remains unverified.
-- FR_BOSS and FR_TOKENS: dedicated implementation outstanding.
+- FR_TOKENS: dedicated implementation outstanding.
+- FR_BOSS: implemented in PR 48; formal acceptance pending.
 - QR_EXTENSIBLE: catalogue registration requires existing code changes.
 - QR_NEWBIE and QR_WINNABLE: independent evaluation pending.
 - QR_NO_DATA: leaderboard privacy interpretation pending.
@@ -54,3 +55,11 @@ https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/main/docs/licensing
 Original asset sources:
 Cozy World Kit: https://vibeforge.itch.io/cozy-world-kit-free
 Ranitaya: https://ranitaya-studios.itch.io/ranitayas-city-essential
+
+### 2026-12-07 gameplay update
+
+Boss implementation, attack behaviour and rendering changes are recorded in the development history.
+
+Implementation commit: `1ebaab6e11d83c0e94d860d4fe45877e2de9907b`.
+
+See `docs/planning/development-history/2026-12-07-boss-goose.md`.

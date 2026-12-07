@@ -227,3 +227,12 @@ but do not establish complete requirement satisfaction.
 
 Independent evaluation, client clarification and final
 licensing verification remain outstanding.
+
+
+### 2026-12-07 gameplay update
+
+Added boss gameplay, feeding indicators, pressure stacking, movement balancing and aspect-ratio correction.
+
+Implementation commit: `1ebaab6e11d83c0e94d860d4fe45877e2de9907b`.
+
+See `docs/planning/development-history/2026-12-07-boss-goose.md`.

@@ -109,3 +109,12 @@ validation before submission.
 - version-history.md
 - diagrams/
 - rendered/
+
+
+### 2026-12-07 gameplay update
+
+Geese and GooseWaveManager support boss configuration. GoosePressure and GooseCharge support independent attack behaviour. TacticalOverlay renders feeding progress.
+
+Implementation commit: `1ebaab6e11d83c0e94d860d4fe45877e2de9907b`.
+
+See `docs/planning/development-history/2026-12-07-boss-goose.md`.

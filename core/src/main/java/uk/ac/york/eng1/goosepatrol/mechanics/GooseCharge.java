@@ -26,6 +26,11 @@ public final class GooseCharge {
     private float directionX;
     private float directionY;
     private boolean pressureApplied;
+    private boolean boss;
+
+    public void setBoss(boolean boss) {
+        this.boss = boss;
+    }
 
     public GooseCharge(Random random) {
 
@@ -106,7 +111,7 @@ public final class GooseCharge {
         }
 
         pressureApplied = true;
-        boolean pressured = vitals.applyPressure(difficulty.rushPressure);
+        boolean pressured = vitals.applyGoosePressure(difficulty.rushPressure * (boss ? 2 : 1));
         transition(State.RECOVERY);
         return pressured;
     }

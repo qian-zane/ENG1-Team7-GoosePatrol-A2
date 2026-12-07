@@ -42,12 +42,45 @@ class GoosePressureTest {
     }
 
     @Test
-    void cooldownProtectsPlayer() {
-        vitals.applyPressure(10);
-        approach.update(0f, true, true, vitals);
+    void independentGooseAttacksStack() {
+        GoosePressure second = new GoosePressure();
+        GoosePressure third = new GoosePressure();
 
+        for (GoosePressure goose : new GoosePressure[]{
+                approach, second, third}) {
+            goose.update(0f, true, true, vitals);
+            assertTrue(goose.update(0.6f, true, true, vitals));
+        }
+
+        assertEquals(70, vitals.getComposure());
+    }
+
+    @Test
+    void sameGooseCannotAttackImmediatelyAgain() {
+        approach.update(0f, true, true, vitals);
+        assertTrue(approach.update(0.6f, true, true, vitals));
+
+        assertFalse(approach.update(0f, true, true, vitals));
         assertFalse(approach.update(0.6f, true, true, vitals));
         assertEquals(90, vitals.getComposure());
+    }
+
+    @Test
+    void sameGooseCanAttackAfterCooldown() {
+        approach.update(0f, true, true, vitals);
+        assertTrue(approach.update(0.6f, true, true, vitals));
+
+        approach.update(1.5f, true, true, vitals);
+        assertTrue(approach.update(0.6f, true, true, vitals));
+        assertEquals(80, vitals.getComposure());
+    }
+
+    @Test
+    void bossApproachDealsFifteenPressure() {
+        approach.setBoss(true);
+        approach.update(0f, true, true, vitals);
+        assertTrue(approach.update(0.6f, true, true, vitals));
+        assertEquals(85, vitals.getComposure());
     }
 
     @Test

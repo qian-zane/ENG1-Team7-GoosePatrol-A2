@@ -173,3 +173,12 @@ implementation or confirmed client approval.
 | QR_EXTENSIBLE | Support new items, events and goose types; adding an item should require only one new class. | Must | Yes | Review |
 | QR_DOCUMENTATION | Document classes and methods using Javadoc, with class headers for all classes. | Must | Yes | Review |
 | QR_BONUS_SCORE | Reward effective item and event use, combinations, early completion and wave clearance. | Could | No | Review |
+
+
+### 2026-12-07 gameplay update
+
+FR_BOSS implementation added; client approval and formal acceptance remain pending.
+
+Implementation commit: `1ebaab6e11d83c0e94d860d4fe45877e2de9907b`.
+
+See `docs/planning/development-history/2026-12-07-boss-goose.md`.
