@@ -38,14 +38,14 @@ public final class ItemCatalog {
 
     public static final ItemMetadata FROZEN_PEAS = new ItemMetadata(
         "Frozen Peas",
-        "Slow nearby geese by 50% for 6 seconds.",
+        "Slow geese around you by 50% for 6 seconds.",
         "textures/items/frozen-peas.png",
-        "Click near a group of geese."
+        "Click to activate."
     );
 
     public static final ItemMetadata GOLDEN_CORN = new ItemMetadata(
         "Golden Corn",
-        "Fully feed one hungry goose.",
+        "Feed one goose three times.",
         "textures/items/golden-corn.png",
         "Click near a hungry goose."
     );
@@ -59,7 +59,7 @@ public final class ItemCatalog {
 
     public static final ItemMetadata TIME_WATCH = new ItemMetadata(
         "Time Watch",
-        "Temporarily freeze nearby geese.",
+        "Freeze all geese for 4 seconds.",
         "textures/items/time-watch.png",
         "Click to activate."
     );
@@ -82,6 +82,9 @@ public final class ItemCatalog {
      * A2: Shared metadata lookup for inventory and world pickups.
      */
     public static ItemMetadata forItem(Item item) {
+        ItemMetadata custom = item.customMetadata();
+        if (custom != null) return custom;
+
         if (item instanceof Oats) return OATS;
         if (item instanceof Bread) return BREAD;
         if (item instanceof EnergyDrink) return ENERGY_DRINK;

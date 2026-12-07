@@ -157,11 +157,7 @@ public class GameScreen implements Screen {
         //goose texture
         gooseTexture = new Texture(Gdx.files.internal("textures/geese/goose.png"));
         waveManager = new GooseWaveManager(geese, game.getBatch(), gooseTexture);
-        waveManager.configureBoss(TOTAL_WAVES, switch (game.getDifficulty()) {
-            case EASY -> 6;
-            case NORMAL -> 10;
-            case HARD -> 15;
-        });
+        waveManager.configureBoss(TOTAL_WAVES, game.getDifficulty().bossFeeds);
         // Create the first goose wave for this round.
         this.waveManager.NewWave(mapManager.getCollisionManager(), player);
         // A2: Register five distinct hidden events for this round.

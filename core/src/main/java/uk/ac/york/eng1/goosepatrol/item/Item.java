@@ -56,7 +56,7 @@ public abstract class Item {
             throw new IllegalArgumentException("Amount cannot be negative");
         }
 
-        this.uses += amount;
+        this.uses = Math.addExact(this.uses, amount);
     }
 
     /**
@@ -110,4 +110,14 @@ public abstract class Item {
     protected abstract boolean apply(
         float x, float y, List<? extends Feedable> geese
     );
+
+    /**
+     * Optional custom presentation metadata for extensions.
+     * Existing items retain their catalogue definitions.
+     *
+     * @return custom metadata, or null for catalogue lookup
+     */
+    public ItemMetadata customMetadata() {
+        return null;
+    }
 }

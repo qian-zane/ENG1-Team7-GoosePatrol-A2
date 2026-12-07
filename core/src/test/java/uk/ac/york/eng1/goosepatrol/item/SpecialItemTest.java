@@ -117,4 +117,24 @@ class SpecialItemTest {
         assertEquals(1, item.getUses());
         assertTrue(goose.isHungry());
     }
+
+
+    @Test
+    void goldenCornAppliesThreeFeedsToBossLikeTarget() {
+        Feedable boss = new Feedable() {
+            private int feeds;
+            public float getX() { return 10f; }
+            public float getY() { return 0f; }
+            public boolean isHungry() { return feeds < 10; }
+            public void feed() { feeds++; }
+            public float getFeedLevel() { return feeds / 10f; }
+        };
+
+        GoldenCorn item = new GoldenCorn(1);
+        assertTrue(item.use(0, 0, List.of(boss)));
+        assertEquals(0.3f, boss.getFeedLevel(), 0.001f);
+        assertTrue(boss.isHungry());
+        assertEquals(0, item.getUses());
+    }
+
 }

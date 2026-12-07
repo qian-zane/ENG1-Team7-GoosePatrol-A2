@@ -3,7 +3,7 @@ package uk.ac.york.eng1.goosepatrol.item;
 import java.util.List;
 import java.util.Comparator;
 
-/** A2: Fully feeds one nearby hungry goose. */
+/** A2: Applies up to three feeds to one nearby hungry goose. */
 public final class GoldenCorn extends Item {
 
     private static final float RANGE = 100f;

@@ -169,4 +169,43 @@ class EffectManagerTest {
         assertEquals(0f, effects.getRemaining(EffectType.DECOY));
         assertTrue(effects.getActiveEffects().isEmpty());
     }
+
+
+    @Test
+    void slowIncludesExactRangeBoundary() {
+        effects.activate(EffectType.GOOSE_SLOW, 6f);
+        assertEquals(0.5f,
+                effects.getGooseSpeedMultiplier(120f, 0f));
+        assertEquals(1f,
+                effects.getGooseSpeedMultiplier(120.01f, 0f));
+    }
+
+    @Test
+    void slowAndBoostCombineOnlyWithinRange() {
+        effects.activate(EffectType.GOOSE_SLOW, 6f);
+        effects.activate(EffectType.GOOSE_BOOST, 8f);
+        assertEquals(0.65f,
+                effects.getGooseSpeedMultiplier(50f, 0f), 0.001f);
+        assertEquals(1.3f,
+                effects.getGooseSpeedMultiplier(200f, 0f), 0.001f);
+    }
+
+    @Test
+    void freezeOverridesBothNearbyAndDistantEffects() {
+        effects.activate(EffectType.GOOSE_SLOW, 6f);
+        effects.activate(EffectType.GOOSE_BOOST, 8f);
+        effects.activate(EffectType.GOOSE_FREEZE, 4f);
+
+        assertEquals(0f,
+                effects.getGooseSpeedMultiplier(50f, 0f));
+        assertEquals(0f,
+                effects.getGooseSpeedMultiplier(200f, 0f));
+
+        effects.update(4f, false);
+        assertEquals(0.65f,
+                effects.getGooseSpeedMultiplier(50f, 0f), 0.001f);
+        assertEquals(1.3f,
+                effects.getGooseSpeedMultiplier(200f, 0f), 0.001f);
+    }
+
 }
