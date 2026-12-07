@@ -311,3 +311,11 @@ until the relevant work has actually been completed.
 - Licensing findings remain unresolved.
 - AI-assisted implementation executed locally by Qian Cao.
 - Remote CI and peer review remain pending.
+
+## 7 December 2026 - Coverage improvements
+- Expanded automated movement, keyboard and UI scaling tests.
+- Diagnosed and corrected directional-key test failures.
+- Verified 441 passing tests under Java 17.
+- Recorded coverage metrics and verification limitations.
+- Preserved existing gameplay behaviour.
+- AI-assisted implementation and local verification.
