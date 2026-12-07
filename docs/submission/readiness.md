@@ -46,3 +46,25 @@ File presence does not establish assessment compliance.
 - [ ] Executable JAR tested from submission package.
 - [ ] Website links and downloads tested.
 - [ ] Final team-7.zip inspected.
+
+## December 7 readiness checkpoint
+
+Gameplay baseline: `442c5b69434f9f1975c2c854f96a2297be3b065e`.
+
+Confirmed:
+- PRs 47 and 48 merged.
+- 398 automated tests passed.
+- PR 48 automated platform checks passed.
+- Java 17 clean build succeeded.
+
+Outstanding:
+- Team review.
+- Final client decisions.
+- Independent user evaluation and ethics confirmation.
+- Windows and Linux graphical verification.
+- Asset licensing PR review.
+- Current coverage evidence.
+- Rendering and checking updated architecture diagrams.
+- Final PDF reports and page-limit checks.
+- Published JAR verification.
+- Final team-7.zip inspection.

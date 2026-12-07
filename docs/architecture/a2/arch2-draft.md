@@ -118,3 +118,16 @@ Geese and GooseWaveManager support boss configuration. GoosePressure and GooseCh
 Implementation commit: `1ebaab6e11d83c0e94d860d4fe45877e2de9907b`.
 
 See `docs/planning/development-history/2026-12-07-boss-goose.md`.
+
+## Evaluation baseline architecture
+
+GameTimer tracks active elapsed time separately from the
+remaining round duration. RoundResult carries the elapsed
+duration to EndScreen.
+
+GooseWaveManager configures a boss for the final wave.
+Geese supports configurable feeding requirements and boss state.
+GoosePressure and GooseCharge apply boss-specific pressure.
+PlayerVitals accepts independently timed goose pressure.
+TacticalOverlay renders feeding progress and boss identification.
+GameScreen maintains camera aspect ratio during resizing.

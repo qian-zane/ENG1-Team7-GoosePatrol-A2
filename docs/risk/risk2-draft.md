@@ -76,3 +76,18 @@ Risk ratings remain provisional until team review.
 
 Successful mitigation evidence reduces uncertainty
 but does not automatically justify closing a risk.
+
+## Evaluation baseline risk review
+
+Outstanding risks:
+
+- Increased goose pressure may reduce novice completion rates.
+- Boss feeding requirements may create difficulty imbalance.
+- Different evaluation builds may invalidate comparisons.
+- Automated platform checks do not establish GUI compatibility.
+- Unresolved client decisions may affect acceptance.
+- Incomplete licensing review may affect redistribution.
+
+Mitigation includes independent evaluation, consistent revision
+tracking, manual platform checks, client clarification and
+team review before final submission.

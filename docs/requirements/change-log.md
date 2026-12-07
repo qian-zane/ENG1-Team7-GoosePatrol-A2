@@ -35,3 +35,11 @@ Each proposed change must be reviewed by the team.
 Unresolved client requirements must remain explicitly identified.
 Implementation status must be supported by code and test evidence.
 Original Assessment 1 documents must remain unchanged.
+
+## 2026-12-07 gameplay requirements update
+
+FR_BOSS implementation is now available.
+Feeding indicators and independent goose pressure improve
+gameplay feedback and challenge.
+Active playtime supports user evaluation.
+Client approval and formal acceptance are not assumed.

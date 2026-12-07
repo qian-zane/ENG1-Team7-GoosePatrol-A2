@@ -125,3 +125,18 @@ Java 17 clean build verified: 398 tests passed. Developer gameplay checks passed
 Implementation commit: `1ebaab6e11d83c0e94d860d4fe45877e2de9907b`.
 
 See `docs/planning/development-history/2026-12-07-boss-goose.md`.
+
+## Evaluation baseline verification
+
+Baseline: `442c5b69434f9f1975c2c854f96a2297be3b065e`.
+
+398 automated tests passed with no failures, errors or skips.
+Java 17 clean build succeeded.
+PR 48 passed automated verification on three operating systems.
+
+Developer-reported macOS gameplay checks covered boss feeding,
+feeding indicators, movement, fullscreen and stacked pressure.
+
+Outstanding verification includes independent user evaluation,
+Windows and Linux graphical testing, current coverage measurement
+and targeted boss integration and item interaction checks.

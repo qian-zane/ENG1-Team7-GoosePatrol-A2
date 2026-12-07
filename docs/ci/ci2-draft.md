@@ -58,3 +58,17 @@ graphical compatibility.
 - Workflow definitions: https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/main/.github/workflows
 
 Final submission evidence must be updated after integration.
+
+## PR 48 continuous integration evidence
+
+PR 48 recorded five successful checks and one expected
+pre-merge deployment skip.
+
+Successful checks included Build and Test, website build,
+and platform verification on Ubuntu, Windows and macOS.
+
+Evidence:
+https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pull/48
+
+Main-branch deployment and published download verification
+must be checked separately.

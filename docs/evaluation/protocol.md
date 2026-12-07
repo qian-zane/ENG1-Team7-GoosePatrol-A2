@@ -78,3 +78,15 @@ with an eligible participant from another team.
 
 The final recruitment and data collection procedure
 must follow the approved course ethics arrangements.
+
+## Evaluation baseline V2
+
+Gameplay revision: `442c5b69434f9f1975c2c854f96a2297be3b065e`.
+
+Record active playtime displayed on the end screen.
+Record individual task durations separately.
+Observe whether participants understand feeding indicators,
+boss behaviour and cumulative composure loss.
+
+Do not coach participants unnecessarily.
+Retain the existing evaluation tasks and consent procedure.

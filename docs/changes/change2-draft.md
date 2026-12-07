@@ -236,3 +236,15 @@ Added boss gameplay, feeding indicators, pressure stacking, movement balancing a
 Implementation commit: `1ebaab6e11d83c0e94d860d4fe45877e2de9907b`.
 
 See `docs/planning/development-history/2026-12-07-boss-goose.md`.
+
+## December 7 integrated changes
+
+PR 47: active round playtime.
+PR 48: final-wave boss, feeding indicators, independent
+goose pressure, movement balancing and camera correction.
+
+Affected documents include requirements, architecture,
+implementation, testing, planning, risk and user evaluation.
+
+The original A1 documents remain unchanged.
+Final updated report URLs must be verified before submission.

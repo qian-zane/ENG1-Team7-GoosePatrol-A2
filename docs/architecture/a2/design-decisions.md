@@ -152,3 +152,20 @@ label from overlapping its graphical indicator.
 
 Verification:
 Developer-reported interface checks and regression testing.
+
+## 2026-12-07 gameplay design decisions
+
+A configurable Geese instance was selected instead of a
+separate boss subclass, reusing existing movement and feeding
+behaviour.
+
+The boss replaces an ordinary goose in the final wave rather
+than increasing the wave population.
+
+Independent pressure timing replaces shared immunity for goose
+attacks. Existing general pressure handling is retained.
+
+Active elapsed time is tracked separately from countdown time.
+The world camera preserves aspect ratio when resized.
+
+These decisions require further balancing and evaluation.

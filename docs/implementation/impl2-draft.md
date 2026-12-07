@@ -63,3 +63,18 @@ Boss implementation, attack behaviour and rendering changes are recorded in the 
 Implementation commit: `1ebaab6e11d83c0e94d860d4fe45877e2de9907b`.
 
 See `docs/planning/development-history/2026-12-07-boss-goose.md`.
+
+## Final-wave boss and gameplay refinement
+
+PR 47 introduces active round playtime.
+PR 48 introduces configurable boss geese, feeding indicators,
+independent pressure timing, stronger boss pressure,
+movement balancing and camera aspect-ratio correction.
+
+Existing movement, feeding and wave systems are reused.
+The implementation includes automated regression tests.
+Detailed changes and development iterations are retained
+in the development-history directory.
+
+Golden Corn retains its existing three-feed behaviour.
+Boss-specific item interactions require targeted verification.
