@@ -77,3 +77,15 @@ Record the final tested revision after integration.
 
 Client acceptance, independent user evaluation and
 final licensing verification remain outstanding.
+
+## December 7 evaluation baseline
+
+Gameplay revision: `442c5b69434f9f1975c2c854f96a2297be3b065e`.
+
+- PR 47: active round playtime.
+- PR 48: boss gameplay and balancing.
+- docs/testing/latest-verification.md
+- docs/testing/manual/2026-12-07-boss-goose.md
+- docs/planning/development-history/2026-12-07-boss-goose.md
+- docs/evaluation/evaluation-baseline-v2.md
+- docs/contributions/qian-cao.md

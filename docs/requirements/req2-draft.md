@@ -182,3 +182,17 @@ FR_BOSS implementation added; client approval and formal acceptance remain pendi
 Implementation commit: `1ebaab6e11d83c0e94d860d4fe45877e2de9907b`.
 
 See `docs/planning/development-history/2026-12-07-boss-goose.md`.
+
+## Evaluation baseline requirements review
+
+Baseline: `442c5b69434f9f1975c2c854f96a2297be3b065e`.
+
+FR_BOSS is implemented in PR 48.
+Boss geese require 6, 10 or 15 feeding actions according
+to difficulty, compared with 3 for ordinary geese.
+Boss approach pressure is increased by 50 percent and
+charge pressure by 100 percent.
+
+These parameters remain subject to acceptance and balancing.
+The original requirement approval fields are preserved.
+The active round timer supports evaluation data collection.

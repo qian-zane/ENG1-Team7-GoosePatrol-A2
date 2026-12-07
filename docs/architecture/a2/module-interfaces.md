@@ -85,3 +85,14 @@ Source baseline: d7f3241
 The implemented interfaces were reviewed against the Java
 source signatures. Proposed interfaces remain subject to
 implementation and team review.
+
+## Boss and round timing interfaces
+
+- GameTimer: active elapsed round duration.
+- RoundResult: elapsed duration transferred to EndScreen.
+- GooseWaveManager: final-wave boss configuration.
+- Geese: configurable feeding capacity and boss identification.
+- GoosePressure: independently timed approach pressure.
+- GooseCharge: boss-specific charge pressure.
+- PlayerVitals: independently timed goose pressure application.
+- TacticalOverlay: normal and boss feeding indicators.

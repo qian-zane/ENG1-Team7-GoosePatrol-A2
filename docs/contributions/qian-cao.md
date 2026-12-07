@@ -263,3 +263,16 @@ require further targeted verification.
 
 Implementation and documentation were AI-assisted and
 executed and reviewed by Qian Cao.
+
+## 2026-12-07 integrated gameplay and evidence update
+
+Gameplay baseline: `442c5b69434f9f1975c2c854f96a2297be3b065e`.
+
+Qian Cao implemented active round timing, boss configuration,
+feeding indicators, movement balancing, camera correction
+and independent goose pressure changes through PRs 47 and 48.
+
+Implementation and documentation were AI-assisted.
+Developer testing and automated regression evidence are recorded.
+Independent evaluation is not claimed as an individual contribution
+until the relevant work has actually been completed.

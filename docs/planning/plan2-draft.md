@@ -165,3 +165,15 @@ individual contribution.
 
 Actual contributions must be supported by implementation,
 review, documentation or evaluation evidence.
+
+## 2026-12-07 integration milestone
+
+PRs 47 and 48 have been integrated.
+The gameplay baseline is recorded for independent evaluation.
+
+Remaining work includes client decisions, user evaluation,
+licensing review, cross-platform graphical verification,
+report completion, team review and submission packaging.
+
+Avoid unnecessary gameplay changes during evaluation.
+Any subsequent changes must be recorded with their revision.

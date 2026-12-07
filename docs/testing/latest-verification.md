@@ -1,30 +1,25 @@
 # Latest Automated Verification
 
-# Automated Test Evidence
+Date: 2026-12-07
+Gameplay baseline: 442c5b69434f9f1975c2c854f96a2297be3b065e
+Runtime: Java 17
+Implementation PRs: #47 and #48
 
-Date: 2026-12-04T17:33:53.717735
-Base commit: 68f761c
-Uncommitted changes: False
+## Results
 
-## Test results
+- Tests: 398
+- Failures: 0
+- Errors: 0
+- Skipped: 0
 
-- tests: 381
-- failures: 0
-- errors: 0
-- skipped: 0
+## Platform evidence
 
-## Coverage
-
-- INSTRUCTION: 3988/14143 (28.20%)
-- BRANCH: 421/1413 (29.79%)
-- LINE: 839/2875 (29.18%)
-- COMPLEXITY: 382/1216 (31.41%)
-- METHOD: 205/474 (43.25%)
-- CLASS: 54/85 (63.53%)
+Automated PR verification passed on Ubuntu, Windows and macOS.
+Developer-reported macOS gameplay checks passed.
 
 ## Limitations
 
-Automated coverage does not establish complete correctness.
-Interactive platform checks remain necessary.
-Independent user evaluation remains outstanding.
-Full non-violence acceptance remains pending.
+Independent user evaluation remains pending.
+Windows and Linux graphical verification remains pending.
+Previous coverage figures are historical.
+Current coverage must be measured separately.

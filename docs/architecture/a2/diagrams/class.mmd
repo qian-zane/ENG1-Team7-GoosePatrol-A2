@@ -84,3 +84,10 @@ classDiagram
     GameScreen --> ItemUseEffects
     InventoryView --> ItemIcons
     GameAudio --> AudioSettings
+
+    GooseWaveManager : configureBoss(int finalWave, int requiredFeeds)
+    Geese : isBoss()
+    Geese : getFeedLevel()
+    GoosePressure : setBoss(boolean boss)
+    GooseCharge : setBoss(boolean boss)
+    PlayerVitals : applyGoosePressure(int amount)

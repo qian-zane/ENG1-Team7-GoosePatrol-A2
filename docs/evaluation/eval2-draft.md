@@ -40,3 +40,14 @@ independent user evaluation results.
 - round-results.csv
 
 Only appropriately anonymised evidence may be published.
+
+## Evaluation baseline and additional observations
+
+The evaluation uses the gameplay revision recorded in
+evaluation-baseline-v2.md.
+
+Additional observations concern feeding progress, boss difficulty,
+active round playtime and cumulative pressure feedback.
+
+No participant results or satisfaction ratings are claimed
+before independent evaluation has taken place.
