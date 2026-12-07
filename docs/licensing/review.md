@@ -27,10 +27,20 @@ Evidence: local readme.txt.txt.
 Personal and commercial use, modification and redistribution
 are permitted. Attribution is not required.
 
+
 ## Ranitaya City Essential Assets
 
-Inherited building textures.
-Original licence terms require confirmation.
+Creator: Ranitaya Studios.
+
+Source: https://ranitaya-studios.itch.io/ranitayas-city-essential
+
+Licence: CC BY 4.0.
+https://creativecommons.org/licenses/by/4.0/
+
+Use and redistribution in the public GitHub repository and executable JAR are permitted, provided that the creator is credited, the licence is linked, and modifications are indicated.
+
+Status: Licence verified. Attribution must be included.
+
 
 ## A2 Item Icons
 
@@ -103,25 +113,28 @@ QR_LICENSING remains partially verified.
 
 ### Cozy World Kit
 
-The inherited local licence permits commercial and
-personal project use and modification.
+Original source: https://vibeforge.itch.io/cozy-world-kit-free
 
-Standalone redistribution and redistribution as part
-of another asset pack are restricted.
+The inherited LICENSE.txt permits personal and commercial game use and modification. The current website has more restrictive terms, but states that earlier downloads retain their original licence.
 
-The public source repository contains individual
-asset files. Permission for this distribution context
-requires clarification.
+Redistribution as standalone assets or another asset pack is prohibited. Permission to publish raw assets in the public GitHub repository remains unclear.
+
+The original download date and applicable licence version need confirmation.
 
 Status: unresolved.
+
 
 ### Ranitaya City Essential Assets
 
-The inherited implementation report identifies the
-asset pack. Original licence terms and applicable
-redistribution permissions require confirmation.
+The original asset page links to the CC BY 4.0 licence.
 
-Status: unresolved.
+Source: https://ranitaya-studios.itch.io/ranitayas-city-essential
+
+Licence: https://creativecommons.org/licenses/by/4.0/
+
+Redistribution in the public GitHub repository and executable JAR is permitted, provided the creator is credited, the licence is linked, and modifications are indicated.
+
+Status: Licence verified. Attribution requirements must be met.
 
 ### Mini Nature Tileset
 

@@ -41,12 +41,16 @@ are retained.
 The executable contains nine licence files. This does
 not establish complete redistribution compliance.
 
-Cozy World Kit redistribution permissions, Ranitaya
-asset terms and applicable LGPL obligations require
-final verification.
+
+Cozy World Kit permits game use, but public redistribution of raw assets remains unresolved. 
+Ranitaya uses CC BY 4.0, which permits redistribution with attribution. 
+Applicable LGPL obligations still require verification.
 
 The asset register records inherited and newly generated
 assets, provenance and outstanding licence checks.
 
 Supporting evidence:
 https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/main/docs/licensing
+Original asset sources:
+Cozy World Kit: https://vibeforge.itch.io/cozy-world-kit-free
+Ranitaya: https://ranitaya-studios.itch.io/ranitayas-city-essential
