@@ -50,3 +50,12 @@ assets, provenance and outstanding licence checks.
 
 Supporting evidence:
 https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/main/docs/licensing
+
+
+### 2026-12-07 gameplay update
+
+Boss implementation, attack behaviour and rendering changes are recorded in the development history.
+
+Implementation commit: `1ebaab6e11d83c0e94d860d4fe45877e2de9907b`.
+
+See `docs/planning/development-history/2026-12-07-boss-goose.md`.

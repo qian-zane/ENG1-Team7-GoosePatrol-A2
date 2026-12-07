@@ -60,6 +60,16 @@ public final class PlayerVitals {
 
         if (pressureCooldown > 0f || isOverwhelmed()) return false;
 
+        return applyGoosePressure(amount);
+    }
+
+    /** Applies pressure from an independently timed goose attack. */
+    public boolean applyGoosePressure(int amount) {
+        if (amount <= 0) {
+            throw new IllegalArgumentException("Invalid pressure amount");
+        }
+        if (isOverwhelmed()) return false;
+
         composure = Math.max(0, composure - amount);
         pressureCooldown = 1.5f;
         hitFlash = 0.3f;

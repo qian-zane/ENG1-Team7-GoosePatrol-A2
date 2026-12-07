@@ -157,6 +157,11 @@ public class GameScreen implements Screen {
         //goose texture
         gooseTexture = new Texture(Gdx.files.internal("textures/geese/goose.png"));
         waveManager = new GooseWaveManager(geese, game.getBatch(), gooseTexture);
+        waveManager.configureBoss(TOTAL_WAVES, switch (game.getDifficulty()) {
+            case EASY -> 6;
+            case NORMAL -> 10;
+            case HARD -> 15;
+        });
         // Create the first goose wave for this round.
         this.waveManager.NewWave(mapManager.getCollisionManager(), player);
         // A2: Register five distinct hidden events for this round.
@@ -358,6 +363,13 @@ public class GameScreen implements Screen {
     @Override public void resize(int width, int height) {
         if (width > 0 && height > 0) {
             hud.resize(width, height);
+
+            // Preserve world proportions when resizing or toggling fullscreen.
+            OrthographicCamera camera = mapManager.getCamera();
+            camera.viewportWidth =
+                    camera.viewportHeight * ((float) width / height);
+
+            updateWorldCamera();
         }
     }
 
@@ -506,7 +518,9 @@ public class GameScreen implements Screen {
                     goose, g -> new uk.ac.york.eng1.goosepatrol
                             .mechanics.GoosePressure(game.getDifficulty()));
 
-            boolean chargeCapable =
+            approach.setBoss(goose.isBoss());
+
+            boolean chargeCapable = goose.isBoss() ||
                     (waveManager.getWaveCount() == 2 && index == 0)
                     || (waveManager.getWaveCount() >= 3 && index < 2);
 
@@ -519,6 +533,7 @@ public class GameScreen implements Screen {
                 charge = new uk.ac.york.eng1.goosepatrol
                         .mechanics.GooseCharge(rushRandom, game.getDifficulty());
 
+                charge.setBoss(goose.isBoss());
                 gooseCharges.put(goose, charge);
             }
 
@@ -590,7 +605,9 @@ public class GameScreen implements Screen {
             }
 
             if (vitals.getComposure() < oldComposure) {
-                lastPressure = oldComposure - vitals.getComposure();
+                int received = oldComposure - vitals.getComposure();
+                lastPressure = pressureNumberTime > 0f
+                        ? lastPressure + received : received;
                 pressureNumberTime = 0.8f;
             }
         }
@@ -802,6 +819,21 @@ public class GameScreen implements Screen {
                 game.getFont(16).setColor(Color.WHITE);
             }
         }
+
+        // Draw boss feeding progress above the goose and its warning.
+        for (Geese goose : geese) {
+            if (goose.isBoss()) {
+                tactical.drawBossProgress(
+                        batch, game.getFont(16),
+                        goose.getBoundingRectangle(),
+                        goose.getFeedLevel());
+            } else {
+                tactical.drawFeedingProgress(
+                        batch, goose.getBoundingRectangle(),
+                        goose.getFeedLevel());
+            }
+        }
+
 
         if (pressureNumberTime > 0f) {
             game.getFont(16).setColor(Color.ORANGE);

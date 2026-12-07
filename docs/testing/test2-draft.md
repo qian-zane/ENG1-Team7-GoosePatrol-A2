@@ -116,3 +116,12 @@ The published reports may be refreshed by subsequent
 CI runs. The tagged evaluation version and its recorded
 verification results identify the baseline used for
 the initial user evaluation.
+
+
+### 2026-12-07 gameplay update
+
+Java 17 clean build verified: 398 tests passed. Developer gameplay checks passed; independent evaluation remains pending.
+
+Implementation commit: `1ebaab6e11d83c0e94d860d4fe45877e2de9907b`.
+
+See `docs/planning/development-history/2026-12-07-boss-goose.md`.

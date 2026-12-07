@@ -101,4 +101,39 @@ class GooseChargeTest {
         charge.update(1f, true, 0, 0, 100, 0);
         assertEquals(GooseCharge.State.CHASE, charge.getState());
     }
+
+    @Test
+    void bossChargeDealsFortyPressure() {
+        charge.setBoss(true);
+        charging();
+        assertTrue(charge.tryApplyPressure(true, vitals));
+        assertEquals(60, vitals.getComposure());
+        assertFalse(charge.tryApplyPressure(true, vitals));
+    }
+
+    @Test
+    void independentChargesStack() {
+        GooseCharge second = new GooseCharge(new Random(43));
+
+        charging();
+        second.update(20f, true, 0, 0, 100, 0);
+        second.update(GooseCharge.WARNING_TIME,
+                true, 0, 0, 100, 0);
+
+        assertTrue(charge.tryApplyPressure(true, vitals));
+        assertTrue(second.tryApplyPressure(true, vitals));
+        assertEquals(60, vitals.getComposure());
+    }
+
+    @Test
+    void normalAndChargePressureStack() {
+        GoosePressure approach = new GoosePressure();
+        approach.update(0f, true, true, vitals);
+        assertTrue(approach.update(0.6f, true, true, vitals));
+
+        charging();
+        assertTrue(charge.tryApplyPressure(true, vitals));
+        assertEquals(70, vitals.getComposure());
+    }
+
 }

@@ -23,7 +23,8 @@ public class Geese implements Feedable
     private float GooseSpeed = DefaultGooseSpeed;
     private float GooseWidth = 38f;
     private float GooseHeight = 44f;
-    private final float MaxFullness = 12;
+    private final float MaxFullness;
+    private final boolean boss;
     private boolean hasFlownAway = false;
     private SpriteBatch batch;
     private Texture texture;
@@ -59,6 +60,21 @@ public class Geese implements Feedable
     }
 
     public Geese() {
+        this(3, false);
+    }
+
+    public Geese(int requiredFeeds, boolean boss) {
+        if (requiredFeeds <= 0) {
+            throw new IllegalArgumentException("Invalid feeding requirement");
+        }
+        this.boss = boss;
+        this.MaxFullness = requiredFeeds * 4f;
+
+        if (boss) {
+            GooseWidth *= 1.5f;
+            GooseHeight *= 1.5f;
+        }
+
         int bound = (int) (Math.random() * 2);
         int side = (int) (Math.random() * 2);
 
@@ -76,6 +92,10 @@ public class Geese implements Feedable
         GooseX = Math.max(0f, Math.min(GooseX, 1600f - GooseWidth));
         GooseY = Math.max(0f, Math.min(GooseY, 1280f - GooseHeight));
     } // constructor ends here
+
+    public boolean isBoss() {
+        return boss;
+    }
 
     protected void playSound(String path, float vol) {
         uk.ac.york.eng1.goosepatrol.audio.GameAudio.playSound(path, vol);
