@@ -86,7 +86,7 @@ criteria are satisfied and supporting evidence is available.
 
 ## 6. Current development baseline
 
-The current evaluation candidate is v1.6.0.
+The published baseline remains v1.6.0. The v1.7 development candidate is verified at ea45b81 and awaits final acceptance and release.
 
 PR55 introduced persistent local leaderboards following
 customer clarification. PR56 refined gameplay balance
@@ -97,10 +97,17 @@ PR58 simplified website navigation. PR59 updated CI
 configuration and traceability. PR60 reviewed asset
 provenance and dependency licence metadata.
 
-The latest recorded regression suite passed 555 tests.
+The latest recorded regression suite passed 641 tests.
 Automated verification passed on Windows, macOS and Linux.
 Independent graphical and usability acceptance remain
 separate activities.
+
+PR63 adds onboarding, tactical resupply, navigation,
+animation and regression improvements. Developer acceptance
+and automated verification were completed on 8 December.
+
+The evaluation executable must be explicitly selected and
+recorded before participant sessions.
 
 ## 7. Outstanding work and dependencies
 

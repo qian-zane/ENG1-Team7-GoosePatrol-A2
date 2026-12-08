@@ -124,17 +124,27 @@ All 29 user requirements are linked to system requirements.
 All 47 system requirements have acceptance criteria and
 planned test mappings.
 
-The current candidate is v1.6.0. Automated verification,
+The published baseline remains v1.6.0. The v1.7 development candidate is verified at ea45b81 and awaits final acceptance and release. Automated verification,
 developer-reported checks and independent acceptance are
 recorded separately.
 
-The latest recorded regression suite passed 555 tests.
+The latest recorded regression suite passed 641 tests.
 Independent usability, learnability and win-rate evaluation
 remain outstanding.
 
 Optional token purchasing is not implemented. Strict
 single-class item extensibility, complete documentation,
 licensing and graphical platform acceptance remain open.
+
+## Additional usability refinements
+
+The v1.7 candidate introduces an optional interactive tutorial,
+difficulty-specific wave counts, tactical resupply, improved
+obstacle navigation, grouped inventory and expanded radar feedback.
+
+These refinements support existing gameplay and usability
+requirements. They do not establish independent acceptance
+of QR_NEWBIE or QR_WINNABLE.
 
 ## Supporting records
 

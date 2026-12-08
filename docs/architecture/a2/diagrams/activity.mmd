@@ -1,6 +1,12 @@
 flowchart TD
     A([Launch game]) --> B[Main menu]
-    B --> C[Select difficulty and start]
+    B --> AA{Play selected}
+    AA --> AB{Start tutorial?}
+    AB -->|Yes| AC[Practise movement, selection, feeding and sprinting]
+    AC --> AD{Tutorial completed?}
+    AD -->|No| AC
+    AD -->|Yes| C[Select difficulty and start]
+    AB -->|Skip| C
     C --> D[Initialise round]
     D --> E[Initially paused]
     E --> F{Resume?}
@@ -11,7 +17,9 @@ flowchart TD
     H -->|No| I[Process movement and collisions]
     I --> J[Update stamina and gameplay timer]
     J --> K[Update goose pressure and timed effects]
-    K --> L[Process events, item use and pickups]
+    K --> KA[Update obstacle-aware navigation]
+    KA --> KB[Update supply interaction and cooldown]
+    KB --> L[Process events, item use and pickups]
     L --> M[Update wave progression]
     M --> N{Composure depleted?}
     N -->|Yes| O[Defeat: overwhelmed]

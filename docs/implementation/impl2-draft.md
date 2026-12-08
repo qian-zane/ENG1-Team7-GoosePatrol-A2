@@ -2,9 +2,14 @@
 
 ## Implemented product
 
-Goose Patrol v1.6.0 extends the inherited Java/libGDX game with five starting item types, five additional collectible types, five hidden events, timed effects, scoring, achievements and persistent difficulty-specific top-five leaderboards. Additional features include stamina, non-injurious composure pressure, boss geese, tactical radar and audio controls.
+The v1.7 development candidate extends the inherited Java/libGDX game with five starting item types, five additional collectible types, five hidden events, timed effects, scoring, achievements and persistent difficulty-specific top-five leaderboards. Additional features include stamina, non-injurious composure pressure, boss geese, tactical radar and audio controls.
 
 The inherited game structure was retained where practical. Dedicated scoring, round outcome, leaderboard storage and gameplay balance components support maintainability and deterministic testing.
+
+The candidate also provides optional onboarding, tactical
+resupply, obstacle-aware goose navigation, player animation
+and expanded radar feedback. Hard mode was completed during
+developer testing.
 
 ## Outstanding requirements
 
@@ -25,8 +30,8 @@ Licence notices and provenance records are maintained in the repository. Remaini
 ## Deliverables and evidence
 
 - [Source code](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2)
-- [Game executable v1.6.0](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/GoosePatrol-1.6.0.jar)
+- [Published baseline executable v1.6.0](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/GoosePatrol-1.6.0.jar)
 - [Asset and dependency records](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/main/docs/licensing)
 - [Development history](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/main/docs/planning/development-history)
 
-The latest recorded Java regression suite passed all 555 tests. Detailed verification and limitations are reported in Test2.
+The latest recorded Java regression suite passed all 641 tests. Detailed verification and limitations are reported in Test2.

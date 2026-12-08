@@ -4,7 +4,7 @@ Project: Goose Patrol
 
 Team: Team 7 (Nuketown)
 
-Evaluation candidate: v1.6.0
+Evaluation baseline: v1.6.0; v1.7 candidate awaiting selection
 
 Status: Independent evaluation outstanding.
 
@@ -56,7 +56,7 @@ Easy-mode outcomes and evidence-based recommendations.
 The observed win rate must identify its denominator and
 distinguish first-attempt success from success within two attempts.
 
-Developer playtesting and the 555 passing automated tests
+Developer playtesting and the 641 passing automated tests
 are development evidence, not independent usability results.
 
 ## Data protection and evidence

@@ -22,17 +22,24 @@ The main workflow checks out the repository, configures Java 17 and Gradle, exec
 
 The platform matrix extends automated verification to Windows, macOS and Ubuntu. The website workflow tests its Python packaging tools, assembles the website and publishes the main-branch artifact.
 
-PR #52 expanded the automated suite from 411 to 531 tests and increased line coverage to 88.42%. Subsequent gameplay changes increased the suite to 555 tests. The latest recorded line coverage is 87.33%, reflecting the expanded implementation.
+PR #52 expanded the automated suite from 411 to 531 tests and increased line coverage to 88.42%. Subsequent gameplay changes increased the suite to 555 tests. PR63 subsequently passed 641 tests with 90.87% line coverage.
 
 PR #56 passed all five relevant CI checks. PR #57 introduced consistent version metadata and verified that the published v1.6.0 executable matched the local JAR. PR #59 upgraded major workflow actions and passed all five relevant checks.
 
 | Verification | Recorded result |
 |---|---|
-| Java regression | 555 passed; zero failures, errors or skips |
+| Java regression | 641 passed; zero failures, errors or skips |
 | Website tests | 6 passed |
-| Line coverage | 87.33% |
-| Branch coverage | 74.26% |
+| Line coverage | 90.87% |
+| Branch coverage | 77.23% |
 | Platform matrix | Three operating systems passed |
+
+PR63 passed all five relevant verification jobs at the
+final gameplay revision. Website deployment was correctly
+skipped because the changes had not been merged into main.
+
+- [Final build](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/48157661022)
+- [Final platform verification](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/48157661018)
 
 ## Evidence and limitations
 

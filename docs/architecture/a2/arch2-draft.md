@@ -72,6 +72,22 @@ Ranking logic remains separate from persistence and
 presentation. Save failure handling restores the previous
 in-memory ranking but does not guarantee atomic disk writes.
 
+### Navigation and usability
+
+ObstacleSteering provides bounded A* searches and throttled
+visibility checks. SafeMovement remains responsible for
+collision-safe movement. Navigation optimisation reduces
+temporary allocations and repeated visibility calculations.
+
+TutorialProgress tracks onboarding objectives independently
+of rendering. SupplyStation manages resupply progress and
+cooldown. PlayerAnimation separates animation state from
+player rendering. TacticalOverlay projects world obstacles,
+geese, pickups and supply locations onto the radar.
+
+GameScreen coordinates these components and remains the
+principal integration point.
+
 ## 4. Behavioural architecture
 
 Rounds begin paused and update gameplay only while running.
@@ -96,7 +112,7 @@ Additional refactoring before evaluation would introduce
 regression risk. Current priorities are stable integration,
 independent evaluation and evidence-based corrections.
 
-The diagrams were updated for v1.6.0, including persistent
+The diagrams now incorporate v1.7 navigation and usability components alongside persistent
 storage and centralised gameplay balance. Successful rendering
 does not constitute complete source-level diagram validation.
 

@@ -6,6 +6,7 @@ flowchart TB
         GameState
         Difficulty
         RoundOutcome
+        TutorialProgress
     end
 
     subgraph PC["Player Control"]
@@ -13,6 +14,7 @@ flowchart TB
         MovementDirection
         Player
         PlayerVitals
+        PlayerAnimation
         SafeMovement
         ItemInput
     end
@@ -27,6 +29,7 @@ flowchart TB
         GooseWaveManager
         GoosePressure
         GooseCharge
+        ObstacleSteering
     end
 
     subgraph GL["Gameplay Logic"]
@@ -39,6 +42,7 @@ flowchart TB
         AreaEffects
         FeedingZone
         GameTimer
+        SupplyStation
     end
 
     subgraph RS["Round Results"]
@@ -72,6 +76,11 @@ flowchart TB
     GameScreen --> RoundOutcome
     GameScreen --> KeyboardInput
     KeyboardInput --> MovementDirection
+    GameScreen --> TutorialProgress
+    GameScreen --> SupplyStation
+    GameScreen --> Player
+    Player --> PlayerAnimation
+    Geese --> ObstacleSteering
     GameScreen --> PlayerVitals
     GameScreen --> SafeMovement
     GameScreen --> MapManager

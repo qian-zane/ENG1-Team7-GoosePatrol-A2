@@ -9,6 +9,11 @@ classDiagram
 
     GameScreen --> GameState
     GameScreen --> RoundOutcome
+    GameScreen *-- TutorialProgress
+    GameScreen *-- SupplyStation
+    GameScreen *-- Player
+    Player *-- PlayerAnimation
+    Geese *-- ObstacleSteering
     GameScreen *-- PlayerVitals
     GameScreen *-- Inventory
     GameScreen *-- GameTimer

@@ -73,6 +73,29 @@ The developer accepted all five final interface checks. These observations are d
 - [Architecture documents and diagrams](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/main/docs/architecture/a2)
 - [Gameplay balance and UI changes](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pull/56)
 
+### v1.7 usability and navigation refinements
+
+An optional interactive tutorial was introduced to support
+new players without requiring experienced players to repeat it.
+
+Difficulty-specific waves and a tactical supply station
+address resource pressure. Mandatory rest periods and a
+coin-based shop prototype were not pursued. Resupply instead
+requires a stationary three-second interaction, with limited
+stock, interruption conditions and a cooldown.
+
+Developer testing identified geese becoming trapped near
+buildings. Obstacle-aware navigation was introduced, followed
+by throttled visibility checks and allocation optimisation
+to address intermittent stuttering.
+
+Player animation, inventory grouping, radar obstacle markers
+and control documentation were refined. The developer
+subsequently completed Hard mode.
+
+These changes are recorded in PR63. Independent usability
+acceptance and controlled performance measurement remain open.
+
 ## 4. Project management changes
 
 The original internal milestones were retained as a planning baseline. Implementation progressed ahead of the original 20 December core implementation target, with integrated gameplay available during early December.
@@ -83,7 +106,7 @@ Issue ownership distinguishes planned responsibilities from demonstrated individ
 
 A feature-freeze approach is appropriate during evaluation because uncontrolled changes would make participant results difficult to compare. Any subsequent corrective changes should be recorded against the tested version.
 
-Version management was introduced in PR #57. The current evaluation candidate is v1.6.0, with consistent executable naming, embedded version metadata and website download links. Earlier milestone labels are retrospective descriptions rather than claims of historical releases.
+Version management was introduced in PR #57. The published v1.6.0 baseline provides consistent executable naming, embedded version metadata and website download links. Earlier milestone labels are retrospective descriptions rather than claims of historical releases.
 
 The website demonstration was removed in PR #58 to prioritise access to the actual game and assessment evidence.
 
@@ -115,7 +138,7 @@ Risk reduction is supported by evidence rather than inferred from feature comple
 
 The coverage improvement phase increased the automated suite from 411 to 531 tests without changing production gameplay logic. Line coverage reached 88.42% at that historical baseline.
 
-Subsequent persistence, balancing and interface changes expanded the suite to 555 tests. The latest recorded line coverage is 87.33%, with 74.26% branch coverage.
+Subsequent persistence, balancing and interface changes expanded the suite to 555 tests. The v1.7 candidate subsequently passed 641 tests, with 90.87% line and 77.23% branch coverage.
 
 PR #56 passed five relevant CI checks, including three-platform automated verification. PR #57 verified matching local and published executable checksums. PR #59 updated workflow dependencies and reconciled requirement and architecture traceability.
 

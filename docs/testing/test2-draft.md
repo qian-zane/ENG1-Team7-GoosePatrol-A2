@@ -33,21 +33,22 @@ The requirements traceability matrix records requirement identifiers, implementa
 | PR #54 | 532 |
 | PR #55 | 541 |
 | PR #56 | 555 |
+| PR #63 | 641 |
 
-The latest recorded Java regression result is 555 passing tests, with zero failures, errors or skipped tests. Website packaging has six passing automated tests.
+The latest recorded Java regression result is 641 passing tests, with zero failures, errors or skipped tests. Website packaging has six passing automated tests.
 
 The coverage-focused PR #52 increased line coverage to 88.42%. Subsequent production changes expanded the measured codebase.
 
 | Coverage measure | Latest recorded result |
 |---|---:|
-| Instructions | 85.93% |
-| Branches | 74.26% |
-| Lines | 87.33% |
-| Complexity | 69.93% |
-| Methods | 88.04% |
-| Classes | 93.18% |
+| Instructions | 90.25% |
+| Branches | 77.23% |
+| Lines | 90.87% |
+| Complexity | 72.92% |
+| Methods | 91.77% |
+| Classes | 95.83% |
 
-These measurements were recorded during PR #56 verification. They are not represented as a new coverage measurement from later documentation-only changes.
+These measurements were recorded for the final PR63 gameplay changes. They are not represented as a new coverage measurement from later documentation-only changes.
 
 ## 4. Defect detection and corrective testing
 
@@ -58,6 +59,21 @@ During gameplay balancing, existing tests identified conflicts with revised feed
 Developer playtesting identified insufficient out-of-range feedback and an intrusive first targeting overlay. Subsequent UI changes introduced clearer range indicators and improved visual presentation.
 
 The developer reported successful manual acceptance of the five final UI refinements. Independent participant confirmation remains outstanding.
+
+### Final developer acceptance
+
+On 8 December, the developer completed Hard mode on macOS:
+30 geese, five waves, 4795 points and 2:18 elapsed time.
+The result also recorded 78 item uses and five hidden events.
+
+Earlier gameplay observations indicated approximately
+100-120 FPS, with intermittent stuttering. Navigation
+optimisation was followed by successful developer gameplay.
+No controlled post-optimisation frame-time benchmark was recorded.
+
+Automated tests cover tutorial transitions, supply timing,
+navigation, radar projection and difficulty-specific waves.
+These tests do not replace independent gameplay evaluation.
 
 ## 5. Platform and executable verification
 
@@ -70,6 +86,13 @@ Recorded v1.6.0 checksum:
 `a6701f9a609789668ffb76a0a491de5bf56c6156456f50f0e77d394812abc213`
 
 Automated cross-platform builds do not establish full graphical compatibility. Interactive checks must be recorded against the actual executable and operating system used.
+
+The final PR63 revision passed Build and Test, website
+packaging and automated verification on all three platforms.
+
+- [Final CI run](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/48157661022)
+- [Platform matrix](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/48157661018)
+- [Website packaging](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/48157661024)
 
 ## 6. Evidence
 
