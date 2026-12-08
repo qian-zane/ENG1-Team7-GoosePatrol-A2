@@ -85,3 +85,9 @@ labels, not previously published release versions.
 
 Historical test results and authorship must be interpreted
 using the evidence associated with each actual commit.
+
+## Website maintenance - 2026-12-08
+
+- Removed the standalone website feeding demonstration.
+- Simplified homepage navigation towards assessment deliverables.
+- Game version remains v1.6.0.

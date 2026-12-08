@@ -292,3 +292,11 @@ Release-specific verification and independent evaluation
 must be recorded against the actual version tested.
 
 Evidence: `docs/planning/development-history/2026-12-08-version-management.md`.
+
+### 2026-12-08 website simplification
+
+Removed the standalone website demonstration to prioritise
+assessment deliverables and access to the actual game.
+The Java game remains unchanged at v1.6.0.
+
+Evidence: `docs/planning/development-history/2026-12-08-website-simplification.md`.
