@@ -91,3 +91,25 @@ Outstanding risks:
 Mitigation includes independent evaluation, consistent revision
 tracking, manual platform checks, client clarification and
 team review before final submission.
+
+
+### Latest verified development baseline (8 December 2026)
+
+- Integrated baseline: `48b084d` (PR #52).
+- Java 17 regression: 531 tests passed, with zero failures,
+  errors or skipped tests.
+- JaCoCo line coverage: 88.42%.
+- Instruction coverage: 87.90%.
+- Branch coverage: 76.22%.
+- Five PR CI checks passed, including automated verification
+  on Windows, macOS and Linux.
+- Executable JAR integrity checks passed.
+- Post-merge deployment and independent graphical runtime
+  verification remain subject to confirmation.
+- Asset licensing and independent user evaluation remain open.
+
+These results supersede earlier verification snapshots for
+the current development baseline. Historical results remain
+valid for their respective versions.
+
+Automated testing reduces regression risk but does not eliminate usability, graphical compatibility or licensing risks. Eight experimental tests were retained separately after one rendering assertion failed.
