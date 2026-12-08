@@ -105,3 +105,10 @@ The latest verification covers boss geese, feeding progress, active round playti
 ## 2026-12-08 — Leaderboard update
 
 Implemented local storage, restoration and save failure handling.
+
+
+### 2026-12-08 gameplay balance update
+
+Implemented difficulty-specific stock, casting validation, effect refresh safeguards, feeding limits and improved gameplay feedback.
+
+Evidence: `docs/planning/development-history/2026-12-08-gameplay-balance.md`.

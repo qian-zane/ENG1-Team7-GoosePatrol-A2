@@ -61,4 +61,40 @@ class StartingInventoryTest {
         assertEquals(1f, nextEffects.getPlayerSpeedMultiplier());
         assertEquals(0, next.getUsed());
     }
+
+    private void verifyStock(
+            uk.ac.york.eng1.goosepatrol.core.Difficulty difficulty,
+            List<Integer> expected) {
+        Inventory bag = new Inventory(
+                List.of(), effects, areas, difficulty);
+
+        assertEquals(expected, bag.getItems().stream()
+                .map(Item::getUses).toList());
+
+        assertEquals(5L, bag.getItems().stream()
+                .map(Item::getClass).distinct().count());
+        assertEquals(0, bag.getUsed());
+    }
+
+    @Test
+    void easyStartingStock() {
+        verifyStock(
+            uk.ac.york.eng1.goosepatrol.core.Difficulty.EASY,
+            List.of(20, 8, 3, 3, 3));
+    }
+
+    @Test
+    void normalStartingStock() {
+        verifyStock(
+            uk.ac.york.eng1.goosepatrol.core.Difficulty.NORMAL,
+            List.of(16, 6, 3, 2, 3));
+    }
+
+    @Test
+    void hardStartingStock() {
+        verifyStock(
+            uk.ac.york.eng1.goosepatrol.core.Difficulty.HARD,
+            List.of(12, 5, 2, 2, 2));
+    }
+
 }

@@ -17,7 +17,7 @@ public final class ItemCatalog {
 
     public static final ItemMetadata BREAD = new ItemMetadata(
         "Bread",
-        "Feed up to ten geese within range.",
+        "Feed up to three geese within range.",
         "textures/items/bread.png",
         "Click near a group of geese."
     );
@@ -66,7 +66,7 @@ public final class ItemCatalog {
 
     public static final ItemMetadata PICNIC_BASKET = new ItemMetadata(
         "Picnic Basket",
-        "Create a temporary feeding zone.",
+        "Feed up to three distinct geese over 6 seconds.",
         "textures/items/picnic-basket.png",
         "Click to place the basket."
     );

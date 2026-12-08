@@ -27,6 +27,22 @@ public class Inventory {
     }
 
 
+    /** Creates a difficulty-balanced starting inventory. */
+    public Inventory(
+            List<? extends Feedable> geese,
+            uk.ac.york.eng1.goosepatrol.effects.EffectManager effects,
+            uk.ac.york.eng1.goosepatrol.effects.AreaEffects areas,
+            uk.ac.york.eng1.goosepatrol.core.Difficulty difficulty) {
+        this(geese);
+        var stock = GameplayBalance.startingStock(difficulty);
+        items.clear();
+        addItem(new Oats(stock.oats(), GameplayBalance.OATS_RADIUS));
+        addItem(new Bread(stock.bread(), GameplayBalance.BREAD_RADIUS));
+        addItem(new EnergyDrink(stock.energyDrinks(), effects));
+        addItem(new RubberDuck(stock.rubberDucks(), areas));
+        addItem(new FrozenPeas(stock.frozenPeas(), effects));
+    }
+
     private int slot;
     private int used;
 

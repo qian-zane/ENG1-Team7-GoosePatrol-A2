@@ -223,3 +223,10 @@ Automated verification supports implementation evidence but does not constitute 
 ## 2026-12-08 — Leaderboard update
 
 CD01, CD07 and CD08 are confirmed. Reconcile inherited privacy requirements with local leaderboard persistence.
+
+
+### 2026-12-08 gameplay balance update
+
+Targeting limits, difficulty-specific inventory and item descriptions were refined. Independent usability and difficulty acceptance remain pending.
+
+Evidence: `docs/planning/development-history/2026-12-08-gameplay-balance.md`.

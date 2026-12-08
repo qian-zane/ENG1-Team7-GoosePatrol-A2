@@ -78,3 +78,10 @@ The latest integrated development baseline is 48b084d. Confirm the exact executa
 ## 2026-12-08 — Leaderboard update
 
 The evaluation baseline must include persistent rankings. Use fictional nicknames during evaluation.
+
+
+### 2026-12-08 gameplay balance update
+
+Developer playtesting informed UI refinements. All five final UI checks were reported as accepted by the developer; independent evaluation remains pending.
+
+Evidence: `docs/planning/development-history/2026-12-08-gameplay-balance.md`.

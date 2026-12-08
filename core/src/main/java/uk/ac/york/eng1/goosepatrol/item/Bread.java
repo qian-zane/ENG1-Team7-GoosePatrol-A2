@@ -28,7 +28,7 @@ public class Bread extends Item {
     }
 
     /**
-     * Feeds up to ten hungry targets within the feeding radius.
+     * Feeds up to three hungry targets within the feeding radius.
      *
      * @param x world x position
      * @param y world y position
@@ -51,7 +51,7 @@ public class Bread extends Item {
                 if (dist <= limit) {
                     goose.feed();
                     fed++;
-                    if (fed >= 10) {
+                    if (fed >= GameplayBalance.BREAD_MAX_TARGETS) {
                         break;
                     }
                 }

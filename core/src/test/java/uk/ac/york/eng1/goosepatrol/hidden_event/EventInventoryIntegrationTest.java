@@ -21,15 +21,15 @@ class EventInventoryIntegrationTest {
     }
 
     @Test
-    void backpackAddsTenOats() {
+    void backpackAddsFiveOats() {
         backpack().trigger(inventory, vitals, effects);
-        assertEquals(30, inventory.getItems().get(0).getUses());
+        assertEquals(25, inventory.getItems().get(0).getUses());
     }
 
     @Test
-    void backpackAddsFiveBread() {
+    void backpackAddsTwoBread() {
         backpack().trigger(inventory, vitals, effects);
-        assertEquals(15, inventory.getItems().get(1).getUses());
+        assertEquals(12, inventory.getItems().get(1).getUses());
     }
 
     @Test
@@ -45,8 +45,8 @@ class EventInventoryIntegrationTest {
         assertTrue(event.trigger(inventory, vitals, effects));
         assertFalse(event.trigger(inventory, vitals, effects));
 
-        assertEquals(30, inventory.getItems().get(0).getUses());
-        assertEquals(15, inventory.getItems().get(1).getUses());
+        assertEquals(25, inventory.getItems().get(0).getUses());
+        assertEquals(12, inventory.getItems().get(1).getUses());
     }
 
     @Test

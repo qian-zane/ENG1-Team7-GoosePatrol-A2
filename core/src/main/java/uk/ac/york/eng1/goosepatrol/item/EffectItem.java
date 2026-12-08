@@ -32,7 +32,7 @@ public abstract class EffectItem extends Item {
     protected boolean apply(float x, float y,
             List<? extends Feedable> geese) {
 
-        if (effects.getRemaining(type) >= duration) {
+        if (effects.getRemaining(type) > 1f) {
             return false;
         }
 

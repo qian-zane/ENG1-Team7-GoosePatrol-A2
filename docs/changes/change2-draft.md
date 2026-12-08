@@ -275,3 +275,10 @@ The quality improvement phase increased the test suite from 411 to 531 tests and
 ## 2026-12-08 — Leaderboard update
 
 Customer clarification prompted persistent local rankings.
+
+
+### 2026-12-08 gameplay balance update
+
+Developer feedback motivated item balancing and two successive targeting-overlay refinements, followed by five manually accepted UI improvements.
+
+Evidence: `docs/planning/development-history/2026-12-08-gameplay-balance.md`.

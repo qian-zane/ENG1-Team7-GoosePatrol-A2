@@ -16,7 +16,14 @@ public class ItemInput {
 
     public record UseFeedback(
             Item item, float x, float y,
-            boolean successful) {}
+            boolean successful, String message) {
+
+        public UseFeedback(Item item, float x, float y,
+                boolean successful) {
+            this(item, x, y, successful,
+                    successful ? "used!" : "not used");
+        }
+    }
 
     private UseFeedback feedback;
 
@@ -47,6 +54,16 @@ public void update() {
     }
 
     public void update(boolean blockWorldClick) {
+        update(blockWorldClick, 0f, 0f, false);
+    }
+
+    public void update(boolean blockWorldClick,
+            float playerX, float playerY) {
+        update(blockWorldClick, playerX, playerY, true);
+    }
+
+    private void update(boolean blockWorldClick,
+            float playerX, float playerY, boolean limitRange) {
         for (int i = 0; i < 9; i++) {
             if (Gdx.input.isKeyJustPressed(Input.Keys.NUM_1 + i)) {
                 this.bag.select(i);
@@ -77,10 +94,25 @@ if (!blockWorldClick
 
 
             Item selected = bag.getSelected();
-            boolean successful = bag.use(pos.x, pos.y);
+            boolean targeted = GameplayBalance.isTargeted(selected);
+
+            boolean inRange = !limitRange || !targeted
+                    || GameplayBalance.withinCastRange(
+                            playerX, playerY, pos.x, pos.y);
+
+            boolean depleted = selected.getUses() <= 0;
+            boolean successful = inRange && bag.use(pos.x, pos.y);
+
+            String message = successful ? "used!"
+                    : depleted ? "unavailable"
+                    : !inRange ? "out of range"
+                    : "no target or effect already active";
 
             feedback = new UseFeedback(
-                    selected, pos.x, pos.y, successful);
+                    selected,
+                    !successful && limitRange ? playerX : pos.x,
+                    !successful && limitRange ? playerY : pos.y,
+                    successful, message);
 
         }
     }

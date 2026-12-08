@@ -85,7 +85,7 @@ class FeedingZoneTest {
     }
 
     @Test
-    void limitsDistinctTargetsToTen() {
+    void limitsDistinctTargetsToThree() {
         List<Target> geese = new ArrayList<>();
 
         for (int i = 0; i < 12; i++) {
@@ -94,7 +94,7 @@ class FeedingZoneTest {
 
         zone.update(area, 6f, false, geese);
 
-        assertEquals(10L, geese.stream()
+        assertEquals(3L, geese.stream()
                 .filter(g -> g.feeds > 0).count());
     }
 
@@ -130,4 +130,19 @@ class FeedingZoneTest {
         assertThrows(IllegalArgumentException.class,
                 () -> zone.update(area, -1f, false, List.of()));
     }
+
+    @Test
+    void targetLimitAppliesAcrossAllPulses() {
+        Target a = new Target(100, 100);
+        Target b = new Target(100, 100);
+        Target c = new Target(100, 100);
+        Target extra = new Target(100, 100);
+
+        zone.update(area, 2f, false, List.of(a, b, c));
+        zone.update(area, 4f, false, List.of(extra));
+
+        assertEquals(0, extra.feeds);
+        assertEquals(3, zone.getPulseCount());
+    }
+
 }

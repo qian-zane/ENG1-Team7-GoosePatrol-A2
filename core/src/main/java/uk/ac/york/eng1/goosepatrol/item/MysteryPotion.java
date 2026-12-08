@@ -31,17 +31,20 @@ public final class MysteryPotion extends Item {
 
         float[] durations = {8f, 6f, 4f, 4f};
 
-        int start = random.nextInt(choices.length);
+        var available = new java.util.ArrayList<Integer>();
 
         for (int i = 0; i < choices.length; i++) {
-            int index = (start + i) % choices.length;
-
-            if (!effects.isActive(choices[index])) {
-                effects.activate(choices[index], durations[index]);
-                return true;
+            if (!effects.isActive(choices[i])) {
+                available.add(i);
             }
         }
 
-        return false;
+        if (available.isEmpty()) {
+            return false;
+        }
+
+        int index = available.get(random.nextInt(available.size()));
+        effects.activate(choices[index], durations[index]);
+        return true;
     }
 }
