@@ -13,7 +13,7 @@ public final class StatusPanel {
     private final Texture pixel;
 
     private static final Color PANEL =
-            new Color(0.07f, 0.10f, 0.09f, 0.40f);
+            new Color(0.07f, 0.13f, 0.10f, 0.76f);
 
     private static final Color TRACK =
             new Color(0.20f, 0.23f, 0.21f, 1f);

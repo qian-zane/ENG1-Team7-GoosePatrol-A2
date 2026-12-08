@@ -22,6 +22,10 @@ public abstract class AreaItem extends Item {
         this.duration = duration;
     }
 
+    public float getTargetRadius() {
+        return radius;
+    }
+
     @Override
     protected boolean apply(float x, float y,
             List<? extends Feedable> geese) {

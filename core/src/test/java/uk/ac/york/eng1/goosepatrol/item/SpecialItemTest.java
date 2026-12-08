@@ -137,4 +137,46 @@ class SpecialItemTest {
         assertEquals(0, item.getUses());
     }
 
+
+    @Test
+    void partiallyElapsedEffectCannotWasteAnotherItem() {
+        EnergyDrink item = new EnergyDrink(3, effects);
+
+        assertTrue(item.use(0, 0, List.of()));
+        effects.update(3f, false);
+
+        assertFalse(item.use(0, 0, List.of()));
+        assertEquals(2, item.getUses());
+        assertEquals(5f,
+                effects.getRemaining(EffectType.PLAYER_BOOST));
+    }
+
+    @Test
+    void effectCanBeRefreshedDuringFinalSecond() {
+        EnergyDrink item = new EnergyDrink(3, effects);
+
+        assertTrue(item.use(0, 0, List.of()));
+        effects.update(7f, false);
+
+        assertTrue(item.use(0, 0, List.of()));
+        assertEquals(1, item.getUses());
+        assertEquals(8f,
+                effects.getRemaining(EffectType.PLAYER_BOOST));
+    }
+
+    @Test
+    void potionSelectsOnlyAvailableEffect() {
+        effects.activate(EffectType.PLAYER_BOOST, 8f);
+        effects.activate(EffectType.GOOSE_SLOW, 6f);
+        effects.activate(EffectType.GOOSE_FREEZE, 4f);
+
+        MysteryPotion potion = new MysteryPotion(
+                2, effects, new java.util.Random(1));
+
+        assertTrue(potion.use(0, 0, List.of()));
+        assertTrue(effects.isActive(EffectType.PLAYER_SLOW));
+        assertFalse(potion.use(0, 0, List.of()));
+        assertEquals(1, potion.getUses());
+    }
+
 }

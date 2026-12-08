@@ -158,3 +158,10 @@ Integration tests exercise screen transitions, gameplay state, inventory interac
 ## 2026-12-08 — Leaderboard update
 
 LeaderboardStorage uses libGDX Preferences. Persistent local storage supersedes the session-only design.
+
+
+### 2026-12-08 gameplay balance update
+
+GameplayBalance centralises resource and targeting configuration. TacticalOverlay, InventoryView and StatusPanel provide revised visual feedback.
+
+Evidence: `docs/planning/development-history/2026-12-08-gameplay-balance.md`.

@@ -339,7 +339,9 @@ public class GameScreen implements Screen {
 
             if (!timer.isFinished()) {
                 updateWorldCamera();
-                input.update(inventoryClick);
+                input.update(inventoryClick,
+                        player.getX() + player.getWidth() / 2f,
+                        player.getY() + player.getHeight() / 2f);
                 itemEffects.add(input.pollFeedback());
                 collectibles.collect(
                         player.getBoundingRectangle(), bag);
@@ -828,6 +830,13 @@ public class GameScreen implements Screen {
                         batch, goose.getBoundingRectangle(),
                         goose.getFeedLevel());
             }
+
+            tactical.drawFeedCount(
+                    batch, game.getFont(16),
+                    goose.getBoundingRectangle(),
+                    goose.getCompletedFeeds(),
+                    goose.getRequiredFeeds(),
+                    goose.isBoss());
         }
 
 
@@ -864,29 +873,33 @@ public class GameScreen implements Screen {
                     basketArea.radius(), Color.GREEN, 0.45f);
         }
 
-        // Display the selected item's actual targeting radius.
+        // Preview both casting distance and the selected item's effect.
         if (state == GameState.RUNNING
                 && inventoryView.hoveredSlot() < 0) {
 
             Item selected = bag.getSelected();
 
-            float radius = switch (selected.getName()) {
-                case "Oats" -> ((Oats) selected).getTargetRadius();
-                case "Bread" -> ((Bread) selected).getTargetRadius();
-                case "Golden Corn" -> ((GoldenCorn) selected).getTargetRadius();
-                case "Rubber Duck" -> 180f;
-                case "Picnic Basket" -> 100f;
-                default -> 0f;
-            };
+            float radius = uk.ac.york.eng1.goosepatrol.item
+                    .GameplayBalance.targetRadius(selected);
 
             if (radius > 0 && selected.getUses() > 0) {
                 Vector3 cursor = camera.unproject(
                         new Vector3(Gdx.input.getX(),
                                 Gdx.input.getY(), 0));
 
-                itemEffects.drawRing(batch,
-                        cursor.x, cursor.y, radius,
-                        Color.WHITE, 0.45f);
+                float px = player.getX() + player.getWidth() / 2f;
+                float py = player.getY() + player.getHeight() / 2f;
+
+                boolean inRange = uk.ac.york.eng1.goosepatrol.item
+                        .GameplayBalance.withinCastRange(
+                                px, py, cursor.x, cursor.y);
+
+                tactical.drawTargeting(
+                        batch, game.getFont(16),
+                        px, py, cursor.x, cursor.y,
+                        uk.ac.york.eng1.goosepatrol.item
+                                .GameplayBalance.CAST_RANGE,
+                        radius, inRange);
             }
         }
 
@@ -938,7 +951,7 @@ public class GameScreen implements Screen {
             }
 
             tactical.drawMap(batch, game.getFont(16),
-                    20f, 220f, 150f, 120f,
+                    20f, 220f, 120f, 96f,
                     mapManager.getWorldBounds().getWidth(),
                     mapManager.getWorldBounds().getHeight(),
                     player.getBoundingRectangle(),

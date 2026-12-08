@@ -66,7 +66,7 @@ public final class ItemCatalog {
 
     public static final ItemMetadata PICNIC_BASKET = new ItemMetadata(
         "Picnic Basket",
-        "Create a temporary feeding zone.",
+        "Feed up to three distinct geese over 6 seconds.",
         "textures/items/picnic-basket.png",
         "Click to place the basket."
     );

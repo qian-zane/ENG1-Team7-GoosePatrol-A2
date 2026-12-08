@@ -93,6 +93,14 @@ public class Geese implements Feedable
         GooseY = Math.max(0f, Math.min(GooseY, 1280f - GooseHeight));
     } // constructor ends here
 
+    public int getRequiredFeeds() {
+        return Math.round(MaxFullness / 4f);
+    }
+
+    public int getCompletedFeeds() {
+        return Math.round(Fullness / 4f);
+    }
+
     public boolean isBoss() {
         return boss;
     }

@@ -199,3 +199,10 @@ the current development baseline. Historical results remain
 valid for their respective versions.
 
 The automated testing improvement phase is complete. Remaining priorities are independent user evaluation, customer clarification, licensing and final reports.
+
+
+### 2026-12-08 gameplay balance update
+
+Gameplay balancing and developer UI refinement completed locally. Independent evaluation and final report consolidation remain planned.
+
+Evidence: `docs/planning/development-history/2026-12-08-gameplay-balance.md`.

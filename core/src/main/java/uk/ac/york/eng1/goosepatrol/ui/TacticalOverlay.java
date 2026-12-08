@@ -79,6 +79,23 @@ public final class TacticalOverlay {
     }
 
 
+    /** Displays the actual number of feeds completed. */
+    public void drawFeedCount(
+            SpriteBatch batch, BitmapFont font,
+            Rectangle bounds, int completed,
+            int required, boolean boss) {
+
+        float width = Math.max(48f, bounds.width);
+        float x = bounds.x + (bounds.width - width) / 2f;
+        float y = bounds.y + bounds.height + 23f;
+
+        font.setColor(boss ? Color.GOLD : Color.WHITE);
+        font.draw(batch, completed + "/" + required,
+                x, y + (boss ? 39f : 20f),
+                width, com.badlogic.gdx.utils.Align.center, false);
+        font.setColor(Color.WHITE);
+    }
+
     public void drawChargeWarning(
             SpriteBatch batch, float x, float y,
             float dx, float dy, float length) {
@@ -160,9 +177,9 @@ public final class TacticalOverlay {
         font.setColor(Color.CYAN);
         font.draw(batch, "You", x, y - 4);
         font.setColor(Color.RED);
-        font.draw(batch, "Geese", x + 40, y - 4);
+        font.draw(batch, "Geese", x + w * 0.29f, y - 4);
         font.setColor(Color.GOLD);
-        font.draw(batch, "Items", x + 100, y - 4);
+        font.draw(batch, "Items", x + w * 0.69f, y - 4);
         font.setColor(Color.WHITE);
     }
 
@@ -178,6 +195,71 @@ public final class TacticalOverlay {
                 worldHeight, h - size);
 
         rect(batch, x + px, y + py, size, size, color);
+    }
+
+    private void circle(SpriteBatch batch,
+            float x, float y, float radius,
+            Color color, float thickness, boolean dashed) {
+
+        int segments = 96;
+
+        for (int i = 0; i < segments; i++) {
+            if (dashed && i % 2 == 1) continue;
+
+            double a = i * Math.PI * 2 / segments;
+            double b = (i + 1) * Math.PI * 2 / segments;
+
+            line(batch,
+                    x + (float) Math.cos(a) * radius,
+                    y + (float) Math.sin(a) * radius,
+                    x + (float) Math.cos(b) * radius,
+                    y + (float) Math.sin(b) * radius,
+                    thickness, color);
+        }
+    }
+
+    public void drawTargeting(
+            SpriteBatch batch, BitmapFont font,
+            float playerX, float playerY,
+            float cursorX, float cursorY,
+            float castRange, float effectRadius,
+            boolean inRange) {
+
+        Color boundary = new Color(1f, 1f, 1f, 0.45f);
+
+        Color target = inRange
+                ? new Color(0.75f, 1f, 0.65f, 0.8f)
+                : new Color(1f, 0.35f, 0.3f, 0.85f);
+
+        circle(batch, playerX, playerY,
+                castRange, boundary, 1.2f, true);
+
+        Color fill = new Color(target.r, target.g, target.b, 0.055f);
+        for (int i = 0; i < 32; i++) {
+            float dy = -effectRadius
+                    + (i + 0.5f) * effectRadius / 16f;
+            float halfWidth = (float) Math.sqrt(Math.max(0f,
+                    effectRadius * effectRadius - dy * dy));
+            rect(batch, cursorX - halfWidth, cursorY + dy,
+                    halfWidth * 2f, effectRadius / 16f, fill);
+        }
+
+        circle(batch, cursorX, cursorY,
+                effectRadius, target, 1.5f, false);
+
+        line(batch, cursorX - 4, cursorY,
+                cursorX + 4, cursorY, 1.5f, target);
+
+        line(batch, cursorX, cursorY - 4,
+                cursorX, cursorY + 4, 1.5f, target);
+
+        if (!inRange) {
+            font.setColor(Color.SALMON);
+            font.draw(batch, "Too far",
+                    cursorX - 50f, cursorY + 25f,
+                    100f, com.badlogic.gdx.utils.Align.center, false);
+            font.setColor(Color.WHITE);
+        }
     }
 
     public void dispose() {

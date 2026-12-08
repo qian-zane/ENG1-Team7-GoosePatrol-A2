@@ -99,3 +99,10 @@ PR #52 passed five CI checks. Website deployment was skipped in the PR workflow 
 ## 2026-12-08 — Leaderboard update
 
 Local Java 17 verification passed 541 tests. Remote CI verification pending.
+
+
+### 2026-12-08 gameplay balance update
+
+Local Java 17 clean build passed 555 tests. Remote PR checks and deployment verification remain pending.
+
+Evidence: `docs/planning/development-history/2026-12-08-gameplay-balance.md`.

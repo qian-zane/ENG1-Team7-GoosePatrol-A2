@@ -171,4 +171,46 @@ class InputCoverageTest {
             default -> com.badlogic.gdx.Input.Keys.valueOf(name);
         };
     }
+
+    @Test
+    void distantCastDoesNotConsumeItem() {
+        var camera = mock(com.badlogic.gdx.graphics.Camera.class);
+        when(Gdx.input.isButtonJustPressed(Input.Buttons.LEFT))
+                .thenReturn(true);
+        when(Gdx.input.getX()).thenReturn(221);
+        when(Gdx.input.getY()).thenReturn(0);
+
+        var input = new uk.ac.york.eng1.goosepatrol.item.ItemInput(
+                inventory, camera);
+
+        int before = inventory.getSelected().getUses();
+
+        input.update(false, 0f, 0f);
+
+        var feedback = input.pollFeedback();
+        assertNotNull(feedback);
+        assertFalse(feedback.successful());
+        assertEquals("out of range", feedback.message());
+        assertEquals(before, inventory.getSelected().getUses());
+        assertEquals(0, inventory.getUsed());
+    }
+
+    @Test
+    void inventoryClickDoesNotCastItem() {
+        var camera = mock(com.badlogic.gdx.graphics.Camera.class);
+        when(Gdx.input.isButtonJustPressed(Input.Buttons.LEFT))
+                .thenReturn(true);
+
+        var input = new uk.ac.york.eng1.goosepatrol.item.ItemInput(
+                inventory, camera);
+
+        int before = inventory.getSelected().getUses();
+
+        input.update(true, 0f, 0f);
+
+        assertNull(input.pollFeedback());
+        assertEquals(before, inventory.getSelected().getUses());
+        assertEquals(0, inventory.getUsed());
+    }
+
 }

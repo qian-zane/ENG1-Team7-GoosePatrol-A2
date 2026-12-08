@@ -12,6 +12,30 @@ public final class GameplayBalance {
     public static final int BREAD_MAX_TARGETS = 3;
     public static final float CAST_RANGE = 220f;
 
+    public static float targetRadius(Item item) {
+        if (item instanceof Oats oats) return oats.getTargetRadius();
+        if (item instanceof Bread bread) return bread.getTargetRadius();
+        if (item instanceof GoldenCorn corn) return corn.getTargetRadius();
+        if (item instanceof AreaItem area) return area.getTargetRadius();
+        return 0f;
+    }
+
+    public static boolean isTargeted(Item item) {
+        return item instanceof Oats
+                || item instanceof Bread
+                || item instanceof GoldenCorn
+                || item instanceof AreaItem;
+    }
+
+    public static boolean withinCastRange(
+            float playerX, float playerY,
+            float targetX, float targetY) {
+        double dx = (double) targetX - playerX;
+        double dy = (double) targetY - playerY;
+        return dx * dx + dy * dy
+                <= CAST_RANGE * CAST_RANGE;
+    }
+
     public record StartingStock(
             int oats, int bread, int energyDrinks,
             int rubberDucks, int frozenPeas) {}

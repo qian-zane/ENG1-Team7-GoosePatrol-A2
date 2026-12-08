@@ -13,7 +13,7 @@ public final class FeedingZone {
 
     private static final float INTERVAL = 2f;
     private static final float DURATION = 6f;
-    private static final int MAX_TARGETS = 10;
+    private static final int MAX_TARGETS = 3;
 
     private AreaEffects.Area activeArea;
     private float elapsed;
@@ -54,7 +54,7 @@ public final class FeedingZone {
     private void feed(List<? extends Feedable> geese) {
         for (Feedable goose : geese) {
             if (!goose.isHungry()
-                    || !activeArea.contains(goose.getX(), goose.getY())) {
+                    || !activeArea.contains(goose.getTargetX(), goose.getTargetY())) {
                 continue;
             }
 

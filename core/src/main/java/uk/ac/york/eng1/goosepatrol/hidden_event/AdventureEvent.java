@@ -8,7 +8,7 @@ import uk.ac.york.eng1.goosepatrol.mechanics.PlayerVitals;
 public final class AdventureEvent extends HiddenEvent {
 
     public enum Type {
-        BACKPACK("Lost Backpack: food supplies restored"),
+        BACKPACK("Lost Backpack: +5 Oats, +2 Bread"),
         ANGRY_GEESE("Angry Geese: speed increased"),
         RELAXATION_BREAK("Relaxation Break: composure restored"),
         RAIN("Sudden Rain: movement slowed"),
@@ -45,8 +45,8 @@ public final class AdventureEvent extends HiddenEvent {
 
         switch (type) {
             case BACKPACK -> {
-                bag.addItem(new Oats(10, 56));
-                bag.addItem(new Bread(5, 130));
+                bag.addItem(new Oats(5, uk.ac.york.eng1.goosepatrol.item.GameplayBalance.OATS_RADIUS));
+                bag.addItem(new Bread(2, uk.ac.york.eng1.goosepatrol.item.GameplayBalance.BREAD_RADIUS));
             }
             case ANGRY_GEESE ->
                 effects.activate(EffectType.GOOSE_BOOST, 10f);

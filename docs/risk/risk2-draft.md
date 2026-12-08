@@ -118,3 +118,10 @@ Automated testing reduces regression risk but does not eliminate usability, grap
 ## 2026-12-08 — Leaderboard update
 
 Limit stored data to nicknames and scores. Handle save failures; atomic disk recovery remains unverified.
+
+
+### 2026-12-08 gameplay balance update
+
+Resource balancing and clearer feedback mitigate usability risks. Difficulty calibration and score comparability remain open considerations.
+
+Evidence: `docs/planning/development-history/2026-12-08-gameplay-balance.md`.

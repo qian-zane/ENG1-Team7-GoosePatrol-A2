@@ -16,6 +16,8 @@ public final class InventoryView {
     private final Inventory inventory;
     private final ItemIcons icons;
     private final Texture pixel;
+    private int lastSelected = -1;
+    private float selectionHintTime = 0f;
 
     public InventoryView(Inventory inventory, ItemIcons icons) {
         this.inventory = inventory;
@@ -97,6 +99,16 @@ public final class InventoryView {
     public void draw(SpriteBatch batch, BitmapFont font) {
         float size = slotSize();
 
+        int selectedIndex = inventory.getSelectedIndex();
+
+        if (selectedIndex != lastSelected) {
+            lastSelected = selectedIndex;
+            selectionHintTime = 2.5f;
+        } else {
+            selectionHintTime = Math.max(0f,
+                    selectionHintTime - Gdx.graphics.getDeltaTime());
+        }
+
         for (int i = 0; i < 10; i++) {
             float x = slotX(i);
             float y = slotY(i);
@@ -110,7 +122,7 @@ public final class InventoryView {
                     x, y, size, size);
 
             rectangle(batch,
-                    new Color(0.08f, 0.11f, 0.09f, 0.45f),
+                    new Color(0.07f, 0.13f, 0.10f, 0.68f),
                     x + 2, y + 2, size - 4, size - 4);
 
             font.draw(batch,
@@ -142,6 +154,37 @@ public final class InventoryView {
 
         int hover = hoveredSlot();
 
+        if (hover < 0 && selectionHintTime > 0f
+                && selectedIndex >= 0
+                && selectedIndex < inventory.getItems().size()) {
+
+            Item selectedItem = inventory.getItems().get(selectedIndex);
+            var info = ItemCatalog.forItem(selectedItem);
+
+            float width = Math.min(380f, UiScale.width() - 24f);
+            float x = (UiScale.width() - width) / 2f;
+            float y = slotY(0) + size + 8f;
+            float alpha = Math.min(1f, selectionHintTime * 2f);
+
+            rectangle(batch,
+                    new Color(0.07f, 0.13f, 0.10f, 0.82f * alpha),
+                    x, y, width, 62f);
+
+            font.setColor(1f, 0.86f, 0.50f, alpha);
+            font.draw(batch, info.name(),
+                    x + 6, y + 54f, width - 12f,
+                    com.badlogic.gdx.utils.Align.center, false);
+
+            font.setColor(1f, 1f, 1f, alpha);
+            font.draw(batch,
+                    selectedItem.getUses() > 0
+                            ? info.description() : "Unavailable",
+                    x + 8, y + 32f, width - 16f,
+                    com.badlogic.gdx.utils.Align.center, true);
+
+            font.setColor(Color.WHITE);
+        }
+
         if (hover >= 0 && hover < inventory.getItems().size()) {
             Item item = inventory.getItems().get(hover);
             var metadata = ItemCatalog.forItem(item);
@@ -155,7 +198,7 @@ public final class InventoryView {
             float y = slotY(0) + size + 12f;
 
             rectangle(batch,
-                    new Color(0.05f, 0.08f, 0.12f, 0.78f),
+                    new Color(0.07f, 0.13f, 0.10f, 0.90f),
                     x, y, width, 110f);
 
             font.setColor(Color.GOLD);

@@ -547,3 +547,18 @@ Verified: 2026-12-07T23:59:54.624928+00:00
 
 ### Contribution
 Qian Cao implemented and tested the changes with AI assistance.
+
+## 2026-12-08: Gameplay balancing and UI refinement
+
+Qian Cao implemented and reviewed difficulty-specific inventory,
+targeting constraints, effect activation safeguards, feeding limits,
+backpack balancing and iterative UI improvements.
+
+The final clean build executed 555 tests with zero
+failures, errors or skipped tests. Five UI acceptance checks were
+reported as passed during developer playtesting.
+
+Evidence: `docs/planning/development-history/2026-12-08-gameplay-balance.md`.
+
+AI-assisted implementation and documentation; independent user
+evaluation remains outstanding.

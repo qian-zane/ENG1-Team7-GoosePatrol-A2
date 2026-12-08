@@ -14,7 +14,7 @@ import java.util.List;
 /** A2: Visual feedback for successful and unsuccessful item use. */
 public final class ItemUseEffects {
 
-    private static final float DURATION = 1.2f;
+    private static final float DURATION = 2.0f;
 
     private final Texture pixel;
     private final ItemIcons icons;
@@ -51,7 +51,8 @@ public final class ItemUseEffects {
             animation.age += delta;
         }
 
-        animations.removeIf(a -> a.age >= DURATION);
+        animations.removeIf(a -> a.age >=
+                (a.feedback.successful() ? 1.2f : DURATION));
     }
 
     private Color color(Item item) {
@@ -89,7 +90,8 @@ public final class ItemUseEffects {
     public void draw(SpriteBatch batch) {
         for (Animation animation : animations) {
             var f = animation.feedback;
-            float t = animation.age / DURATION;
+            float t = animation.age /
+                    (f.successful() ? 1.2f : DURATION);
             float alpha = 1f - t;
 
             Color color = f.successful()
@@ -140,8 +142,7 @@ public final class ItemUseEffects {
 
         font.draw(batch,
                 latest.feedback.item().getName()
-                + (latest.feedback.successful()
-                    ? " used!" : " not used"),
+                + " " + latest.feedback.message(),
                 x, y);
 
         font.setColor(Color.WHITE);
