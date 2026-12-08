@@ -17,7 +17,7 @@ public final class ItemCatalog {
 
     public static final ItemMetadata BREAD = new ItemMetadata(
         "Bread",
-        "Feed up to ten geese within range.",
+        "Feed up to three geese within range.",
         "textures/items/bread.png",
         "Click near a group of geese."
     );

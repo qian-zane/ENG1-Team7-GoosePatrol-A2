@@ -149,7 +149,7 @@ public class GameScreen implements Screen {
         this.player.setPosition(800f, 500f);
         this.mapManager.getCamera().zoom = 0.5f;
         this.hud = new HUD();
-        this.bag = new Inventory(this.geese, effects, areas);
+        this.bag = new Inventory(this.geese, effects, areas, game.getDifficulty());
         this.itemIcons = new ItemIcons();
         this.itemEffects = new ItemUseEffects(itemIcons);
         this.inventoryView = new InventoryView(bag, itemIcons);
