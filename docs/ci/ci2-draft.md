@@ -52,3 +52,18 @@ skipped because the changes had not been merged into main.
 - [Website deployment evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/48054316250)
 
 Automated platform checks establish build and test compatibility, not complete interactive graphical compatibility. Coverage is not proof of defect absence. Independent usability evaluation and outstanding licensing checks remain separate acceptance activities.
+
+
+### Final v1.7.0 candidate verification
+
+The versioned candidate was verified on 8 December 2026:
+641 tests passed, with zero failures, errors or skips.
+JaCoCo recorded 91.12% line, 77.44% branch, 90.56%
+instruction, 73.11% complexity, 91.77% method and
+95.83% class coverage.
+
+Evidence: `docs/testing/evidence/2026-12-08-v1.7.0-candidate/`.
+Tested revision: `2f2f103`.
+Earlier coverage figures remain historical measurements.
+Cross-process leaderboard persistence was manually confirmed
+on macOS by the developer. Independent evaluation remains pending.

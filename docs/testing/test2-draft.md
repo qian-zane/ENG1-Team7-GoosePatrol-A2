@@ -128,3 +128,18 @@ The persistence tests do not replace a complete application
 exit and relaunch check.
 
 [Detailed test suite results](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/main/docs/testing/automated/suite-results.csv)
+
+
+### Final v1.7.0 candidate verification
+
+The versioned candidate was verified on 8 December 2026:
+641 tests passed, with zero failures, errors or skips.
+JaCoCo recorded 91.12% line, 77.44% branch, 90.56%
+instruction, 73.11% complexity, 91.77% method and
+95.83% class coverage.
+
+Evidence: `docs/testing/evidence/2026-12-08-v1.7.0-candidate/`.
+Tested revision: `2f2f103`.
+Earlier coverage figures remain historical measurements.
+Cross-process leaderboard persistence was manually confirmed
+on macOS by the developer. Independent evaluation remains pending.
