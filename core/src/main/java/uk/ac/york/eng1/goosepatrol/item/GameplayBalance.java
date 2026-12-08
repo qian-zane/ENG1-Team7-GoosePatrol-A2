@@ -44,7 +44,7 @@ public final class GameplayBalance {
         return switch (difficulty) {
             case EASY -> new StartingStock(20, 8, 3, 3, 3);
             case NORMAL -> new StartingStock(16, 6, 3, 2, 3);
-            case HARD -> new StartingStock(12, 5, 2, 2, 2);
+            case HARD -> new StartingStock(18, 8, 2, 2, 2);
         };
     }
 }

@@ -94,7 +94,7 @@ class StartingInventoryTest {
     void hardStartingStock() {
         verifyStock(
             uk.ac.york.eng1.goosepatrol.core.Difficulty.HARD,
-            List.of(12, 5, 2, 2, 2));
+            List.of(18, 8, 2, 2, 2));
     }
 
 }

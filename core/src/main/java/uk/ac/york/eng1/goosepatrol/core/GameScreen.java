@@ -128,7 +128,31 @@ public class GameScreen implements Screen {
     /** Creates a new round in the paused state.
      *
      * @param game the game managing screens and shared rendering resources */
+    private final boolean tutorialMode;
+    private Texture tutorialPanelTexture;
+
+    private final SupplyStation supply = new SupplyStation();
+    private Rectangle supplyBounds;
+    private Texture supplyPixel;
+
+    private final TutorialProgress tutorial = new TutorialProgress();
+
     public GameScreen(CoreMain game) {
+        this(game, false);
+    }
+
+    public GameScreen(CoreMain game, boolean tutorialMode) {
+        this.tutorialMode = tutorialMode;
+        if (tutorialMode) {
+            var pixel = new com.badlogic.gdx.graphics.Pixmap(
+                    1, 1,
+                    com.badlogic.gdx.graphics.Pixmap.Format.RGBA8888);
+            pixel.setColor(Color.WHITE);
+            pixel.fill();
+            tutorialPanelTexture = new Texture(pixel);
+            pixel.dispose();
+        }
+
         this.game = game;
         this.totalWaves = game.getDifficulty().totalWaves();
         this.timer = new GameTimer();
@@ -158,8 +182,12 @@ public class GameScreen implements Screen {
         //goose texture
         gooseTexture = new Texture(Gdx.files.internal("textures/geese/goose.png"));
         waveManager = new GooseWaveManager(geese, game.getBatch(), gooseTexture);
-        waveManager.configureWaveSize(game.getDifficulty()::geeseInWave);
-        waveManager.configureBoss(totalWaves, game.getDifficulty().bossFeeds);
+        if (tutorialMode) {
+            waveManager.configureWaveSize(wave -> 1);
+        } else {
+            waveManager.configureWaveSize(game.getDifficulty()::geeseInWave);
+            waveManager.configureBoss(totalWaves, game.getDifficulty().bossFeeds);
+        }
         // Create the first goose wave for this round.
         this.waveManager.NewWave(mapManager.getCollisionManager(), player);
         // A2: Register five distinct hidden events for this round.
@@ -184,6 +212,21 @@ public class GameScreen implements Screen {
 
         for (Geese goose : geese) {
             occupied.add(goose.getBoundingRectangle());
+        }
+
+        if (!tutorialMode) {
+            supplyBounds = findSupplyPosition();
+
+            if (supplyBounds != null) {
+                occupied.add(new Rectangle(supplyBounds));
+                var pixel = new com.badlogic.gdx.graphics.Pixmap(
+                        1, 1,
+                        com.badlogic.gdx.graphics.Pixmap.Format.RGBA8888);
+                pixel.setColor(Color.WHITE);
+                pixel.fill();
+                supplyPixel = new Texture(pixel);
+                pixel.dispose();
+            }
         }
 
         collectibles.spawn(
@@ -212,6 +255,26 @@ public class GameScreen implements Screen {
             return;
         }
 
+        if (tutorialMode) {
+            if (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)) {
+                if (tutorial.getStep() == TutorialProgress.Step.COMPLETE) {
+                    game.showDifficultyMenu();
+                } else {
+                    game.showMainMenu();
+                }
+                return;
+            }
+            if (tutorial.getStep() == TutorialProgress.Step.COMPLETE) {
+                if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER)) {
+                    game.showDifficultyMenu();
+                    return;
+                }
+                draw();
+                return;
+            }
+            if (state == GameState.PAUSED) resumeGame();
+        }
+
         if (state == GameState.PAUSED) {
             switch (pauseMenu.update(game)) {
                 case RESUME -> {
@@ -238,7 +301,7 @@ public class GameScreen implements Screen {
                 default -> {}
             }
         } else {
-            handlePauseInput();
+            if (!tutorialMode) handlePauseInput();
         }
 
 
@@ -246,6 +309,7 @@ public class GameScreen implements Screen {
             if (Gdx.input.isKeyJustPressed(Input.Keys.TAB)) {
                 radarVisible = !radarVisible;
             }
+            int previousSlot = bag.getSelectedIndex();
             float oldX = player.getX();
             float oldY = player.getY();
 
@@ -323,7 +387,13 @@ public class GameScreen implements Screen {
 
             vitals.update(delta, sprint, actuallyMoved, false);
 
-            update(delta);
+            int calmBeforeUpdate = vitals.getComposure();
+
+            if (!tutorialMode) {
+                update(delta);
+                updateSupply(delta, actuallyMoved,
+                        vitals.getComposure() < calmBeforeUpdate);
+            }
             effects.update(delta, false);
             areas.removeExpired();
             visualTime += delta;
@@ -345,12 +415,23 @@ public class GameScreen implements Screen {
                         player.getX() + player.getWidth() / 2f,
                         player.getY() + player.getHeight() / 2f);
                 itemEffects.add(input.pollFeedback());
-                collectibles.collect(
-                        player.getBoundingRectangle(), bag);
+                if (!tutorialMode) {
+                    collectibles.collect(
+                            player.getBoundingRectangle(), bag);
+                }
             }
             waveManager.removeFlownGeese();
 
-            if (checkEndConditions()) {
+            if (tutorialMode) {
+                tutorial.observe(
+                        (float)Math.hypot(player.getX()-oldX,
+                                          player.getY()-oldY),
+                        bag.getSelectedIndex() != previousSlot,
+                        waveManager.getGeeseSatisfied() > 0,
+                        sprint && actuallyMoved);
+            }
+
+            if (!tutorialMode && checkEndConditions()) {
                 // The end check will switch screens, so stop drawing this one.
                 return;
             }
@@ -387,6 +468,12 @@ public class GameScreen implements Screen {
 
     /** Releases the map and HUD resources owned by this screen. */
     @Override public void dispose() {
+        if (tutorialPanelTexture != null) {
+            tutorialPanelTexture.dispose();
+            tutorialPanelTexture = null;
+        }
+
+        if (supplyPixel != null) supplyPixel.dispose();
         pauseMenu.dispose();
         tactical.dispose();
         itemEffects.dispose();
@@ -434,6 +521,7 @@ public class GameScreen implements Screen {
     public void pauseGame() {
         if (state == GameState.RUNNING) {
             state = GameState.PAUSED;
+            supply.cancel();
             pauseMenu.reset();
             timer.isPaused = true;
             // Timed effects advance only during gameplay.
@@ -727,6 +815,107 @@ public class GameScreen implements Screen {
         return count;
     }
 
+    /** Finds a clear location towards the upper-left map corner. */
+    private Rectangle findSupplyPosition() {
+        var world = mapManager.getWorldBounds();
+        var collision = mapManager.getCollisionManager();
+
+        for (float offset = 0; offset <= 640; offset += 32) {
+            for (float dx = 0; dx <= offset; dx += 32) {
+                float x = 96f + dx;
+                float y = world.getHeight() - 144f - (offset - dx);
+
+                Rectangle clear = new Rectangle(
+                        x - 40f, y - 40f, 128f, 128f);
+
+                if (clear.x < 0 || clear.y < 0
+                        || clear.x + clear.width > world.getWidth()
+                        || clear.y + clear.height > world.getHeight()
+                        || collision.collidesWith(clear)) {
+                    continue;
+                }
+
+                return new Rectangle(x, y, 48f, 40f);
+            }
+        }
+        return null;
+    }
+
+    private boolean nearSupply() {
+        if (supplyBounds == null) return false;
+
+        float dx = player.getX() + player.getWidth()/2f
+                - supplyBounds.x - supplyBounds.width/2f;
+        float dy = player.getY() + player.getHeight()/2f
+                - supplyBounds.y - supplyBounds.height/2f;
+
+        return dx*dx + dy*dy <= SupplyStation.RANGE*SupplyStation.RANGE;
+    }
+
+    private void updateSupply(float delta, boolean moving,
+            boolean attacked) {
+        if (supplyBounds == null || timer.isFinished()
+                || vitals.isOverwhelmed()) return;
+
+        if (supply.update(delta,
+                Gdx.input.isKeyPressed(Input.Keys.R),
+                nearSupply(), moving, attacked)) {
+            bag.addItem(new Oats(SupplyStation.OATS,
+                    uk.ac.york.eng1.goosepatrol.item.GameplayBalance.OATS_RADIUS));
+            bag.addItem(new Bread(SupplyStation.BREAD,
+                    uk.ac.york.eng1.goosepatrol.item.GameplayBalance.BREAD_RADIUS));
+
+            eventMessage = "Resupplied: +5 Oats / +2 Bread";
+            eventMessageTime = 3f;
+            uk.ac.york.eng1.goosepatrol.audio.GameAudio
+                    .playSound("audio/event.wav", 0.5f);
+        }
+    }
+
+    private void supplyRect(SpriteBatch batch, Color color,
+            float x, float y, float w, float h) {
+        batch.setColor(color);
+        batch.draw(supplyPixel, x, y, w, h);
+        batch.setColor(Color.WHITE);
+    }
+
+    private void drawSupply(SpriteBatch batch) {
+        if (supplyBounds == null) return;
+
+        float x = supplyBounds.x;
+        float y = supplyBounds.y;
+
+        supplyRect(batch, new Color(0.15f,0.12f,0.08f,0.5f),
+                x-4,y-4,56,12);
+        supplyRect(batch, Color.valueOf("432E20"), x,y,48,40);
+        supplyRect(batch, Color.valueOf("916237"), x+3,y+3,42,34);
+        supplyRect(batch, Color.valueOf("C79B59"), x+3,y+29,42,8);
+        supplyRect(batch, Color.valueOf("684322"), x+8,y+3,5,34);
+        supplyRect(batch, Color.valueOf("684322"), x+35,y+3,5,34);
+        supplyRect(batch, Color.valueOf("E8CB72"), x+20,y+20,8,9);
+
+        var font = game.getFont(16);
+        font.setColor(Color.GOLD);
+        font.draw(batch, "SUPPLIES", x-25,y+65,
+                98f, com.badlogic.gdx.utils.Align.center,false);
+        font.setColor(Color.WHITE);
+
+        if (!nearSupply()) return;
+
+        String prompt = supply.cooldown() > 0f
+                ? "Restocking: " + (int)Math.ceil(supply.cooldown()) + "s"
+                : "Hold R to resupply";
+
+        supplyRect(batch, Color.valueOf("17271E"),
+                x-70,y+73,188,48);
+        font.draw(batch,prompt,x-65,y+113,178f,
+                com.badlogic.gdx.utils.Align.center,false);
+
+        supplyRect(batch,Color.DARK_GRAY,x-60,y+82,168,8);
+        supplyRect(batch,Color.GOLD,x-60,y+82,
+                168*supply.progress(),8);
+    }
+
     // --- Drawing ---
 
     /** Map, timer HUD, pause overlay, inventory HUD. */
@@ -766,6 +955,8 @@ public class GameScreen implements Screen {
         // Draw geese using the world camera.
         batch.setProjectionMatrix(camera.combined);
         batch.begin();
+
+        drawSupply(batch);
 
         for (var pickup : collectibles.getPickups()) {
             float bob = (float) Math.sin(visualTime * 3f) * 4f;
@@ -958,6 +1149,19 @@ public class GameScreen implements Screen {
                     mapManager.getWorldBounds().getHeight(),
                     player.getBoundingRectangle(),
                     gooseMarkers, pickupMarkers);
+
+            if (supplyBounds != null) {
+                float sx = 20f + 120f
+                        * (supplyBounds.x + 24f)
+                        / mapManager.getWorldBounds().getWidth();
+                float sy = 220f + 96f
+                        * (supplyBounds.y + 20f)
+                        / mapManager.getWorldBounds().getHeight();
+
+                supplyRect(batch, Color.GOLD, sx-3,sy-3,6,6);
+                game.getFont(16).draw(batch,
+                        "Gold: supplies",20f,214f);
+            }
         }
 
         itemEffects.drawStatus(
@@ -1059,6 +1263,51 @@ public class GameScreen implements Screen {
 
         if (state == GameState.PAUSED) {
             pauseMenu.draw(game, batch, started);
+        }
+
+        if (tutorialMode) {
+            float tw = uk.ac.york.eng1.goosepatrol.ui.UiScale.width();
+            float th = uk.ac.york.eng1.goosepatrol.ui.UiScale.height();
+
+            float panelWidth = Math.min(680f, tw - 48f);
+            float panelX = (tw - panelWidth) / 2f;
+            float panelY = th - 260f;
+
+            batch.setColor(0.08f, 0.13f, 0.10f, 1f);
+            batch.draw(tutorialPanelTexture,
+                    panelX, panelY, panelWidth, 150f);
+
+            batch.setColor(0.85f, 0.73f, 0.28f, 1f);
+            batch.draw(tutorialPanelTexture,
+                    panelX, panelY + 146f, panelWidth, 4f);
+            batch.setColor(Color.WHITE);
+
+            var step = tutorial.getStep();
+            var heading = game.getFont(24);
+            heading.setColor(Color.GOLD);
+            heading.draw(batch,
+                    step == TutorialProgress.Step.COMPLETE
+                        ? "TRAINING COMPLETE"
+                        : "STEP " + (step.ordinal()+1) + " / 4"
+                          + "  -  " + step.name(),
+                    panelX + 12f, panelY + 130f,
+                    panelWidth - 24f,
+                    com.badlogic.gdx.utils.Align.center, true);
+            heading.setColor(Color.WHITE);
+
+            game.getFont(24).draw(batch,
+                    tutorial.instruction(),
+                    panelX + 20f, panelY + 92f,
+                    panelWidth - 40f,
+                    com.badlogic.gdx.utils.Align.center, true);
+
+            game.getFont(16).draw(batch,
+                    step == TutorialProgress.Step.COMPLETE
+                        ? "ENTER / ESC: Continue"
+                        : "No time limit  |  ESC: Exit training",
+                    panelX + 12f, panelY + 24f,
+                    panelWidth - 24f,
+                    com.badlogic.gdx.utils.Align.center, true);
         }
 
         batch.end();

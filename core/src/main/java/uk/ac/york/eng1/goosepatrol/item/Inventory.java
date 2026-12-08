@@ -82,7 +82,34 @@ public class Inventory {
             }
         }
 
-        this.items.add(item);
+        Item selected = items.isEmpty() ? null : getSelected();
+
+        if (isFood(item)) {
+            items.add(getFoodCount(), item);
+        } else {
+            items.add(item);
+        }
+
+        if (selected != null) {
+            slot = items.indexOf(selected);
+        }
+    }
+
+    /** Identifies supplies that directly contribute to feeding. */
+    public static boolean isFood(Item item) {
+        return item instanceof Oats
+                || item instanceof Bread
+                || item instanceof GoldenCorn
+                || item instanceof PicnicBasket;
+    }
+
+    /** Number of food slots at the beginning of the inventory. */
+    public int getFoodCount() {
+        int count = 0;
+        for (Item item : items) {
+            if (isFood(item)) count++;
+        }
+        return count;
     }
 
     /**

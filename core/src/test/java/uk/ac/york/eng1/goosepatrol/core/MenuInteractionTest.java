@@ -95,9 +95,58 @@ class MenuInteractionTest {
     void mainMenuStartsEasyRound() {
         var menu = main();
         step(menu, Input.Keys.ENTER);
+        step(menu, Input.Keys.DOWN);
+        step(menu, Input.Keys.ENTER);
+        verify(game, never()).startNewGame();
+        verify(game, never()).startTutorial();
         step(menu, Input.Keys.ENTER);
         verify(game).setDifficulty(Difficulty.EASY);
         verify(game).startNewGame();
+        menu.dispose();
+    }
+
+    @Test
+    void playOpensTutorialChoiceWithoutStartingRound() {
+        var menu = main();
+        step(menu, Input.Keys.ENTER);
+        verify(game, never()).startTutorial();
+        verify(game, never()).startNewGame();
+        verify(game, never()).setDifficulty(any(Difficulty.class));
+        menu.dispose();
+    }
+
+    @Test
+    void playCanStartInteractiveTutorial() {
+        var menu = main();
+        step(menu, Input.Keys.ENTER);
+        step(menu, Input.Keys.ENTER);
+        verify(game).startTutorial();
+        verify(game, never()).startNewGame();
+        menu.dispose();
+    }
+
+    @Test
+    void tutorialChoiceEscapeReturnsToMainMenu() {
+        var menu = main();
+        step(menu, Input.Keys.ENTER);
+        step(menu, Input.Keys.ESCAPE);
+        step(menu, Input.Keys.UP);
+        step(menu, Input.Keys.ENTER);
+        verify(Gdx.app).exit();
+        verify(game, never()).startTutorial();
+        verify(game, never()).startNewGame();
+        menu.dispose();
+    }
+
+    @Test
+    void helpCanReplayInteractiveTutorial() {
+        var menu = main();
+        step(menu, Input.Keys.DOWN);
+        step(menu, Input.Keys.DOWN);
+        step(menu, Input.Keys.ENTER);
+        step(menu, Input.Keys.ENTER);
+        verify(game).startTutorial();
+        verify(game, never()).startNewGame();
         menu.dispose();
     }
 
@@ -129,7 +178,9 @@ class MenuInteractionTest {
         step(menu, Input.Keys.DOWN);
         step(menu, Input.Keys.DOWN);
         step(menu, Input.Keys.ENTER);
+        step(menu, Input.Keys.DOWN);
         step(menu, Input.Keys.ENTER);
+        verify(game, never()).startTutorial();
         verify(game, never()).startNewGame();
         menu.dispose();
     }
