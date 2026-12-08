@@ -1,0 +1,18 @@
+{
+  "version": "1.7.0",
+  "tested_commit": "2f2f103d08172a4e387d17ca9158f3de9d285f94",
+  "tests": {
+    "tests": 641,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "coverage_percent": {
+    "INSTRUCTION": 90.56,
+    "BRANCH": 77.44,
+    "LINE": 91.12,
+    "COMPLEXITY": 73.11,
+    "METHOD": 91.77,
+    "CLASS": 95.83
+  }
+}

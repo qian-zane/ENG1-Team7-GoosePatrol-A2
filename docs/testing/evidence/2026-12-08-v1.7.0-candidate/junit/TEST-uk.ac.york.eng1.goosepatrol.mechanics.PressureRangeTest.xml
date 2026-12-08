@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="uk.ac.york.eng1.goosepatrol.mechanics.PressureRangeTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-08T21:01:41.261Z" hostname="ZanedeMacBook-Pro.local" time="0.001">
+  <properties/>
+  <testcase name="horizontalDistanceUsesRectangleEdges()" classname="uk.ac.york.eng1.goosepatrol.mechanics.PressureRangeTest" time="0.0"/>
+  <testcase name="normalAttackRejectsOutsideBoundary()" classname="uk.ac.york.eng1.goosepatrol.mechanics.PressureRangeTest" time="0.0"/>
+  <testcase name="touchingRectanglesHaveZeroDistance()" classname="uk.ac.york.eng1.goosepatrol.mechanics.PressureRangeTest" time="0.0"/>
+  <testcase name="chargeRejectsOutsideBoundary()" classname="uk.ac.york.eng1.goosepatrol.mechanics.PressureRangeTest" time="0.0"/>
+  <testcase name="overlappingRectanglesHaveZeroDistance()" classname="uk.ac.york.eng1.goosepatrol.mechanics.PressureRangeTest" time="0.0"/>
+  <testcase name="normalAttackIncludesBoundary()" classname="uk.ac.york.eng1.goosepatrol.mechanics.PressureRangeTest" time="0.0"/>
+  <testcase name="diagonalDistanceIsEuclidean()" classname="uk.ac.york.eng1.goosepatrol.mechanics.PressureRangeTest" time="0.0"/>
+  <testcase name="verticalDistanceUsesRectangleEdges()" classname="uk.ac.york.eng1.goosepatrol.mechanics.PressureRangeTest" time="0.0"/>
+  <testcase name="chargeHasGreaterReachThanNormalAttack()" classname="uk.ac.york.eng1.goosepatrol.mechanics.PressureRangeTest" time="0.0"/>
+  <testcase name="chargeIncludesBoundary()" classname="uk.ac.york.eng1.goosepatrol.mechanics.PressureRangeTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

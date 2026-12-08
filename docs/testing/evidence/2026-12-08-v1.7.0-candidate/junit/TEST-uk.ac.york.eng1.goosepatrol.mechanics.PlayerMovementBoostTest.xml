@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="uk.ac.york.eng1.goosepatrol.mechanics.PlayerMovementBoostTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-08T21:01:41.062Z" hostname="ZanedeMacBook-Pro.local" time="0.001">
+  <properties/>
+  <testcase name="repeatedBoostDoesNotStack()" classname="uk.ac.york.eng1.goosepatrol.mechanics.PlayerMovementBoostTest" time="0.0"/>
+  <testcase name="repeatedDisableDoesNotReduceSpeed()" classname="uk.ac.york.eng1.goosepatrol.mechanics.PlayerMovementBoostTest" time="0.0"/>
+  <testcase name="boostIncreasesSpeed()" classname="uk.ac.york.eng1.goosepatrol.mechanics.PlayerMovementBoostTest" time="0.0"/>
+  <testcase name="removingBoostRestoresSpeed()" classname="uk.ac.york.eng1.goosepatrol.mechanics.PlayerMovementBoostTest" time="0.0"/>
+  <testcase name="customSpeedIsPreservedAfterBoost()" classname="uk.ac.york.eng1.goosepatrol.mechanics.PlayerMovementBoostTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

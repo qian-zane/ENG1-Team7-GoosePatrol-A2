@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="uk.ac.york.eng1.goosepatrol.ui.StatusPanelTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-08T21:01:41.383Z" hostname="ZanedeMacBook-Pro.local" time="0.026">
+  <properties/>
+  <testcase name="wavesDisplayProgressAndRemainingGeese()" classname="uk.ac.york.eng1.goosepatrol.ui.StatusPanelTest" time="0.001"/>
+  <testcase name="countersDisplayActualItemAndEventTotals()" classname="uk.ac.york.eng1.goosepatrol.ui.StatusPanelTest" time="0.0"/>
+  <testcase name="barClampsNegativeAndExcessiveValues()" classname="uk.ac.york.eng1.goosepatrol.ui.StatusPanelTest" time="0.001"/>
+  <testcase name="playerStatusShowsComposureStaminaAndTime()" classname="uk.ac.york.eng1.goosepatrol.ui.StatusPanelTest" time="0.022"/>
+  <testcase name="effectDisplaysIconAndRoundedRemainingTime()" classname="uk.ac.york.eng1.goosepatrol.ui.StatusPanelTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

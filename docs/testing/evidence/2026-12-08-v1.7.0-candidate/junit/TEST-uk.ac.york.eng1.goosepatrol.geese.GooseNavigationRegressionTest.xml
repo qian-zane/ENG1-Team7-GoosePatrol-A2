@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="uk.ac.york.eng1.goosepatrol.geese.GooseNavigationRegressionTest" tests="16" skipped="0" failures="0" errors="0" timestamp="2026-12-08T21:01:40.732Z" hostname="ZanedeMacBook-Pro.local" time="0.023">
+  <properties/>
+  <testcase name="feedCountersReflectProgress()" classname="uk.ac.york.eng1.goosepatrol.geese.GooseNavigationRegressionTest" time="0.002"/>
+  <testcase name="movementCannotCrossWorldBoundary()" classname="uk.ac.york.eng1.goosepatrol.geese.GooseNavigationRegressionTest" time="0.001"/>
+  <testcase name="gooseCannotCrossSolidWall()" classname="uk.ac.york.eng1.goosepatrol.geese.GooseNavigationRegressionTest" time="0.001"/>
+  <testcase name="invalidFeedRequirementRejected()" classname="uk.ac.york.eng1.goosepatrol.geese.GooseNavigationRegressionTest" time="0.001"/>
+  <testcase name="zeroMultiplierPreventsMovement()" classname="uk.ac.york.eng1.goosepatrol.geese.GooseNavigationRegressionTest" time="0.0"/>
+  <testcase name="dispersedGooseDoesNotBlockMovement()" classname="uk.ac.york.eng1.goosepatrol.geese.GooseNavigationRegressionTest" time="0.001"/>
+  <testcase name="ordinaryDrawUsesActualBounds()" classname="uk.ac.york.eng1.goosepatrol.geese.GooseNavigationRegressionTest" time="0.001"/>
+  <testcase name="dispersedGooseIsNotRendered()" classname="uk.ac.york.eng1.goosepatrol.geese.GooseNavigationRegressionTest" time="0.0"/>
+  <testcase name="crowdAvoidancePreservesCollisionSafety()" classname="uk.ac.york.eng1.goosepatrol.geese.GooseNavigationRegressionTest" time="0.008"/>
+  <testcase name="exactTargetDoesNotMoveGoose()" classname="uk.ac.york.eng1.goosepatrol.geese.GooseNavigationRegressionTest" time="0.0"/>
+  <testcase name="dispersedGooseDoesNotPursue()" classname="uk.ac.york.eng1.goosepatrol.geese.GooseNavigationRegressionTest" time="0.001"/>
+  <testcase name="directPursuitMovesTowardsTarget()" classname="uk.ac.york.eng1.goosepatrol.geese.GooseNavigationRegressionTest" time="0.001"/>
+  <testcase name="movementCannotOverlapPlayer()" classname="uk.ac.york.eng1.goosepatrol.geese.GooseNavigationRegressionTest" time="0.001"/>
+  <testcase name="movementCannotOvershootTarget()" classname="uk.ac.york.eng1.goosepatrol.geese.GooseNavigationRegressionTest" time="0.001"/>
+  <testcase name="chargeDrawRestoresBatchColour()" classname="uk.ac.york.eng1.goosepatrol.geese.GooseNavigationRegressionTest" time="0.001"/>
+  <testcase name="speedResetRestoresDefault()" classname="uk.ac.york.eng1.goosepatrol.geese.GooseNavigationRegressionTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
