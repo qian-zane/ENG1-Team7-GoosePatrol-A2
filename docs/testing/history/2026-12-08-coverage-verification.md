@@ -77,3 +77,20 @@
 - Licensing and independent user evaluation remain pending.
 - AI-assisted test development; execution and repository
   integration performed by Qian Cao.
+
+
+## Gameplay and menu integration expansion
+
+- Automated tests: 531 passed; zero failures, errors or skips.
+- Instruction coverage: 87.90%.
+- Branch coverage: 76.22%.
+- Line coverage: 88.42%.
+- Complexity coverage: 71.36%.
+- Method coverage: 88.50%.
+- Class coverage: 92.94%.
+- Added 14 gameplay and pause-menu integration tests.
+- Verified locally using Java 17.
+- No production gameplay changes in this batch.
+- Qian Cao implemented and executed the tests with AI assistance.
+- Mocked graphics tests do not replace graphical runtime verification
+  or independent user evaluation.

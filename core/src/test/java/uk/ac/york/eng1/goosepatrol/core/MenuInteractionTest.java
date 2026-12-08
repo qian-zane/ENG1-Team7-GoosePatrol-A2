@@ -232,4 +232,113 @@ class MenuInteractionTest {
         menu.draw(game, game.getBatch(), false);
         menu.dispose();
     }
+
+
+    private PauseMenu openPauseAudio() {
+        var menu = new PauseMenu();
+        for (int i = 0; i < 4; i++)
+            step(menu, Input.Keys.DOWN);
+        step(menu, Input.Keys.ENTER);
+        return menu;
+    }
+
+    @Test
+    void pauseAudioKeyboardAdjustsSoundVolume() {
+        var menu = openPauseAudio();
+        step(menu, Input.Keys.S);
+        float before = audio.getSettings().getSoundVolume();
+        step(menu, Input.Keys.A);
+        assertEquals(Math.max(0f, before - 0.05f),
+            audio.getSettings().getSoundVolume(), 0.001f);
+        step(menu, Input.Keys.D);
+        assertEquals(before,
+            audio.getSettings().getSoundVolume(), 0.001f);
+        menu.dispose();
+    }
+
+    @Test
+    void pauseAudioCanPreviewAndReturn() {
+        var menu = openPauseAudio();
+        step(menu, Input.Keys.DOWN);
+        step(menu, Input.Keys.DOWN);
+        assertEquals(PauseMenu.Action.NONE,
+            step(menu, Input.Keys.ENTER));
+        step(menu, Input.Keys.DOWN);
+        step(menu, Input.Keys.DOWN);
+        step(menu, Input.Keys.ENTER);
+        assertEquals(PauseMenu.Action.RESUME,
+            step(menu, Input.Keys.ENTER));
+        menu.dispose();
+    }
+
+    @Test
+    void pauseAudioSelectionWrapsToBack() {
+        var menu = openPauseAudio();
+        step(menu, Input.Keys.W);
+        step(menu, Input.Keys.ENTER);
+        assertEquals(PauseMenu.Action.RESUME,
+            step(menu, Input.Keys.SPACE));
+        menu.dispose();
+    }
+
+    @Test
+    void pauseHelpEnterReturnsToMainPage() {
+        var menu = new PauseMenu();
+        for (int i = 0; i < 3; i++)
+            step(menu, Input.Keys.DOWN);
+        step(menu, Input.Keys.ENTER);
+        step(menu, Input.Keys.ENTER);
+        assertEquals(PauseMenu.Action.RESUME,
+            step(menu, Input.Keys.ENTER));
+        menu.dispose();
+    }
+
+    @Test
+    void pauseConfirmationCanBeCancelledWithEscape() {
+        var menu = new PauseMenu();
+        step(menu, Input.Keys.DOWN);
+        step(menu, Input.Keys.ENTER);
+        menu.draw(game, game.getBatch(), true);
+        assertEquals(PauseMenu.Action.NONE,
+            step(menu, Input.Keys.ESCAPE));
+        assertEquals(PauseMenu.Action.RESUME,
+            step(menu, Input.Keys.ENTER));
+        menu.dispose();
+    }
+
+    @Test
+    void pauseAudioMouseAdjustsMusicAndSound() {
+        var menu = openPauseAudio();
+        float w = uk.ac.york.eng1.goosepatrol.ui.UiScale.width();
+        float h = uk.ac.york.eng1.goosepatrol.ui.UiScale.height();
+        float scale = Math.min(1f, h / 560f);
+        float width = Math.min(380f, w - 40f);
+        float left = (w - width) / 2f;
+
+        for (int i = 0; i < 2; i++) {
+            reset(input);
+            int x = Math.round((left + width * 0.25f) * 1280f / w);
+            float y = h / 2f + (70f - i * 100f) * scale;
+            int sy = Math.round((h - y) * 720f / h);
+            when(input.getX()).thenReturn(x);
+            when(input.getY()).thenReturn(sy);
+            when(input.isButtonJustPressed(Input.Buttons.LEFT))
+                .thenReturn(true);
+            when(input.isButtonPressed(Input.Buttons.LEFT))
+                .thenReturn(true);
+
+            menu.update(game);
+
+            float value = i == 0
+                ? audio.getSettings().getMusicVolume()
+                : audio.getSettings().getSoundVolume();
+
+            assertEquals(0.25f, value, 0.01f);
+
+            reset(input);
+            menu.update(game);
+        }
+        menu.dispose();
+    }
+
 }

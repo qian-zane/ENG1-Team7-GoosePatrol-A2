@@ -309,4 +309,122 @@ class GameScreenIntegrationTest {
         screen.render(0f);
         verify(game).showDifficultyMenu();
     }
+
+
+    @Test
+    void pauseMenuResumeStartsRound() throws Exception {
+        PauseMenu menu = field("pauseMenu", PauseMenu.class);
+        when(menu.update(game)).thenReturn(PauseMenu.Action.RESUME);
+        screen.render(0f);
+        assertEquals(GameState.RUNNING, state());
+        assertFalse(timer.isPaused);
+    }
+
+    @Test
+    void pauseMenuQuitExitsApplication() throws Exception {
+        Application previous = Gdx.app;
+        try {
+            Gdx.app = mock(Application.class);
+            PauseMenu menu = field("pauseMenu", PauseMenu.class);
+            when(menu.update(game)).thenReturn(PauseMenu.Action.QUIT);
+            screen.render(0f);
+            verify(Gdx.app).exit();
+            assertTrue(timer.isPaused);
+        } finally {
+            Gdx.app = previous;
+        }
+    }
+
+    @Test
+    void inventoryClickIsHandledDuringGameplay() throws Exception {
+        screen.resumeGame();
+        InventoryView view = field("inventoryView", InventoryView.class);
+        when(view.hoveredSlot()).thenReturn(0);
+        when(input.isButtonJustPressed(Input.Buttons.LEFT)).thenReturn(true);
+        screen.render(0.016f);
+        verify(view).handleClick();
+        assertEquals(GameState.RUNNING, state());
+    }
+
+    @Test
+    void activeEffectsAreDisplayedAndAdvance() throws Exception {
+        var effects = field("effects",
+            uk.ac.york.eng1.goosepatrol.effects.EffectManager.class);
+
+        for (var type :
+            uk.ac.york.eng1.goosepatrol.effects.EffectType.values()) {
+            effects.activate(type, 8f);
+        }
+
+        screen.resumeGame();
+        screen.render(1f);
+
+        for (var type :
+            uk.ac.york.eng1.goosepatrol.effects.EffectType.values()) {
+            assertTrue(effects.isActive(type));
+            assertEquals(7f, effects.getRemaining(type), 0.001f);
+        }
+
+        screen.pauseGame();
+        screen.render(2f);
+
+        for (var type :
+            uk.ac.york.eng1.goosepatrol.effects.EffectType.values()) {
+            assertEquals(7f, effects.getRemaining(type), 0.001f);
+        }
+    }
+
+    @Test
+    void secondWaveCreatesChargeState() throws Exception {
+        screen.resumeGame();
+
+        for (Geese goose : geese())
+            while (goose.isHungry()) goose.feed();
+
+        screen.render(0.016f);
+        screen.render(0.016f);
+
+        Map<?, ?> charges = field("gooseCharges", Map.class);
+        assertEquals(1, charges.size());
+    }
+
+    @Test
+    void finalWaveCreatesBossChargeState() throws Exception {
+        screen.resumeGame();
+
+        for (int wave = 1; wave <= 2; wave++) {
+            for (Geese goose : geese())
+                while (goose.isHungry()) goose.feed();
+            screen.render(0.016f);
+        }
+
+        screen.render(0.016f);
+
+        Geese boss = geese().stream()
+            .filter(Geese::isBoss).findFirst().orElseThrow();
+
+        Map<?, ?> charges = field("gooseCharges", Map.class);
+        assertTrue(charges.containsKey(boss));
+        assertEquals(3, charges.size());
+    }
+
+    @Test
+    void sprintWithoutMovementDoesNotConsumeStamina() throws Exception {
+        screen.resumeGame();
+        when(input.isKeyPressed(Input.Keys.SHIFT_LEFT)).thenReturn(true);
+        screen.render(1f);
+        PlayerVitals vitals = field("vitals", PlayerVitals.class);
+        assertTrue(vitals.canSprint());
+        assertEquals(GameState.RUNNING, state());
+    }
+
+    @Test
+    void screenLifecyclePreservesPausedRound() throws Exception {
+        screen.show();
+        screen.hide();
+        screen.resume();
+        assertEquals(GameState.PAUSED, state());
+        assertTrue(timer.isPaused);
+    }
+
 }
