@@ -72,3 +72,25 @@ https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pull/48
 
 Main-branch deployment and published download verification
 must be checked separately.
+
+
+### Latest verified development baseline (8 December 2026)
+
+- Integrated baseline: `48b084d` (PR #52).
+- Java 17 regression: 531 tests passed, with zero failures,
+  errors or skipped tests.
+- JaCoCo line coverage: 88.42%.
+- Instruction coverage: 87.90%.
+- Branch coverage: 76.22%.
+- Five PR CI checks passed, including automated verification
+  on Windows, macOS and Linux.
+- Executable JAR integrity checks passed.
+- Post-merge deployment and independent graphical runtime
+  verification remain subject to confirmation.
+- Asset licensing and independent user evaluation remain open.
+
+These results supersede earlier verification snapshots for
+the current development baseline. Historical results remain
+valid for their respective versions.
+
+PR #52 passed five CI checks. Website deployment was skipped in the PR workflow as expected. Post-merge deployment requires separate confirmation.
