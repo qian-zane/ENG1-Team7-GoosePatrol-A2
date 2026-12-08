@@ -427,4 +427,32 @@ class GameScreenIntegrationTest {
         assertTrue(timer.isPaused);
     }
 
+
+    @Test
+    void performanceMonitorCanBeEnabledAndDisabled() throws Exception {
+        screen.resumeGame();
+        when(input.isKeyJustPressed(Input.Keys.F3)).thenReturn(true);
+        screen.render(0.5f);
+        assertTrue(field("performanceVisible",Boolean.class));
+
+        when(input.isKeyJustPressed(Input.Keys.F3)).thenReturn(false);
+        screen.render(0.5f);
+        assertEquals(2,field("displayedFps",Integer.class).intValue());
+        assertEquals(500f,field("displayedWorstMs",Float.class),0.01f);
+
+        when(input.isKeyJustPressed(Input.Keys.F3)).thenReturn(true);
+        screen.render(0.016f);
+        assertFalse(field("performanceVisible",Boolean.class));
+    }
+
+    @Test
+    void overwhelmingPressureEndsRound() throws Exception {
+        screen.resumeGame();
+        PlayerVitals vitals=field("vitals",PlayerVitals.class);
+        vitals.applyGoosePressure(100);
+        screen.render(0.016f);
+        assertEquals(GameState.LOST,state());
+        assertTrue(timer.isPaused);
+        verify(game).showEndScreen(any(RoundResult.class),anyString());
+    }
 }
