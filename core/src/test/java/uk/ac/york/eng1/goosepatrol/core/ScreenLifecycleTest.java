@@ -184,4 +184,127 @@ class ScreenLifecycleTest {
             Gdx.audio = previousAudio;
         }
     }
+
+    private EndScreen resultScreen() {
+        var stats = new uk.ac.york.eng1.goosepatrol.score.RoundStats(
+            true,240,9,3,2,5);
+        var result = new uk.ac.york.eng1.goosepatrol.score.RoundResult(
+            stats,java.util.Set.of(),500,60);
+        EndScreen screen = new EndScreen(game,result);
+        screen.show();
+        return screen;
+    }
+
+    private InputProcessor openNickname(EndScreen screen) {
+        when(Gdx.input.isKeyJustPressed(Input.Keys.L))
+            .thenReturn(true);
+        screen.render(0.016f);
+        when(Gdx.input.isKeyJustPressed(Input.Keys.L))
+            .thenReturn(false);
+        var captor = org.mockito.ArgumentCaptor.forClass(
+            InputProcessor.class);
+        verify(Gdx.input).setInputProcessor(captor.capture());
+        return captor.getValue();
+    }
+
+    @Test
+    void resultDisplaysScoreTimeAndAchievements() {
+        EndScreen screen = resultScreen();
+        screen.render(0.016f);
+        for(String text : java.util.List.of(
+            "Score: 500","Time Played: 01:00",
+            "Achievements: None")) {
+            verify(font).draw(eq(batch),eq(text),
+                anyFloat(),anyFloat(),anyFloat(),
+                anyInt(),anyBoolean());
+        }
+        screen.dispose();
+    }
+
+    @Test
+    void nicknameSubmissionUpdatesSessionLeaderboard() {
+        EndScreen screen = resultScreen();
+        InputProcessor processor = openNickname(screen);
+        for(char c : "TestPlayer".toCharArray())
+            processor.keyTyped(c);
+
+        when(Gdx.input.isKeyJustPressed(Input.Keys.ENTER))
+            .thenReturn(true);
+        screen.render(0.016f);
+
+        var entries = game.getLeaderboard().getEntries();
+        assertEquals(1,entries.size());
+        assertEquals("TestPlayer",entries.get(0).name());
+        assertEquals(500,entries.get(0).score());
+
+        when(Gdx.input.isKeyJustPressed(Input.Keys.ENTER))
+            .thenReturn(false);
+        when(Gdx.input.isKeyJustPressed(Input.Keys.L))
+            .thenReturn(true);
+        screen.render(0.016f);
+        assertEquals(1,game.getLeaderboard().getEntries().size());
+        verify(Gdx.input,times(2))
+            .setInputProcessor(any());
+        screen.dispose();
+    }
+
+    @Test
+    void nicknameCancellationDoesNotStoreScore() {
+        EndScreen screen = resultScreen();
+        InputProcessor previous = mock(InputProcessor.class);
+        when(Gdx.input.getInputProcessor()).thenReturn(previous);
+        InputProcessor processor = openNickname(screen);
+        processor.keyTyped('A');
+
+        when(Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE))
+            .thenReturn(true);
+        screen.render(0.016f);
+
+        assertTrue(game.getLeaderboard().getEntries().isEmpty());
+        verify(Gdx.input).setInputProcessor(previous);
+        screen.dispose();
+    }
+
+    @Test
+    void nicknameInputLimitsLengthAndSupportsBackspace() {
+        EndScreen screen = resultScreen();
+        InputProcessor processor = openNickname(screen);
+        processor.keyTyped((char)8);
+        for(int i=0;i<25;i++) processor.keyTyped('A');
+        processor.keyTyped((char)8);
+        processor.keyTyped('B');
+        processor.keyTyped((char)1);
+
+        when(Gdx.input.isKeyJustPressed(Input.Keys.ENTER))
+            .thenReturn(true);
+        screen.render(0.016f);
+
+        assertEquals("A".repeat(19)+"B",
+            game.getLeaderboard().getEntries().get(0).name());
+        screen.dispose();
+    }
+
+    @Test
+    void emptyNicknameDoesNotCreateEntry() {
+        EndScreen screen = resultScreen();
+        InputProcessor processor = openNickname(screen);
+        when(Gdx.input.isKeyJustPressed(Input.Keys.ENTER))
+            .thenReturn(true);
+        screen.render(0.016f);
+        assertTrue(game.getLeaderboard().getEntries().isEmpty());
+        screen.hide();
+        screen.dispose();
+    }
+
+    @Test
+    void hidingNicknameDialogRestoresPreviousInput() {
+        EndScreen screen = resultScreen();
+        InputProcessor previous = mock(InputProcessor.class);
+        when(Gdx.input.getInputProcessor()).thenReturn(previous);
+        openNickname(screen);
+        screen.hide();
+        verify(Gdx.input).setInputProcessor(previous);
+        assertTrue(game.getLeaderboard().getEntries().isEmpty());
+        screen.dispose();
+    }
 }

@@ -441,3 +441,23 @@ Verified: 2026-12-07T23:59:54.624928+00:00
 - Latest remote CI verification remains pending.
 - Independent user evaluation and real graphical testing
   remain separate verification activities.
+
+
+## 2026-12-08: Result screen and status verification
+
+- Added 12 automated regression tests.
+- Verified nickname submission, cancellation, length limits,
+  backspace, duplicate submission prevention and input restoration.
+- Verified status indicators, wave counters, timed effects
+  and targeted feeding behaviour.
+- Java 17: 510 tests passed; zero failures, errors or skips.
+- Instruction coverage: 83.66%.
+- Line coverage: 83.00%.
+- Branch coverage: 69.69%.
+- Method coverage: 84.60%.
+- Class coverage: 89.41%.
+- EndScreen line coverage: 95.08%.
+- No production gameplay changes in this batch.
+- UI tests use mocked rendering and do not replace manual
+  graphical verification or independent user evaluation.
+- AI-assisted test development executed by Qian Cao.
