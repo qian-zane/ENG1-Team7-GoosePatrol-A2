@@ -11,6 +11,10 @@ import com.badlogic.gdx.math.Rectangle;
 public final class TacticalOverlay {
 
     private final Texture pixel;
+    private static final Color OBSTACLE =
+            Color.valueOf("84948B");
+    private static final Color SUPPLY =
+            Color.valueOf("D7A4FF");
 
     public TacticalOverlay() {
         Pixmap p = new Pixmap(1, 1, Pixmap.Format.RGBA8888);
@@ -138,6 +142,17 @@ public final class TacticalOverlay {
                 position / worldSize * displaySize));
     }
 
+    /** Projects collision geometry into the radar coordinate system. */
+    public static Rectangle projectBounds(Rectangle r,
+            float worldWidth, float worldHeight,
+            float w, float h) {
+        float x = project(r.x, worldWidth, w);
+        float y = project(r.y, worldHeight, h);
+        return new Rectangle(x, y,
+                Math.max(0f, project(r.x+r.width,worldWidth,w)-x),
+                Math.max(0f, project(r.y+r.height,worldHeight,h)-y));
+    }
+
     public void drawMap(
             SpriteBatch batch, BitmapFont font,
             float x, float y, float w, float h,
@@ -145,6 +160,19 @@ public final class TacticalOverlay {
             Rectangle player,
             java.util.List<Rectangle> geese,
             java.util.List<Rectangle> pickups) {
+        drawMap(batch,font,x,y,w,h,worldWidth,worldHeight,
+                player,geese,pickups,java.util.List.of(),null,0f);
+    }
+
+    public void drawMap(
+            SpriteBatch batch, BitmapFont font,
+            float x, float y, float w, float h,
+            float worldWidth, float worldHeight,
+            Rectangle player,
+            java.util.List<Rectangle> geese,
+            java.util.List<Rectangle> pickups,
+            Iterable<Rectangle> obstacles,
+            Rectangle supply, float cooldown) {
 
         rect(batch, x - 4, y - 4, w + 8, h + 8,
                 new Color(0.06f, 0.09f, 0.08f, 0.95f));
@@ -159,6 +187,12 @@ public final class TacticalOverlay {
                     new Color(1, 1, 1, 0.12f));
         }
 
+        for (Rectangle r : obstacles) {
+            Rectangle b = projectBounds(
+                    r,worldWidth,worldHeight,w,h);
+            rect(batch,x+b.x,y+b.y,b.width,b.height,OBSTACLE);
+        }
+
         for (Rectangle r : pickups) {
             marker(batch, r, x, y, w, h,
                     worldWidth, worldHeight, 5, Color.GOLD);
@@ -169,6 +203,11 @@ public final class TacticalOverlay {
                     worldWidth, worldHeight, 5, Color.RED);
         }
 
+        if (supply != null) {
+            marker(batch,supply,x,y,w,h,
+                    worldWidth,worldHeight,7,SUPPLY);
+        }
+
         marker(batch, player, x, y, w, h,
                 worldWidth, worldHeight, 7, Color.CYAN);
 
@@ -177,9 +216,16 @@ public final class TacticalOverlay {
         font.setColor(Color.CYAN);
         font.draw(batch, "You", x, y - 4);
         font.setColor(Color.RED);
-        font.draw(batch, "Geese", x + w * 0.29f, y - 4);
+        font.draw(batch, "Geese", x + 42f, y - 4);
         font.setColor(Color.GOLD);
-        font.draw(batch, "Items", x + w * 0.69f, y - 4);
+        font.draw(batch, "Items", x + 100f, y - 4);
+
+        if (supply != null) {
+            font.setColor(SUPPLY);
+            font.draw(batch, cooldown > 0f
+                    ? "Supply: " + (int)Math.ceil(cooldown) + "s"
+                    : "Supply: ready", x,y-25f);
+        }
         font.setColor(Color.WHITE);
     }
 
@@ -189,10 +235,10 @@ public final class TacticalOverlay {
             float worldWidth, float worldHeight,
             float size, Color color) {
 
-        float px = project(r.x + r.width / 2,
-                worldWidth, w - size);
-        float py = project(r.y + r.height / 2,
-                worldHeight, h - size);
+        float px = Math.max(0f,Math.min(w-size,
+                project(r.x+r.width/2f,worldWidth,w)-size/2f));
+        float py = Math.max(0f,Math.min(h-size,
+                project(r.y+r.height/2f,worldHeight,h)-size/2f));
 
         rect(batch, x + px, y + py, size, size, color);
     }

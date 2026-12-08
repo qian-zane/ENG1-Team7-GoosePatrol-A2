@@ -100,6 +100,12 @@ public class GameScreen implements Screen {
             new uk.ac.york.eng1.goosepatrol.ui.TacticalOverlay();
 
     private boolean radarVisible = true;
+    private boolean performanceVisible;
+    private float performanceElapsed;
+    private int performanceFrames;
+    private float worstFrameMs;
+    private float displayedWorstMs;
+    private int displayedFps;
     private String eventMessage = "";
     private float eventMessageTime;
     private boolean duckDiscovered;
@@ -251,6 +257,27 @@ public class GameScreen implements Screen {
     /** Pause input -> if RUNNING: item input, update, end checks -> draw. */
     @Override public void render(float delta) {
         uk.ac.york.eng1.goosepatrol.ui.FullscreenToggle.update();
+
+        if (Gdx.input.isKeyJustPressed(Input.Keys.F3)) {
+            performanceVisible = !performanceVisible;
+            performanceElapsed = 0f;
+            performanceFrames = 0;
+            worstFrameMs = 0f;
+        }
+
+        if (performanceVisible && state == GameState.RUNNING) {
+            performanceElapsed += delta;
+            performanceFrames++;
+            worstFrameMs = Math.max(worstFrameMs,delta*1000f);
+            if (performanceElapsed >= 1f) {
+                displayedFps = Math.round(
+                        performanceFrames/performanceElapsed);
+                displayedWorstMs = worstFrameMs;
+                performanceElapsed = 0f;
+                performanceFrames = 0;
+                worstFrameMs = 0f;
+            }
+        }
         if (state == GameState.WON || state == GameState.LOST) {
             return;
         }
@@ -386,6 +413,11 @@ public class GameScreen implements Screen {
                     || Math.abs(player.getY() - oldY) > 0.001f;
 
             vitals.update(delta, sprint, actuallyMoved, false);
+
+            player.updateAnimation(delta,
+                    player.getX() - oldX,
+                    player.getY() - oldY,
+                    vitals.isSprinting());
 
             int calmBeforeUpdate = vitals.getComposure();
 
@@ -663,7 +695,8 @@ public class GameScreen implements Screen {
 
             goose.GooseMove(
                     player, mapManager.getCollisionManager(),
-                    geese, targetX, targetY, speed);
+                    geese, targetX, targetY, speed,
+                    !specialApproach && !repelled);
 
             var gb = goose.getBoundingRectangle();
             var pb = player.getBoundingRectangle();
@@ -1144,24 +1177,22 @@ public class GameScreen implements Screen {
             }
 
             tactical.drawMap(batch, game.getFont(16),
-                    20f, 220f, 120f, 96f,
+                    20f, 220f, 160f, 128f,
                     mapManager.getWorldBounds().getWidth(),
                     mapManager.getWorldBounds().getHeight(),
                     player.getBoundingRectangle(),
-                    gooseMarkers, pickupMarkers);
+                    gooseMarkers, pickupMarkers,
+                    mapManager.getCollisionManager().getCollisionAreas(),
+                    supplyBounds,supply.cooldown());
+        }
 
-            if (supplyBounds != null) {
-                float sx = 20f + 120f
-                        * (supplyBounds.x + 24f)
-                        / mapManager.getWorldBounds().getWidth();
-                float sy = 220f + 96f
-                        * (supplyBounds.y + 20f)
-                        / mapManager.getWorldBounds().getHeight();
-
-                supplyRect(batch, Color.GOLD, sx-3,sy-3,6,6);
-                game.getFont(16).draw(batch,
-                        "Gold: supplies",20f,214f);
-            }
+        if (performanceVisible) {
+            game.getFont(16).setColor(Color.WHITE);
+            game.getFont(16).draw(batch,
+                    "FPS: " + displayedFps
+                    + " | Max frame: " + Math.round(displayedWorstMs)
+                    + "ms | F3",
+                    20f,105f);
         }
 
         itemEffects.drawStatus(
