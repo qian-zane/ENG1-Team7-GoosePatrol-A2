@@ -1,86 +1,29 @@
 # Assessment 2 Requirements Specification
 
-Project: Goose Patrol
-Team: Team 7 (Nuketown)
-Status: Working draft
+## Scope and baseline
 
-## 1. Scope
+This specification extends the inherited Team N requirements
+while preserving existing identifiers and reported A1 status.
 
-Assessment 2 extends the inherited Team N requirements
-to address the full Goose Patrol product brief.
+The register contains 76 requirements: 29 user requirements,
+28 functional requirements and 19 quality requirements.
 
-The original requirements remain available in Req1.pdf.
+Priorities retain the inherited Must, Should and Could
+classification. A1 reported status describes the inherited
+documentation rather than independently verified behaviour.
 
-## 2. Requirements management
+## Customer clarification
 
-Original requirement identifiers and baseline statuses
-are retained to support change tracking.
+CD01 confirms persistent local leaderboards.
+CD07 confirms composure as an acceptable gameplay mechanic.
+CD08 permits early victory or defeat, including defeat
+through composure depletion.
 
-New requirements and revised acceptance criteria
-are recorded in the updated requirements register.
+CD02-CD06 and CD09-CD11 remain pending. Implemented
+interpretations must not be represented as customer-approved
+requirements without supporting evidence.
 
-User, functional and quality requirements are
-distinguished using their existing identifiers.
-
-## 3. Principal extensions
-
-The extended product includes:
-
-- Expanded starting inventory.
-- Additional collectible map items.
-- Additional hidden events.
-- Score calculation and achievements.
-- Top-five leaderboard functionality.
-- Additional gameplay and interface features.
-
-Implementation does not by itself establish client
-approval or complete requirement satisfaction.
-
-## 4. Prioritisation
-
-The inherited MoSCoW prioritisation approach is
-retained.
-
-Changes to priority or scope require justification
-and appropriate team or client agreement.
-
-## 5. Verification
-
-Acceptance criteria define observable conditions
-for requirement satisfaction.
-
-The traceability matrix connects requirements,
-implementation references and verification evidence.
-
-Partial and outstanding verification are recorded
-explicitly.
-
-## 6. Outstanding decisions
-
-The client decision register records unresolved
-questions concerning item types, scoring,
-achievements, victory conditions and privacy.
-
-Proposed decisions are not treated as confirmed
-client requirements.
-
-## Supporting evidence
-
-- requirements-register.csv
-- acceptance-criteria.md
-- requirement-links.csv
-- traceability.csv
-- change-log.md
-- client-decisions.md
-
-## 7. Consolidated requirements
-
-The following statements summarise the inherited
-requirements and proposed A2 extensions.
-
-A1 status records the inherited team's reported status.
-A2 decisions describe planned treatment, not verified
-implementation or confirmed client approval.
+## Detailed requirements
 
 
 ### User requirements
@@ -106,7 +49,7 @@ implementation or confirmed client approval.
 | UR_NO_EXPERIENCE | Complete the game without prior genre experience. | Must | Yes | Review |
 | UR_NONVIOLENT | Interact with geese without violence. | Must | Yes | Retain |
 | UR_PLAYABLE | Play on Windows, macOS and Linux without obvious defects. | Must | Yes | Verify |
-| UR_NO_DATA | Avoid saving or transmitting personal data; inherited requirement excludes leaderboards. | Must | Yes | Pending clarification |
+| UR_NO_DATA | Avoid collecting unrelated personal data; permit local leaderboard nickname and score storage under CD01. | Must | Yes | Amend per CD01 |
 | UR_THEME | Experience a humorous, family-friendly university theme. | Should | Yes | Retain |
 | UR_MAINTENANCE | Support maintenance and patches after release. | Should | Yes | Review |
 | UR_RESTART | Restart after winning or losing. | Should | No | Verify |
@@ -133,7 +76,7 @@ implementation or confirmed client approval.
 | FR_ENEMY | Simulate hungry geese approaching the player for food. | Must | Yes | Retain |
 | FR_WAVES | Provide a predetermined number of goose waves. | Must | Yes | Retain |
 | FR_WAVE_COMPLETE | Detect when all geese in a wave are satisfied. | Must | Yes | Verify |
-| FR_JUDGEMENT | Display victory when the objective is met or defeat when time expires; early composure-based defeat requires review. | Must | Yes | Extend |
+| FR_JUDGEMENT | Display victory when the objective is met or defeat when time expires or composure is depleted; early outcomes are permitted under CD07 and CD08. | Must | Yes | Extend |
 | FR_EVENTS | Provide at least five distinct hidden events under the proposed A2 extension. | Must | Yes | Extend |
 | FR_EVENT_EFFECT | Provide beneficial and adverse hidden-event effects. | Must | Yes | Extend |
 | FR_EVENT_HINT | Allow hints without revealing the event effect. | Should | No | Review |
@@ -144,11 +87,11 @@ implementation or confirmed client approval.
 | FR_SCORE | Calculate a score using remaining time, item use and event management. | Must | No | Implement |
 | FR_LEVELS | Provide selectable difficulty levels. | Should | No | Review |
 | FR_GOOSE_VAR | Vary goose speed, hunger, size and resistance. | Should | No | Review |
-| FR_BOSS | Provide geese with substantially higher statistics. | Should | No | Review |
+| FR_BOSS | Provide geese with substantially higher statistics. | Should | No | Implement |
 | FR_TOKENS | Optionally provide tokens that unlock items. | Could | No | Review |
 | FR_MUSIC | Provide playful music and sound effects. | Could | No | Review |
 | FR_ACHIEVEMENTS | Detect defined achievements and apply specified score adjustments. | Must | N/A | Proposed |
-| FR_LEADERBOARD | Display the five highest scores and player-selected names, subject to privacy clarification. | Must | N/A | Pending clarification |
+| FR_LEADERBOARD | Display and persist up to five highest scores and player-selected nicknames for each difficulty across application sessions. | Must | N/A | Implement per CD01 |
 
 ### Quality requirements
 
@@ -157,7 +100,7 @@ implementation or confirmed client approval.
 | QR_PLATFORM | Run from one executable JAR on Windows, macOS and Linux. | Must | Yes | Verify |
 | QR_DEV_SOFTWARE | Use JDK 17, Gradle and libGDX. | Must | Yes | Verify |
 | QR_STABLE | Complete normal gameplay without crashing. | Must | Yes | Verify |
-| QR_NO_DATA | Avoid save files and network connections containing user data; leaderboard reconciliation remains pending. | Must | Yes | Pending clarification |
+| QR_NO_DATA | Limit persistent leaderboard data to player-selected nicknames and scores; no networked leaderboard or account registration. | Must | Yes | Amend per CD01 |
 | QR_LICENSING | Use properly licensed third-party assets. | Must | Yes | Review |
 | QR_ALERT | Provide visual and audible warnings before threatening goose approaches; revised terminology requires review. | Must | Yes | Verify |
 | QR_ACCESS_CUES | Communicate important cues using at least two of colour, sound and text. | Must | Yes | Verify |
@@ -175,94 +118,38 @@ implementation or confirmed client approval.
 | QR_BONUS_SCORE | Reward effective item and event use, combinations, early completion and wave clearance. | Could | No | Review |
 
 
-### 2026-12-07 gameplay update
+## Traceability and acceptance
 
-FR_BOSS implementation added; client approval and formal acceptance remain pending.
+All 29 user requirements are linked to system requirements.
+All 47 system requirements have acceptance criteria and
+planned test mappings.
 
-Implementation commit: `1ebaab6e11d83c0e94d860d4fe45877e2de9907b`.
+The published baseline remains v1.6.0. The v1.7 development candidate is verified at 2f2f103 and awaits final acceptance and release. Automated verification,
+developer-reported checks and independent acceptance are
+recorded separately.
 
-See `docs/planning/development-history/2026-12-07-boss-goose.md`.
+The latest recorded regression suite passed 641 tests.
+Independent usability, learnability and win-rate evaluation
+remain outstanding.
 
-## Evaluation baseline requirements review
+Optional token purchasing is not implemented. Strict
+single-class item extensibility, complete documentation,
+licensing and graphical platform acceptance remain open.
 
-Baseline: `442c5b69434f9f1975c2c854f96a2297be3b065e`.
+## Additional usability refinements
 
-FR_BOSS is implemented in PR 48.
-Boss geese require 6, 10 or 15 feeding actions according
-to difficulty, compared with 3 for ordinary geese.
-Boss approach pressure is increased by 50 percent and
-charge pressure by 100 percent.
+The v1.7 candidate introduces an optional interactive tutorial,
+difficulty-specific wave counts, tactical resupply, improved
+obstacle navigation, grouped inventory and expanded radar feedback.
 
-These parameters remain subject to acceptance and balancing.
-The original requirement approval fields are preserved.
-The active round timer supports evaluation data collection.
+These refinements support existing gameplay and usability
+requirements. They do not establish independent acceptance
+of QR_NEWBIE or QR_WINNABLE.
 
+## Supporting records
 
-### Latest verified development baseline (8 December 2026)
-
-- Integrated baseline: `48b084d` (PR #52).
-- Java 17 regression: 531 tests passed, with zero failures,
-  errors or skipped tests.
-- JaCoCo line coverage: 88.42%.
-- Instruction coverage: 87.90%.
-- Branch coverage: 76.22%.
-- Five PR CI checks passed, including automated verification
-  on Windows, macOS and Linux.
-- Executable JAR integrity checks passed.
-- Post-merge deployment and independent graphical runtime
-  verification remain subject to confirmation.
-- Asset licensing and independent user evaluation remain open.
-
-These results supersede earlier verification snapshots for
-the current development baseline. Historical results remain
-valid for their respective versions.
-
-Automated verification supports implementation evidence but does not constitute customer acceptance. Outstanding customer decisions and user-based quality requirements remain unresolved.
-
-
-## 2026-12-08 — Leaderboard update
-
-CD01, CD07 and CD08 are confirmed. Reconcile inherited privacy requirements with local leaderboard persistence.
-
-
-### 2026-12-08 gameplay balance update
-
-Targeting limits, difficulty-specific inventory and item descriptions were refined. Independent usability and difficulty acceptance remain pending.
-
-Evidence: `docs/planning/development-history/2026-12-08-gameplay-balance.md`.
-
-
-### 2026-12-08 version management
-
-The intended current evaluation baseline is v1.6.0.
-Earlier version references describe historical builds.
-Release-specific verification and independent evaluation
-must be recorded against the actual version tested.
-
-Evidence: `docs/planning/development-history/2026-12-08-version-management.md`.
-
-
-### 2026-12-08 maintenance reconciliation
-
-Current game baseline: v1.6.0.
-PR55 implements persistent local rankings under CD01.
-PR56 provides balancing and interface improvements.
-CI configuration and requirement/architecture traceability
-have been updated. Licensing, independent evaluation and
-final acceptance remain open.
-
-Evidence: `docs/planning/development-history/2026-12-08-ci-traceability.md`.
-
-
-### 2026-12-08 licensing evidence update
-
-Asset provenance and runtime dependency metadata were
-reviewed against Git history, local licences and Maven POMs.
-The actual bundled font is VCR OSD Mono.
-Website attribution and the asset register were updated.
-
-QR_LICENSING remains partially verified. Outstanding
-distribution obligations are recorded under issue #22.
-
-Evidence: `docs/licensing/` and
-`docs/planning/development-history/2026-12-08-licensing-review.md`.
+- [Requirements register](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/main/docs/requirements/requirements-register.csv)
+- [User requirement links](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/main/docs/requirements/requirement-links.csv)
+- [Acceptance criteria](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/main/docs/requirements/acceptance-criteria.md)
+- [Test traceability](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/main/docs/requirements/traceability.csv)
+- [Customer decisions](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/main/docs/requirements/client-decisions.md)

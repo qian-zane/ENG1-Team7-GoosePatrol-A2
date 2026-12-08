@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="uk.ac.york.eng1.goosepatrol.core.GameTimerTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-12-08T20:46:20.040Z" hostname="ZanedeMacBook-Pro.local" time="0.003">
+  <properties/>
+  <testcase name="secondsAreZeroPadded()" classname="uk.ac.york.eng1.goosepatrol.core.GameTimerTest" time="0.0"/>
+  <testcase name="timerNeverBecomesNegative()" classname="uk.ac.york.eng1.goosepatrol.core.GameTimerTest" time="0.0"/>
+  <testcase name="defaultDurationIsFiveMinutes()" classname="uk.ac.york.eng1.goosepatrol.core.GameTimerTest" time="0.0"/>
+  <testcase name="nonFiniteDurationRejected()" classname="uk.ac.york.eng1.goosepatrol.core.GameTimerTest" time="0.0"/>
+  <testcase name="pausedTimerDoesNotAdvance()" classname="uk.ac.york.eng1.goosepatrol.core.GameTimerTest" time="0.0"/>
+  <testcase name="runningTimerCountsDown()" classname="uk.ac.york.eng1.goosepatrol.core.GameTimerTest" time="0.0"/>
+  <testcase name="startsPaused()" classname="uk.ac.york.eng1.goosepatrol.core.GameTimerTest" time="0.0"/>
+  <testcase name="resetRestoresDuration()" classname="uk.ac.york.eng1.goosepatrol.core.GameTimerTest" time="0.0"/>
+  <testcase name="fractionalSecondDoesNotDisplayPrematureZero()" classname="uk.ac.york.eng1.goosepatrol.core.GameTimerTest" time="0.0"/>
+  <testcase name="additionalTimeIsApplied()" classname="uk.ac.york.eng1.goosepatrol.core.GameTimerTest" time="0.0"/>
+  <testcase name="zeroDurationRejected()" classname="uk.ac.york.eng1.goosepatrol.core.GameTimerTest" time="0.0"/>
+  <testcase name="exactExpiryFinishesRound()" classname="uk.ac.york.eng1.goosepatrol.core.GameTimerTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

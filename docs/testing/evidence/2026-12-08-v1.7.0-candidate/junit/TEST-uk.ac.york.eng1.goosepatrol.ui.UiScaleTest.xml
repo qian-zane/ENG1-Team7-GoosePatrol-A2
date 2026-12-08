@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="uk.ac.york.eng1.goosepatrol.ui.UiScaleTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-08T21:01:41.452Z" hostname="ZanedeMacBook-Pro.local" time="0.001">
+  <properties/>
+  <testcase name="quadHdResolution()" classname="uk.ac.york.eng1.goosepatrol.ui.UiScaleTest" time="0.0"/>
+  <testcase name="smallWindow()" classname="uk.ac.york.eng1.goosepatrol.ui.UiScaleTest" time="0.0"/>
+  <testcase name="narrowWindowUsesWidthConstraint()" classname="uk.ac.york.eng1.goosepatrol.ui.UiScaleTest" time="0.001"/>
+  <testcase name="ultrawideUsesHeightConstraint()" classname="uk.ac.york.eng1.goosepatrol.ui.UiScaleTest" time="0.0"/>
+  <testcase name="zeroDimensionsAvoidDivisionByZero()" classname="uk.ac.york.eng1.goosepatrol.ui.UiScaleTest" time="0.0"/>
+  <testcase name="ultraHdResolution()" classname="uk.ac.york.eng1.goosepatrol.ui.UiScaleTest" time="0.0"/>
+  <testcase name="standardResolution()" classname="uk.ac.york.eng1.goosepatrol.ui.UiScaleTest" time="0.0"/>
+  <testcase name="fullHdResolution()" classname="uk.ac.york.eng1.goosepatrol.ui.UiScaleTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -437,7 +437,7 @@ public final class PauseMenu {
                         + "SHIFT: Sprint\n\n"
                         + "Q / E or 1-9 / 0: Select item\n\n"
                         + "Left click: Use item\n\n"
-                        + "Feed all three waves in five minutes.\n\n"
+                        + "Complete every wave in five minutes.\n\n"
                         + "TAB: Radar. Explore to find supplies and events.",
                         center() + 120f * scale(),
                         Color.WHITE);

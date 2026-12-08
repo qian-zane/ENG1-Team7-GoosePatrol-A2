@@ -1,5 +1,27 @@
 # Changelog
 
+## v1.7.0 - 2026-12-08 (development candidate)
+
+### Gameplay
+- Optional interactive tutorial.
+- Three Easy, four Normal and five Hard waves.
+- Tactical resupply station and grouped food inventory.
+- Expanded round statistics and gameplay guidance.
+
+### Navigation and presentation
+- Obstacle-aware goose navigation and performance optimisation.
+- Player movement animation.
+- Expanded tactical radar and performance diagnostics.
+
+### Verification
+- 641 passing Java tests.
+- 90.87% line coverage and 77.23% branch coverage.
+- Developer Hard-mode victory: 4795 points.
+- Updated architecture, requirements and assessment report drafts.
+
+Independent evaluation, distribution review and final release
+approval remain outstanding.
+
 ## v1.6.0 - 2026-12-08
 
 First planned numbered A2 release.
@@ -41,38 +63,38 @@ No retrospective numbered releases have been fabricated.
 The following identifiers are retrospective documentation
 labels, not previously published release versions.
 
-### 1.5.0 milestone
+### 1.5.0 milestone (8 December 2026)
 - Item descriptions and boss configuration refinements.
 - Automated regression coverage expansion.
 - W/S menu navigation.
 - Persistent local difficulty-specific leaderboards.
 - Evidence: PRs #51, #52, #53, #54 and #55.
 
-### 1.4.0 milestone
+### 1.4.0 milestone (7 December 2026)
 - Active gameplay time tracking.
 - Final-wave boss goose and difficulty-dependent behaviour.
 - Tactical gameplay feedback and radar.
 - Evidence includes PRs #47 and #48.
 
-### 1.3.0 milestone
+### 1.3.0 milestone (4 December 2026)
 - Composure and stamina mechanics.
 - Sprinting and collision-aware movement.
 - Goose warning, charging and non-contact pressure.
 - Evidence: actual A2 commits and development records.
 
-### 1.2.0 milestone
+### 1.2.0 milestone (4 December 2026)
 - Expanded inventory and collectible items.
 - Hidden events and timed effects.
 - Scoring, achievements and gameplay feedback.
 - Evidence: actual A2 commits and development records.
 
-### 1.1.0 milestone
+### 1.1.0 milestone (2 December 2026)
 - Team 7 takeover of the inherited Team 2 project.
 - Requirements, architecture and planning review.
 - Website, CI and regression testing development.
 - Evidence: actual A2 commits and project documentation.
 
-### 1.0.0 inherited baseline
+### 1.0.0 inherited baseline (5 October 2026)
 - Original Team 2 Assessment 1 game.
 - Existing source tag: a1-baseline.
 

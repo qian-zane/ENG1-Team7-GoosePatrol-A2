@@ -16,6 +16,10 @@ import java.util.List;
 
 public class Geese implements Feedable
 {
+    private final uk.ac.york.eng1.goosepatrol.mechanics
+            .ObstacleSteering steering =
+            new uk.ac.york.eng1.goosepatrol.mechanics.ObstacleSteering();
+
     private float GooseX;
     private float GooseY;
     private float Fullness = 0;
@@ -220,6 +224,16 @@ public class Geese implements Feedable
             float playerX,
             float playerY,
             float speedMultiplier) {
+        GooseMove(player, collisionManager, geese,
+                playerX, playerY, speedMultiplier, true);
+    }
+
+    public void GooseMove(
+            PolygonSprite player,
+            CollisionManager collisionManager,
+            List<Geese> geese,
+            float playerX, float playerY,
+            float speedMultiplier, boolean navigate) {
 
         if (this.hasFlownAway || speedMultiplier <= 0f) {
             return;
@@ -243,6 +257,24 @@ public class Geese implements Feedable
         float moveX = dx * movement;
         float moveY = dy * movement;
 
+        if (navigate && movement > 0f) {
+            float angle = steering.direction(
+                    getBoundingRectangle(),
+                    dx * distance, dy * distance, movement,
+                    bounds -> bounds.x < 0f
+                        || bounds.y < 0f
+                        || bounds.x + bounds.width
+                            > collisionManager.getWorldWidth()
+                        || bounds.y + bounds.height
+                            > collisionManager.getWorldHeight()
+                        || collisionManager.collidesWith(bounds));
+
+            moveX = (float)Math.cos(angle) * movement;
+            moveY = (float)Math.sin(angle) * movement;
+        } else {
+            steering.reset();
+        }
+
         Rectangle resolved =
                 uk.ac.york.eng1.goosepatrol.mechanics
                     .SafeMovement.resolve(
@@ -257,6 +289,47 @@ public class Geese implements Feedable
                             || bounds.overlaps(
                                 player.getBoundingRectangle())
                             || overlapsGoose(bounds, geese));
+
+        if (navigate && movement > 0f
+                && Math.hypot(resolved.x-GooseX,
+                              resolved.y-GooseY) < movement*0.2f) {
+
+            float heading = (float)Math.atan2(moveY,moveX);
+
+            for (int i=1;i<=6;i++) {
+                boolean moved = false;
+
+                for (int side : new int[]{1,-1}) {
+                    float angle = heading
+                            + side*i*(float)Math.PI/12f;
+
+                    Rectangle alternative =
+                        uk.ac.york.eng1.goosepatrol.mechanics
+                            .SafeMovement.resolve(
+                                getBoundingRectangle(),
+                                (float)Math.cos(angle)*movement,
+                                (float)Math.sin(angle)*movement,
+                                bounds -> bounds.x < 0f
+                                    || bounds.y < 0f
+                                    || bounds.x+bounds.width
+                                        > collisionManager.getWorldWidth()
+                                    || bounds.y+bounds.height
+                                        > collisionManager.getWorldHeight()
+                                    || collisionManager.collidesWith(bounds)
+                                    || bounds.overlaps(
+                                        player.getBoundingRectangle())
+                                    || overlapsGoose(bounds,geese));
+
+                    if (Math.hypot(alternative.x-GooseX,
+                            alternative.y-GooseY)>movement*0.5f) {
+                        resolved=alternative;
+                        moved=true;
+                        break;
+                    }
+                }
+                if (moved) break;
+            }
+        }
 
         GooseX = resolved.x;
         GooseY = resolved.y;

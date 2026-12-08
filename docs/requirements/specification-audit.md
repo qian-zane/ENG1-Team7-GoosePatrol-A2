@@ -420,3 +420,15 @@ Client approval and formal acceptance are not assumed.
 
 The original proposals above are retained as historical records.
 Independent evaluation and final acceptance remain pending.
+
+
+## v1.7 verification supplement
+
+PR63 introduces additional usability and navigation refinements.
+The final gameplay revision passed 641 automated tests, with
+90.87% line coverage and 77.23% branch coverage.
+
+Developer Hard-mode completion provides evidence of feasibility,
+but does not establish QR_NEWBIE or QR_WINNABLE acceptance.
+The existing requirement identifiers and priorities are retained.
+See traceability.csv for updated implementation evidence.

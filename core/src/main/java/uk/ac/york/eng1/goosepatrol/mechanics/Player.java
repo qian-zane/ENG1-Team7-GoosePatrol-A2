@@ -42,10 +42,44 @@ public class Player extends PolygonSprite {
         super.set(sprite);
     }
 
+    private TextureRegion idleFrame;
+    private TextureRegion walkFrame;
+    private final PlayerAnimation animation =
+            new PlayerAnimation();
+
+    public void updateAnimation(float delta,float dx,
+                                float dy,boolean sprinting) {
+        animation.update(delta,dx,dy,sprinting);
+    }
+
     public void draw(Matrix4 projection) {
         playerBatch.setProjectionMatrix(projection);
         playerBatch.begin();
-        super.draw(playerBatch);
+        if (idleFrame == null) {
+            TextureRegion source = getRegion().getRegion();
+            Texture texture = source.getTexture();
+
+            idleFrame = new TextureRegion(texture,0,0,32,32);
+
+            walkFrame = texture.getWidth() >= 64
+                    ? new TextureRegion(texture,32,0,32,32)
+                    : idleFrame;
+        }
+
+        TextureRegion frame = animation.frame()==1
+                ? walkFrame : idleFrame;
+        boolean facingLeft = animation.facingLeft();
+
+        float visualWidth = getWidth() * 1.4f;
+        float visualHeight = getHeight() * 1.4f;
+        float visualX = getX()
+                + (getWidth() - visualWidth) / 2f;
+
+        playerBatch.draw(frame,
+                visualX + (facingLeft ? visualWidth : 0f),
+                getY(),
+                facingLeft ? -visualWidth : visualWidth,
+                visualHeight);
         playerBatch.end();
     }
 

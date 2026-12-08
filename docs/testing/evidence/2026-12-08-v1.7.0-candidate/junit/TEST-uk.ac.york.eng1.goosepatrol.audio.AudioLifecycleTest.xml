@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="uk.ac.york.eng1.goosepatrol.audio.AudioLifecycleTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-08T21:01:39.152Z" hostname="ZanedeMacBook-Pro.local" time="0.089">
+  <properties/>
+  <testcase name="initialisationStartsLoopingMusic()" classname="uk.ac.york.eng1.goosepatrol.audio.AudioLifecycleTest" time="0.077"/>
+  <testcase name="resourcesAreReleased()" classname="uk.ac.york.eng1.goosepatrol.audio.AudioLifecycleTest" time="0.001"/>
+  <testcase name="soundVolumeIsScaled()" classname="uk.ac.york.eng1.goosepatrol.audio.AudioLifecycleTest" time="0.001"/>
+  <testcase name="pauseAndResumeControlMusic()" classname="uk.ac.york.eng1.goosepatrol.audio.AudioLifecycleTest" time="0.001"/>
+  <testcase name="musicVolumeChangesAreApplied()" classname="uk.ac.york.eng1.goosepatrol.audio.AudioLifecycleTest" time="0.001"/>
+  <testcase name="zeroVolumeDoesNotLoadSound()" classname="uk.ac.york.eng1.goosepatrol.audio.AudioLifecycleTest" time="0.001"/>
+  <testcase name="muteStopsSoundAndSilencesMusic()" classname="uk.ac.york.eng1.goosepatrol.audio.AudioLifecycleTest" time="0.002"/>
+  <testcase name="uninitialisedLifecycleIsSafe()" classname="uk.ac.york.eng1.goosepatrol.audio.AudioLifecycleTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

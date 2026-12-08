@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="uk.ac.york.eng1.goosepatrol.achievement.DuckAchievementTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-08T20:46:18.927Z" hostname="ZanedeMacBook-Pro.local" time="0.009">
+  <properties/>
+  <testcase name="discoveryAddsExactly250Points()" classname="uk.ac.york.eng1.goosepatrol.achievement.DuckAchievementTest" time="0.001"/>
+  <testcase name="undiscoveredDuckDoesNotUnlockAchievement()" classname="uk.ac.york.eng1.goosepatrol.achievement.DuckAchievementTest" time="0.0"/>
+  <testcase name="discoveryUnlocksAchievement()" classname="uk.ac.york.eng1.goosepatrol.achievement.DuckAchievementTest" time="0.001"/>
+  <testcase name="discoveryCanBeRewardedAfterDefeat()" classname="uk.ac.york.eng1.goosepatrol.achievement.DuckAchievementTest" time="0.0"/>
+  <testcase name="legacyCalculationRemainsCompatible()" classname="uk.ac.york.eng1.goosepatrol.achievement.DuckAchievementTest" time="0.007"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

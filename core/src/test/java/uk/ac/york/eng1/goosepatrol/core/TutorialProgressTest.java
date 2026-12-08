@@ -1,0 +1,62 @@
+package uk.ac.york.eng1.goosepatrol.core;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+class TutorialProgressTest {
+    @Test void startsWithMovement() {
+        assertEquals(TutorialProgress.Step.MOVE,
+                new TutorialProgress().getStep());
+    }
+
+    @Test void stationaryPlayerCannotAdvance() {
+        var t = new TutorialProgress();
+        t.observe(0,true,true,true);
+        assertEquals(TutorialProgress.Step.MOVE,t.getStep());
+    }
+
+    @Test void skillsAdvanceInOrder() {
+        var t = new TutorialProgress();
+        t.observe(64,false,false,false);
+        assertEquals(TutorialProgress.Step.SELECT,t.getStep());
+        t.observe(0,true,false,false);
+        assertEquals(TutorialProgress.Step.FEED,t.getStep());
+        t.observe(0,false,true,false);
+        assertEquals(TutorialProgress.Step.SPRINT,t.getStep());
+        t.observe(64,false,false,false);
+        assertEquals(TutorialProgress.Step.SPRINT,t.getStep());
+        t.observe(64,false,false,true);
+        assertEquals(TutorialProgress.Step.COMPLETE,t.getStep());
+    }
+
+    @Test void movementAccumulates() {
+        var t = new TutorialProgress();
+        t.observe(32,false,false,false);
+        t.observe(32,false,false,false);
+        assertEquals(TutorialProgress.Step.SELECT,t.getStep());
+    }
+
+    @Test void instructionsMatchEachSkill() {
+        var t=new TutorialProgress();
+        assertTrue(t.instruction().contains("WASD"));
+        t.observe(64,false,false,false);
+        assertTrue(t.instruction().contains("Select"));
+        t.observe(0,true,false,false);
+        assertTrue(t.instruction().contains("oats"));
+        t.observe(0,false,true,false);
+        assertTrue(t.instruction().contains("SHIFT"));
+        t.observe(64,false,false,true);
+        assertTrue(t.instruction().contains("ready"));
+        t.observe(100,true,true,true);
+        assertEquals(TutorialProgress.Step.COMPLETE,t.getStep());
+    }
+
+    @Test void negativeMovementDoesNotUndoProgress() {
+        var t=new TutorialProgress();
+        t.observe(32,false,false,false);
+        t.observe(-100,false,false,false);
+        t.observe(32,false,false,false);
+        assertEquals(TutorialProgress.Step.SELECT,t.getStep());
+    }
+
+}

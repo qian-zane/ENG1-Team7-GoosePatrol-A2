@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" tests="33" skipped="0" failures="0" errors="0" timestamp="2026-12-08T20:46:19.049Z" hostname="ZanedeMacBook-Pro.local" time="0.988">
+  <properties/>
+  <testcase name="sprintWithoutMovementDoesNotConsumeStamina()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.574"/>
+  <testcase name="inventoryClickIsHandledDuringGameplay()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.023"/>
+  <testcase name="finalWaveCreatesBossChargeState()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.047"/>
+  <testcase name="easyRoundCompletesThreeWaves()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.017"/>
+  <testcase name="timeoutProducesOneFinalResult()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.006"/>
+  <testcase name="tutorialHasOneGooseAndNoSupplyStation()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.011"/>
+  <testcase name="pauseMenuCanChangeDifficulty()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.003"/>
+  <testcase name="freshRoundStartsPaused()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.003"/>
+  <testcase name="losingWindowFocusPausesRound()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.007"/>
+  <testcase name="completedTutorialEnterOpensDifficultyMenu()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.005"/>
+  <testcase name="pausePreservesSupplyCooldown()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.005"/>
+  <testcase name="completingAllWavesProducesVictory()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.02"/>
+  <testcase name="supplyProgressCancelsWhenRoundPaused()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.004"/>
+  <testcase name="activeEffectsAreDisplayedAndAdvance()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.01"/>
+  <testcase name="clearingFirstWaveStartsSecond()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.007"/>
+  <testcase name="pauseAndResumePreserveElapsedTime()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.027"/>
+  <testcase name="screenLifecyclePreservesPausedRound()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.003"/>
+  <testcase name="completedTutorialWaitsForConfirmation()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.006"/>
+  <testcase name="unfinishedTutorialEscapeReturnsToMainMenu()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.004"/>
+  <testcase name="escapePausesRunningRound()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.007"/>
+  <testcase name="overwhelmingPressureEndsRound()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.009"/>
+  <testcase name="radarCanBeToggled()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.023"/>
+  <testcase name="pauseMenuResumeStartsRound()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.004"/>
+  <testcase name="resumeAdvancesActiveTime()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.016"/>
+  <testcase name="completedTutorialEscapeOpensDifficultyMenu()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.004"/>
+  <testcase name="pausedFrameDoesNotConsumeTime()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.005"/>
+  <testcase name="performanceMonitorCanBeEnabledAndDisabled()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.036"/>
+  <testcase name="pauseMenuCanReturnToMainMenu()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.003"/>
+  <testcase name="resizePreservesWorldAspectRatio()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.003"/>
+  <testcase name="hardRoundCompletesFiveWaves()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.024"/>
+  <testcase name="secondWaveCreatesChargeState()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.026"/>
+  <testcase name="pauseMenuQuitExitsApplication()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.032"/>
+  <testcase name="pauseMenuCanRestartRound()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

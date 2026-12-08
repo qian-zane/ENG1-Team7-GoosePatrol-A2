@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="uk.ac.york.eng1.goosepatrol.mechanics.PlayerVitalsTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-12-08T21:01:41.256Z" hostname="ZanedeMacBook-Pro.local" time="0.003">
+  <properties/>
+  <testcase name="resetRestoresInitialState()" classname="uk.ac.york.eng1.goosepatrol.mechanics.PlayerVitalsTest" time="0.0"/>
+  <testcase name="startsFull()" classname="uk.ac.york.eng1.goosepatrol.mechanics.PlayerVitalsTest" time="0.0"/>
+  <testcase name="sprintConsumesStamina()" classname="uk.ac.york.eng1.goosepatrol.mechanics.PlayerVitalsTest" time="0.0"/>
+  <testcase name="damageAllowedAfterCooldown()" classname="uk.ac.york.eng1.goosepatrol.mechanics.PlayerVitalsTest" time="0.0"/>
+  <testcase name="staminaRecoveryHasDelay()" classname="uk.ac.york.eng1.goosepatrol.mechanics.PlayerVitalsTest" time="0.0"/>
+  <testcase name="cooldownPreventsRepeatedDamage()" classname="uk.ac.york.eng1.goosepatrol.mechanics.PlayerVitalsTest" time="0.0"/>
+  <testcase name="pauseFreezesVitals()" classname="uk.ac.york.eng1.goosepatrol.mechanics.PlayerVitalsTest" time="0.0"/>
+  <testcase name="attackReducesHealth()" classname="uk.ac.york.eng1.goosepatrol.mechanics.PlayerVitalsTest" time="0.0"/>
+  <testcase name="sprintStopsWhenExhausted()" classname="uk.ac.york.eng1.goosepatrol.mechanics.PlayerVitalsTest" time="0.0"/>
+  <testcase name="exhaustionRequiresRecovery()" classname="uk.ac.york.eng1.goosepatrol.mechanics.PlayerVitalsTest" time="0.0"/>
+  <testcase name="lethalDamageClampsHealth()" classname="uk.ac.york.eng1.goosepatrol.mechanics.PlayerVitalsTest" time="0.0"/>
+  <testcase name="stackedGoosePressureClampsAtZero()" classname="uk.ac.york.eng1.goosepatrol.mechanics.PlayerVitalsTest" time="0.0"/>
+  <testcase name="standingStillDoesNotConsumeStamina()" classname="uk.ac.york.eng1.goosepatrol.mechanics.PlayerVitalsTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

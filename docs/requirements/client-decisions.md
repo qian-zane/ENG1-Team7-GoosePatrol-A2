@@ -18,7 +18,13 @@ Status: Draft for team review
 
 ## Confirmed Decisions
 
-No new Assessment 2 client decisions have been recorded yet.
+Customer clarification received on 8 December 2026:
+
+- CD01: Leaderboards must persist across sessions.
+- CD07: Composure is an acceptable gameplay mechanic.
+- CD08: Victory or defeat may occur before five minutes, including defeat through composure depletion.
+
+All other proposed resolutions remain pending unless separately supported by customer evidence.
 
 ## Decision Recording Procedure
 

@@ -9,6 +9,11 @@ classDiagram
 
     GameScreen --> GameState
     GameScreen --> RoundOutcome
+    GameScreen *-- TutorialProgress
+    GameScreen *-- SupplyStation
+    GameScreen *-- Player
+    Player *-- PlayerAnimation
+    Geese *-- ObstacleSteering
     GameScreen *-- PlayerVitals
     GameScreen *-- Inventory
     GameScreen *-- GameTimer
@@ -73,6 +78,10 @@ classDiagram
     AchievementManager --> Achievement
 
     DifficultyLeaderboards *-- Leaderboard
+    DifficultyLeaderboards --> LeaderboardStorage
+    LeaderboardStorage --> Preferences
+    GameScreen ..> GameplayBalance
+    ItemInput ..> GameplayBalance
     Leaderboard *-- LeaderboardEntry
     EndScreen --> RoundResult
     EndScreen --> Leaderboard

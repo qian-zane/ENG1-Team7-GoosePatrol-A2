@@ -18,7 +18,7 @@ UR_ACCESS,Understand gameplay without relying solely on colour or sound.,Must,Ye
 UR_NO_EXPERIENCE,Complete the game without prior genre experience.,Must,Yes,Review
 UR_NONVIOLENT,Interact with geese without violence.,Must,Yes,Retain
 UR_PLAYABLE,"Play on Windows, macOS and Linux without obvious defects.",Must,Yes,Verify
-UR_NO_DATA,Avoid saving or transmitting personal data; inherited requirement excludes leaderboards.,Must,Yes,Pending clarification
+UR_NO_DATA,Avoid collecting unrelated personal data; permit local leaderboard nickname and score storage under CD01.,Must,Yes,Amend per CD01
 UR_THEME,"Experience a humorous, family-friendly university theme.",Should,Yes,Retain
 UR_MAINTENANCE,Support maintenance and patches after release.,Should,Yes,Review
 UR_RESTART,Restart after winning or losing.,Should,No,Verify
@@ -40,7 +40,7 @@ FR_MULTI_TARGET,Provide an item that satisfies multiple geese.,Must,Yes,Retain
 FR_ENEMY,Simulate hungry geese approaching the player for food.,Must,Yes,Retain
 FR_WAVES,Provide a predetermined number of goose waves.,Must,Yes,Retain
 FR_WAVE_COMPLETE,Detect when all geese in a wave are satisfied.,Must,Yes,Verify
-FR_JUDGEMENT,Display victory when the objective is met or defeat when time expires; early composure-based defeat requires review.,Must,Yes,Extend
+FR_JUDGEMENT,Display victory when the objective is met or defeat when time expires or composure is depleted; early outcomes are permitted under CD07 and CD08.,Must,Yes,Extend
 FR_EVENTS,Provide at least five distinct hidden events under the proposed A2 extension.,Must,Yes,Extend
 FR_EVENT_EFFECT,Provide beneficial and adverse hidden-event effects.,Must,Yes,Extend
 FR_EVENT_HINT,Allow hints without revealing the event effect.,Should,No,Review
@@ -51,13 +51,13 @@ FR_PICKUP_ITEMS,"Provide randomly spawned collectible items, including at least 
 FR_SCORE,"Calculate a score using remaining time, item use and event management.",Must,No,Implement
 FR_LEVELS,Provide selectable difficulty levels.,Should,No,Review
 FR_GOOSE_VAR,"Vary goose speed, hunger, size and resistance.",Should,No,Review
-FR_BOSS,Provide geese with substantially higher statistics.,Should,No,Review
+FR_BOSS,Provide geese with substantially higher statistics.,Should,No,Implement
 FR_TOKENS,Optionally provide tokens that unlock items.,Could,No,Review
 FR_MUSIC,Provide playful music and sound effects.,Could,No,Review
 QR_PLATFORM,"Run from one executable JAR on Windows, macOS and Linux.",Must,Yes,Verify
 QR_DEV_SOFTWARE,"Use JDK 17, Gradle and libGDX.",Must,Yes,Verify
 QR_STABLE,Complete normal gameplay without crashing.,Must,Yes,Verify
-QR_NO_DATA,Avoid save files and network connections containing user data; leaderboard reconciliation remains pending.,Must,Yes,Pending clarification
+QR_NO_DATA,Limit persistent leaderboard data to player-selected nicknames and scores; no networked leaderboard or account registration.,Must,Yes,Amend per CD01
 QR_LICENSING,Use properly licensed third-party assets.,Must,Yes,Review
 QR_ALERT,Provide visual and audible warnings before threatening goose approaches; revised terminology requires review.,Must,Yes,Verify
 QR_ACCESS_CUES,"Communicate important cues using at least two of colour, sound and text.",Must,Yes,Verify
@@ -74,4 +74,4 @@ QR_EXTENSIBLE,"Support new items, events and goose types; adding an item should 
 QR_DOCUMENTATION,"Document classes and methods using Javadoc, with class headers for all classes.",Must,Yes,Review
 QR_BONUS_SCORE,"Reward effective item and event use, combinations, early completion and wave clearance.",Could,No,Review
 FR_ACHIEVEMENTS,Detect defined achievements and apply specified score adjustments.,Must,N/A,Proposed
-FR_LEADERBOARD,"Display the five highest scores and player-selected names, subject to privacy clarification.",Must,N/A,Pending clarification
+FR_LEADERBOARD,Display and persist up to five highest scores and player-selected nicknames for each difficulty across application sessions.,Must,N/A,Implement per CD01

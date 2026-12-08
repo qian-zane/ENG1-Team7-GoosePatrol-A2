@@ -52,4 +52,22 @@ class TacticalOverlayTest {
         assertThrows(IllegalArgumentException.class,
                 () -> TacticalOverlay.project(10, 1600, -1));
     }
+
+    @Test void buildingUsesCorrectMapCoordinates() {
+        var r = TacticalOverlay.projectBounds(
+                new com.badlogic.gdx.math.Rectangle(400,320,800,640),
+                1600,1280,160,128);
+        assertEquals(40f,r.x,0.001f);
+        assertEquals(32f,r.y,0.001f);
+        assertEquals(80f,r.width,0.001f);
+        assertEquals(64f,r.height,0.001f);
+    }
+
+    @Test void partiallyOutsideBuildingIsClipped() {
+        var r = TacticalOverlay.projectBounds(
+                new com.badlogic.gdx.math.Rectangle(-100,0,200,100),
+                1600,1280,160,128);
+        assertEquals(0f,r.x,0.001f);
+        assertEquals(10f,r.width,0.001f);
+    }
 }

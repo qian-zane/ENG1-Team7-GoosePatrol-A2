@@ -1,198 +1,135 @@
 # Assessment 2 Testing Report
 
-Status: Draft for team review.
+## 1. Testing strategy
 
-## Testing methods
+Testing combines automated unit and integration tests, cross-platform CI, developer gameplay checks and independent user evaluation.
 
-Automated unit testing was selected for deterministic
-gameplay rules, including inventory, scoring, achievements,
-timed effects, movement, goose pressure and leaderboard behaviour.
+Unit tests isolate gameplay calculations and state transitions. Integration tests exercise interactions between components. Developer playtesting investigates graphical and interaction behaviour that headless tests cannot establish.
 
-Boundary-value tests examine invalid inputs, capacity
-limits, timing thresholds and exceptional conditions.
+Independent participant evaluation is reported separately in Eval2.
 
-Integration tests examine interactions between gameplay
-components, including events, inventory and round outcomes.
+## 2. Automated verification
 
-JaCoCo measures structural coverage and identifies
-weakly tested implementation areas.
+JUnit and the Gradle wrapper provide repeatable regression testing using Java 17. Mockito supports controlled testing of components that depend on graphical or application services. JaCoCo measures structural coverage.
 
-Manual regression testing complements automated tests
-by exercising graphical interfaces, controls, navigation,
-audio and observable gameplay behaviour.
+| Test area | Behaviour verified |
+|---|---|
+| Inventory and items | Consumption, selection, targeting distance, feeding limits and timed effects |
+| Player state | Movement, stamina, composure and pressure |
+| Goose behaviour | Feeding progress, wave transitions, boss configuration and charge behaviour |
+| Round management | Pause, timing, victory, defeat and restart |
+| Results | Score calculation, achievements and difficulty-specific rankings |
+| Persistence | Storage, restoration, invalid entries and save failure handling |
+| Integration | Screen transitions, input handling and resource lifecycle |
 
-Requirements traceability connects verification
-activities to the intended product behaviour.
+The requirements traceability matrix records requirement identifiers, implementation references, planned test identifiers and verification evidence. A passing test does not automatically establish complete acceptance of the associated requirement.
 
-## Testing results
+## 3. Regression results
 
-The evaluation candidate, tagged a2-evaluation-v1,
-was tested locally on 4 December 2026. Source and
-build configuration were checked against the tag.
-
-| Metric | Result |
+| Development baseline | Passing tests |
 |---|---:|
-| Automated tests | 381 |
-| Passed | 381 |
-| Failures | 0 |
-| Errors | 0 |
-| Skipped | 0 |
-| Instruction coverage | 28.21% |
-| Branch coverage | 29.87% |
-| Line coverage | 29.22% |
-| Complexity coverage | 31.50% |
-| Method coverage | 43.25% |
-| Class coverage | 63.53% |
+| PR #51 | 411 |
+| PR #52 | 531 |
+| PR #54 | 532 |
+| PR #55 | 541 |
+| PR #56 | 555 |
+| PR #63 | 641 |
 
-The automated suite completed without failures.
-Historical results containing fewer tests are retained
-as development checkpoints rather than current totals.
+The latest recorded Java regression result is 641 passing tests, with zero failures, errors or skipped tests. Website packaging has six passing automated tests.
 
-Overall coverage remains limited, particularly in
-rendering, screen coordination and graphical interaction.
-Passing tests therefore do not establish complete
-requirement satisfaction.
+The coverage-focused PR #52 increased line coverage to 88.42%. Subsequent production changes expanded the measured codebase.
 
-## Manual regression results
-
-| Development checkpoint | Recorded passing cases |
+| Coverage measure | Latest recorded result |
 |---|---:|
-| Initial acceptance testing | 15 |
-| Map and collision regression | 8 |
-| Integrated gameplay regression | 16 |
+| Instructions | 90.56% |
+| Branches | 77.44% |
+| Lines | 91.12% |
+| Complexity | 73.11% |
+| Methods | 91.77% |
+| Classes | 95.83% |
 
-These are 39 passing observations across different
-development revisions, not 39 independent tests of
-the final release.
+These measurements were recorded for the v1.7.0 candidate at revision 2f2f103 on 8 December 2026.
 
-The latest integrated regression covers menus,
-difficulty, inventory, collectibles, hidden events,
-composure, stamina, pause behaviour, scoring, achievements,
-leaderboards, restart, audio and display settings.
+## 4. Defect detection and corrective testing
 
-The results are developer-reported and are not
-independent user evaluation findings.
+The coverage improvement phase exposed previously untested paths. Additional experimental tests that did not pass were not counted as successful verification.
 
-## Remaining verification
+During gameplay balancing, existing tests identified conflicts with revised feeding limits and backpack contents. Assertions were reviewed against the intended behaviour, and additional tests covered resource limits, effect refresh, targeting boundaries and inventory input isolation.
 
-Final regression testing must be repeated after
-integration and subsequent usability improvements.
+Developer playtesting identified insufficient out-of-range feedback and an intrusive first targeting overlay. Subsequent UI changes introduced clearer range indicators and improved visual presentation.
 
-Client-dependent scoring and privacy requirements,
-licensing, cross-platform graphical execution and
-independent learnability and balancing evidence
-remain outstanding.
+The developer reported successful manual acceptance of the five final UI refinements. Independent participant confirmation remains outstanding.
 
-## Evidence
+### Final developer acceptance
 
-- Clean-build record:
-  docs/testing/evaluation-v1-verification.md
+On 8 December, the developer completed Hard mode on macOS:
+30 geese, five waves, 4795 points and 2:18 elapsed time.
+The result also recorded 78 item uses and five hidden events.
 
-- Integrated manual regression:
-  docs/testing/manual/final-regression-2026-12-04.md
+Earlier gameplay observations indicated approximately
+100-120 FPS, with intermittent stuttering. Navigation
+optimisation was followed by successful developer gameplay.
+No controlled post-optimisation frame-time benchmark was recorded.
 
-- Requirement traceability:
-  docs/requirements/traceability.csv
+Automated tests cover tutorial transitions, supply timing,
+navigation, radar projection and difficulty-specific waves.
+These tests do not replace independent gameplay evaluation.
 
-- Automated CI execution:
-  https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/47393411289
+## 5. Platform and executable verification
 
-- Cross-platform verification:
-  https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/47393136685
+GitHub Actions verifies relevant changes on Ubuntu, Windows and macOS using Java 17. PR #56 passed all five relevant CI checks, including the three-platform matrix.
 
-Final public links to detailed test results, coverage
-reports and manual test cases must be verified before
-submission.
+The v1.6.0 executable was packaged and checked for archive integrity. PR #57 verified matching SHA-256 checksums for the local and published executable.
 
-## Direct access to test evidence
+Recorded v1.6.0 checksum:
 
-- [Automated test results](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/testing/automated/index.html)
-- [JaCoCo coverage report](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/testing/coverage/index.html)
-- [Manual test cases and results](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/testing/index.html)
-- [Evaluation version verification](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/testing/evaluation-v1-verification.html)
-- [Evaluation version source](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/a2-evaluation-v1)
+`a6701f9a609789668ffb76a0a491de5bf56c6156456f50f0e77d394812abc213`
 
-The published reports may be refreshed by subsequent
-CI runs. The tagged evaluation version and its recorded
-verification results identify the baseline used for
-the initial user evaluation.
+Automated cross-platform builds do not establish full graphical compatibility. Interactive checks must be recorded against the actual executable and operating system used.
 
+The final PR63 revision passed Build and Test, website
+packaging and automated verification on all three platforms.
 
-### 2026-12-07 gameplay update
+- [Final CI run](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/48157661022)
+- [Platform matrix](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/48157661018)
+- [Website packaging](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/48157661024)
 
-Java 17 clean build verified: 398 tests passed. Developer gameplay checks passed; independent evaluation remains pending.
+## 6. Evidence
 
-Implementation commit: `1ebaab6e11d83c0e94d860d4fe45877e2de9907b`.
+- [Automated test source](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/main/core/src/test)
+- [Requirements traceability](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/main/docs/requirements)
+- [Coverage improvement PR #52](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pull/52)
+- [Persistence tests PR #55](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pull/55)
+- [Gameplay regression PR #56](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pull/56)
+- [Version verification PR #57](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pull/57)
+- [Main build results](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/48054316231)
 
-See `docs/planning/development-history/2026-12-07-boss-goose.md`.
+## 7. Remaining verification
 
-## Evaluation baseline verification
+Independent user evaluation is required for learnability, usability and win-rate acceptance. Developer macOS cross-process leaderboard persistence passed. Remaining interactive platform checks require recorded evidence.
 
-Baseline: `442c5b69434f9f1975c2c854f96a2297be3b065e`.
+Coverage indicates exercised code, not defect absence. Licensing compliance is a separate acceptance activity.
 
-398 automated tests passed with no failures, errors or skips.
-Java 17 clean build succeeded.
-PR 48 passed automated verification on three operating systems.
+The final regression results must be updated if the executable changes following user evaluation.
 
-Developer-reported macOS gameplay checks covered boss feeding,
-feeding indicators, movement, fullscreen and stacked pressure.
+## 8. Representative regression cases
 
-Outstanding verification includes independent user evaluation,
-Windows and Linux graphical testing, current coverage measurement
-and targeted boss integration and item interaction checks.
+| Scenario | Expected behaviour | Recorded result |
+|---|---|---|
+| Out-of-range item use | Reject use without consuming stock | Automated pass |
+| Inventory click | Select item without casting into world | Automated pass |
+| Area feeding | Respect distinct-target limit | Automated pass |
+| Active effect refresh | Reject premature refresh | Automated pass |
+| Leaderboard restoration | Restore saved rankings in a new storage instance | Automated pass |
+| Difficulty isolation | Keep rankings separate | Automated pass |
+| Failed leaderboard save | Restore previous in-memory ranking | Automated pass |
 
+A separate developer application exit and relaunch check passed on macOS.
 
-### Latest verified development baseline (8 December 2026)
+[Detailed test suite results](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/main/docs/testing/automated/suite-results.csv)
 
-- Integrated baseline: `48b084d` (PR #52).
-- Java 17 regression: 531 tests passed, with zero failures,
-  errors or skipped tests.
-- JaCoCo line coverage: 88.42%.
-- Instruction coverage: 87.90%.
-- Branch coverage: 76.22%.
-- Five PR CI checks passed, including automated verification
-  on Windows, macOS and Linux.
-- Executable JAR integrity checks passed.
-- Post-merge deployment and independent graphical runtime
-  verification remain subject to confirmation.
-- Asset licensing and independent user evaluation remain open.
+## Versioned candidate evidence
 
-These results supersede earlier verification snapshots for
-the current development baseline. Historical results remain
-valid for their respective versions.
+Tested revision: `2f2f103` (v1.7.0).
 
-The expanded regression suite covers gameplay lifecycle, menu interaction, input handling, audio, score submission, resource management and status feedback. Mocked rendering does not establish visual correctness.
-
-
-## 2026-12-08 — Leaderboard update
-
-541 automated tests passed, including nine new persistence tests.
-
-
-### 2026-12-08 gameplay balance update
-
-Final clean Java 17 build: 555 tests, zero failures, errors or skipped tests. Coverage: INSTRUCTION: 85.93%; BRANCH: 74.26%; LINE: 87.33%; COMPLEXITY: 69.93%; METHOD: 88.04%; CLASS: 93.18%
-
-Evidence: `docs/planning/development-history/2026-12-08-gameplay-balance.md`.
-
-
-### 2026-12-08 version management
-
-The intended current evaluation baseline is v1.6.0.
-Earlier version references describe historical builds.
-Release-specific verification and independent evaluation
-must be recorded against the actual version tested.
-
-Evidence: `docs/planning/development-history/2026-12-08-version-management.md`.
-
-
-### 2026-12-08 maintenance reconciliation
-
-Current game baseline: v1.6.0.
-PR55 implements persistent local rankings under CD01.
-PR56 provides balancing and interface improvements.
-CI configuration and requirement/architecture traceability
-have been updated. Licensing, independent evaluation and
-final acceptance remain open.
-
-Evidence: `docs/planning/development-history/2026-12-08-ci-traceability.md`.
+- [Candidate verification records](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/187dde1/docs/testing/evidence/2026-12-08-v1.7.0-candidate)
