@@ -94,3 +94,8 @@ the current development baseline. Historical results remain
 valid for their respective versions.
 
 PR #52 passed five CI checks. Website deployment was skipped in the PR workflow as expected. Post-merge deployment requires separate confirmation.
+
+
+## 2026-12-08 — Leaderboard update
+
+Local Java 17 verification passed 541 tests. Remote CI verification pending.

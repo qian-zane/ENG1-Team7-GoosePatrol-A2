@@ -37,8 +37,8 @@ public class CoreMain extends Game {
 
     private SpriteBatch batch;
 
-    // A2: shared across rounds, without persistent storage.
-    private final uk.ac.york.eng1.goosepatrol.leaderboard
+    // A2: rankings restored from local storage at startup.
+    private uk.ac.york.eng1.goosepatrol.leaderboard
             .DifficultyLeaderboards leaderboards =
             new uk.ac.york.eng1.goosepatrol.leaderboard
                     .DifficultyLeaderboards();
@@ -69,6 +69,19 @@ public class CoreMain extends Game {
         fonts.put(32, createFont(generator, 32));
         fonts.put(48, createFont(generator, 48));
         generator.dispose();
+
+        var preferences = Gdx.app.getPreferences(
+                uk.ac.york.eng1.goosepatrol.leaderboard
+                        .LeaderboardStorage.STORE_NAME);
+
+        if (preferences != null) {
+            leaderboards =
+                    new uk.ac.york.eng1.goosepatrol.leaderboard
+                            .DifficultyLeaderboards(
+                            new uk.ac.york.eng1.goosepatrol.leaderboard
+                                    .LeaderboardStorage(preferences));
+        }
+
         audio.initialise();
         showMainMenu();
     }

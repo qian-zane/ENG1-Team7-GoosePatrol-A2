@@ -152,6 +152,17 @@ class ScreenLifecycleTest {
 
     @Test
     void applicationInitialisesAndDisposesResources() {
+
+        Gdx.app = org.mockito.Mockito.mock(
+                com.badlogic.gdx.Application.class);
+        var leaderboardPreferences = org.mockito.Mockito.mock(
+                com.badlogic.gdx.Preferences.class,
+                org.mockito.Mockito.RETURNS_SELF);
+        org.mockito.Mockito.when(
+                Gdx.app.getPreferences(
+                        org.mockito.ArgumentMatchers.anyString()))
+                .thenReturn(leaderboardPreferences);
+
         Files previousFiles = Gdx.files;
         Audio previousAudio = Gdx.audio;
         Gdx.files = mock(Files.class);

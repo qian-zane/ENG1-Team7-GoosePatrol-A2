@@ -270,3 +270,8 @@ the current development baseline. Historical results remain
 valid for their respective versions.
 
 The quality improvement phase increased the test suite from 411 to 531 tests and line coverage from 29.96% to 88.42%. The coverage-focused PR did not change production gameplay logic.
+
+
+## 2026-12-08 — Leaderboard update
+
+Customer clarification prompted persistent local rankings.

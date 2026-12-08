@@ -15,6 +15,13 @@ public final class Leaderboard {
     private final List<LeaderboardEntry> entries =
             new ArrayList<>();
 
+
+    private Runnable onChanged = () -> {};
+
+    void setOnChanged(Runnable listener) {
+        onChanged = java.util.Objects.requireNonNull(listener);
+    }
+
     public boolean submit(String name, int score) {
         LeaderboardEntry entry =
                 new LeaderboardEntry(name, score);
@@ -23,6 +30,7 @@ public final class Leaderboard {
             return false;
         }
 
+        var previousEntries = List.copyOf(entries);
         entries.add(entry);
         entries.sort(Comparator.comparingInt(
                 LeaderboardEntry::score).reversed());
@@ -31,6 +39,15 @@ public final class Leaderboard {
             entries.remove(entries.size() - 1);
         }
 
+        try {
+            onChanged.run();
+        } catch (RuntimeException failure) {
+            entries.clear();
+            entries.addAll(previousEntries);
+            throw new IllegalStateException(
+                    "Could not save leaderboard. Please try again.",
+                    failure);
+        }
         return true;
     }
 

@@ -16,6 +16,20 @@ public final class DifficultyLeaderboards {
         }
     }
 
+
+    /**
+     * Creates rankings backed by local persistent storage.
+     */
+    public DifficultyLeaderboards(LeaderboardStorage storage) {
+        this();
+
+        for (Difficulty difficulty : Difficulty.values()) {
+            Leaderboard board = get(difficulty);
+            storage.load(difficulty, board);
+            board.setOnChanged(() -> storage.save(difficulty, board));
+        }
+    }
+
     public Leaderboard get(Difficulty difficulty) {
         return boards.get(Objects.requireNonNull(difficulty));
     }
