@@ -461,3 +461,23 @@ Verified: 2026-12-07T23:59:54.624928+00:00
 - UI tests use mocked rendering and do not replace manual
   graphical verification or independent user evaluation.
 - AI-assisted test development executed by Qian Cao.
+
+
+## Phase 8: Resource and inherited event verification
+
+- Added seven tests covering fullscreen restoration,
+  texture caching, fallback icons, resource disposal,
+  and inherited hidden-event behaviour.
+- Java 17 regression: 517 tests passed.
+- Failures: 0; errors: 0; skipped: 0.
+- Line coverage: 85.80%.
+- Instruction coverage: 85.72%.
+- Branch coverage: 71.41%.
+- Method coverage: 87.68%.
+- Class coverage: 92.94%.
+- Executable JAR integrity and development checks passed.
+- No production gameplay changes in this phase.
+- Graphics resources were mocked where necessary.
+- Licensing and independent user evaluation remain pending.
+- AI-assisted test development; execution and repository
+  integration performed by Qian Cao.
