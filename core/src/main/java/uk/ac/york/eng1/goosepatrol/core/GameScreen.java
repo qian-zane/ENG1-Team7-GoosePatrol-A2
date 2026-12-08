@@ -80,7 +80,7 @@ public class GameScreen implements Screen {
             new uk.ac.york.eng1.goosepatrol.ui.StatusPanel();
 
 
-    private static final int TOTAL_WAVES = 3;
+    private final int totalWaves;
     private final CoreMain game;
     private final GameTimer timer;
     private final MapManager mapManager;
@@ -130,6 +130,7 @@ public class GameScreen implements Screen {
      * @param game the game managing screens and shared rendering resources */
     public GameScreen(CoreMain game) {
         this.game = game;
+        this.totalWaves = game.getDifficulty().totalWaves();
         this.timer = new GameTimer();
         this.mapManager = new MapManager();
         this.playerTexture = new Texture(
@@ -157,7 +158,8 @@ public class GameScreen implements Screen {
         //goose texture
         gooseTexture = new Texture(Gdx.files.internal("textures/geese/goose.png"));
         waveManager = new GooseWaveManager(geese, game.getBatch(), gooseTexture);
-        waveManager.configureBoss(TOTAL_WAVES, game.getDifficulty().bossFeeds);
+        waveManager.configureWaveSize(game.getDifficulty()::geeseInWave);
+        waveManager.configureBoss(totalWaves, game.getDifficulty().bossFeeds);
         // Create the first goose wave for this round.
         this.waveManager.NewWave(mapManager.getCollisionManager(), player);
         // A2: Register five distinct hidden events for this round.
@@ -611,7 +613,7 @@ public class GameScreen implements Screen {
         }
 
         // Start another wave only after the current one is cleared.
-        if (geese.isEmpty() && waveManager.getWaveCount() < TOTAL_WAVES) {
+        if (geese.isEmpty() && waveManager.getWaveCount() < totalWaves) {
             waveManager.NewWave(mapManager.getCollisionManager(), player);
         }
     }
@@ -642,8 +644,8 @@ public class GameScreen implements Screen {
 
         // Include geese in waves that have not yet spawned.
         for (int wave = waveManager.getWaveCount() + 1;
-                wave <= TOTAL_WAVES; wave++) {
-            remaining += 1 + wave;
+                wave <= totalWaves; wave++) {
+            remaining += game.getDifficulty().geeseInWave(wave);
         }
 
         RoundResult result = RoundResult.calculate(
@@ -666,7 +668,7 @@ public class GameScreen implements Screen {
                 vitals.isOverwhelmed(),
                 timer.isFinished(),
                 waveManager.getWaveCount(),
-                TOTAL_WAVES,
+                totalWaves,
                 geese.size());
 
         if (!outcome.isFinished()) {
@@ -931,7 +933,7 @@ public class GameScreen implements Screen {
 
         statusPanel.drawWaves(
                 batch, game.getFont(16), width, height,
-                waveManager.getWaveCount(), TOTAL_WAVES, geese.size());
+                waveManager.getWaveCount(), totalWaves, geese.size());
 
         inventoryView.draw(batch, game.getFont(16));
 

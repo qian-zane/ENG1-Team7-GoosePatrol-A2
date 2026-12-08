@@ -152,7 +152,7 @@ class GameScreenIntegrationTest {
         assertEquals(GameState.PAUSED,state());
         assertTrue(timer.isPaused);
         assertEquals(300f,timer.getRemaining(),0.001f);
-        assertEquals(2,geese().size());
+        assertEquals(3,geese().size());
     }
 
     @Test
@@ -237,7 +237,7 @@ class GameScreenIntegrationTest {
         assertEquals(2,
             field("waveManager",GooseWaveManager.class)
                 .getWaveCount());
-        assertEquals(3,geese().size());
+        assertEquals(4,geese().size());
     }
 
     @Test
@@ -267,7 +267,7 @@ class GameScreenIntegrationTest {
     void completingAllWavesProducesVictory() throws Exception {
         screen.resumeGame();
 
-        for(int wave=1;wave<=3;wave++) {
+        for(int wave=1;wave<=4;wave++) {
             for(Geese goose:geese())
                 while(goose.isHungry()) goose.feed();
 
@@ -392,7 +392,7 @@ class GameScreenIntegrationTest {
     void finalWaveCreatesBossChargeState() throws Exception {
         screen.resumeGame();
 
-        for (int wave = 1; wave <= 2; wave++) {
+        for (int wave = 1; wave <= 3; wave++) {
             for (Geese goose : geese())
                 while (goose.isHungry()) goose.feed();
             screen.render(0.016f);

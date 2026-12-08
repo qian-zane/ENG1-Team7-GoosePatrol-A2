@@ -12,6 +12,16 @@ public class GooseWaveManager
 
     private List<Geese> geese;
     private int waveCount;
+
+    private java.util.function.IntUnaryOperator waveSize =
+            wave -> 1 + wave;
+
+    /** Configures the round's wave progression. */
+    public void configureWaveSize(
+            java.util.function.IntUnaryOperator waveSize) {
+        this.waveSize = java.util.Objects.requireNonNull(waveSize);
+    }
+
     private int bossWave = -1;
     private int bossFeeds = 6;
 
@@ -46,7 +56,10 @@ public class GooseWaveManager
      */
     public void NewWave(CollisionManager collisionManager, PolygonSprite player) {
         int nextWave = waveCount + 1;
-        int numberOfGeese = 1 + nextWave;
+        int numberOfGeese = waveSize.applyAsInt(nextWave);
+        if (numberOfGeese <= 0) {
+            throw new IllegalStateException("Invalid wave size");
+        }
 
         List<Geese> generated = new java.util.ArrayList<>();
         List<Geese> occupied = new java.util.ArrayList<>(geese);
