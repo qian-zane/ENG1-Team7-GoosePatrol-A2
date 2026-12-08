@@ -60,7 +60,14 @@ elif totals["failures"] or totals["errors"] or totals["skipped"]:
 
 print("\n===== EXECUTABLE JAR =====")
 
-jars = list(root.glob("lwjgl3/build/libs/*.jar"))
+version = next(
+    line.split("=", 1)[1].strip()
+    for line in (root / "gradle.properties").read_text().splitlines()
+    if line.startswith("projectVersion=")
+)
+expected_jar = root / f"lwjgl3/build/libs/GoosePatrol-{version}.jar"
+jars = [expected_jar] if expected_jar.is_file() else []
+print("Expected game version:", version)
 
 if not jars:
     errors.append("Missing JAR")
@@ -86,6 +93,16 @@ for jar in jars:
                 errors.append("Invalid JAR entry point: " + jar.name)
             else:
                 print("Executable entry point:", main_class)
+
+        resource = "goose-patrol-version.txt"
+        if resource not in z.namelist():
+            errors.append("Missing runtime version resource")
+        elif z.read(resource).decode("utf-8").strip() != version:
+            errors.append("Runtime version mismatch")
+
+        if manifest_path in z.namelist():
+            if f"Implementation-Version: {version}" not in manifest.splitlines():
+                errors.append("Manifest version mismatch")
 
         bad = z.testzip()
         print(jar.name, jar.stat().st_size, "bytes")

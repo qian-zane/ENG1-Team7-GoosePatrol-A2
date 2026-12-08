@@ -9,11 +9,11 @@ The A2 repository is [qian-zane/ENG1-Team7-GoosePatrol-A2](https://github.com/qi
 | Resource | Location |
 |---|---|
 | Live project website | [GitHub Pages](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/) |
-| Game download | [Executable JAR](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/GoosePatrol-1.0.0.jar) |
+| Game download | [Executable JAR](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/GoosePatrol-1.6.0.jar) |
 | Documentation | [Documentation index](docs/README.md) |
 | Assessment 1 | [Inherited reports](docs/assessment1/) |
 | Assessment 2 | [Deliverables](docs/assessment2/) |
-| Evaluation baseline | [Tagged source](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/a2-evaluation-v1) |
+| Evaluation baseline | [Tagged source](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/v1.6.0) |
 | Verification | [Evaluation build evidence](docs/testing/evaluation-v1-verification.md) |
 | Project management | [GitHub Issues](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/issues) |
 | Continuous integration | [GitHub Actions](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions) |
@@ -82,3 +82,13 @@ and stated that the module allowed generative AI for graphics, sounds and the we
 Keep this distinction when working with the inherited material. The original website's
 Claude disclosure and asset credits remain visible; A2 website and deployment-tooling
 assistance from OpenAI Codex is also disclosed on the website.
+
+
+## Current game version
+
+- Version: v1.6.0
+- Purpose: A2 independent user evaluation baseline.
+- Executable: `GoosePatrol-1.6.0.jar`.
+- The legacy download URL remains available as a compatibility alias.
+- Previous evaluation tags and historical evidence are retained.
+- Release history: [CHANGELOG.md](CHANGELOG.md).

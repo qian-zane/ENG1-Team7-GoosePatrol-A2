@@ -43,8 +43,8 @@ The executable contains nine licence files. This does
 not establish complete redistribution compliance.
 
 
-Cozy World Kit permits game use, but public redistribution of raw assets remains unresolved. 
-Ranitaya uses CC BY 4.0, which permits redistribution with attribution. 
+Cozy World Kit permits game use, but public redistribution of raw assets remains unresolved.
+Ranitaya uses CC BY 4.0, which permits redistribution with attribution.
 Applicable LGPL obligations still require verification.
 
 The asset register records inherited and newly generated
@@ -112,3 +112,13 @@ Implemented local storage, restoration and save failure handling.
 Implemented difficulty-specific stock, casting validation, effect refresh safeguards, feeding limits and improved gameplay feedback.
 
 Evidence: `docs/planning/development-history/2026-12-08-gameplay-balance.md`.
+
+
+### 2026-12-08 version management
+
+The intended current evaluation baseline is v1.6.0.
+Earlier version references describe historical builds.
+Release-specific verification and independent evaluation
+must be recorded against the actual version tested.
+
+Evidence: `docs/planning/development-history/2026-12-08-version-management.md`.

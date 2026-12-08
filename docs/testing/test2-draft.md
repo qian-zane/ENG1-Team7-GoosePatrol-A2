@@ -174,3 +174,13 @@ The expanded regression suite covers gameplay lifecycle, menu interaction, input
 Final clean Java 17 build: 555 tests, zero failures, errors or skipped tests. Coverage: INSTRUCTION: 85.93%; BRANCH: 74.26%; LINE: 87.33%; COMPLEXITY: 69.93%; METHOD: 88.04%; CLASS: 93.18%
 
 Evidence: `docs/planning/development-history/2026-12-08-gameplay-balance.md`.
+
+
+### 2026-12-08 version management
+
+The intended current evaluation baseline is v1.6.0.
+Earlier version references describe historical builds.
+Release-specific verification and independent evaluation
+must be recorded against the actual version tested.
+
+Evidence: `docs/planning/development-history/2026-12-08-version-management.md`.

@@ -85,3 +85,13 @@ The evaluation baseline must include persistent rankings. Use fictional nickname
 Developer playtesting informed UI refinements. All five final UI checks were reported as accepted by the developer; independent evaluation remains pending.
 
 Evidence: `docs/planning/development-history/2026-12-08-gameplay-balance.md`.
+
+
+### 2026-12-08 version management
+
+The intended current evaluation baseline is v1.6.0.
+Earlier version references describe historical builds.
+Release-specific verification and independent evaluation
+must be recorded against the actual version tested.
+
+Evidence: `docs/planning/development-history/2026-12-08-version-management.md`.
