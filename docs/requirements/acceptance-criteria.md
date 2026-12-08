@@ -21,7 +21,7 @@ Status: Draft for team review
 | FR_JUDGEMENT | The game correctly determines and displays the win or loss outcome | Automated and manual testing |
 | FR_SCORE | The final score reflects completion time, item use and hidden event management | Automated test |
 | FR_ACHIEVEMENTS | Defined achievements are detected correctly and apply their specified score adjustments | Automated test |
-| FR_LEADERBOARD | The leaderboard displays up to five highest scores with associated player names | Automated and manual testing |
+| FR_LEADERBOARD | The leaderboard displays up to five highest scores per difficulty with player-chosen nicknames and persists between application sessions | Automated and manual testing |
 
 ## Quality Requirements
 
@@ -29,7 +29,7 @@ Status: Draft for team review
 |---|---|---|
 | QR_PLATFORM | The executable JAR runs on Windows, macOS and Linux using the supported Java runtime | Cross-platform manual testing |
 | QR_STABLE | A complete gameplay session finishes without unhandled exceptions | Integration and manual testing |
-| QR_NO_DATA | Data collection and storage comply with the confirmed privacy requirements | Code review and testing |
+| QR_NO_DATA | Local leaderboard storage is limited to nicknames and scores under CD01; unrelated personal data is not required | Code review and testing |
 | QR_LICENSING | All distributed third-party assets and dependencies have documented licence information | Licence audit |
 | QR_ACCESS_CUES | Essential gameplay information is not communicated through colour or sound alone | Manual testing and user evaluation |
 | QR_OUT_OF_BOUNDS | The player cannot move outside the permitted map boundaries | Automated and manual testing |

@@ -18,7 +18,7 @@ UR_ACCESS,Must,Yes,Review
 UR_NO_EXPERIENCE,Must,Yes,Review
 UR_NONVIOLENT,Must,Yes,Retain
 UR_PLAYABLE,Must,Yes,Verify
-UR_NO_DATA,Must,Yes,Pending clarification
+UR_NO_DATA,Must,Yes,Amend per CD01
 UR_THEME,Should,Yes,Retain
 UR_MAINTENANCE,Should,Yes,Review
 UR_RESTART,Should,No,Verify
@@ -51,13 +51,13 @@ FR_PICKUP_ITEMS,Must,No,Implement
 FR_SCORE,Must,No,Implement
 FR_LEVELS,Should,No,Review
 FR_GOOSE_VAR,Should,No,Review
-FR_BOSS,Should,No,Review
+FR_BOSS,Should,No,Implement
 FR_TOKENS,Could,No,Review
 FR_MUSIC,Could,No,Review
 QR_PLATFORM,Must,Yes,Verify
 QR_DEV_SOFTWARE,Must,Yes,Verify
 QR_STABLE,Must,Yes,Verify
-QR_NO_DATA,Must,Yes,Pending clarification
+QR_NO_DATA,Must,Yes,Amend per CD01
 QR_LICENSING,Must,Yes,Review
 QR_ALERT,Must,Yes,Verify
 QR_ACCESS_CUES,Must,Yes,Verify
@@ -74,4 +74,4 @@ QR_EXTENSIBLE,Must,Yes,Review
 QR_DOCUMENTATION,Must,Yes,Review
 QR_BONUS_SCORE,Could,No,Review
 FR_ACHIEVEMENTS,Must,N/A,Proposed
-FR_LEADERBOARD,Must,N/A,Pending clarification
+FR_LEADERBOARD,Must,N/A,Implement per CD01
