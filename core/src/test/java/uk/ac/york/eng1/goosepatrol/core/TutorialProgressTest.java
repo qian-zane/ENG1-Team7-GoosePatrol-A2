@@ -35,4 +35,28 @@ class TutorialProgressTest {
         t.observe(32,false,false,false);
         assertEquals(TutorialProgress.Step.SELECT,t.getStep());
     }
+
+    @Test void instructionsMatchEachSkill() {
+        var t=new TutorialProgress();
+        assertTrue(t.instruction().contains("WASD"));
+        t.observe(64,false,false,false);
+        assertTrue(t.instruction().contains("Select"));
+        t.observe(0,true,false,false);
+        assertTrue(t.instruction().contains("oats"));
+        t.observe(0,false,true,false);
+        assertTrue(t.instruction().contains("SHIFT"));
+        t.observe(64,false,false,true);
+        assertTrue(t.instruction().contains("ready"));
+        t.observe(100,true,true,true);
+        assertEquals(TutorialProgress.Step.COMPLETE,t.getStep());
+    }
+
+    @Test void negativeMovementDoesNotUndoProgress() {
+        var t=new TutorialProgress();
+        t.observe(32,false,false,false);
+        t.observe(-100,false,false,false);
+        t.observe(32,false,false,false);
+        assertEquals(TutorialProgress.Step.SELECT,t.getStep());
+    }
+
 }

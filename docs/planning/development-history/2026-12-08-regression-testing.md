@@ -46,3 +46,31 @@ not actual GPU output or cross-platform visual correctness.
 | Class | 95.83% |
 
 No production code changes.
+
+## Final regression batch
+
+- Added 12 tutorial, supply and round integration tests.
+- Verified Easy and Hard wave progression and victory conditions.
+- Verified tutorial navigation and timer isolation.
+- Verified supply interruption and pause behaviour.
+- All 641 tests passed without failures, errors or skipped tests.
+- Total targeted regression tests added: 49.
+- No production code changes during regression testing.
+
+| Metric | Before regression work | Final |
+|---|---:|---:|
+| Tests | 592 | 641 |
+| Instruction | 83.26% | 90.24% |
+| Branch | 71.14% | 77.12% |
+| Line | 84.60% | 90.86% |
+| Complexity | 66.86% | 72.80% |
+| Method | 87.63% | 91.76% |
+| Class | 93.75% | 95.83% |
+
+## Limitations
+
+Automated wave completion does not establish human
+playability or difficulty balance. Mock-based rendering
+tests do not establish GPU rendering correctness.
+Independent evaluation, actual Hard completion and
+quantitative performance measurements remain outstanding.

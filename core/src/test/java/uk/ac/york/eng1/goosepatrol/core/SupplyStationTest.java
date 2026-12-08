@@ -60,4 +60,14 @@ class SupplyStationTest {
         s.cancel();
         assertEquals(0f,s.progress());
     }
+
+    @Test void progressIsNormalizedAndResetsAfterResupply() {
+        var s=new SupplyStation();
+        assertFalse(s.update(1.5f,true,true,false,false));
+        assertEquals(0.5f,s.progress(),0.001f);
+        assertTrue(s.update(1.5f,true,true,false,false));
+        assertEquals(0f,s.progress(),0.001f);
+        assertEquals(20f,s.cooldown(),0.001f);
+    }
+
 }

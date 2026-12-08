@@ -455,4 +455,128 @@ class GameScreenIntegrationTest {
         assertTrue(timer.isPaused);
         verify(game).showEndScreen(any(RoundResult.class),anyString());
     }
+
+    private void recreateRound(Difficulty difficulty,
+                               boolean tutorialMode) throws Exception {
+        screen.dispose();
+        when(game.getDifficulty()).thenReturn(difficulty);
+        screen=new GameScreen(game,tutorialMode);
+        timer=field("timer",GameTimer.class);
+    }
+
+    private void completeTutorialSkills() throws Exception {
+        TutorialProgress t=field("tutorial",TutorialProgress.class);
+        t.observe(64,false,false,false);
+        t.observe(0,true,false,false);
+        t.observe(0,false,true,false);
+        t.observe(64,false,false,true);
+        assertEquals(TutorialProgress.Step.COMPLETE,t.getStep());
+    }
+
+    @Test
+    void tutorialHasOneGooseAndNoSupplyStation() throws Exception {
+        recreateRound(Difficulty.NORMAL,true);
+        assertEquals(1,geese().size());
+        assertNull(field("supplyBounds",Rectangle.class));
+        screen.render(1f);
+        assertEquals(GameState.RUNNING,state());
+        assertEquals(300f,timer.getRemaining(),0.001f);
+        verify(game,never()).showEndScreen(
+            any(RoundResult.class),anyString());
+    }
+
+    @Test
+    void unfinishedTutorialEscapeReturnsToMainMenu() throws Exception {
+        recreateRound(Difficulty.NORMAL,true);
+        when(input.isKeyJustPressed(Input.Keys.ESCAPE))
+            .thenReturn(true);
+        screen.render(0.016f);
+        verify(game).showMainMenu();
+        verify(game,never()).showDifficultyMenu();
+    }
+
+    @Test
+    void completedTutorialEnterOpensDifficultyMenu() throws Exception {
+        recreateRound(Difficulty.NORMAL,true);
+        completeTutorialSkills();
+        when(input.isKeyJustPressed(Input.Keys.ENTER))
+            .thenReturn(true);
+        screen.render(0.016f);
+        verify(game).showDifficultyMenu();
+    }
+
+    @Test
+    void completedTutorialEscapeOpensDifficultyMenu() throws Exception {
+        recreateRound(Difficulty.NORMAL,true);
+        completeTutorialSkills();
+        when(input.isKeyJustPressed(Input.Keys.ESCAPE))
+            .thenReturn(true);
+        screen.render(0.016f);
+        verify(game).showDifficultyMenu();
+        verify(game,never()).showMainMenu();
+    }
+
+    @Test
+    void completedTutorialWaitsForConfirmation() throws Exception {
+        recreateRound(Difficulty.NORMAL,true);
+        completeTutorialSkills();
+        screen.render(10f);
+        assertEquals(300f,timer.getRemaining(),0.001f);
+        verify(game,never()).showDifficultyMenu();
+        verify(game,never()).showEndScreen(
+            any(RoundResult.class),anyString());
+    }
+
+    @Test
+    void easyRoundCompletesThreeWaves() throws Exception {
+        recreateRound(Difficulty.EASY,false);
+        screen.resumeGame();
+        for(int wave=1;wave<=3;wave++) {
+            assertEquals(wave+2,geese().size());
+            for(Geese goose:geese())
+                while(goose.isHungry()) goose.feed();
+            screen.render(0.016f);
+        }
+        assertEquals(GameState.WON,state());
+        verify(game).showEndScreen(
+            any(RoundResult.class),eq("YOU WIN!"));
+    }
+
+    @Test
+    void hardRoundCompletesFiveWaves() throws Exception {
+        recreateRound(Difficulty.HARD,false);
+        screen.resumeGame();
+        for(int wave=1;wave<=5;wave++) {
+            assertEquals(wave+3,geese().size());
+            if(wave==5) {
+                Geese boss=geese().stream()
+                    .filter(Geese::isBoss).findFirst().orElseThrow();
+                assertEquals(15,boss.getRequiredFeeds());
+            }
+            for(Geese goose:geese())
+                while(goose.isHungry()) goose.feed();
+            screen.render(0.016f);
+        }
+        assertEquals(GameState.WON,state());
+        verify(game).showEndScreen(
+            any(RoundResult.class),eq("YOU WIN!"));
+    }
+
+    @Test
+    void pausePreservesSupplyCooldown() throws Exception {
+        SupplyStation supply=field("supply",SupplyStation.class);
+        assertTrue(supply.update(3f,true,true,false,false));
+        screen.render(10f);
+        assertEquals(20f,supply.cooldown(),0.001f);
+    }
+
+    @Test
+    void supplyProgressCancelsWhenRoundPaused() throws Exception {
+        screen.resumeGame();
+        SupplyStation supply=field("supply",SupplyStation.class);
+        supply.update(2f,true,true,false,false);
+        screen.pauseGame();
+        assertEquals(0f,supply.progress(),0.001f);
+    }
+
 }
