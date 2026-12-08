@@ -6,6 +6,23 @@ public enum Difficulty {
     NORMAL(1.10f, 10, 20, 0.6f, 6f, 10),
     HARD(1.35f, 15, 25, 0.45f, 4f, 15);
 
+    /** Number of waves in this difficulty. */
+    public int totalWaves() {
+        return switch (this) {
+            case EASY -> 3;
+            case NORMAL -> 4;
+            case HARD -> 5;
+        };
+    }
+
+    /** Number of geese in a wave, including the final boss. */
+    public int geeseInWave(int wave) {
+        if (wave < 1 || wave > totalWaves()) {
+            throw new IllegalArgumentException("Invalid wave");
+        }
+        return wave + (this == HARD ? 3 : 2);
+    }
+
     public final float gooseSpeed;
     public final int approachPressure;
     public final int rushPressure;

@@ -2,7 +2,7 @@
 
 Contributor: Qian Cao
 Team: Team 7 (Nuketown)
-Last updated: 4 December 2026
+Last updated: 8 December 2026
 
 ## Contributions to date
 
@@ -614,3 +614,39 @@ distribution obligations are recorded under issue #22.
 
 Evidence: `docs/licensing/` and
 `docs/planning/development-history/2026-12-08-licensing-review.md`.
+
+
+### 8 December 2026 — Report consolidation
+
+- Consolidated eight A2 report drafts against v1.6.0.
+- Reconciled requirements and verified traceability links.
+- Updated architecture diagrams and risk evidence.
+- Generated report previews and checked page counts.
+- Preserved historical records and outstanding acceptance limitations.
+
+AI assistance was used. Independent participant results
+and final team approval remain outstanding.
+
+
+## 8 December 2026 - v1.7 gameplay and verification
+
+Contributor: Qian Cao (qian-zane).
+
+- Implemented difficulty-specific waves and expanded round feedback.
+- Added interactive onboarding, inventory grouping and tactical resupply.
+- Implemented obstacle-aware navigation and performance refinements.
+- Added player animation, radar improvements and performance diagnostics.
+- Updated gameplay control documentation.
+- Expanded targeted regression testing and archived raw test evidence.
+- Completed developer Hard-mode gameplay acceptance.
+- Verified final cross-platform CI results.
+
+Final gameplay revision: ea45b81.
+Integration evidence: PR63.
+Regression result: 641 passing tests, zero failures, errors or skips.
+Line coverage: 90.87%.
+Branch coverage: 77.23%.
+
+Implementation and documentation were AI-assisted.
+Changes were executed and reviewed locally by Qian Cao.
+Independent participant evaluation is not claimed as completed.

@@ -1,0 +1,18 @@
+classDiagram
+    direction TB
+    CoreMain --> GameScreen
+    CoreMain --> EndScreen
+    GameScreen --> Player
+    GameScreen --> GooseWaveManager
+    GameScreen --> Inventory
+    GameScreen --> TutorialProgress
+    GameScreen --> SupplyStation
+    GameScreen --> RoundResult
+    Player --> PlayerAnimation
+    GooseWaveManager --> Geese
+    Geese --> ObstacleSteering
+    Inventory --> Item
+    RoundResult --> ScoreCalculator
+    RoundResult --> AchievementManager
+    EndScreen --> Leaderboard
+    Leaderboard --> LeaderboardStorage : persistence callback

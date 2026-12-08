@@ -131,6 +131,10 @@ public class CoreMain extends Game {
         switchScreen(new MainMenuScreen(this));
     }
 
+    public void startTutorial() {
+        switchScreen(new GameScreen(this, true));
+    }
+
     public void startNewGame() {
         //Calls switchScreen method to the starting (pause) screen
         switchScreen(new GameScreen(this));

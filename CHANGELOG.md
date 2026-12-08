@@ -1,5 +1,27 @@
 # Changelog
 
+## v1.7.0 - 2026-12-08 (development candidate)
+
+### Gameplay
+- Optional interactive tutorial.
+- Three Easy, four Normal and five Hard waves.
+- Tactical resupply station and grouped food inventory.
+- Expanded round statistics and gameplay guidance.
+
+### Navigation and presentation
+- Obstacle-aware goose navigation and performance optimisation.
+- Player movement animation.
+- Expanded tactical radar and performance diagnostics.
+
+### Verification
+- 641 passing Java tests.
+- 90.87% line coverage and 77.23% branch coverage.
+- Developer Hard-mode victory: 4795 points.
+- Updated architecture, requirements and assessment report drafts.
+
+Independent evaluation, distribution review and final release
+approval remain outstanding.
+
 ## v1.6.0 - 2026-12-08
 
 First planned numbered A2 release.

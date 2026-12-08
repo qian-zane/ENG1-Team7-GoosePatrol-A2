@@ -1,0 +1,16 @@
+{
+  "tests": {
+    "tests": 641,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "coverage_percent": {
+    "INSTRUCTION": 90.25,
+    "BRANCH": 77.23,
+    "LINE": 90.87,
+    "COMPLEXITY": 72.92,
+    "METHOD": 91.77,
+    "CLASS": 95.83
+  }
+}

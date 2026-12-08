@@ -1,109 +1,79 @@
 # Assessment 2 User Evaluation
 
 Project: Goose Patrol
+
 Team: Team 7 (Nuketown)
-Version: 0.1
-Status: Evaluation not yet completed
 
-## Evaluation method
+Evaluation baseline: v1.6.0; v1.7 candidate awaiting selection
 
-A task-based usability evaluation is proposed using
-eligible participants from other teams.
+Status: Independent evaluation outstanding.
 
-Participants will complete representative gameplay tasks
-while the evaluator records task completion, difficulties
-and assistance.
+## Evaluation objectives
 
-Post-session questions will collect subjective feedback
-and participant-rated usability problem severity.
+The evaluation investigates learnability, gameplay clarity,
+difficulty, accessibility and interaction problems that
+automated regression tests cannot establish.
 
-The method is intended to identify learnability and
-interaction problems that automated tests cannot establish.
+Particular attention is given to QR_NEWBIE, QR_WINNABLE,
+QR_ACCESS_CUES and the clarity of non-contact composure pressure.
 
-## Results
+## Method and participants
+
+The planned sample consists of seven adult students from
+other ENG1 teams. Participation is voluntary and requires
+informed consent before the session.
+
+Evaluation authorisation must be confirmed before recruitment
+and participant testing proceed.
+
+Each session uses predefined gameplay tasks, observation,
+think-aloud feedback and a post-session questionnaire.
+Sessions are limited to 30 minutes.
+
+## Evaluation tasks
+
+| Area | Observation |
+|---|---|
+| Starting a round | Difficulty selection and initial pause |
+| Understanding objectives | Recognition of the timer, waves and remaining geese |
+| Item interaction | Selection, targeting, feeding and collection |
+| Player feedback | Interpretation of stamina, composure and warnings |
+| Pause and resume | Ability to interrupt and continue gameplay |
+| Round completion | Understanding victory, defeat, score and achievements |
+| Leaderboard | Optional submission using a fictional nickname |
+
+Record completion, assistance, difficulties and participant
+severity ratings using the agreed evaluation protocol.
+
+## Results and analysis
 
 No independent participant results have yet been collected.
 
-The final report will summarise actual observed problems,
-participant severity ratings and supporting evidence.
+The final analysis will report actual participant numbers,
+task completion, observed usability problems, severity ratings,
+Easy-mode outcomes and evidence-based recommendations.
 
-Developer regression results will not be presented as
-independent user evaluation results.
+The observed win rate must identify its denominator and
+distinguish first-attempt success from success within two attempts.
 
-## Supporting evidence
+Developer playtesting and the 641 passing automated tests
+are development evidence, not independent usability results.
 
-- protocol.md
-- questionnaire.md
-- participants.csv
-- task-results.csv
-- usability-problems.csv
-- round-results.csv
+## Data protection and evidence
 
-Only appropriately anonymised evidence may be published.
+Use participant codes and fictional leaderboard nicknames.
+Keep consent records and raw evaluation data in restricted
+University storage, separately from published project evidence.
 
-## Evaluation baseline and additional observations
+Only appropriately anonymised findings may be published.
 
-The evaluation uses the gameplay revision recorded in
-evaluation-baseline-v2.md.
+- [Evaluation baseline](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/main/docs/evaluation/evaluation-baseline-v1.6.0.md)
+- [Evaluation protocol](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/main/docs/evaluation/protocol.md)
 
-Additional observations concern feeding progress, boss difficulty,
-active round playtime and cumulative pressure feedback.
+## Limitations
 
-No participant results or satisfaction ratings are claimed
-before independent evaluation has taken place.
-
-
-### Latest verified development baseline (8 December 2026)
-
-- Integrated baseline: `48b084d` (PR #52).
-- Java 17 regression: 531 tests passed, with zero failures,
-  errors or skipped tests.
-- JaCoCo line coverage: 88.42%.
-- Instruction coverage: 87.90%.
-- Branch coverage: 76.22%.
-- Five PR CI checks passed, including automated verification
-  on Windows, macOS and Linux.
-- Executable JAR integrity checks passed.
-- Post-merge deployment and independent graphical runtime
-  verification remain subject to confirmation.
-- Asset licensing and independent user evaluation remain open.
-
-These results supersede earlier verification snapshots for
-the current development baseline. Historical results remain
-valid for their respective versions.
-
-The latest integrated development baseline is 48b084d. Confirm the exact executable used before conducting participant sessions. No participant results are claimed.
-
-
-## 2026-12-08 — Leaderboard update
-
-The evaluation baseline must include persistent rankings. Use fictional nicknames during evaluation.
-
-
-### 2026-12-08 gameplay balance update
-
-Developer playtesting informed UI refinements. All five final UI checks were reported as accepted by the developer; independent evaluation remains pending.
-
-Evidence: `docs/planning/development-history/2026-12-08-gameplay-balance.md`.
-
-
-### 2026-12-08 version management
-
-The intended current evaluation baseline is v1.6.0.
-Earlier version references describe historical builds.
-Release-specific verification and independent evaluation
-must be recorded against the actual version tested.
-
-Evidence: `docs/planning/development-history/2026-12-08-version-management.md`.
-
-
-### 2026-12-08 maintenance reconciliation
-
-Current game baseline: v1.6.0.
-PR55 implements persistent local rankings under CD01.
-PR56 provides balancing and interface improvements.
-CI configuration and requirement/architecture traceability
-have been updated. Licensing, independent evaluation and
-final acceptance remain open.
-
-Evidence: `docs/planning/development-history/2026-12-08-ci-traceability.md`.
+The planned sample is small and consists of students.
+Results cannot establish usability for every potential player.
+Record the actual executable version and testing environment
+for each session. Any subsequent changes require separate
+verification.

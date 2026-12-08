@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="uk.ac.york.eng1.goosepatrol.HUDCoverageTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-08T20:46:17.383Z" hostname="ZanedeMacBook-Pro.local" time="1.282">
+  <properties/>
+  <testcase name="hudDisplaysWarningsAndDisposesResources()" classname="uk.ac.york.eng1.goosepatrol.HUDCoverageTest" time="1.282"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

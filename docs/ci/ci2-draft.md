@@ -1,130 +1,60 @@
-# Assessment 2 Continuous Integration
+# Continuous integration report
 
-Status: Draft for team review.
+## 6a. Approach and rationale
 
-## 6a. Continuous integration approach
+GitHub Actions was selected because the inherited project already uses GitHub and Gradle. Repository-integrated automation provides visible feedback on proposed changes without requiring a separate build server.
 
-GitHub Actions was selected because the inherited project
-already uses GitHub and Gradle. Repository-integrated
-automation reduces additional infrastructure and
-provides visible feedback on proposed changes.
+The Gradle wrapper and Temurin Java 17 standardise the build environment. JUnit provides automated regression testing, while JaCoCo identifies untested paths and supports targeted improvements.
 
-The Gradle wrapper standardises the build procedure.
-Temurin Java 17 matches the target Java environment.
-JUnit verifies gameplay logic, while JaCoCo identifies
-untested code and supports targeted regression testing.
+| Workflow | Purpose | Outputs |
+|---|---|---|
+| Build and Test | Verify Java changes and package the game | Test reports, coverage, executable JAR |
+| Platform Verification | Test relevant changes on Ubuntu, Windows and macOS | Platform-specific results and JARs |
+| Website | Verify packaging and publish integrated deliverables | Website artifact and main-branch deployment |
 
-| Pipeline | Triggers | Inputs | Outputs |
-|---|---|---|---|
-| Build and Test | Main push; PR to main or feature/expanded-items; manual | Java source, tests, Gradle configuration | Test reports, coverage and executable JAR |
-| Platform Verification | Relevant PRs; manual | Java source, tests and build configuration | Platform-specific test reports and JARs |
-| Website | Relevant repository changes, manual | Website, documents, source and packaging tools | Validated website artifact and main deployment |
+Separate verification and publication workflows allow proposed changes to be tested without deploying unmerged code. Deployment is restricted to main.
 
-Separating software verification from website publication
-allows proposed changes to be checked without publishing
-unreviewed development versions.
+Manual-only integration was unsuitable because it would make regression checks less repeatable and harder to audit. A single-platform pipeline would also provide weaker evidence for the cross-platform requirement.
 
-Automated verification complements rather than replaces
-manual gameplay testing and independent user evaluation.
+## 6b. Implemented infrastructure and evidence
 
-## 6b. Implemented infrastructure
+The main workflow checks out the repository, configures Java 17 and Gradle, executes automated tests, generates coverage and builds the executable. Test reports and executable artifacts are retained.
 
-The main build workflow uses Ubuntu, Temurin Java 17
-and the Gradle wrapper. It executes automated tests,
-generates coverage reports and packages the executable
-JAR. Test reports are retained for investigation.
+The platform matrix extends automated verification to Windows, macOS and Ubuntu. The website workflow tests its Python packaging tools, assembles the website and publishes the main-branch artifact.
 
-Platform Verification extends automated verification
-to Ubuntu, Windows and macOS.
+PR #52 expanded the automated suite from 411 to 531 tests and increased line coverage to 88.42%. Subsequent gameplay changes increased the suite to 555 tests. The versioned v1.7.0 candidate passed 641 tests with 91.12% line coverage.
 
-The website workflow tests the packaging scripts,
-builds the game and assembles the project website.
-Deployment is restricted to the main branch.
+PR #56 passed all five relevant CI checks. PR #57 introduced consistent version metadata and verified that the published v1.6.0 executable matched the local JAR. PR #59 upgraded major workflow actions and passed all five relevant checks.
 
-PR39 passed the main build, website build and
-three platform jobs. Deployment was skipped on the
-pull request and subsequently succeeded on main.
-The evaluation version is tagged a2-evaluation-v1.
+| Verification | Recorded result |
+|---|---|
+| Java regression | 641 passed; zero failures, errors or skips |
+| Website tests | 6 passed |
+| Line coverage | 91.12% |
+| Branch coverage | 77.44% |
+| Platform matrix | Three operating systems passed |
 
-This establishes successful automated builds and tests
-in the selected environments, not complete interactive
-graphical compatibility.
+PR63 passed all five relevant verification jobs at the
+final gameplay revision. Website deployment was correctly
+skipped because the changes had not been merged into main.
 
-## Infrastructure evidence
+- [Final build](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/48157661022)
+- [Final platform verification](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/48157661018)
 
-- Build and Test: https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/47393411289
-- Platform Verification: https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/47393136685
-- Website build: https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/47393411410
-- Workflow definitions: https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/main/.github/workflows
+## Evidence and limitations
 
-Final submission evidence must be updated after integration.
+- [Workflow definitions](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/main/.github/workflows)
+- [Coverage improvement PR #52](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pull/52)
+- [Gameplay verification PR #56](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pull/56)
+- [Version verification PR #57](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pull/57)
+- [CI maintenance PR #59](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pull/59)
+- [Main build evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/48054316231)
+- [Website deployment evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/48054316250)
 
-## PR 48 continuous integration evidence
+Automated platform checks establish build and test compatibility, not complete interactive graphical compatibility. Coverage is not proof of defect absence. Independent usability evaluation and outstanding licensing checks remain separate acceptance activities.
 
-PR 48 recorded five successful checks and one expected
-pre-merge deployment skip.
+## Versioned candidate evidence
 
-Successful checks included Build and Test, website build,
-and platform verification on Ubuntu, Windows and macOS.
+Tested revision: `2f2f103` (v1.7.0).
 
-Evidence:
-https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pull/48
-
-Main-branch deployment and published download verification
-must be checked separately.
-
-
-### Latest verified development baseline (8 December 2026)
-
-- Integrated baseline: `48b084d` (PR #52).
-- Java 17 regression: 531 tests passed, with zero failures,
-  errors or skipped tests.
-- JaCoCo line coverage: 88.42%.
-- Instruction coverage: 87.90%.
-- Branch coverage: 76.22%.
-- Five PR CI checks passed, including automated verification
-  on Windows, macOS and Linux.
-- Executable JAR integrity checks passed.
-- Post-merge deployment and independent graphical runtime
-  verification remain subject to confirmation.
-- Asset licensing and independent user evaluation remain open.
-
-These results supersede earlier verification snapshots for
-the current development baseline. Historical results remain
-valid for their respective versions.
-
-PR #52 passed five CI checks. Website deployment was skipped in the PR workflow as expected. Post-merge deployment requires separate confirmation.
-
-
-## 2026-12-08 — Leaderboard update
-
-Local Java 17 verification passed 541 tests. Remote CI verification pending.
-
-
-### 2026-12-08 gameplay balance update
-
-Local Java 17 clean build passed 555 tests. Remote PR checks and deployment verification remain pending.
-
-Evidence: `docs/planning/development-history/2026-12-08-gameplay-balance.md`.
-
-
-### 2026-12-08 version management
-
-The intended current evaluation baseline is v1.6.0.
-Earlier version references describe historical builds.
-Release-specific verification and independent evaluation
-must be recorded against the actual version tested.
-
-Evidence: `docs/planning/development-history/2026-12-08-version-management.md`.
-
-
-### 2026-12-08 maintenance reconciliation
-
-Current game baseline: v1.6.0.
-PR55 implements persistent local rankings under CD01.
-PR56 provides balancing and interface improvements.
-CI configuration and requirement/architecture traceability
-have been updated. Licensing, independent evaluation and
-final acceptance remain open.
-
-Evidence: `docs/planning/development-history/2026-12-08-ci-traceability.md`.
+- [Candidate verification records](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/187dde1/docs/testing/evidence/2026-12-08-v1.7.0-candidate)

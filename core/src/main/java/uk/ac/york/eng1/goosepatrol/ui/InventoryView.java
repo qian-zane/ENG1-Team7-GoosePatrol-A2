@@ -36,20 +36,28 @@ public final class InventoryView {
         return UiScale.width() >= 460 ? 10 : 5;
     }
 
+    private float categoryGap() {
+        int food = inventory.getFoodCount();
+        return food > 0 && food < inventory.getItems().size()
+                && food % columns() != 0 ? 16f : 0f;
+    }
+
     private float slotSize() {
         return Math.min(46f,
                 Math.max(16f,
-                    (UiScale.width() - 24f)
+                    (UiScale.width() - 24f - categoryGap())
                     / columns() - 4f));
     }
 
     private float barWidth() {
-        return columns() * (slotSize() + 4f) - 4f;
+        return columns() * (slotSize() + 4f) - 4f + categoryGap();
     }
 
     private float slotX(int index) {
+        int boundary = inventory.getFoodCount() % columns();
         return (UiScale.width() - barWidth()) / 2f
-                + (index % columns()) * (slotSize() + 4f);
+                + (index % columns()) * (slotSize() + 4f)
+                + (index % columns() >= boundary ? categoryGap() : 0f);
     }
 
     private float slotY(int index) {
@@ -118,7 +126,9 @@ public final class InventoryView {
 
             rectangle(batch,
                     selected ? new Color(0.95f, 0.80f, 0.38f, 0.95f)
-                             : new Color(0.72f, 0.76f, 0.70f, 0.45f),
+                             : (i < inventory.getFoodCount()
+    ? new Color(0.82f, 0.72f, 0.43f, 0.65f)
+    : new Color(0.72f, 0.76f, 0.70f, 0.45f)),
                     x, y, size, size);
 
             rectangle(batch,

@@ -17,7 +17,7 @@ import uk.ac.york.eng1.goosepatrol.ui.ScreenshotCapture;
 public final class MainMenuScreen extends ScreenAdapter {
 
     private enum Page {
-        MAIN, DIFFICULTY, LEADERBOARD, HELP, SETTINGS
+        WELCOME, MAIN, DIFFICULTY, LEADERBOARD, HELP, SETTINGS
     }
 
     private final CoreMain game;
@@ -27,6 +27,22 @@ public final class MainMenuScreen extends ScreenAdapter {
 
     private Page page = Page.MAIN;
     private int selected;
+    private static final String ONBOARDING_STORE =
+            "goose-patrol-onboarding-v1";
+
+    private boolean firstVisit() {
+        var prefs = Gdx.app.getPreferences(ONBOARDING_STORE);
+        return prefs != null
+                && !prefs.getBoolean("welcomeSeen", false);
+    }
+
+    private void acknowledgeWelcome() {
+        var prefs = Gdx.app.getPreferences(ONBOARDING_STORE);
+        if (prefs != null) {
+            prefs.putBoolean("welcomeSeen", true);
+            prefs.flush();
+        }
+    }
     private int rankingDifficulty = 1;
 
     private float width;
@@ -51,6 +67,9 @@ public final class MainMenuScreen extends ScreenAdapter {
 
     private String[] options() {
         return switch (page) {
+            case WELCOME -> new String[] {
+                "Start Tutorial", "Skip Tutorial"
+            };
             case MAIN -> new String[] {
                 "Play", "Leaderboard",
                 "How to Play", "Settings", "Exit"
@@ -61,7 +80,7 @@ public final class MainMenuScreen extends ScreenAdapter {
             case LEADERBOARD -> new String[] {
                 "Change difficulty", "Back"
             };
-            case HELP -> new String[] {"Back"};
+            case HELP -> new String[] {"Interactive Tutorial", "Back"};
             case SETTINGS -> new String[] {
                 "Music: " + Math.round(game.getAudio()
                         .getSettings().getMusicVolume() * 100) + "%",
@@ -85,6 +104,7 @@ public final class MainMenuScreen extends ScreenAdapter {
 
     private float buttonY(int index) {
         float top = switch (page) {
+            case WELCOME -> height * 0.43f;
             case MAIN, DIFFICULTY, SETTINGS -> height * 0.65f;
             case LEADERBOARD, HELP -> height * 0.23f;
         };
@@ -115,9 +135,16 @@ public final class MainMenuScreen extends ScreenAdapter {
 
     private boolean activate() {
         switch (page) {
+            case WELCOME -> {
+                if (selected == 0) {
+                    game.startTutorial();
+                    return true;
+                }
+                open(Page.DIFFICULTY);
+            }
             case MAIN -> {
                 switch (selected) {
-                    case 0 -> open(Page.DIFFICULTY);
+                    case 0 -> open(Page.WELCOME);
                     case 1 -> open(Page.LEADERBOARD);
                     case 2 -> open(Page.HELP);
                     case 3 -> open(Page.SETTINGS);
@@ -145,7 +172,13 @@ public final class MainMenuScreen extends ScreenAdapter {
                     open(Page.MAIN);
                 }
             }
-            case HELP -> open(Page.MAIN);
+            case HELP -> {
+                if (selected == 0) {
+                    game.startTutorial();
+                    return true;
+                }
+                open(Page.MAIN);
+            }
             case SETTINGS -> {
                 var audio = game.getAudio();
                 var settings = audio.getSettings();
@@ -252,6 +285,7 @@ public final class MainMenuScreen extends ScreenAdapter {
                 height * 0.94f, Color.GOLD);
 
         String subtitle = switch (page) {
+            case WELCOME -> "Ready to Play?";
             case MAIN -> "University of York";
             case DIFFICULTY -> "Choose your challenge";
             case LEADERBOARD -> "Local leaderboard";
@@ -268,6 +302,20 @@ public final class MainMenuScreen extends ScreenAdapter {
             text(batch, 24, labels[i],
                     buttonY(i) + 34f,
                     i == selected ? Color.GOLD : Color.WHITE);
+        }
+
+        if (page == Page.WELCOME) {
+            text(batch, 24, "Choose how to begin.",
+                    height * 0.70f, Color.GOLD);
+            text(batch, 16,
+                    "Learn the controls or start your patrol.",
+                    height * 0.63f, Color.WHITE);
+            text(batch, 16,
+                    "Practice at your own pace. No time limit.",
+                    height * 0.58f, Color.LIGHT_GRAY);
+            text(batch, 16,
+                    "You can replay the tutorial from How to Play.",
+                    height * 0.20f, Color.LIGHT_GRAY);
         }
 
         if (page == Page.LEADERBOARD) {
@@ -295,19 +343,19 @@ public final class MainMenuScreen extends ScreenAdapter {
 
         if (page == Page.HELP) {
             String[] instructions = {
-                "WASD / Arrow keys: Move",
-                "Hold SHIFT: Sprint",
-                "Q / E or number keys: Select item",
+                "WASD / Arrow keys: Move | SHIFT: Sprint",
+                "Q / E or 1-9 / 0: Select item",
                 "Left mouse: Use selected item",
-                "TAB: Radar | Collect supplies and feed geese",
-                "SPACE: Start / Resume",
-                "P / ESC: Pause",
-                "While paused: R restart, M main menu"
+                "TAB: Radar | Hold R for 3s at supplies",
+                "SPACE: Start / Resume | P / ESC: Pause",
+                "F3: Performance | F11: Fullscreen",
+                "F12: Save screenshot | Mac: Hold Fn if needed",
+                "Feed the geese and complete all waves."
             };
 
             for (int i = 0; i < instructions.length; i++) {
                 text(batch, 16, instructions[i],
-                        height * 0.72f - i * 32f,
+                        height * 0.72f - i * 30f,
                         Color.WHITE);
             }
         }

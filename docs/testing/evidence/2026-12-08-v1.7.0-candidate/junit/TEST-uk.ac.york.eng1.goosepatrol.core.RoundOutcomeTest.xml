@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="uk.ac.york.eng1.goosepatrol.core.RoundOutcomeTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-12-08T21:01:40.523Z" hostname="ZanedeMacBook-Pro.local" time="0.003">
+  <properties/>
+  <testcase name="continuingRoundIsNotFinished()" classname="uk.ac.york.eng1.goosepatrol.core.RoundOutcomeTest" time="0.0"/>
+  <testcase name="timeoutPreventsVictory()" classname="uk.ac.york.eng1.goosepatrol.core.RoundOutcomeTest" time="0.0"/>
+  <testcase name="deathOverridesTimeout()" classname="uk.ac.york.eng1.goosepatrol.core.RoundOutcomeTest" time="0.0"/>
+  <testcase name="clearingFinalWaveWins()" classname="uk.ac.york.eng1.goosepatrol.core.RoundOutcomeTest" time="0.0"/>
+  <testcase name="emptyFirstWaveDoesNotWin()" classname="uk.ac.york.eng1.goosepatrol.core.RoundOutcomeTest" time="0.001"/>
+  <testcase name="finalWaveWithRemainingGooseContinues()" classname="uk.ac.york.eng1.goosepatrol.core.RoundOutcomeTest" time="0.0"/>
+  <testcase name="firstWaveContinues()" classname="uk.ac.york.eng1.goosepatrol.core.RoundOutcomeTest" time="0.0"/>
+  <testcase name="emptySecondWaveDoesNotWin()" classname="uk.ac.york.eng1.goosepatrol.core.RoundOutcomeTest" time="0.0"/>
+  <testcase name="deathOverridesVictory()" classname="uk.ac.york.eng1.goosepatrol.core.RoundOutcomeTest" time="0.0"/>
+  <testcase name="deathIsFinishedButNotVictory()" classname="uk.ac.york.eng1.goosepatrol.core.RoundOutcomeTest" time="0.001"/>
+  <testcase name="victoryIsFinished()" classname="uk.ac.york.eng1.goosepatrol.core.RoundOutcomeTest" time="0.0"/>
+  <testcase name="timeoutIsFinishedButNotVictory()" classname="uk.ac.york.eng1.goosepatrol.core.RoundOutcomeTest" time="0.0"/>
+  <testcase name="timeoutDuringFirstWaveLoses()" classname="uk.ac.york.eng1.goosepatrol.core.RoundOutcomeTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

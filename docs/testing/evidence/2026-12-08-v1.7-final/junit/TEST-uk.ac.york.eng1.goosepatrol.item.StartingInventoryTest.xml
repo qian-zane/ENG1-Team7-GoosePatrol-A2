@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="uk.ac.york.eng1.goosepatrol.item.StartingInventoryTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-08T20:46:20.616Z" hostname="ZanedeMacBook-Pro.local" time="0.003">
+  <properties/>
+  <testcase name="energyDrinkActivatesBoost()" classname="uk.ac.york.eng1.goosepatrol.item.StartingInventoryTest" time="0.001"/>
+  <testcase name="easyStartingStock()" classname="uk.ac.york.eng1.goosepatrol.item.StartingInventoryTest" time="0.0"/>
+  <testcase name="hardStartingStock()" classname="uk.ac.york.eng1.goosepatrol.item.StartingInventoryTest" time="0.001"/>
+  <testcase name="duckCreatesDecoy()" classname="uk.ac.york.eng1.goosepatrol.item.StartingInventoryTest" time="0.0"/>
+  <testcase name="roundStartsWithFiveItems()" classname="uk.ac.york.eng1.goosepatrol.item.StartingInventoryTest" time="0.0"/>
+  <testcase name="startingItemsAreDistinct()" classname="uk.ac.york.eng1.goosepatrol.item.StartingInventoryTest" time="0.0"/>
+  <testcase name="separateRoundsHaveIndependentEffects()" classname="uk.ac.york.eng1.goosepatrol.item.StartingInventoryTest" time="0.0"/>
+  <testcase name="normalStartingStock()" classname="uk.ac.york.eng1.goosepatrol.item.StartingInventoryTest" time="0.001"/>
+  <testcase name="frozenPeasActivatesSlow()" classname="uk.ac.york.eng1.goosepatrol.item.StartingInventoryTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

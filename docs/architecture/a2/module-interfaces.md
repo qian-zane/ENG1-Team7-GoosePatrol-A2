@@ -46,7 +46,7 @@ Version: 0.1
 - A hidden event must not award repeated activation bonuses.
 - Pausing must freeze gameplay and temporary effects.
 - Final scoring must not execute repeatedly across render frames.
-- Leaderboard storage remains subject to client clarification.
+- Leaderboard storage follows CD01: persistent local nickname and score rankings per difficulty.
 
 ## Proposed new packages
 
@@ -96,3 +96,18 @@ implementation and team review.
 - GooseCharge: boss-specific charge pressure.
 - PlayerVitals: independently timed goose pressure application.
 - TacticalOverlay: normal and boss feeding indicators.
+
+
+## Interface update — 8 December 2026
+
+LeaderboardStorage loads and saves difficulty-specific
+rankings through libGDX Preferences. DifficultyLeaderboards
+coordinates the ranking instances and storage callbacks.
+Leaderboard remains responsible for ranking logic.
+
+GameplayBalance centralises starting stock, casting distance
+and targeting rules. TacticalOverlay and InventoryView
+present targeting, feeding and item-selection feedback.
+
+These interfaces are implemented in PR55 and PR56.
+Cross-process persistence acceptance remains outstanding.

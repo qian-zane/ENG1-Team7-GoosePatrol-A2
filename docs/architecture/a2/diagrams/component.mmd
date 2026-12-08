@@ -6,6 +6,7 @@ flowchart TB
         GameState
         Difficulty
         RoundOutcome
+        TutorialProgress
     end
 
     subgraph PC["Player Control"]
@@ -13,6 +14,7 @@ flowchart TB
         MovementDirection
         Player
         PlayerVitals
+        PlayerAnimation
         SafeMovement
         ItemInput
     end
@@ -27,17 +29,20 @@ flowchart TB
         GooseWaveManager
         GoosePressure
         GooseCharge
+        ObstacleSteering
     end
 
     subgraph GL["Gameplay Logic"]
         Inventory
         ItemCatalog
+        GameplayBalance
         Item
         AdventureEvent
         EffectManager
         AreaEffects
         FeedingZone
         GameTimer
+        SupplyStation
     end
 
     subgraph RS["Round Results"]
@@ -47,6 +52,7 @@ flowchart TB
         AchievementManager
         DifficultyLeaderboards
         Leaderboard
+        LeaderboardStorage
     end
 
     subgraph UF["User Feedback"]
@@ -70,6 +76,11 @@ flowchart TB
     GameScreen --> RoundOutcome
     GameScreen --> KeyboardInput
     KeyboardInput --> MovementDirection
+    GameScreen --> TutorialProgress
+    GameScreen --> SupplyStation
+    GameScreen --> Player
+    Player --> PlayerAnimation
+    Geese --> ObstacleSteering
     GameScreen --> PlayerVitals
     GameScreen --> SafeMovement
     GameScreen --> MapManager
@@ -104,3 +115,8 @@ flowchart TB
     GameScreen --> ItemUseEffects
     GameScreen --> PauseMenu
     GameAudio --> AudioSettings
+
+    DifficultyLeaderboards --> LeaderboardStorage
+    LeaderboardStorage --> Preferences["Local libGDX Preferences"]
+    GameScreen --> GameplayBalance
+    ItemInput --> GameplayBalance
