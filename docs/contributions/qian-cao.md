@@ -311,3 +311,190 @@ until the relevant work has actually been completed.
 - Licensing findings remain unresolved.
 - AI-assisted implementation executed locally by Qian Cao.
 - Remote CI and peer review remain pending.
+
+## 7 December 2026 - Coverage improvements
+- Expanded automated movement, keyboard and UI scaling tests.
+- Diagnosed and corrected directional-key test failures.
+- Verified 441 passing tests under Java 17.
+- Recorded coverage metrics and verification limitations.
+- Preserved existing gameplay behaviour.
+- AI-assisted implementation and local verification.
+
+
+## 2026-12-07: Consolidated quality verification
+
+# Consolidated quality verification
+
+- Verification time: 2026-12-07T23:55:51.683222+00:00
+- Parent commit: `a9ad9e2ee915dc71a8c558148a5029caf8944b35`
+- Environment: local Java 17 build.
+- Automated tests: 441
+- Failures: 0
+- Errors: 0
+- Skipped: 0
+
+## Coverage
+
+- INSTRUCTION: 31.36%
+- BRANCH: 33.20%
+- LINE: 33.15%
+- COMPLEXITY: 34.80%
+- METHOD: 49.08%
+- CLASS: 64.71%
+
+## Release evidence
+
+- JAR size: 22642596 bytes
+- Local JAR SHA-256: `63d05aee6f66ae51b0b254a088a441c8001650cf5bb29cf602dbda7c51b00825`
+- Development release checks passed.
+- JAR archive integrity and executable entry point checked.
+- Requirement identifier audit executed.
+
+## Changes
+
+- Corrected outdated FR_BOSS implementation traceability.
+- Preserved inherited A1 requirement statuses.
+- Added executable JAR entry-point validation.
+- Added detection of skipped automated tests.
+- Consolidated movement, keyboard and UI scaling test evidence.
+
+## Limitations
+
+- Local build evidence does not establish website deployment.
+- Automated coverage does not establish graphical usability.
+- Independent user evaluation remains pending.
+- Formal requirement acceptance and licensing review remain pending.
+- No final assessment report is approved by this record.
+- AI-assisted development; local verification performed by Qian Cao.
+
+
+# UI and lifecycle coverage improvements
+
+Verified: 2026-12-07T23:59:54.624928+00:00
+
+## Automated verification
+
+- tests: 460
+- failures: 0
+- errors: 0
+- skipped: 0
+
+## Overall coverage
+
+- INSTRUCTION: 38.84%
+- BRANCH: 39.18%
+- LINE: 41.53%
+- COMPLEXITY: 40.72%
+- METHOD: 57.49%
+- CLASS: 71.76%
+
+## Targeted modules
+
+- CoreMain: 65.57%
+- EndScreen: 53.55%
+- GameAudio: 97.96%
+- HUD: 91.67%
+
+## Scope and limitations
+
+- Added 19 audio, HUD and screen lifecycle tests.
+- Production gameplay remains unchanged.
+- Mocked rendering verifies interactions, not visual appearance.
+- Local verification passed; remote platform checks pending.
+- AI-assisted development and local verification by Qian Cao.
+
+
+## 2026-12-08 — Gameplay feedback verification
+
+- Added automated inventory interaction, tooltip and feeding-progress tests.
+- Corrected Mockito nested stubbing and duplicate drawing expectations.
+- Full Java 17 regression: 484 tests passed, zero failures, errors or skips.
+- JaCoCo instruction coverage: 60.77%.
+- Branch coverage: 53.68%.
+- Line coverage: 60.79%.
+- Method coverage: 72.28%.
+- Class coverage: 82.35%.
+- Remaining major gap: GameScreen integration coverage.
+- No production gameplay changes in this test batch.
+- AI-assisted test development; executed and verified locally by Qian Cao.
+- Remote CI and independent graphical verification remain pending.
+
+
+## 2026-12-08 — Core gameplay integration verification
+
+- Added 14 GameScreen integration tests.
+- Verified initial paused state, active playtime, pause/resume,
+  focus loss, radar toggling, resize behaviour, wave progression,
+  victory, timeout and pause-menu navigation.
+- Full Java 17 regression: 498 tests passed.
+- Zero failures, errors or skipped tests.
+- Instruction coverage: 76.54%.
+- Branch coverage: 66.05%.
+- Line coverage: 77.11%.
+- Complexity coverage: 61.20%.
+- Method coverage: 79.47%.
+- Class coverage: 87.06%.
+- GameScreen line coverage: 78.09%.
+- No production gameplay changes.
+- Graphics and selected collaborators mocked.
+- AI-assisted development, locally executed by Qian Cao.
+- Latest remote CI verification remains pending.
+- Independent user evaluation and real graphical testing
+  remain separate verification activities.
+
+
+## 2026-12-08: Result screen and status verification
+
+- Added 12 automated regression tests.
+- Verified nickname submission, cancellation, length limits,
+  backspace, duplicate submission prevention and input restoration.
+- Verified status indicators, wave counters, timed effects
+  and targeted feeding behaviour.
+- Java 17: 510 tests passed; zero failures, errors or skips.
+- Instruction coverage: 83.66%.
+- Line coverage: 83.00%.
+- Branch coverage: 69.69%.
+- Method coverage: 84.60%.
+- Class coverage: 89.41%.
+- EndScreen line coverage: 95.08%.
+- No production gameplay changes in this batch.
+- UI tests use mocked rendering and do not replace manual
+  graphical verification or independent user evaluation.
+- AI-assisted test development executed by Qian Cao.
+
+
+## Phase 8: Resource and inherited event verification
+
+- Added seven tests covering fullscreen restoration,
+  texture caching, fallback icons, resource disposal,
+  and inherited hidden-event behaviour.
+- Java 17 regression: 517 tests passed.
+- Failures: 0; errors: 0; skipped: 0.
+- Line coverage: 85.80%.
+- Instruction coverage: 85.72%.
+- Branch coverage: 71.41%.
+- Method coverage: 87.68%.
+- Class coverage: 92.94%.
+- Executable JAR integrity and development checks passed.
+- No production gameplay changes in this phase.
+- Graphics resources were mocked where necessary.
+- Licensing and independent user evaluation remain pending.
+- AI-assisted test development; execution and repository
+  integration performed by Qian Cao.
+
+
+## Gameplay and menu integration expansion
+
+- Automated tests: 531 passed; zero failures, errors or skips.
+- Instruction coverage: 87.90%.
+- Branch coverage: 76.22%.
+- Line coverage: 88.42%.
+- Complexity coverage: 71.36%.
+- Method coverage: 88.50%.
+- Class coverage: 92.94%.
+- Added 14 gameplay and pause-menu integration tests.
+- Verified locally using Java 17.
+- No production gameplay changes in this batch.
+- Qian Cao implemented and executed the tests with AI assistance.
+- Mocked graphics tests do not replace graphical runtime verification
+  or independent user evaluation.

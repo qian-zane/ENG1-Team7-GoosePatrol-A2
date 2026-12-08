@@ -55,7 +55,7 @@ print(totals)
 
 if not reports or totals["tests"] == 0:
     errors.append("No test results")
-elif totals["failures"] or totals["errors"]:
+elif totals["failures"] or totals["errors"] or totals["skipped"]:
     errors.append("Automated test failures")
 
 print("\n===== EXECUTABLE JAR =====")
@@ -67,6 +67,26 @@ if not jars:
 
 for jar in jars:
     with zipfile.ZipFile(jar) as z:
+
+        manifest_path = "META-INF/MANIFEST.MF"
+        if manifest_path not in z.namelist():
+            errors.append("Missing JAR manifest: " + jar.name)
+        else:
+            manifest = z.read(manifest_path).decode(
+                "utf-8", errors="replace"
+            )
+            main_class = next(
+                (line.split(":", 1)[1].strip()
+                 for line in manifest.splitlines()
+                 if line.startswith("Main-Class:")),
+                ""
+            )
+            entry = main_class.replace(".", "/") + ".class"
+            if not main_class or entry not in z.namelist():
+                errors.append("Invalid JAR entry point: " + jar.name)
+            else:
+                print("Executable entry point:", main_class)
+
         bad = z.testzip()
         print(jar.name, jar.stat().st_size, "bytes")
         print("Archive integrity:", "PASS" if not bad else bad)
