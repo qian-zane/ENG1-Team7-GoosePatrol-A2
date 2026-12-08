@@ -162,3 +162,8 @@ the current development baseline. Historical results remain
 valid for their respective versions.
 
 The expanded regression suite covers gameplay lifecycle, menu interaction, input handling, audio, score submission, resource management and status feedback. Mocked rendering does not establish visual correctness.
+
+
+## 2026-12-08 — Leaderboard update
+
+541 automated tests passed, including nine new persistence tests.

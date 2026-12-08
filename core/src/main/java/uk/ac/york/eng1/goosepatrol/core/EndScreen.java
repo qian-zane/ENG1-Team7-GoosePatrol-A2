@@ -11,7 +11,7 @@ import com.badlogic.gdx.utils.ScreenUtils;
 import uk.ac.york.eng1.goosepatrol.score.RoundResult;
 
 /**
- * A2: Displays round results and an optional session-only leaderboard.
+ * A2: Displays round results and an optional persistent local leaderboard.
  */
 public class EndScreen implements Screen {
 
@@ -103,7 +103,7 @@ public class EndScreen implements Screen {
                     : "Score did not qualify.";
 
             closeNameInput();
-        } catch (IllegalArgumentException ex) {
+        } catch (IllegalArgumentException | IllegalStateException ex) {
             message = ex.getMessage();
         }
     }
@@ -276,7 +276,7 @@ public class EndScreen implements Screen {
                 0, h * 0.16f, w, Align.center, false);
 
         game.getFont(16).draw(batch,
-                "Use a nickname. Scores are kept for this session only.",
+                "Use a nickname. Scores are saved locally on this device.",
                 10, h * 0.125f, w - 20, Align.center, true);
 
 

@@ -73,3 +73,8 @@ the current development baseline. Historical results remain
 valid for their respective versions.
 
 The latest integrated development baseline is 48b084d. Confirm the exact executable used before conducting participant sessions. No participant results are claimed.
+
+
+## 2026-12-08 — Leaderboard update
+
+The evaluation baseline must include persistent rankings. Use fictional nicknames during evaluation.

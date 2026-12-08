@@ -100,3 +100,8 @@ the current development baseline. Historical results remain
 valid for their respective versions.
 
 The latest verification covers boss geese, feeding progress, active round playtime, item extensibility and independent goose pressure mechanics.
+
+
+## 2026-12-08 — Leaderboard update
+
+Implemented local storage, restoration and save failure handling.

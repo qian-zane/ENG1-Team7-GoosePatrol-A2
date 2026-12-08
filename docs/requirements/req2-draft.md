@@ -218,3 +218,8 @@ the current development baseline. Historical results remain
 valid for their respective versions.
 
 Automated verification supports implementation evidence but does not constitute customer acceptance. Outstanding customer decisions and user-based quality requirements remain unresolved.
+
+
+## 2026-12-08 — Leaderboard update
+
+CD01, CD07 and CD08 are confirmed. Reconcile inherited privacy requirements with local leaderboard persistence.

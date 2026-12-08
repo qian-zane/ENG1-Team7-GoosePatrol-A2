@@ -113,3 +113,8 @@ the current development baseline. Historical results remain
 valid for their respective versions.
 
 Automated testing reduces regression risk but does not eliminate usability, graphical compatibility or licensing risks. Eight experimental tests were retained separately after one rendering assertion failed.
+
+
+## 2026-12-08 — Leaderboard update
+
+Limit stored data to nicknames and scores. Handle save failures; atomic disk recovery remains unverified.

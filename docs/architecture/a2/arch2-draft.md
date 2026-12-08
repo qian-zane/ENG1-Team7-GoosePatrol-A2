@@ -153,3 +153,8 @@ the current development baseline. Historical results remain
 valid for their respective versions.
 
 Integration tests exercise screen transitions, gameplay state, inventory interaction and resource lifecycle. No architectural changes were introduced by PR #52.
+
+
+## 2026-12-08 — Leaderboard update
+
+LeaderboardStorage uses libGDX Preferences. Persistent local storage supersedes the session-only design.
