@@ -125,3 +125,13 @@ Limit stored data to nicknames and scores. Handle save failures; atomic disk rec
 Resource balancing and clearer feedback mitigate usability risks. Difficulty calibration and score comparability remain open considerations.
 
 Evidence: `docs/planning/development-history/2026-12-08-gameplay-balance.md`.
+
+
+### 2026-12-08 version management
+
+The intended current evaluation baseline is v1.6.0.
+Earlier version references describe historical builds.
+Release-specific verification and independent evaluation
+must be recorded against the actual version tested.
+
+Evidence: `docs/planning/development-history/2026-12-08-version-management.md`.

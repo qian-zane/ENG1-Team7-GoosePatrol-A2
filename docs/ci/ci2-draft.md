@@ -106,3 +106,13 @@ Local Java 17 verification passed 541 tests. Remote CI verification pending.
 Local Java 17 clean build passed 555 tests. Remote PR checks and deployment verification remain pending.
 
 Evidence: `docs/planning/development-history/2026-12-08-gameplay-balance.md`.
+
+
+### 2026-12-08 version management
+
+The intended current evaluation baseline is v1.6.0.
+Earlier version references describe historical builds.
+Release-specific verification and independent evaluation
+must be recorded against the actual version tested.
+
+Evidence: `docs/planning/development-history/2026-12-08-version-management.md`.

@@ -40,3 +40,20 @@ jacocoTestReport {
         csv.required = false
     }
 }
+
+
+// Runtime version metadata generated from projectVersion.
+def versionResourceDir = layout.buildDirectory.dir('generated/version')
+
+tasks.register('generateVersionResource') {
+    inputs.property('gameVersion', projectVersion)
+    outputs.dir(versionResourceDir)
+    doLast {
+        def output = versionResourceDir.get().file('goose-patrol-version.txt').asFile
+        output.parentFile.mkdirs()
+        output.setText(projectVersion.toString(), 'UTF-8')
+    }
+}
+
+sourceSets.main.resources.srcDir(versionResourceDir)
+processResources.dependsOn tasks.named('generateVersionResource')

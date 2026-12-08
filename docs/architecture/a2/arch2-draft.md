@@ -165,3 +165,13 @@ LeaderboardStorage uses libGDX Preferences. Persistent local storage supersedes 
 GameplayBalance centralises resource and targeting configuration. TacticalOverlay, InventoryView and StatusPanel provide revised visual feedback.
 
 Evidence: `docs/planning/development-history/2026-12-08-gameplay-balance.md`.
+
+
+### 2026-12-08 version management
+
+The intended current evaluation baseline is v1.6.0.
+Earlier version references describe historical builds.
+Release-specific verification and independent evaluation
+must be recorded against the actual version tested.
+
+Evidence: `docs/planning/development-history/2026-12-08-version-management.md`.

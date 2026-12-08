@@ -79,7 +79,7 @@ jar {
 // Setting Multi-Release to true allows LWJGL3 to use different classes on recent Java versions.
 // This setting fEor Add-Exports ensures a warning on recent JDKs is avoided by LWJGL 3.4.2 and later.
   manifest {
-    attributes 'Main-Class': application.mainClass, 'Enable-Native-Access': 'ALL-UNNAMED', 'Multi-Release': 'true', 'Add-Exports': 'java.base/jdk.internal.misc'
+    attributes 'Implementation-Version': projectVersion, 'Main-Class': application.mainClass, 'Enable-Native-Access': 'ALL-UNNAMED', 'Multi-Release': 'true', 'Add-Exports': 'java.base/jdk.internal.misc'
   }
 // this last step may help on some OSes that need extra instruction to make runnable JARs.
   doLast {

@@ -28,7 +28,8 @@
 
     <div class="quick">
       <a href="#assessment2">Assessment 2 documents<span>Change report, implementation, testing, evaluation and CI</span></a>
-      <a href="GoosePatrol-1.0.0.jar" download>Download the game<span>GoosePatrol-1.0.0.jar, Java 17</span></a>
+      <a href="{{GAME_JAR}}" download>Download the game<span>v{{GAME_VERSION}}, Java 17</span></a>
+      <a href="changelog.html">Version history<span>Release notes and development milestones</span></a>
       <a href="https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2">Assessment 2 source code<span>GitHub: qian-zane/ENG1-Team7-GoosePatrol-A2</span></a>
       <a href="#quality">Testing &amp; continuous integration<span>Automated results, coverage and manual test cases</span></a>
       <a href="#deliverables">Assessment 1 documents<span>Original reports by Team 2</span></a>
@@ -174,10 +175,10 @@
 
     <h2 id="play">Play the game</h2>
     <div class="card">
-      <p><a href="GoosePatrol-1.0.0.jar" download>Download GoosePatrol-1.0.0.jar</a>. The game targets Windows, macOS and Linux with Java 17 or newer. Automated builds and tests have passed on all three platforms; interactive compatibility verification is ongoing.</p>
+      <p><a href="{{GAME_JAR}}" download>Download {{GAME_JAR}}</a>. The game targets Windows, macOS and Linux with Java 17 or newer. Automated builds and tests have passed on all three platforms; interactive compatibility verification is ongoing.</p>
       <ul>
         <li>Try double-clicking the JAR. This works only if your computer opens <code>.jar</code> files with Java 17 or newer.</li>
-        <li>Otherwise open a terminal in the download folder and run <code>java -jar GoosePatrol-1.0.0.jar</code>. <code>java -version</code> shows which Java the terminal uses.</li>
+        <li>Otherwise open a terminal in the download folder and run <code>java -jar {{GAME_JAR}}</code>. <code>java -version</code> shows which Java the terminal uses.</li>
         <li>No Java yet? Install a Java 17 runtime, for example <a href="https://adoptium.net/temurin/releases/?version=17">Eclipse Temurin 17</a>.</li>
       </ul>
       <p>The inherited game's features and limitations are documented in <a href="docs/Impl1.pdf">Impl1.pdf</a>. A2 implementation updates will appear in the <a href="#assessment2">Assessment 2 reports</a>.</p>

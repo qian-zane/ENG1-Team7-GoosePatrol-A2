@@ -60,7 +60,13 @@ def build_site(root, jar):
         (destination / "files.json").write_text(json.dumps(files), encoding="utf-8")
 
     # Preserve the existing download URL even if the Gradle project version changes.
-    shutil.copy2(jar, output / "GoosePatrol-1.0.0.jar")
+    shutil.copy2(jar, output / jar.name)
+    if jar.name != "GoosePatrol-1.0.0.jar":
+        shutil.copy2(jar, output / "GoosePatrol-1.0.0.jar")
+    version = jar.stem.removeprefix("GoosePatrol-")
+    (output / "version.json").write_text(
+        json.dumps({"version": version, "jar": jar.name}),
+        encoding="utf-8")
     reports = {
         "unit-tests": (root / "core/build/reports/tests/test", "testing/automated", "Automated test results"),
         "coverage": (root / "core/build/reports/jacoco/test/html", "testing/coverage", "JaCoCo coverage report"),
@@ -109,7 +115,46 @@ def build_site(root, jar):
         return f'<a href="{html.escape(url, quote=True)}">{html.escape(label)}</a>'
 
     index = output / "index.html"
-    index.write_text(RESOURCE.sub(resource_link, index.read_text(encoding="utf-8")), encoding="utf-8")
+    content = index.read_text(encoding="utf-8")
+    content = content.replace("{{GAME_VERSION}}", version)
+    content = content.replace("{{GAME_JAR}}", jar.name)
+    index.write_text(RESOURCE.sub(resource_link, content), encoding="utf-8")
+    # Publish the curated version history without private evaluation data.
+    changelog = root / "CHANGELOG.md"
+    if changelog.is_file():
+        subprocess.run(
+            [sys.executable, str(root / "tools/md_page.py"),
+             str(changelog), str(output / "changelog.html")],
+            check=True)
+        page = output / "changelog.html"
+        content = page.read_text(encoding="utf-8")
+        content = content.replace(
+            "docs/planning/development-history/a2-commit-history.md",
+            REPOSITORY + "/blob/main/docs/planning/development-history/a2-commit-history.md")
+        content = content.replace(
+            "docs/planning/development-history/a2-pull-request-history.md",
+            REPOSITORY + "/blob/main/docs/planning/development-history/a2-pull-request-history.md")
+        content = content.replace(
+            'href="docs/planning/development-history/"',
+            'href="' + REPOSITORY + '/tree/main/docs/planning/development-history/"')
+        content = content.replace(
+            'href="docs/contributions/qian-cao.md"',
+            'href="' + REPOSITORY + '/blob/main/docs/contributions/qian-cao.md"')
+        page.write_text(content, encoding="utf-8")
+
+    else:
+        # Keep navigation valid in minimal builds without a changelog.
+        (output / "changelog.html").write_text(
+            '<!doctype html><html lang="en"><head>'
+            '<meta charset="utf-8"><title>Version history</title>'
+            '<link rel="stylesheet" href="style.css"></head>'
+            '<body><main><h1>Version history</h1>'
+            '<p>Current version: ' + html.escape(version) + '</p>'
+            '<p>Detailed release notes are unavailable in this build.</p>'
+            '<p><a href="index.html">Return to home</a></p>'
+            '</main></body></html>',
+            encoding="utf-8")
+
     print(f"Website assembled in {output}")
     return output
 

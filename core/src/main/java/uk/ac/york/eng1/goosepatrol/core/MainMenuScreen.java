@@ -254,7 +254,7 @@ public final class MainMenuScreen extends ScreenAdapter {
         String subtitle = switch (page) {
             case MAIN -> "University of York";
             case DIFFICULTY -> "Choose your challenge";
-            case LEADERBOARD -> "Session leaderboard";
+            case LEADERBOARD -> "Local leaderboard";
             case HELP -> "How to play";
             case SETTINGS -> "Settings";
         };
@@ -315,6 +315,9 @@ public final class MainMenuScreen extends ScreenAdapter {
         text(batch, 16,
                 "Mouse or W/S or UP/DOWN + ENTER   |   F11: Fullscreen",
                 35f, Color.LIGHT_GRAY);
+
+        text(batch, 16, "v" + GameVersion.VERSION,
+                16f, Color.LIGHT_GRAY);
 
         batch.end();
     }

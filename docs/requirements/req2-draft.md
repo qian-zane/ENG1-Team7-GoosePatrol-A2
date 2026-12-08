@@ -230,3 +230,13 @@ CD01, CD07 and CD08 are confirmed. Reconcile inherited privacy requirements with
 Targeting limits, difficulty-specific inventory and item descriptions were refined. Independent usability and difficulty acceptance remain pending.
 
 Evidence: `docs/planning/development-history/2026-12-08-gameplay-balance.md`.
+
+
+### 2026-12-08 version management
+
+The intended current evaluation baseline is v1.6.0.
+Earlier version references describe historical builds.
+Release-specific verification and independent evaluation
+must be recorded against the actual version tested.
+
+Evidence: `docs/planning/development-history/2026-12-08-version-management.md`.

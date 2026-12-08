@@ -1,0 +1,87 @@
+# Changelog
+
+## v1.6.0 - 2026-12-08
+
+First planned numbered A2 release.
+
+### Gameplay
+- Difficulty-specific starting resources.
+- Three-wave progression and final boss goose.
+- Composure, stamina, sprinting and non-contact goose pressure.
+- Expanded items, hidden events and achievements.
+- Persistent difficulty-specific local leaderboards.
+- Casting range and feeding limits.
+
+### Interface
+- Keyboard menu navigation.
+- Tactical radar and improved targeting feedback.
+- Numerical feeding progress.
+- Item descriptions and consistent HUD styling.
+- Runtime version display.
+
+### Verification
+- Previous gameplay baseline: commit 7c76392.
+- Previous baseline: 555 passing automated tests.
+- Previous baseline passed macOS, Ubuntu and Windows CI.
+- Five final UI improvements manually accepted by the developer.
+- Release-specific verification is recorded separately.
+
+### Outstanding
+- Independent user evaluation.
+- Full asset licensing review.
+- Manual cross-platform compatibility and final acceptance.
+
+Earlier development is preserved through actual Git commits,
+pull requests, development records and existing evaluation tags.
+No retrospective numbered releases have been fabricated.
+
+
+## Historical A2 development milestones
+
+The following identifiers are retrospective documentation
+labels, not previously published release versions.
+
+### 1.5.0 milestone
+- Item descriptions and boss configuration refinements.
+- Automated regression coverage expansion.
+- W/S menu navigation.
+- Persistent local difficulty-specific leaderboards.
+- Evidence: PRs #51, #52, #53, #54 and #55.
+
+### 1.4.0 milestone
+- Active gameplay time tracking.
+- Final-wave boss goose and difficulty-dependent behaviour.
+- Tactical gameplay feedback and radar.
+- Evidence includes PRs #47 and #48.
+
+### 1.3.0 milestone
+- Composure and stamina mechanics.
+- Sprinting and collision-aware movement.
+- Goose warning, charging and non-contact pressure.
+- Evidence: actual A2 commits and development records.
+
+### 1.2.0 milestone
+- Expanded inventory and collectible items.
+- Hidden events and timed effects.
+- Scoring, achievements and gameplay feedback.
+- Evidence: actual A2 commits and development records.
+
+### 1.1.0 milestone
+- Team 7 takeover of the inherited Team 2 project.
+- Requirements, architecture and planning review.
+- Website, CI and regression testing development.
+- Evidence: actual A2 commits and project documentation.
+
+### 1.0.0 inherited baseline
+- Original Team 2 Assessment 1 game.
+- Existing source tag: a1-baseline.
+
+## Historical evidence
+
+- [Complete A2 commit history](docs/planning/development-history/a2-commit-history.md)
+- [Merged pull request history](docs/planning/development-history/a2-pull-request-history.md)
+- [Development records](docs/planning/development-history/)
+- [Qian Cao contribution record](docs/contributions/qian-cao.md)
+
+Historical test results and authorship must be interpreted
+using the evidence associated with each actual commit.
