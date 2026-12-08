@@ -1,15 +1,15 @@
 Asset,Category,Origin,Licence evidence,Review status
 assets/assets.txt,.txt,Project asset manifest,Repository history,"Manifest, not third-party artwork"
 assets/audio/background.wav,.wav,A2 project-generated audio,tools/generate_background_music.py,Generation provenance recorded
-assets/audio/eat.wav,.wav,Source to verify,Pending source confirmation,Pending review
-assets/audio/event.wav,.wav,Source to verify,Pending source confirmation,Pending review
-assets/audio/flap.wav,.wav,Source to verify,Pending source confirmation,Pending review
-assets/audio/honk.wav,.wav,Source to verify,Pending source confirmation,Pending review
-assets/audio/lose.wav,.wav,Source to verify,Pending source confirmation,Pending review
-assets/audio/wave.wav,.wav,Source to verify,Pending source confirmation,Pending review
-assets/audio/win.wav,.wav,Source to verify,Pending source confirmation,Pending review
-assets/font/font.ttf,.ttf,Source to verify,Pending source confirmation,Pending review
-assets/libgdx.png,.png,Source to verify,Pending source confirmation,Pending review
+assets/audio/eat.wav,.wav,Inherited sound effect modified during A2,A1 implementation report and Git blob comparison,Modification confirmed; individual generation provenance pending
+assets/audio/event.wav,.wav,Inherited sound effect modified during A2,A1 implementation report and Git blob comparison,Modification confirmed; individual generation provenance pending
+assets/audio/flap.wav,.wav,Inherited sound effect modified during A2,A1 implementation report and Git blob comparison,Modification confirmed; individual generation provenance pending
+assets/audio/honk.wav,.wav,Inherited sound effect modified during A2,A1 implementation report and Git blob comparison,Modification confirmed; individual generation provenance pending
+assets/audio/lose.wav,.wav,Inherited sound effect modified during A2,A1 implementation report and Git blob comparison,Modification confirmed; individual generation provenance pending
+assets/audio/wave.wav,.wav,Inherited sound effect modified during A2,A1 implementation report and Git blob comparison,Modification confirmed; individual generation provenance pending
+assets/audio/win.wav,.wav,Inherited sound effect modified during A2,A1 implementation report and Git blob comparison,Modification confirmed; individual generation provenance pending
+assets/font/font.ttf,.ttf,"Inherited VCR OSD Mono 1.001, Riciery Leal (MrManet)",https://www.dafont.com/vcr-osd-mono.font; author comment dated 2017-02-24,Commercial use confirmed by author; redistribution pending
+assets/libgdx.png,.png,Inherited gdx-liftoff template logo,"Historical assets/CREDITS.md, aad51a2",Template provenance confirmed; removal or permission review pending
 assets/licenses/Apache-2.0.txt,.txt,Third-party licence notice,assets/licenses/Apache-2.0.txt,Notice retained; dependency obligations pending
 assets/licenses/GLFW-zlib.txt,.txt,Third-party licence notice,assets/licenses/GLFW-zlib.txt,Notice retained; dependency obligations pending
 assets/licenses/LGPL-2.0.txt,.txt,Third-party licence notice,assets/licenses/LGPL-2.0.txt,Notice retained; dependency obligations pending
@@ -18,9 +18,9 @@ assets/licenses/LWJGL-BSD-3-Clause.txt,.txt,Third-party licence notice,assets/li
 assets/licenses/OFL-1.1.txt,.txt,Third-party licence notice,assets/licenses/OFL-1.1.txt,Notice retained; dependency obligations pending
 assets/licenses/jemalloc-BSD-2-Clause.txt,.txt,Third-party licence notice,assets/licenses/jemalloc-BSD-2-Clause.txt,Notice retained; dependency obligations pending
 assets/licenses/stb-MIT-or-Unlicense.txt,.txt,Third-party licence notice,assets/licenses/stb-MIT-or-Unlicense.txt,Notice retained; dependency obligations pending
-assets/maps/Buildingsss.tsx,.tsx,Source to verify,Pending source confirmation,Pending review
-assets/maps/Campus-Goose Patrol.tmx,.tmx,Source to verify,Pending source confirmation,Pending review
-assets/maps/Cozy_World.tsx,.tsx,Source to verify,Pending source confirmation,Pending review
+assets/maps/Buildingsss.tsx,.tsx,Inherited Team 2 Tiled map definition,aad51a2; unchanged Git blob,Map provenance confirmed; underlying tileset terms apply
+assets/maps/Campus-Goose Patrol.tmx,.tmx,Inherited Team 2 Tiled map definition,aad51a2; unchanged Git blob,Map provenance confirmed; underlying tileset terms apply
+assets/maps/Cozy_World.tsx,.tsx,Inherited Team 2 Tiled map definition,aad51a2; unchanged Git blob,Map provenance confirmed; underlying tileset terms apply
 assets/maps/Mini Nature Tileset Free/readme.txt.txt,.txt,Inherited Mini Nature Tileset,Local readme,Local redistribution terms reviewed
 assets/maps/Mini Nature Tileset Free/tiles/stone1.png,.png,Inherited Mini Nature Tileset,Local readme,Local redistribution terms reviewed
 assets/maps/Ranitaya’s 50+ City Essential Assets Pack/Buildings/Pngs/Building1.png,.png,Inherited Ranitaya asset pack,Original terms require confirmation,Original licence verification required
@@ -52,18 +52,18 @@ assets/maps/cozy_world_kit_32_free/props/water_64/small_wooden_rowboat_floating.
 assets/maps/cozy_world_kit_32_free/terrain/grass_dirt/grass_dirt_uuuu.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
 assets/maps/cozy_world_kit_32_free/terrain/grass_water/grass_water_llll.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
 assets/maps/cozy_world_kit_32_free/terrain/grass_water/grass_water_uuuu.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
-assets/maps/stone1.tsx,.tsx,Source to verify,Pending source confirmation,Pending review
-assets/textures/events/backpack.png,.png,Source to verify,Pending source confirmation,Pending review
-assets/textures/events/duck.png,.png,Source to verify,Pending source confirmation,Pending review
-assets/textures/geese/goose.png,.png,Source to verify,Pending source confirmation,Pending review
-assets/textures/items/bread.png,.png,Source to verify,Pending source confirmation,Pending review
-assets/textures/items/energy-drink.png,.png,Source to verify,Pending source confirmation,Pending review
+assets/maps/stone1.tsx,.tsx,Inherited Team 2 Tiled map definition,aad51a2; unchanged Git blob,Map provenance confirmed; underlying tileset terms apply
+assets/textures/events/backpack.png,.png,Unchanged inherited Team 2 sprite,A1 implementation report and Git blob comparison,Inherited identity confirmed; individual provenance pending
+assets/textures/events/duck.png,.png,Unchanged inherited Team 2 sprite,A1 implementation report and Git blob comparison,Inherited identity confirmed; individual provenance pending
+assets/textures/geese/goose.png,.png,Unchanged inherited Team 2 sprite,A1 implementation report and Git blob comparison,Inherited identity confirmed; individual provenance pending
+assets/textures/items/bread.png,.png,Inherited Team 2 generated item icon,b75fb5d; historical tools/draw_item_sprites.py,Inherited generation provenance confirmed
+assets/textures/items/energy-drink.png,.png,Inherited Team 2 generated item icon,b75fb5d; historical tools/draw_item_sprites.py,Inherited generation provenance confirmed
 assets/textures/items/frozen-peas.png,.png,A2 project-generated icon,tools/generate_item_icons.py,Generation provenance recorded
 assets/textures/items/golden-corn.png,.png,A2 project-generated icon,tools/generate_item_icons.py,Generation provenance recorded
 assets/textures/items/mystery-potion.png,.png,A2 project-generated icon,tools/generate_item_icons.py,Generation provenance recorded
-assets/textures/items/oats.png,.png,Source to verify,Pending source confirmation,Pending review
+assets/textures/items/oats.png,.png,Inherited Team 2 generated item icon,b75fb5d; historical tools/draw_item_sprites.py,Inherited generation provenance confirmed
 assets/textures/items/picnic-basket.png,.png,A2 project-generated icon,tools/generate_item_icons.py,Generation provenance recorded
 assets/textures/items/rubber-duck.png,.png,A2 project-generated icon,tools/generate_item_icons.py,Generation provenance recorded
 assets/textures/items/time-watch.png,.png,A2 project-generated icon,tools/generate_item_icons.py,Generation provenance recorded
 assets/textures/items/umbrella.png,.png,A2 project-generated icon,tools/generate_item_icons.py,Generation provenance recorded
-assets/textures/player/student.png,.png,Source to verify,Pending source confirmation,Pending review
+assets/textures/player/student.png,.png,Unchanged inherited Team 2 sprite,A1 implementation report and Git blob comparison,Inherited identity confirmed; individual provenance pending

@@ -592,3 +592,25 @@ have been updated. Licensing, independent evaluation and
 final acceptance remain open.
 
 Evidence: `docs/planning/development-history/2026-12-08-ci-traceability.md`.
+
+### 2026-12-08: Asset provenance verification
+
+- Compared inherited and current asset identities.
+- Identified the actual bundled font and corrected its provenance.
+- Reviewed historical asset-generation and attribution commits.
+- Recorded outstanding redistribution and dependency obligations.
+- Used AI assistance for evidence interpretation and documentation.
+
+
+### 2026-12-08 licensing evidence update
+
+Asset provenance and runtime dependency metadata were
+reviewed against Git history, local licences and Maven POMs.
+The actual bundled font is VCR OSD Mono.
+Website attribution and the asset register were updated.
+
+QR_LICENSING remains partially verified. Outstanding
+distribution obligations are recorded under issue #22.
+
+Evidence: `docs/licensing/` and
+`docs/planning/development-history/2026-12-08-licensing-review.md`.
