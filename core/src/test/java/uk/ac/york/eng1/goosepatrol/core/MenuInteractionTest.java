@@ -341,4 +341,17 @@ class MenuInteractionTest {
         menu.dispose();
     }
 
+
+
+    @Test
+    void difficultyMenuSelectsHardWithWasd() {
+        var menu = new MainMenuScreen(game, true);
+        menu.show();
+        step(menu, Input.Keys.S);
+        step(menu, Input.Keys.S);
+        step(menu, Input.Keys.ENTER);
+        verify(game).setDifficulty(Difficulty.HARD);
+        verify(game).startNewGame();
+        menu.dispose();
+    }
 }
