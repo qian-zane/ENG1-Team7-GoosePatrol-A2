@@ -7,6 +7,7 @@ sequenceDiagram
     participant C as CoreMain
     participant E as EndScreen
     participant L as Leaderboard
+    participant P as LeaderboardStorage
 
     G->>O: Evaluate composure, timer and wave state
     O-->>G: Round outcome
@@ -25,5 +26,12 @@ sequenceDiagram
     L-->>E: Qualification result
     opt Player submits nickname
         E->>L: Submit nickname and score
-        L-->>E: Updated ranking
+        L->>P: Save through ranking change callback
+        alt Save succeeds
+            P-->>L: Persistence completed
+            L-->>E: Updated ranking
+        else Save fails
+            P-->>L: Save failure
+            Note over L: Restore previous in-memory ranking
+        end
     end

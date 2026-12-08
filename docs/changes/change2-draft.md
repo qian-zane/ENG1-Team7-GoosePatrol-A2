@@ -1,314 +1,152 @@
 # Assessment 2 Change Report
 
-Project: Goose Patrol
-Team: Team 7 (Nuketown)
-Version: 0.2
-Date: 4 December 2026
-Status: Working draft
-
 ## 1. Processes, tools and conventions
 
-The inherited Team N project is maintained in a
-separate Team 7 repository.
+Team 7 continued development of the inherited Team N game rather than replacing it. The original Assessment 1 documents and the a1-baseline tag preserve the starting point for comparison.
 
-The original Assessment 1 documents are preserved
-under docs/assessment1.
+GitHub Issues, milestones, branches and pull requests provide traceable task allocation and integration. GitHub Actions, JUnit and JaCoCo support repeatable verification. Development records preserve implementation decisions, failed tests, corrective changes and individual contributions.
 
-The a1-baseline tag identifies the inherited repository
-state used for development.
-
-GitHub Issues, milestones, branches and pull requests
-support task management and change tracking.
-
-GitHub Actions, JUnit and JaCoCo support repeatable
-integration and verification.
+A complete rewrite was rejected because the inherited game already provided working rendering, movement, inventory and map infrastructure. Incremental extension reduced unnecessary replacement and regression risk.
 
 ## 2. Requirements changes
 
-The inherited requirements register has been extended
-to address the full product brief.
+The updated specification retains inherited identifiers and distinguishes user, functional and quality requirements. The register contains 76 requirements: 29 user, 28 functional and 19 quality requirements.
 
-Major implemented changes awaiting final acceptance include:
+| Area | A2 change | Rationale |
+|---|---|---|
+| Inventory | Five starting and five additional collectible types | Extend resource management and satisfy the product brief |
+| Hidden events | Five beneficial or adverse event types | Introduce exploration and meaningful gameplay variation |
+| Scoring | Round statistics, score calculation and achievements | Reward completion, efficient item use and event management |
+| Leaderboard | Persistent top-five rankings per difficulty | Satisfy customer clarification CD01 |
+| Round outcomes | Early victory or composure-based defeat | Support meaningful outcomes before the time limit |
+| Goose behaviour | Configurable difficulty and final-wave boss | Increase challenge while retaining non-violent interaction |
+| Accessibility | Feeding counts, targeting indicators and status feedback | Reduce reliance on colour and improve interaction clarity |
 
-- Expanded starting inventory.
-- Additional collectible map items.
-- Additional hidden events.
-- Final score calculation.
-- Gameplay achievements.
-- Top-five leaderboard.
+Customer clarification on 8 December confirmed persistent rankings, composure and early round termination (CD01, CD07 and CD08). Other proposed interpretations remain explicitly pending.
 
-The requirements register, acceptance criteria and
-traceability records provide supporting evidence.
+### Requirements-driven correction
 
-Leaderboard privacy and detailed scoring rules
-remain subject to client clarification.
+An early A2 implementation introduced physical health and damage mechanics. Review against the inherited non-violence requirements identified a conflict with the intended family-friendly design.
+
+Physical injury was replaced with non-contact composure pressure. Movement, stamina, difficulty and outcome infrastructure were retained where possible.
+
+This approach preserves gameplay challenge without treating injury as the consequence of goose interactions. Removing all adverse interactions was an alternative, but would have reduced the intended challenge.
+
+### Leaderboard design evolution
+
+Session-only rankings initially avoided persistent data storage. The customer subsequently confirmed that rankings must survive application restarts, superseding the inherited restriction for this functionality.
+
+The implemented solution stores player-selected nicknames and scores locally, separated by difficulty. Online accounts and networked rankings were avoided because they would introduce unnecessary infrastructure and privacy risks.
+
+Automated persistence and failure-handling tests pass. Independent cross-process acceptance remains outstanding.
+
+### Updated specification evidence
+
+- [Original A1 documents](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/main/docs/assessment1)
+- [Updated requirements and acceptance criteria](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/main/docs/requirements)
 
 ## 3. Architecture changes
 
-The inherited architecture is retained where practical.
+The original Java/libGDX technology stack and principal gameplay infrastructure are retained. A2 introduces dedicated components for responsibilities that benefit from independent testing.
 
-New scoring, achievement and leaderboard components
-separate gameplay calculations and data management
-from rendering.
+| Component | Change and rationale |
+|---|---|
+| Round statistics and results | Provide consistent data for scoring and end-screen presentation |
+| Scoring and achievements | Separate calculation from rendering |
+| LeaderboardStorage | Isolate persistent ranking storage from gameplay |
+| GameplayBalance | Centralise difficulty-specific resources and targeting rules |
+| GoosePressure and GooseCharge | Separate threatening behaviour and pressure timing |
+| TacticalOverlay and InventoryView | Present gameplay information without embedding all drawing logic in GameScreen |
 
-Immutable round statistics and round results provide
-consistent inputs for scoring and achievement evaluation.
+A monolithic extension of GameScreen would have been simpler initially but would increase coupling and make regression testing more difficult. The selected design extracts testable responsibilities while retaining the existing integration structure.
 
-This separation supports deterministic unit testing.
+GameScreen remains a substantial integration component. Further decomposition is a potential improvement, but unnecessary refactoring immediately before evaluation would increase regression risk.
 
-The integrated implementation also introduces dedicated
-collectible placement, temporary effects, player composure
-and stamina, goose pressure states, difficulty-specific
-rankings and independent round outcome evaluation.
+### Gameplay balancing and feedback
 
-These changes separate testable gameplay rules from
-graphical presentation where practical.
+PR #56 introduced difficulty-specific inventory quantities, casting-distance validation, limits on area feeding and safeguards against premature effect refresh.
 
-The expanded menu, inventory and feedback components
-support the additional gameplay features.
+Developer playtesting identified that the first targeting overlay was visually intrusive. A subsequent iteration removed heavy backgrounds and used lighter range indicators. Feeding counts, inventory hints, HUD styling and radar layout were refined.
+
+The developer accepted all five final interface checks. These observations are development evidence, not independent usability results.
+
+- [Architecture documents and diagrams](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/main/docs/architecture/a2)
+- [Gameplay balance and UI changes](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pull/56)
 
 ## 4. Project management changes
 
-GitHub Issues and milestones provide a centralised
-record of task allocation and planned delivery dates.
+The original internal milestones were retained as a planning baseline. Implementation progressed ahead of the original 20 December core implementation target, with integrated gameplay available during early December.
 
-Pull requests and automated checks support integration.
+The revised plan prioritises evaluation during the December practical sessions, followed by evidence-driven corrections, final regression testing and report preparation.
 
-Progress reviews record completed work, unresolved
-dependencies and current blockers.
+Issue ownership distinguishes planned responsibilities from demonstrated individual contributions. Git commits, pull requests, reviews and development records provide evidence of actual work.
 
-PR39 integration and successful main CI provide initial evidence of the integration process. Team review and issue closure remain outstanding.
+A feature-freeze approach is appropriate during evaluation because uncontrolled changes would make participant results difficult to compare. Any subsequent corrective changes should be recorded against the tested version.
+
+Version management was introduced in PR #57. The current evaluation candidate is v1.6.0, with consistent executable naming, embedded version metadata and website download links. Earlier milestone labels are retrospective descriptions rather than claims of historical releases.
+
+The website demonstration was removed in PR #58 to prioritise access to the actual game and assessment evidence.
+
+- [Project issues](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/issues)
+- [Milestones](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/milestones)
+- [Development and contribution records](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/main/docs/planning)
 
 ## 5. Risk management changes
 
-The inherited risk assessment has been extended
-with takeover-specific risks and provisional ratings.
+The inherited risk register was extended to address takeover-specific uncertainties.
 
-Relevant areas include inherited-code comprehension,
-regression defects, integration dependencies,
-repository access, privacy, licensing and testing.
+| Risk | Mitigation and remaining exposure |
+|---|---|
+| Inherited-code regression | Automated regression tests and incremental changes; untested paths remain |
+| Integration failure | Branches, pull requests and automated checks |
+| Requirement ambiguity | Customer decision register and explicit acceptance criteria |
+| Privacy | Local nickname and score storage; no networked leaderboard |
+| Cross-platform defects | Three-platform automated verification; interactive testing remains incomplete |
+| Asset licensing | Provenance register and dependency review; redistribution obligations remain open |
+| Evaluation recruitment | Structured protocol and planned independent participants; results pending |
+| Submission errors | Versioned downloads, report previews and page-count checks |
 
-Risk2 records provisional ratings, owners and
-mitigation measures. Actual outcomes require review.
+Risk reduction is supported by evidence rather than inferred from feature completion. In particular, successful builds do not eliminate licensing or usability risks.
 
-## 6. Change evidence
+- [Updated risk records](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/main/docs/risk)
+- [Licensing records](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/main/docs/licensing)
 
-| Area | Original | Current working evidence |
-|---|---|---|
-| Requirements | Req1.pdf | docs/requirements/ |
-| Architecture | Arch1.pdf | docs/architecture/a2/ |
-| Project management | Plan1.pdf | docs/planning/ |
-| Risk management | Risk1.pdf | docs/risk/risk2-draft.md |
+## 6. Verification and change effectiveness
 
-## 7. Outstanding work
+The coverage improvement phase increased the automated suite from 411 to 531 tests without changing production gameplay logic. Line coverage reached 88.42% at that historical baseline.
 
-- Confirm outstanding client decisions.
-- Review integrated gameplay and address verified defects.
-- Finalise updated architecture diagrams.
-- Review and update the risk assessment.
-- Verify requirement-to-test traceability.
-- Conduct user evaluation.
-- Finalise all assessment reports and website links.
+Subsequent persistence, balancing and interface changes expanded the suite to 555 tests. The latest recorded line coverage is 87.33%, with 74.26% branch coverage.
 
-The final report must distinguish implemented changes
-from proposals and provide precise links to the
-original and updated documents.
+PR #56 passed five relevant CI checks, including three-platform automated verification. PR #57 verified matching local and published executable checksums. PR #59 updated workflow dependencies and reconciled requirement and architecture traceability.
 
-## Requirements-driven corrective development
+These results support confidence in tested behaviour but do not establish complete requirement satisfaction.
 
-A review of the inherited non-violence requirements
-identified a discrepancy in the initial A2 implementation.
+| Change evidence | Reference |
+|---|---|
+| Coverage improvement | [PR #52](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pull/52) |
+| Persistent rankings | [PR #55](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pull/55) |
+| Gameplay balance and feedback | [PR #56](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pull/56) |
+| Version management | [PR #57](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pull/57) |
+| Website simplification | [PR #58](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pull/58) |
+| CI and traceability | [PR #59](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pull/59) |
+| Licensing review | [PR #60](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pull/60) |
 
-The first extension introduced health and damage mechanics
-to increase gameplay challenge. However, this approach
-was inconsistent with the inherited design rationale.
+## 7. Remaining acceptance activities
 
-The corrective design replaces physical health with
-composure and injury-oriented interactions with goose
-pressure. Player injury feedback was removed.
+Independent user evaluation, interactive cross-platform verification, cross-process leaderboard acceptance and outstanding licensing obligations remain open.
 
-The change preserves existing movement, stamina, difficulty,
-timing and round-outcome mechanisms, avoiding unnecessary
-replacement of otherwise reusable components.
+Final updated document links and the submission package must be verified before delivery. The current report is a consolidated review draft, not a claim that every requirement has been accepted.
 
-Affected implementation:
+## Change scope and evidence
 
-- PlayerVitals
-- GoosePressure
-- GooseCharge
-- PressureRange
-- RoundOutcome
-- AdventureEvent
-- GameScreen
-- StatusPanel
+The comparison between the inherited A1 baseline and A2 main revision 052c373 records:
 
-The architecture and related automated tests were updated
-to reflect the revised design.
+337 files changed, 23369 insertions(+), 394 deletions(-).
 
-This demonstrates requirements-driven iteration rather than
-an unrestricted expansion of the inherited product.
+These figures include source code, assets, tests, documentation and website changes. They are not a measure of individual contribution or software quality.
 
-## Interface refinement
+[Full baseline comparison](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/compare/a1-baseline...main)
 
-Developer inspection identified overlapping text in the
-status panel and inconsistent keyboard navigation.
+[Development history](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/main/docs/planning/development-history)
 
-The panel layout was adjusted and WASD navigation was
-added to the pause menu while preserving existing controls.
-
-These changes improve interface consistency without
-introducing additional gameplay complexity.
-
-Independent usability evaluation remains necessary.
-
-## Design rationale and alternatives
-
-### Requirements evolution
-
-The inherited specification provided a useful foundation
-but did not fully describe the expanded Assessment 2
-product scope. Existing requirement identifiers were
-retained to preserve traceability.
-
-Replacing the specification entirely would be less suitable because it would obscure the relationship
-between inherited requirements and new implementation.
-
-The updated specification distinguishes implementation,
-verification and client acceptance. Unresolved scoring,
-privacy and gameplay interpretation decisions remain
-explicit rather than being treated as approved.
-
-### Architecture evolution
-
-A complete rewrite was avoided because the inherited
-project already provided working gameplay, rendering,
-inventory and map infrastructure.
-
-Scoring, achievements, leaderboard management and
-timed effects were separated into dedicated components
-to reduce dependence on graphical rendering and improve
-deterministic testing.
-
-The main limitation is that GameScreen still coordinates
-substantial gameplay behaviour. Further separation may
-improve integration testing and maintainability.
-
-### Planning evolution
-
-GitHub issues, pull requests and automated checks provide
-a shared record of implementation and integration.
-
-The original milestone schedule was retained as a
-planning baseline. Subsequent progress reviews record
-actual implementation progress and revised priorities.
-
-The December practical sessions provide an opportunity
-to obtain independent evaluation before the holiday
-period.
-
-### Risk evolution
-
-The inherited risk identifiers were retained and extended
-to address takeover-specific risks, including regression,
-limited testability, licensing, evaluation recruitment,
-privacy and cross-platform compatibility.
-
-Automated verification reduces uncertainty about
-software defects but does not remove usability,
-licensing or interactive compatibility risks.
-
-### Verification and remaining limitations
-
-The evaluation candidate recorded 381 passing automated
-tests and 29.22 percent line coverage.
-
-The results support confidence in tested components,
-but do not establish complete requirement satisfaction.
-
-Independent evaluation, client clarification and final
-licensing verification remain outstanding.
-
-
-### 2026-12-07 gameplay update
-
-Added boss gameplay, feeding indicators, pressure stacking, movement balancing and aspect-ratio correction.
-
-Implementation commit: `1ebaab6e11d83c0e94d860d4fe45877e2de9907b`.
-
-See `docs/planning/development-history/2026-12-07-boss-goose.md`.
-
-## December 7 integrated changes
-
-PR 47: active round playtime.
-PR 48: final-wave boss, feeding indicators, independent
-goose pressure, movement balancing and camera correction.
-
-Affected documents include requirements, architecture,
-implementation, testing, planning, risk and user evaluation.
-
-The original A1 documents remain unchanged.
-Final updated report URLs must be verified before submission.
-
-
-### Latest verified development baseline (8 December 2026)
-
-- Integrated baseline: `48b084d` (PR #52).
-- Java 17 regression: 531 tests passed, with zero failures,
-  errors or skipped tests.
-- JaCoCo line coverage: 88.42%.
-- Instruction coverage: 87.90%.
-- Branch coverage: 76.22%.
-- Five PR CI checks passed, including automated verification
-  on Windows, macOS and Linux.
-- Executable JAR integrity checks passed.
-- Post-merge deployment and independent graphical runtime
-  verification remain subject to confirmation.
-- Asset licensing and independent user evaluation remain open.
-
-These results supersede earlier verification snapshots for
-the current development baseline. Historical results remain
-valid for their respective versions.
-
-The quality improvement phase increased the test suite from 411 to 531 tests and line coverage from 29.96% to 88.42%. The coverage-focused PR did not change production gameplay logic.
-
-
-## 2026-12-08 — Leaderboard update
-
-Customer clarification prompted persistent local rankings.
-
-
-### 2026-12-08 gameplay balance update
-
-Developer feedback motivated item balancing and two successive targeting-overlay refinements, followed by five manually accepted UI improvements.
-
-Evidence: `docs/planning/development-history/2026-12-08-gameplay-balance.md`.
-
-
-### 2026-12-08 version management
-
-The intended current evaluation baseline is v1.6.0.
-Earlier version references describe historical builds.
-Release-specific verification and independent evaluation
-must be recorded against the actual version tested.
-
-Evidence: `docs/planning/development-history/2026-12-08-version-management.md`.
-
-### 2026-12-08 website simplification
-
-Removed the standalone website demonstration to prioritise
-assessment deliverables and access to the actual game.
-The Java game remains unchanged at v1.6.0.
-
-Evidence: `docs/planning/development-history/2026-12-08-website-simplification.md`.
-
-
-### 2026-12-08 maintenance reconciliation
-
-Current game baseline: v1.6.0.
-PR55 implements persistent local rankings under CD01.
-PR56 provides balancing and interface improvements.
-CI configuration and requirement/architecture traceability
-have been updated. Licensing, independent evaluation and
-final acceptance remain open.
-
-Evidence: `docs/planning/development-history/2026-12-08-ci-traceability.md`.
+The recorded changes distinguish inherited functionality, new requirements, defect corrections and usability refinements. Historical evidence remains available through Git commits and pull requests.

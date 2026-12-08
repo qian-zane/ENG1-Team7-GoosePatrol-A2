@@ -10,7 +10,7 @@ flowchart TD
     H -->|Yes| E
     H -->|No| I[Process movement and collisions]
     I --> J[Update stamina and gameplay timer]
-    J --> K[Update geese attacks and timed effects]
+    J --> K[Update goose pressure and timed effects]
     K --> L[Process events, item use and pickups]
     L --> M[Update wave progression]
     M --> N{Composure depleted?}
@@ -28,6 +28,7 @@ flowchart TD
     V --> W{Qualifying score?}
     W -->|Yes| X[Optional nickname submission]
     W -->|No| Y[End screen navigation]
-    X --> Y
+    X --> Z[Attempt local ranking save]
+    Z --> Y
     Y -->|Restart| D
     Y -->|Main menu| B

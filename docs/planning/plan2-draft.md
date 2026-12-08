@@ -1,252 +1,139 @@
 # Assessment 2 Project Management Plan
 
-Project: Goose Patrol
-Team: Team 7 (Nuketown)
-Version: 0.1
-Date: 4 December 2026
-Status: Working draft
-
 ## 1. Development approach
 
-The team adopts an iterative development approach,
-building upon the inherited Team N project.
+Team 7 adopts incremental development of the inherited
+Team N game. Requirements, implementation, integration,
+verification and documentation are coordinated through
+GitHub Issues, milestones and pull requests.
 
-Development is organised around requirements,
-implementation, integration, testing, user evaluation
-and final delivery.
+The approach preserves working inherited functionality
+while allowing changes to be reviewed and tested separately.
 
-GitHub Issues and milestones provide a central record
-of tasks, responsibilities and progress.
-
-## 2. Tools and working practices
+## 2. Tools and responsibilities
 
 | Tool | Purpose |
 |---|---|
-| GitHub Issues | Task allocation and progress tracking |
-| GitHub Milestones | Internal delivery targets |
-| Git branches | Isolated development |
-| Pull requests | Integration and change history |
-| GitHub Actions | Automated build and verification |
-| JUnit | Automated testing |
-| JaCoCo | Test coverage measurement |
-| GitHub Pages | Publication of project deliverables |
+| GitHub Issues | Task allocation and acceptance tracking |
+| Milestones | Internal delivery targets |
+| Git branches and pull requests | Isolated changes and integration |
+| GitHub Actions | Automated verification and publication |
+| JUnit and Mockito | Regression and integration testing |
+| JaCoCo | Structural coverage measurement |
+| GitHub Pages | Publication of assessment deliverables |
 
-## 3. Schedule
+Issue ownership represents allocated responsibilities,
+not necessarily completed individual contributions.
+Actual contributions are supported by commits, reviews,
+documentation and evaluation evidence.
 
-| Milestone | Target | Issues |
-|---|---|---:|
-| Design and Planning | 6 Dec 2026 | 3 |
-| Core Implementation | 20 Dec 2026 | 12 |
-| Integration and Testing | 27 Dec 2026 | 3 |
-| User Evaluation | 3 Jan 2027 | 1 |
-| Final Deliverables | 8 Jan 2027 | 6 |
+## 3. Original schedule and actual progress
+
+Progress snapshot: 8 December 2026.
+
+| Milestone | Original target | Closed | Open |
+|---|---|---:|---:|
+| M1 Design and Planning | 6 Dec | 1 | 2 |
+| M2 Core Implementation | 20 Dec | 8 | 4 |
+| M3 Integration and Testing | 27 Dec | 1 | 2 |
+| M4 User Evaluation | 3 Jan | 0 | 1 |
+| M5 Final Deliverables | 8 Jan | 0 | 6 |
+| Total | | 10 | 15 |
 
 Official submission deadline: 11 January 2027.
 
-Internal dates are planning targets and may be revised
-following team progress reviews.
+M1 has exceeded its internal target. Requirements approval
+and architecture review remain open under issues #5 and #7.
 
-## 4. Task allocation
+Core implementation progressed ahead of the original
+schedule, with an integrated candidate available on
+4 December and subsequent improvements through 8 December.
 
-Responsibilities are recorded through GitHub Issues.
+The issue closure rate is 40%. This measures tracked task
+closure, not the percentage of software functionality
+implemented or assessment marks achieved.
 
-Each member should implement and test their allocated
-features and contribute to the relevant documentation.
+## 4. Revised internal schedule
 
-Task allocations remain provisional until confirmed
-by the relevant team members.
+The 4 December schedule revision prioritises evaluation
+during the practical sessions of 7-11 December.
 
-## 5. Integration procedure
-
-1. Select an allocated GitHub issue.
-2. Update the local main branch.
-3. Create a dedicated development branch.
-4. Implement and test the change.
-5. Open a pull request linked to the issue.
-6. Resolve failed automated checks.
-7. Review the change where appropriate.
-8. Merge the verified change into main.
-9. Update requirements and testing evidence.
-10. Close the issue after its acceptance criteria are met.
-
-## 6. Monitoring and control
-
-The team should review outstanding issues, milestone
-progress, dependencies and integration risks regularly.
-
-Changes to scope, responsibilities or deadlines should
-be documented with their rationale.
-
-## 7. Current limitations
-
-Four repository invitations were pending at the
-4 December progress review.
-
-Client clarification is still required for scoring,
-achievements and leaderboard privacy.
-
-Core implementation progressed ahead of the
-original schedule. Evaluation and final acceptance
-remain outstanding; revised targets appear below.
-
-## Evidence
-
-- GitHub Issues:
-  https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/issues
-- GitHub Milestones:
-  https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/milestones
-- Progress review: docs/planning/progress-2026-12-04.md
-
-## Final documentation organisation
-
-Target internal completion: 8 January 2027.
-
-A dedicated documentation organisation branch will be used
-after major feature integration.
-
-Activities:
-
-- Preserve inherited Assessment 1 deliverables.
-- Separate development evidence from final deliverables.
-- Consolidate duplicate documentation where appropriate.
-- Provide clear documentation indexes.
-- Validate architecture diagrams and requirement traceability.
-- Produce final assessment PDFs.
-- Verify website navigation and downloadable resources.
-- Preserve accurate contribution and testing records.
-- Validate the final submission archive.
-
-Existing documentation paths will not be moved without
-checking website and CI dependencies.
-
-## Schedule revision: 4 December 2026
-
-Core implementation has progressed ahead of the original
-internal milestone targets.
-
-The teaching team's announcement identifies the practical
-sessions during 7-11 December as opportunities for user
-evaluation with HCI support and potential participants.
-
-Revised internal targets:
-
-| Activity | Target |
-|---|---|
-| Integrated build review | 4-6 December |
-| Evaluation preparation and ethics review | 4-6 December |
-| Initial user evaluation | 7-11 December |
-| Usability improvements | 12-20 December |
-| Final integration and regression testing | 27 December |
-| Final reports and website | 8 January |
-
-These are proposed internal targets, subject to team
-coordination and participant availability.
-
-## Actual progress against the baseline
-
-| Milestone | Original target | Current position |
+| Activity | Target | Current position |
 |---|---|---|
-| Design and planning | 6 December | Draft specification and architecture available |
-| Core implementation | 20 December | Evaluation candidate integrated on 4 December |
-| Integration and testing | 27 December | Initial integration complete; final regression pending |
-| User evaluation | 3 January | Preparation prioritised for 7-11 December |
-| Final deliverables | 8 January | Draft reports available; final approval pending |
+| Integrated build review | 4-6 Dec | Candidate available |
+| Ethics and evaluation preparation | 4-6 Dec | Materials prepared; authorisation to confirm |
+| Initial user evaluation | 7-11 Dec | Results outstanding |
+| Evidence-driven improvements | 12-20 Dec | Planned |
+| Final integration and regression | 27 Dec | Planned |
+| Final reports and website | 8 Jan | Draft consolidation underway |
+| Official submission | 11 Jan | Outstanding |
 
-Early implementation progress does not establish
-completion of all acceptance criteria.
+These internal targets remain subject to team coordination,
+evaluation authorisation and participant availability.
 
-The remaining schedule prioritises independent
-evaluation, corrective changes, final regression,
-licensing verification and report preparation.
+## 5. Integration and change control
 
-Task ownership recorded in GitHub represents planned
-or current allocation, not necessarily completed
-individual contribution.
+Changes should be associated with an issue, developed
+on a dedicated branch, tested and submitted through a
+pull request. Failed checks must be investigated before
+integration.
 
-Actual contributions must be supported by implementation,
-review, documentation or evaluation evidence.
+Requirement, architecture and test records should be
+updated alongside relevant implementation changes.
 
-## 2026-12-07 integration milestone
+Issues should only be closed when their acceptance
+criteria are satisfied and supporting evidence is available.
 
-PRs 47 and 48 have been integrated.
-The gameplay baseline is recorded for independent evaluation.
+## 6. Current development baseline
 
-Remaining work includes client decisions, user evaluation,
-licensing review, cross-platform graphical verification,
-report completion, team review and submission packaging.
+The current evaluation candidate is v1.6.0.
 
-Avoid unnecessary gameplay changes during evaluation.
-Any subsequent changes must be recorded with their revision.
+PR55 introduced persistent local leaderboards following
+customer clarification. PR56 refined gameplay balance
+and interface feedback. PR57 introduced consistent
+version metadata and executable naming.
 
+PR58 simplified website navigation. PR59 updated CI
+configuration and traceability. PR60 reviewed asset
+provenance and dependency licence metadata.
 
-### Latest verified development baseline (8 December 2026)
+The latest recorded regression suite passed 555 tests.
+Automated verification passed on Windows, macOS and Linux.
+Independent graphical and usability acceptance remain
+separate activities.
 
-- Integrated baseline: `48b084d` (PR #52).
-- Java 17 regression: 531 tests passed, with zero failures,
-  errors or skipped tests.
-- JaCoCo line coverage: 88.42%.
-- Instruction coverage: 87.90%.
-- Branch coverage: 76.22%.
-- Five PR CI checks passed, including automated verification
-  on Windows, macOS and Linux.
-- Executable JAR integrity checks passed.
-- Post-merge deployment and independent graphical runtime
-  verification remain subject to confirmation.
-- Asset licensing and independent user evaluation remain open.
+## 7. Outstanding work and dependencies
 
-These results supersede earlier verification snapshots for
-the current development baseline. Historical results remain
-valid for their respective versions.
+| Issue | Remaining activity |
+|---|---|
+| #5, #7 | Requirements and architecture review |
+| #11, #12 | Events and pause/resume acceptance |
+| #15 | Leaderboard acceptance |
+| #19, #20 | Gameplay balance and regression review |
+| #22 | Outstanding licensing obligations |
+| #23 | Independent user evaluation |
+| #24-#29 | Final reports and submission preparation |
 
-The automated testing improvement phase is complete. Remaining priorities are independent user evaluation, customer clarification, licensing and final reports.
+The evaluation candidate should remain stable during
+participant sessions. Subsequent corrective changes must
+identify the affected version and verification evidence.
 
+Final delivery depends on evaluation results, licensing
+review, team approval, regression testing and submission
+package verification.
 
-### 2026-12-08 gameplay balance update
+## 8. Evidence and monitoring
 
-Gameplay balancing and developer UI refinement completed locally. Independent evaluation and final report consolidation remain planned.
+- [Project issues](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/issues)
+- [Project milestones](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/milestones)
+- [Pull request history](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pulls?q=is%3Apr+is%3Aclosed)
+- [Development records](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/main/docs/planning/development-history)
 
-Evidence: `docs/planning/development-history/2026-12-08-gameplay-balance.md`.
+## 9. Delivery dependencies
 
+Evaluation authorisation and a stable executable are prerequisites
+for participant sessions. Evaluation findings inform corrective
+changes, followed by regression testing and final report updates.
 
-### 2026-12-08 version management
-
-The intended current evaluation baseline is v1.6.0.
-Earlier version references describe historical builds.
-Release-specific verification and independent evaluation
-must be recorded against the actual version tested.
-
-Evidence: `docs/planning/development-history/2026-12-08-version-management.md`.
-
-### 2026-12-08 website simplification
-
-Removed the standalone website demonstration to prioritise
-assessment deliverables and access to the actual game.
-The Java game remains unchanged at v1.6.0.
-
-Evidence: `docs/planning/development-history/2026-12-08-website-simplification.md`.
-
-
-### 2026-12-08 maintenance reconciliation
-
-Current game baseline: v1.6.0.
-PR55 implements persistent local rankings under CD01.
-PR56 provides balancing and interface improvements.
-CI configuration and requirement/architecture traceability
-have been updated. Licensing, independent evaluation and
-final acceptance remain open.
-
-Evidence: `docs/planning/development-history/2026-12-08-ci-traceability.md`.
-
-
-### 2026-12-08 licensing evidence update
-
-Asset provenance and runtime dependency metadata were
-reviewed against Git history, local licences and Maven POMs.
-The actual bundled font is VCR OSD Mono.
-Website attribution and the asset register were updated.
-
-QR_LICENSING remains partially verified. Outstanding
-distribution obligations are recorded under issue #22.
-
-Evidence: `docs/licensing/` and
-`docs/planning/development-history/2026-12-08-licensing-review.md`.
+Licensing review and team approval must be completed before
+the submission package is finalised.
