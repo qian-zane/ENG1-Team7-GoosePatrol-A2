@@ -224,3 +224,15 @@ assessment deliverables and access to the actual game.
 The Java game remains unchanged at v1.6.0.
 
 Evidence: `docs/planning/development-history/2026-12-08-website-simplification.md`.
+
+
+### 2026-12-08 maintenance reconciliation
+
+Current game baseline: v1.6.0.
+PR55 implements persistent local rankings under CD01.
+PR56 provides balancing and interface improvements.
+CI configuration and requirement/architecture traceability
+have been updated. Licensing, independent evaluation and
+final acceptance remain open.
+
+Evidence: `docs/planning/development-history/2026-12-08-ci-traceability.md`.

@@ -240,3 +240,15 @@ Release-specific verification and independent evaluation
 must be recorded against the actual version tested.
 
 Evidence: `docs/planning/development-history/2026-12-08-version-management.md`.
+
+
+### 2026-12-08 maintenance reconciliation
+
+Current game baseline: v1.6.0.
+PR55 implements persistent local rankings under CD01.
+PR56 provides balancing and interface improvements.
+CI configuration and requirement/architecture traceability
+have been updated. Licensing, independent evaluation and
+final acceptance remain open.
+
+Evidence: `docs/planning/development-history/2026-12-08-ci-traceability.md`.

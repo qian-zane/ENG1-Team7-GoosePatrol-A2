@@ -3,13 +3,13 @@ Game Manager,CoreMain;GameScreen;GameState;RoundOutcome,Round result coordinatio
 Player Control,KeyboardInput;MouseInput;ItemInput;MovementDirection,Expanded item selection,FR_CONTROLS,Yimou,Extended directional and inventory controls
 Player System,Player;PlayerMovement;PlayerVitals;SafeMovement,Movement effects,FR_AVATAR,Youcef,"Composure, stamina and collision-safe movement implemented"
 Game Environment,MapManager;CollisionManager;WorldBounds;SpawnPositionFinder,Collectible integration,FR_CAMPUS_MAP;QR_COLLISION;QR_OUT_OF_BOUNDS,Youcef,Map bounds and collectible placement integrated
-Goose System,Geese;GooseWaveManager;GoosePressure;GooseCharge,Wave balancing,FR_ENEMY;FR_WAVES;QR_WINNABLE,Henry,Wave progression and goose pressure behaviours implemented
-Inventory System,Inventory;Item;Oats;Bread;Feedable;ItemCatalog,Additional item implementations,FR_START_INVENTORY;FR_SINGLE_TARGET;FR_MULTI_TARGET,Saeed,Ten item types supported
+Goose System,Geese;GooseWaveManager;GoosePressure;GooseCharge,Wave balancing,FR_ENEMY;FR_WAVES;QR_WINNABLE,Henry,"Normal, charging and boss goose behaviour; independent pressure and wave progression"
+Inventory System,Inventory;Item;Oats;Bread;Feedable;ItemCatalog;GameplayBalance,Additional item implementations,FR_START_INVENTORY;FR_SINGLE_TARGET;FR_MULTI_TARGET,Saeed,Ten item types; difficulty-specific stock and targeting limits
 Collectible System,CollectibleManager;SpawnPositionFinder,CollectibleItem;CollectibleManager,FR_PICKUP_ITEMS,Yimou,Collectible spawning and collection implemented
 Hidden Event System,HiddenEvent;AdventureEvent;EffectManager,Additional events and effect management,FR_EVENTS;FR_EVENT_EFFECT,Batuhan,Five events and gameplay-time effects implemented
 Time Limit System,GameTimer;GameState,Pause consistency,FR_TIMER;FR_PAUSE_KEY,Qian,Pause and timer behaviour implemented
 Score System,RoundStats;ScoreCalculator;RoundResult,Final balance review,FR_SCORE,Qian,Implemented; scoring rules pending client confirmation
 Achievement System,Achievement;AchievementManager,Additional achievements,FR_ACHIEVEMENTS,Qian,Implemented including secret duck discovery
-Leaderboard Data,Leaderboard;LeaderboardEntry;DifficultyLeaderboards,UI integration and privacy confirmation,FR_LEADERBOARD;QR_NO_DATA,Qian,Session-only rankings implemented; privacy approval pending
+Leaderboard Data,Leaderboard;LeaderboardEntry;DifficultyLeaderboards;LeaderboardStorage,Local persistence and runtime verification,FR_LEADERBOARD;QR_NO_DATA,Qian,Persistent difficulty-specific rankings implemented; CD01 confirmed; manual restart verification pending
 User Interface,MainMenuScreen;PauseMenu;EndScreen;InventoryView;StatusPanel;TacticalOverlay,Leaderboard UI and expanded inventory display,FR_JUDGEMENT;QR_ACCESS_CUES,Kevin,"Extended menus, HUD and leaderboard interaction"
 Audio System,GameAudio;AudioSettings,Review existing sound cues,QR_ALERT;FR_MUSIC,Kevin,"Music, sound effects and audio settings implemented"

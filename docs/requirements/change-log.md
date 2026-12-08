@@ -43,3 +43,17 @@ Feeding indicators and independent goose pressure improve
 gameplay feedback and challenge.
 Active playtime supports user evaluation.
 Client approval and formal acceptance are not assumed.
+
+
+## 2026-12-08 requirements reconciliation
+
+- CD01 resolves the leaderboard storage conflict.
+- CD07 confirms composure-based gameplay is acceptable.
+- CD08 confirms that victory or defeat may occur before
+  the five-minute limit.
+- PR55 implements persistent local rankings.
+- PR56 implements balancing and interface improvements.
+- PR57 establishes the v1.6.0 evaluation candidate.
+
+The original proposals above are retained as historical records.
+Independent evaluation and final acceptance remain pending.

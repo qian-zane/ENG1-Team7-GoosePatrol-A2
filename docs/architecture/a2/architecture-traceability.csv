@@ -5,14 +5,14 @@ Campus environment,FR_CAMPUS_MAP,MapManager,Manual map tests,Inherited and exten
 Pickup positioning,FR_PICKUP_ITEMS,SpawnPositionFinder;CollectibleManager;GameScreen,SpawnPositionFinderTest;CollectibleManagerTest;REG04,Integrated; final acceptance pending
 Score calculation,FR_SCORE,RoundStats;ScoreCalculator;RoundResult,ScoreCalculatorTest;RoundBoundaryTest,Implemented provisional rules
 Achievements,FR_ACHIEVEMENTS,AchievementManager;Achievement;RoundResult,AchievementManagerTest;RoundResultTest,Implemented provisional rules
-Leaderboard,FR_LEADERBOARD;QR_NO_DATA,Leaderboard;LeaderboardEntry;DifficultyLeaderboards;CoreMain;EndScreen,LeaderboardTest;RoundBoundaryTest;REG13,Integrated; privacy clarification pending
+Leaderboard,FR_LEADERBOARD;QR_NO_DATA,Leaderboard;LeaderboardEntry;DifficultyLeaderboards;LeaderboardStorage;CoreMain;EndScreen,PR55;CD01;automated persistence regression,Integrated; cross-process manual verification pending
 Round outcome,FR_JUDGEMENT,RoundOutcome;GameScreen;RoundResult;EndScreen,RoundOutcomeTest;RoundResultTest;REG12,Extended
 Replay,FR_REPLAY,CoreMain;GameScreen;EndScreen,Manual acceptance tests,Inherited and verified scenarios
 Inventory,FR_START_INVENTORY;FR_SINGLE_TARGET;FR_MULTI_TARGET,Inventory;ItemCatalog;Oats;Bread,InventoryTest;REG03,Integrated
 Hidden events,FR_EVENTS;FR_EVENT_EFFECT,AdventureEvent;EffectManager;GameScreen,AdventureEventTest;REG05,Integrated
 Player state,FR_AVATAR;QR_NO_HARM,PlayerVitals;Player;GameScreen,PlayerVitals tests;nonviolence review,Integrated; final acceptance pending
 Goose pressure,FR_ENEMY;FR_GOOSE_VAR;QR_ALERT,Geese;GoosePressure;GooseCharge,Pressure regression tests;REG08,Integrated; final acceptance pending
-Difficulty,FR_LEVELS;QR_WINNABLE,Difficulty;MainMenuScreen;CoreMain,DifficultyTest;REG02,Balance review pending
+Difficulty,FR_LEVELS;QR_WINNABLE,Difficulty;GameplayBalance;MainMenuScreen;CoreMain,DifficultyTest;REG02;PR48;PR56,Implemented; independent balance evaluation pending
 Pause and timing,FR_PAUSE_KEY;FR_TIMER,GameTimer;EffectManager;PauseMenu,EffectManager tests;REG09,Integrated
-Tactical radar,FR_POCKET_MAP,TacticalOverlay;GameScreen,REG11,Developer verified
+Tactical radar,FR_POCKET_MAP,TacticalOverlay;GameScreen,REG11;PR56,Developer verified; independent evaluation pending
 Audio,FR_MUSIC;QR_ALERT,GameAudio;GameScreen,REG15;licensing review,Final review pending

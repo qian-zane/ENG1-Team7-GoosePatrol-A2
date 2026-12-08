@@ -91,7 +91,7 @@ Evidence: PR #39
 | ADR016 | Use difficulty-specific leaderboard instances | Avoid comparing scores across different difficulty settings |
 | ADR017 | Separate round outcome evaluation | Deterministic victory and defeat precedence |
 | ADR018 | Normalise simultaneous movement inputs | Consistent movement speed in all directions |
-| ADR019 | Retain session-only leaderboard data | Minimise persistent personal data collection |
+| ADR019 | Retain session-only leaderboard data (superseded by ADR-023) | Minimise persistent personal data collection |
 | ADR020 | Separate audio settings and playback | Consistent volume and mute controls |
 
 These decisions reflect implemented development changes.
@@ -169,3 +169,22 @@ Active elapsed time is tracked separately from countdown time.
 The world camera preserves aspect ratio when resized.
 
 These decisions require further balancing and evaluation.
+
+
+## ADR-023: Persistent local leaderboard
+
+Date: 8 December 2026
+
+Status: Implemented in PR #55; runtime acceptance pending.
+
+The client clarified in CD01 that rankings must persist
+between sessions, overriding the inherited no-storage rule
+for leaderboard data.
+
+LeaderboardStorage separates local persistence from ranking
+logic and presentation. Each difficulty retains its own
+top-five rankings using libGDX Preferences.
+
+This supersedes ADR019. Automated persistence regression
+tests passed. Manual verification across separate application
+processes remains outstanding.
