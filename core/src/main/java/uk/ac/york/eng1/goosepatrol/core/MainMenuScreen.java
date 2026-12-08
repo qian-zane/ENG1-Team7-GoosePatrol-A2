@@ -176,11 +176,13 @@ public final class MainMenuScreen extends ScreenAdapter {
 
         int count = options().length;
 
-        if (Gdx.input.isKeyJustPressed(Input.Keys.DOWN)) {
+        if (Gdx.input.isKeyJustPressed(Input.Keys.DOWN)
+                || Gdx.input.isKeyJustPressed(Input.Keys.S)) {
             selected = (selected + 1) % count;
         }
 
-        if (Gdx.input.isKeyJustPressed(Input.Keys.UP)) {
+        if (Gdx.input.isKeyJustPressed(Input.Keys.UP)
+                || Gdx.input.isKeyJustPressed(Input.Keys.W)) {
             selected = (selected + count - 1) % count;
         }
 
@@ -311,7 +313,7 @@ public final class MainMenuScreen extends ScreenAdapter {
         }
 
         text(batch, 16,
-                "Mouse or UP / DOWN + ENTER   |   F11: Fullscreen",
+                "Mouse or W/S or UP/DOWN + ENTER   |   F11: Fullscreen",
                 35f, Color.LIGHT_GRAY);
 
         batch.end();
