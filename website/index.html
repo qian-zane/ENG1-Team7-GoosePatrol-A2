@@ -21,11 +21,22 @@
       <a href="#team">Team</a>
       <a href="https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2">Source code</a>
     </nav>
-    <p class="eyebrow" id="content">ENG1 · Team 7 (Nuketown) · Assessment 2</p>
+    <header class="game-hero"><p class="eyebrow" id="content">ENG1 · Team 7 (Nuketown) · Assessment 2</p>
     <h1>Goose Patrol</h1>
     <p class="lead">Hungry geese are crossing the University of York campus. Feed them until they fly away before the 5-minute timer runs out. No geese are harmed.</p>
     <p>Assessment 2 development by Team 7 (Nuketown), building on the original Assessment 1 project by <a href="#team-a1">Team 2</a> at the University of York.</p>
 
+    <div class="hero-actions">
+      <a class="primary-download" href="{{GAME_JAR}}" download>Download Goose Patrol</a>
+      <a class="secondary-action" href="#assessment2">Project documents</a>
+    </div>
+    <div class="hero-meta">
+      <span>Version {{GAME_VERSION}}</span>
+      <span>Java 17</span>
+      <span>Windows · macOS · Linux</span>
+    </div>
+    <img class="hero-goose" src="assets/goose.svg" alt="" aria-hidden="true">
+    </header>
     <div class="quick">
       <a href="#assessment2">Assessment 2 documents<span>Change report, implementation, testing, evaluation and CI</span></a>
       <a href="{{GAME_JAR}}" download>Download the game<span>v{{GAME_VERSION}}, Java 17</span></a>
@@ -218,5 +229,10 @@
 
 
 </main>
+
+
+
+
+<script src="goose-rain.js" defer></script>
 </body>
 </html>
