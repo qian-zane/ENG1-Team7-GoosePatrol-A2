@@ -128,18 +128,23 @@ def build_site(root, jar):
             check=True)
         page = output / "changelog.html"
         content = page.read_text(encoding="utf-8")
-        content = content.replace(
-            "docs/planning/development-history/a2-commit-history.md",
-            REPOSITORY + "/blob/main/docs/planning/development-history/a2-commit-history.md")
-        content = content.replace(
-            "docs/planning/development-history/a2-pull-request-history.md",
-            REPOSITORY + "/blob/main/docs/planning/development-history/a2-pull-request-history.md")
+        for path in (
+            "docs/planning/development-history/a2-commit-history",
+            "docs/planning/development-history/a2-pull-request-history",
+            "docs/contributions/qian-cao",
+        ):
+            target = REPOSITORY + "/blob/main/" + path + ".md"
+            for source in (
+                path + ".md",
+                path + ".html",
+                REPOSITORY + "/blob/main/" + path + ".html",
+            ):
+                content = content.replace(
+                    'href="' + source + '"',
+                    'href="' + target + '"')
         content = content.replace(
             'href="docs/planning/development-history/"',
             'href="' + REPOSITORY + '/tree/main/docs/planning/development-history/"')
-        content = content.replace(
-            'href="docs/contributions/qian-cao.md"',
-            'href="' + REPOSITORY + '/blob/main/docs/contributions/qian-cao.md"')
         page.write_text(content, encoding="utf-8")
 
     else:
