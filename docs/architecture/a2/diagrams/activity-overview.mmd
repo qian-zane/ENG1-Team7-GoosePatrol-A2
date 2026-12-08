@@ -1,0 +1,19 @@
+flowchart TD
+    A([Launch]) --> B[Main menu]
+    B --> C{Tutorial?}
+    C -->|Yes| D[Practise controls]
+    D --> E{Completed?}
+    E -->|No| D
+    E -->|Yes| F[Select difficulty]
+    C -->|Skip| F
+    D -->|Exit before completion| B
+    F --> G[Initialise paused round]
+    G --> H[Resume gameplay]
+    H --> I[Update active round]
+    I -->|Pause| G
+    I --> J{Round finished?}
+    J -->|No| I
+    J -->|Yes| K[Calculate results]
+    K --> L[Results and optional ranking]
+    L -->|Restart| G
+    L -->|Main menu| B

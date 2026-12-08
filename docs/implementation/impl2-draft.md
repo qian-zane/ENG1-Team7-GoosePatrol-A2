@@ -18,7 +18,7 @@ developer testing.
 - QR_EXTENSIBLE: adding an item still requires catalogue registration.
 - QR_NEWBIE and QR_WINNABLE: independent user evaluation is outstanding.
 - QR_PLATFORM: automated builds pass on three operating systems; full graphical verification remains incomplete.
-- FR_LEADERBOARD: automated persistence tests pass; independent cross-process acceptance remains outstanding.
+- FR_LEADERBOARD: Automated tests and developer macOS relaunch checks pass; independent acceptance remains outstanding.
 - QR_LICENSING: outstanding redistribution obligations are recorded in issue #22.
 
 ## Third-party software and assets
@@ -29,6 +29,7 @@ Licence notices and provenance records are maintained in the repository. Remaini
 
 ## Deliverables and evidence
 
+- [Versioned candidate source](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/2f2f103)
 - [Source code](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2)
 - [Published baseline executable v1.6.0](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/GoosePatrol-1.6.0.jar)
 - [Asset and dependency records](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/main/docs/licensing)

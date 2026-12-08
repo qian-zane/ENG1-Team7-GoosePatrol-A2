@@ -22,7 +22,7 @@ The main workflow checks out the repository, configures Java 17 and Gradle, exec
 
 The platform matrix extends automated verification to Windows, macOS and Ubuntu. The website workflow tests its Python packaging tools, assembles the website and publishes the main-branch artifact.
 
-PR #52 expanded the automated suite from 411 to 531 tests and increased line coverage to 88.42%. Subsequent gameplay changes increased the suite to 555 tests. PR63 subsequently passed 641 tests with 90.87% line coverage.
+PR #52 expanded the automated suite from 411 to 531 tests and increased line coverage to 88.42%. Subsequent gameplay changes increased the suite to 555 tests. The versioned v1.7.0 candidate passed 641 tests with 91.12% line coverage.
 
 PR #56 passed all five relevant CI checks. PR #57 introduced consistent version metadata and verified that the published v1.6.0 executable matched the local JAR. PR #59 upgraded major workflow actions and passed all five relevant checks.
 
@@ -30,8 +30,8 @@ PR #56 passed all five relevant CI checks. PR #57 introduced consistent version 
 |---|---|
 | Java regression | 641 passed; zero failures, errors or skips |
 | Website tests | 6 passed |
-| Line coverage | 90.87% |
-| Branch coverage | 77.23% |
+| Line coverage | 91.12% |
+| Branch coverage | 77.44% |
 | Platform matrix | Three operating systems passed |
 
 PR63 passed all five relevant verification jobs at the
@@ -53,17 +53,8 @@ skipped because the changes had not been merged into main.
 
 Automated platform checks establish build and test compatibility, not complete interactive graphical compatibility. Coverage is not proof of defect absence. Independent usability evaluation and outstanding licensing checks remain separate acceptance activities.
 
+## Versioned candidate evidence
 
-### Final v1.7.0 candidate verification
+Tested revision: `2f2f103` (v1.7.0).
 
-The versioned candidate was verified on 8 December 2026:
-641 tests passed, with zero failures, errors or skips.
-JaCoCo recorded 91.12% line, 77.44% branch, 90.56%
-instruction, 73.11% complexity, 91.77% method and
-95.83% class coverage.
-
-Evidence: `docs/testing/evidence/2026-12-08-v1.7.0-candidate/`.
-Tested revision: `2f2f103`.
-Earlier coverage figures remain historical measurements.
-Cross-process leaderboard persistence was manually confirmed
-on macOS by the developer. Independent evaluation remains pending.
+- [Candidate verification records](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/187dde1/docs/testing/evidence/2026-12-08-v1.7.0-candidate)

@@ -1,0 +1,14 @@
+flowchart TD
+    GM["Game Management<br/>CoreMain · GameScreen<br/>Difficulty · TutorialProgress"]
+    PC["Player Control<br/>Player · PlayerVitals<br/>SafeMovement · PlayerAnimation"]
+    GW["Game World<br/>MapManager · GooseWaveManager<br/>Geese · ObstacleSteering"]
+    GL["Gameplay Logic<br/>Inventory · Effects · GameTimer<br/>GameplayBalance · SupplyStation"]
+    RS["Round Results<br/>RoundResult · ScoreCalculator<br/>AchievementManager · Leaderboard"]
+    UF["User Feedback<br/>StatusPanel · InventoryView<br/>TacticalOverlay · EndScreen"]
+    ST[("Local Preferences")]
+    GM --> PC
+    GM --> GW
+    GM --> GL
+    GM --> RS
+    GM --> UF
+    RS --> ST

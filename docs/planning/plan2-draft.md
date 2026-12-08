@@ -86,7 +86,7 @@ criteria are satisfied and supporting evidence is available.
 
 ## 6. Current development baseline
 
-The published baseline remains v1.6.0. The v1.7 development candidate is verified at ea45b81 and awaits final acceptance and release.
+The published baseline remains v1.6.0. The v1.7 development candidate is verified at 2f2f103 and awaits final acceptance and release.
 
 PR55 introduced persistent local leaderboards following
 customer clarification. PR56 refined gameplay balance

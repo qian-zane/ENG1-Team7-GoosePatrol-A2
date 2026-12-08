@@ -124,7 +124,7 @@ All 29 user requirements are linked to system requirements.
 All 47 system requirements have acceptance criteria and
 planned test mappings.
 
-The published baseline remains v1.6.0. The v1.7 development candidate is verified at ea45b81 and awaits final acceptance and release. Automated verification,
+The published baseline remains v1.6.0. The v1.7 development candidate is verified at 2f2f103 and awaits final acceptance and release. Automated verification,
 developer-reported checks and independent acceptance are
 recorded separately.
 

@@ -38,7 +38,7 @@ Session-only rankings initially avoided persistent data storage. The customer su
 
 The implemented solution stores player-selected nicknames and scores locally, separated by difficulty. Online accounts and networked rankings were avoided because they would introduce unnecessary infrastructure and privacy risks.
 
-Automated persistence and failure-handling tests pass. Independent cross-process acceptance remains outstanding.
+Automated persistence and failure-handling tests pass. Cross-process persistence was confirmed by the developer on macOS; independent acceptance remains outstanding.
 
 ### Updated specification evidence
 
@@ -138,7 +138,7 @@ Risk reduction is supported by evidence rather than inferred from feature comple
 
 The coverage improvement phase increased the automated suite from 411 to 531 tests without changing production gameplay logic. Line coverage reached 88.42% at that historical baseline.
 
-Subsequent persistence, balancing and interface changes expanded the suite to 555 tests. The v1.7 candidate subsequently passed 641 tests, with 90.87% line and 77.23% branch coverage.
+Subsequent persistence, balancing and interface changes expanded the suite to 555 tests. The v1.7 candidate subsequently passed 641 tests, with 91.12% line and 77.44% branch coverage.
 
 PR #56 passed five relevant CI checks, including three-platform automated verification. PR #57 verified matching local and published executable checksums. PR #59 updated workflow dependencies and reconciled requirement and architecture traceability.
 
@@ -156,7 +156,7 @@ These results support confidence in tested behaviour but do not establish comple
 
 ## 7. Remaining acceptance activities
 
-Independent user evaluation, interactive cross-platform verification, cross-process leaderboard acceptance and outstanding licensing obligations remain open.
+Developer macOS cross-process persistence passed. Independent user evaluation, remaining interactive platform verification and licensing obligations remain open.
 
 Final updated document links and the submission package must be verified before delivery. The current report is a consolidated review draft, not a claim that every requirement has been accepted.
 

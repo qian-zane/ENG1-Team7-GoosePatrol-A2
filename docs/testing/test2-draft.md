@@ -41,14 +41,14 @@ The coverage-focused PR #52 increased line coverage to 88.42%. Subsequent produc
 
 | Coverage measure | Latest recorded result |
 |---|---:|
-| Instructions | 90.25% |
-| Branches | 77.23% |
-| Lines | 90.87% |
-| Complexity | 72.92% |
+| Instructions | 90.56% |
+| Branches | 77.44% |
+| Lines | 91.12% |
+| Complexity | 73.11% |
 | Methods | 91.77% |
 | Classes | 95.83% |
 
-These measurements were recorded for the final PR63 gameplay changes. They are not represented as a new coverage measurement from later documentation-only changes.
+These measurements were recorded for the v1.7.0 candidate at revision 2f2f103 on 8 December 2026.
 
 ## 4. Defect detection and corrective testing
 
@@ -106,7 +106,7 @@ packaging and automated verification on all three platforms.
 
 ## 7. Remaining verification
 
-Independent user evaluation is required for learnability, usability and win-rate acceptance. Cross-process leaderboard persistence and remaining interactive platform checks require recorded manual evidence.
+Independent user evaluation is required for learnability, usability and win-rate acceptance. Developer macOS cross-process leaderboard persistence passed. Remaining interactive platform checks require recorded evidence.
 
 Coverage indicates exercised code, not defect absence. Licensing compliance is a separate acceptance activity.
 
@@ -124,22 +124,12 @@ The final regression results must be updated if the executable changes following
 | Difficulty isolation | Keep rankings separate | Automated pass |
 | Failed leaderboard save | Restore previous in-memory ranking | Automated pass |
 
-The persistence tests do not replace a complete application
-exit and relaunch check.
+A separate developer application exit and relaunch check passed on macOS.
 
 [Detailed test suite results](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/main/docs/testing/automated/suite-results.csv)
 
+## Versioned candidate evidence
 
-### Final v1.7.0 candidate verification
+Tested revision: `2f2f103` (v1.7.0).
 
-The versioned candidate was verified on 8 December 2026:
-641 tests passed, with zero failures, errors or skips.
-JaCoCo recorded 91.12% line, 77.44% branch, 90.56%
-instruction, 73.11% complexity, 91.77% method and
-95.83% class coverage.
-
-Evidence: `docs/testing/evidence/2026-12-08-v1.7.0-candidate/`.
-Tested revision: `2f2f103`.
-Earlier coverage figures remain historical measurements.
-Cross-process leaderboard persistence was manually confirmed
-on macOS by the developer. Independent evaluation remains pending.
+- [Candidate verification records](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/187dde1/docs/testing/evidence/2026-12-08-v1.7.0-candidate)
