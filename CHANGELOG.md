@@ -112,4 +112,4 @@ using the evidence associated with each actual commit.
 
 - Removed the standalone website feeding demonstration.
 - Simplified homepage navigation towards assessment deliverables.
-- Game version remains v1.6.0.
+- Game version at the time of this maintenance was v1.6.0.

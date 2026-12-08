@@ -160,27 +160,6 @@ def build_site(root, jar):
             '</main></body></html>',
             encoding="utf-8")
 
-    # Shared goose rain on generated pages.
-    import os
-    for page in output.rglob("*.html"):
-        relative = page.relative_to(output)
-        if relative.parts[:2] in (
-            ("testing", "automated"),
-            ("testing", "coverage"),
-        ):
-            continue
-        content = page.read_text(encoding="utf-8")
-        if "goose-rain.js" in content or "</body>" not in content:
-            continue
-        script = os.path.relpath(
-            output / "goose-rain.js", page.parent
-        ).replace(os.sep, "/")
-        content = content.replace(
-            "</body>",
-            f'<script src="{script}" defer></script></body>'
-        )
-        page.write_text(content, encoding="utf-8")
-
     print(f"Website assembled in {output}")
     return output
 
