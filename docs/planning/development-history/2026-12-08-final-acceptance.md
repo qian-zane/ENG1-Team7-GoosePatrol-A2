@@ -52,3 +52,11 @@ revision. The final changes require fresh CI verification.
 - Asset licensing review and team approval before release.
 
 AI assistance was used for implementation and test preparation.
+
+### Version and persistence verification
+
+On 8 December 2026, Qian Cao manually relaunched the
+v1.7.0 executable on macOS and confirmed the menu version,
+retained Hard-mode leaderboard score of 4795, and normal
+operation. This is developer-reported cross-process
+persistence evidence, not independent user evaluation.
