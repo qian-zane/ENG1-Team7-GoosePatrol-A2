@@ -73,6 +73,10 @@ classDiagram
     AchievementManager --> Achievement
 
     DifficultyLeaderboards *-- Leaderboard
+    DifficultyLeaderboards --> LeaderboardStorage
+    LeaderboardStorage --> Preferences
+    GameScreen ..> GameplayBalance
+    ItemInput ..> GameplayBalance
     Leaderboard *-- LeaderboardEntry
     EndScreen --> RoundResult
     EndScreen --> Leaderboard

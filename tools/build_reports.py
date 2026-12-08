@@ -5,7 +5,7 @@ import csv
 
 from reportlab.platypus import (
     SimpleDocTemplate, Paragraph, Spacer,
-    PageBreak, Table, TableStyle, Image
+    PageBreak, Table, TableStyle, Image, KeepTogether
 )
 from reportlab.lib.styles import (
     getSampleStyleSheet, ParagraphStyle
@@ -48,14 +48,14 @@ styles.add(ParagraphStyle(
     fontName="Helvetica",
     fontSize=11,
     leading=13,
-    spaceAfter=5
+    spaceAfter=4
 ))
 
 styles.add(ParagraphStyle(
     name="ReportTable",
     fontName="Helvetica",
     fontSize=10,
-    leading=12
+    leading=11.5
 ))
 
 styles.add(ParagraphStyle(
@@ -116,6 +116,9 @@ def table_widths(rows, width):
         cell.getPlainText().strip().lower()
         for cell in rows[0]
     ]
+
+    if headers == ["id", "requirement", "priority", "a1", "a2 decision"]:
+        return [width * x for x in (0.29, 0.43, 0.08, 0.06, 0.14)]
 
     weights = []
 
@@ -203,8 +206,8 @@ def render_markdown(source):
                     ("VALIGN", (0,0), (-1,-1), "TOP"),
                     ("GRID", (0,0), (-1,-1), 0.3,
                      colors.HexColor("#c4cbd2")),
-                    ("TOPPADDING", (0,0), (-1,-1), 3),
-                    ("BOTTOMPADDING", (0,0), (-1,-1), 3),
+                    ("TOPPADDING", (0,0), (-1,-1), 2.5),
+                    ("BOTTOMPADDING", (0,0), (-1,-1), 2.5),
                 ]))
 
                 story.append(table)
@@ -272,8 +275,8 @@ def add_diagrams(story):
             w, h = img.size
 
         scale = min(
-            (A4[0] - 3 * cm) / w,
-            (A4[1] - 5 * cm) / h
+            (A4[0] - 3 * cm - 12) / w,
+            (A4[1] - 5 * cm - 12) / h
         )
 
         story.append(Image(
@@ -341,7 +344,7 @@ for name, relative in REPORTS.items():
     ))
 
     if name == "Risk2":
-        story.append(PageBreak())
+        story.append(Spacer(1, 8))
         story.append(Paragraph(
             "Detailed risk register",
             styles["ReportHeading"]

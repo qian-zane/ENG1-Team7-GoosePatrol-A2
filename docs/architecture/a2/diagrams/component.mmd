@@ -32,6 +32,7 @@ flowchart TB
     subgraph GL["Gameplay Logic"]
         Inventory
         ItemCatalog
+        GameplayBalance
         Item
         AdventureEvent
         EffectManager
@@ -47,6 +48,7 @@ flowchart TB
         AchievementManager
         DifficultyLeaderboards
         Leaderboard
+        LeaderboardStorage
     end
 
     subgraph UF["User Feedback"]
@@ -104,3 +106,8 @@ flowchart TB
     GameScreen --> ItemUseEffects
     GameScreen --> PauseMenu
     GameAudio --> AudioSettings
+
+    DifficultyLeaderboards --> LeaderboardStorage
+    LeaderboardStorage --> Preferences["Local libGDX Preferences"]
+    GameScreen --> GameplayBalance
+    ItemInput --> GameplayBalance
