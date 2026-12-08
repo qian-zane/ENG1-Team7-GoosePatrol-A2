@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="uk.ac.york.eng1.goosepatrol.MapManagerRegressionTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-08T20:46:18.673Z" hostname="ZanedeMacBook-Pro.local" time="0.231">
+  <properties/>
+  <testcase name="mapDimensionsAndResourcesAreManaged()" classname="uk.ac.york.eng1.goosepatrol.MapManagerRegressionTest" time="0.231"/>
+  <system-out><![CDATA[Collision areas loaded:0
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

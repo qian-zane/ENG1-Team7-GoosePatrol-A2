@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="uk.ac.york.eng1.goosepatrol.item.TargetedFoodCoverageTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-08T20:46:20.619Z" hostname="ZanedeMacBook-Pro.local" time="0.009">
+  <properties/>
+  <testcase name="selectsNearestHungryTargetsWithinRange()" classname="uk.ac.york.eng1.goosepatrol.item.TargetedFoodCoverageTest" time="0.009"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

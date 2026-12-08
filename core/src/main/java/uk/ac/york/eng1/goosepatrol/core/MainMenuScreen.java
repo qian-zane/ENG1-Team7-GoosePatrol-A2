@@ -343,14 +343,14 @@ public final class MainMenuScreen extends ScreenAdapter {
 
         if (page == Page.HELP) {
             String[] instructions = {
-                "WASD / Arrow keys: Move",
-                "Hold SHIFT: Sprint",
-                "Q / E or number keys: Select item",
+                "WASD / Arrow keys: Move | SHIFT: Sprint",
+                "Q / E or 1-9 / 0: Select item",
                 "Left mouse: Use selected item",
-                "TAB: Radar | Collect supplies and feed geese",
-                "SPACE: Start / Resume",
-                "P / ESC: Pause",
-                "Complete all waves. Hold R at supplies."
+                "TAB: Radar | Hold R for 3s at supplies",
+                "SPACE: Start / Resume | P / ESC: Pause",
+                "F3: Performance | F11: Fullscreen",
+                "F12: Save screenshot | Mac: Hold Fn if needed",
+                "Feed the geese and complete all waves."
             };
 
             for (int i = 0; i < instructions.length; i++) {

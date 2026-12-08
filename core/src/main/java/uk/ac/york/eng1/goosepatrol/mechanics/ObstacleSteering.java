@@ -11,6 +11,9 @@ public final class ObstacleSteering {
     private final ArrayDeque<Vector2> route = new ArrayDeque<>();
     private float goalX, goalY;
     private int retry;
+    private final Rectangle collisionProbe = new Rectangle();
+    private final Rectangle searchPosition = new Rectangle();
+    private static final int[] SIDES = {1, -1};
     private long nextVisibilityCheck;
     private long nextPlan;
     private boolean directVisible;
@@ -36,7 +39,7 @@ public final class ObstacleSteering {
         float dx = x-b.x, dy = y-b.y;
         int steps = Math.max(1,
                 (int)Math.ceil(Math.hypot(dx,dy)/4f));
-        Rectangle probe = new Rectangle(b);
+        Rectangle probe = collisionProbe.set(b);
 
         for (int i=1;i<=steps;i++) {
             probe.x = b.x+dx*i/steps;
@@ -81,7 +84,7 @@ public final class ObstacleSteering {
             Node n = open.poll().node();
             if (!closed.add(n)) continue;
 
-            Rectangle at = new Rectangle(
+            Rectangle at = searchPosition.set(
                     n.x()*CELL,n.y()*CELL,b.width,b.height);
 
             float h = heuristic(n,tx,ty);
@@ -91,7 +94,8 @@ public final class ObstacleSteering {
                 best=n;
             }
 
-            if (clear(at,tx,ty,blocked)) {
+            if ((closed.size() % 8 == 1 || h <= CELL * 2f)
+                    && clear(at,tx,ty,blocked)) {
                 best=n;
                 break;
             }
@@ -179,7 +183,7 @@ public final class ObstacleSteering {
 
         // Local fallback for temporarily inaccessible targets.
         for (int i=0;i<=12;i++) {
-            for (int side : new int[]{1,-1}) {
+            for (int side : SIDES) {
                 float a=direct+side*i*(float)Math.PI/12f;
                 if (clear(b,b.x+(float)Math.cos(a)*step,
                         b.y+(float)Math.sin(a)*step,blocked)) {
