@@ -302,7 +302,7 @@ public final class MainMenuScreen extends ScreenAdapter {
                 "TAB: Radar | Collect supplies and feed geese",
                 "SPACE: Start / Resume",
                 "P / ESC: Pause",
-                "While paused: R restart, M main menu"
+                "Complete all waves. Watch your composure."
             };
 
             for (int i = 0; i < instructions.length; i++) {

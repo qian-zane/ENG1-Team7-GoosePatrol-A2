@@ -229,6 +229,22 @@ public class EndScreen implements Screen {
                     "Time Played: " + roundResult.formattedPlayTime(),
                     0, h * 0.745f, w, Align.center, false);
 
+            var stats = roundResult.stats();
+
+            game.getFont(16).draw(batch,
+                    "Geese fed: " + stats.geeseSatisfied()
+                    + "   |   Waves: " + stats.wavesCompleted()
+                    + "/" + game.getDifficulty().totalWaves(),
+                    10, h * 0.695f, w - 20,
+                    Align.center, true);
+
+            game.getFont(16).draw(batch,
+                    "Items used: " + stats.itemsUsed()
+                    + "   |   Events: " + stats.eventsTriggered()
+                    + "   |   Time left: " + stats.remainingSeconds() + "s",
+                    10, h * 0.655f, w - 20,
+                    Align.center, true);
+
             String achievements =
                     roundResult.achievements().isEmpty()
                     ? "None"
@@ -237,7 +253,7 @@ public class EndScreen implements Screen {
 
             game.getFont(16).draw(batch,
                     "Achievements: " + achievements,
-                    20, h * 0.695f, w - 40,
+                    20, h * 0.615f, w - 40,
                     Align.center, true);
         }
 
@@ -245,14 +261,14 @@ public class EndScreen implements Screen {
 
         game.getFont(24).draw(batch,
                 game.getDifficulty().name() + " - TOP 5",
-                0, h * 0.61f, w, Align.center, false);
+                0, h * 0.55f, w, Align.center, false);
 
         game.getFont(24).setColor(Color.WHITE);
 
         var entries = game.getLeaderboard().getEntries();
 
         for (int i = 0; i < 5; i++) {
-            float y = h * (0.53f - i * 0.055f);
+            float y = h * (0.49f - i * 0.05f);
 
             String row = i < entries.size()
                     ? (i + 1) + ".  "
