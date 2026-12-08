@@ -100,10 +100,10 @@ labels, not previously published release versions.
 
 ## Historical evidence
 
-- [Complete A2 commit history](docs/planning/development-history/a2-commit-history.md)
-- [Merged pull request history](docs/planning/development-history/a2-pull-request-history.md)
+- [Complete A2 commit history](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/main/docs/planning/development-history/a2-commit-history.md)
+- [Merged pull request history](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/main/docs/planning/development-history/a2-pull-request-history.md)
 - [Development records](docs/planning/development-history/)
-- [Qian Cao contribution record](docs/contributions/qian-cao.md)
+- [Qian Cao contribution record](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/main/docs/contributions/qian-cao.md)
 
 Historical test results and authorship must be interpreted
 using the evidence associated with each actual commit.
