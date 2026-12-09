@@ -270,12 +270,24 @@ public final class TacticalOverlay {
             float cursorX, float cursorY,
             float castRange, float effectRadius,
             boolean inRange) {
+        drawTargeting(batch,font,playerX,playerY,cursorX,cursorY,
+                castRange,effectRadius,inRange,true);
+    }
+
+    public void drawTargeting(
+            SpriteBatch batch, BitmapFont font,
+            float playerX,float playerY,
+            float cursorX,float cursorY,
+            float castRange,float effectRadius,
+            boolean inRange,boolean hasTarget) {
 
         Color boundary = new Color(1f, 1f, 1f, 0.45f);
 
-        Color target = inRange
-                ? new Color(0.75f, 1f, 0.65f, 0.8f)
-                : new Color(1f, 0.35f, 0.3f, 0.85f);
+        Color target = !inRange
+                ? new Color(1f,0.35f,0.3f,0.85f)
+                : hasTarget
+                    ? new Color(0.75f,1f,0.65f,0.9f)
+                    : new Color(1f,1f,1f,0.65f);
 
         circle(batch, playerX, playerY,
                 castRange, boundary, 1.2f, true);

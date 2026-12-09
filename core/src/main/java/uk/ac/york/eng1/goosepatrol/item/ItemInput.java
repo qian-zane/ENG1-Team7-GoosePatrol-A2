@@ -64,6 +64,12 @@ public void update() {
 
     private void update(boolean blockWorldClick,
             float playerX, float playerY, boolean limitRange) {
+        updateSelection();
+        useSelected(blockWorldClick,playerX,playerY,limitRange);
+    }
+
+    /** Applies keyboard inventory selection before item use. */
+    public void updateSelection() {
         for (int i = 0; i < 9; i++) {
             if (Gdx.input.isKeyJustPressed(Input.Keys.NUM_1 + i)) {
                 this.bag.select(i);
@@ -85,7 +91,16 @@ public void update() {
         }
 
 
-if (!blockWorldClick
+    }
+
+    public void useSelected(boolean blockWorldClick,
+            float playerX,float playerY) {
+        useSelected(blockWorldClick,playerX,playerY,true);
+    }
+
+    private void useSelected(boolean blockWorldClick,
+            float playerX,float playerY,boolean limitRange) {
+        if (!blockWorldClick
                 && Gdx.input.isButtonJustPressed(Input.Buttons.LEFT)) {
             this.pos.set(Gdx.input.getX(), Gdx.input.getY(), 0);
 

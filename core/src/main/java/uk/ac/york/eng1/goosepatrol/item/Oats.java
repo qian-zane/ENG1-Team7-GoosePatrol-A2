@@ -36,32 +36,11 @@ public class Oats extends Item {
      * @return true if one target was fed
      */
     @Override
-    protected boolean apply(
-        float x, float y, List<? extends Feedable> geese
-    ) {
-        Feedable target = null;
-        double best = (double) this.reach * this.reach;
-
-        for (Feedable goose : geese) {
-            if (goose.isHungry()) {
-                double dx = (double) goose.getTargetX() - x;
-                double dy = (double) goose.getTargetY() - y;
-                double dist = dx * dx + dy * dy;
-
-                // Keep the nearest hungry target inside the feeding range.
-                if (dist <= best) {
-                    best = dist;
-                    target = goose;
-                }
-            }
-        }
-
-        if (target == null) {
-            return false;
-        }
-
-        target.feed();
-        return true;
+    protected boolean apply(float x, float y,
+            List<? extends Feedable> geese) {
+        var targets = FeedingTargets.select(this,x,y,geese);
+        for (Feedable target : targets) target.feed();
+        return !targets.isEmpty();
     }
 
     /** Returns the actual item targeting radius. */

@@ -136,6 +136,7 @@ public class GameScreen implements Screen {
      * @param game the game managing screens and shared rendering resources */
     private final boolean tutorialMode;
     private Texture tutorialPanelTexture;
+    private Texture progressPixel;
 
     private final SupplyStation supply = new SupplyStation();
     private Rectangle supplyBounds;
@@ -149,6 +150,13 @@ public class GameScreen implements Screen {
 
     public GameScreen(CoreMain game, boolean tutorialMode) {
         this.tutorialMode = tutorialMode;
+        var progressPixmap = new com.badlogic.gdx.graphics.Pixmap(
+                1,1,com.badlogic.gdx.graphics.Pixmap.Format.RGBA8888);
+        progressPixmap.setColor(Color.WHITE);
+        progressPixmap.fill();
+        progressPixel = new Texture(progressPixmap);
+        progressPixmap.dispose();
+
         if (tutorialMode) {
             var pixel = new com.badlogic.gdx.graphics.Pixmap(
                     1, 1,
@@ -461,6 +469,7 @@ public class GameScreen implements Screen {
 
             if (!timer.isFinished()) {
                 updateWorldCamera();
+                input.updateSelection();
                 boolean blockTrainingUse = tutorialMode
                         && (!tutorial.allowsFeeding()
                             || !(bag.getSelected() instanceof Oats));
@@ -471,7 +480,7 @@ public class GameScreen implements Screen {
                     eventMessageTime = 2f;
                 }
 
-                input.update(inventoryClick || blockTrainingUse,
+                input.useSelected(inventoryClick || blockTrainingUse,
                         player.getX() + player.getWidth() / 2f,
                         player.getY() + player.getHeight() / 2f);
                 itemEffects.add(input.pollFeedback());
@@ -499,12 +508,19 @@ public class GameScreen implements Screen {
                         collectedTrainingItem,
                         completedTrainingSupply);
 
+                if (trainingStep == TutorialProgress.Step.SWITCH
+                        && previousSlot != bag.getSelectedIndex()) {
+                    boolean q = Gdx.input.isKeyJustPressed(Input.Keys.Q);
+                    boolean e = Gdx.input.isKeyJustPressed(Input.Keys.E);
+                    tutorial.observeSwitch(q && !e, e && !q);
+                }
+
                 if (trainingStep != tutorial.getStep()) {
                     eventMessage = "Step completed!";
                     eventMessageTime = 2f;
 
                     switch (tutorial.getStep()) {
-                        case SELECT -> bag.select(1);
+                        case SWITCH, SELECT -> bag.select(1);
                         case FEED -> {
                             bag.select(0);
                             if (!geese.isEmpty()) {
@@ -561,6 +577,7 @@ public class GameScreen implements Screen {
             tutorialPanelTexture = null;
         }
 
+        if (progressPixel != null) progressPixel.dispose();
         if (supplyPixel != null) supplyPixel.dispose();
         pauseMenu.dispose();
         tactical.dispose();
@@ -1204,6 +1221,7 @@ public class GameScreen implements Screen {
         font.setColor(Color.WHITE);
 
         boolean movement = step == TutorialProgress.Step.MOVE
+                || step == TutorialProgress.Step.FEED
                 || step == TutorialProgress.Step.SPRINT
                 || step == TutorialProgress.Step.COLLECT
                 || step == TutorialProgress.Step.RESUPPLY;
@@ -1242,8 +1260,81 @@ public class GameScreen implements Screen {
                 step == TutorialProgress.Step.RESUPPLY,
                 Gdx.input.isKeyPressed(Input.Keys.TAB));
 
-        trainingKey(batch,"ESC - Skip",x,y-210f,164f,false,
+        trainingKey(batch,"Q",x,y-210f,78f,
+                step == TutorialProgress.Step.SWITCH
+                    && !tutorial.previousDemonstrated(),
+                Gdx.input.isKeyPressed(Input.Keys.Q));
+
+        trainingKey(batch,"E",x+86f,y-210f,78f,
+                step == TutorialProgress.Step.SWITCH
+                    && !tutorial.nextDemonstrated(),
+                Gdx.input.isKeyPressed(Input.Keys.E));
+
+        trainingKey(batch,"ESC - Skip",x,y-248f,164f,false,
                 Gdx.input.isKeyPressed(Input.Keys.ESCAPE));
+    }
+
+    /** Unified actual and predicted feeding progress. */
+    /** Compact pixel-style feeding progress and boss marker. */
+    private void drawFeedSegments(SpriteBatch batch,
+            Geese goose, int predicted) {
+        Rectangle bounds = goose.getBoundingRectangle();
+        int required = Math.max(1,goose.getRequiredFeeds());
+        int completed = goose.getCompletedFeeds();
+        boolean boss = goose.isBoss();
+
+        float width = boss ? 64f : 36f;
+        float x = bounds.x+bounds.width/2f-width/2f;
+        float y = bounds.y+bounds.height+13f;
+        float cell = width/required;
+        float height = boss ? 6f : 5f;
+
+        Texture pixel = progressPixel;
+
+        batch.setColor(boss
+                ? Color.valueOf("B99A50")
+                : Color.valueOf("26382B"));
+        batch.draw(pixel,x-1f,y-1f,width+2f,height+2f);
+
+        for (int i=0;i<required;i++) {
+            batch.setColor(i<completed
+                    ? Color.valueOf(boss ? "D8B45D" : "8BC65B")
+                    : i<predicted
+                    ? Color.valueOf("E5E6AD")
+                    : Color.valueOf("465649"));
+
+            batch.draw(pixel,x+i*cell,y,cell-1f,height);
+        }
+
+        if (boss) {
+            // Small pixel crown above the boss progress bar.
+            float cx = x+width/2f;
+            float cy = y+height+4f;
+            String[] crown = {
+                "100010001",
+                "110111011",
+                "111111111",
+                "011111110",
+                "011111110"
+            };
+
+            batch.setColor(Color.valueOf("604822"));
+            batch.draw(pixel,cx-8f,cy-1f,16f,10f);
+
+            batch.setColor(Color.valueOf("E8C45C"));
+            for (int row=0;row<crown.length;row++) {
+                for (int col=0;col<crown[row].length();col++) {
+                    if (crown[row].charAt(col)=='1') {
+                        batch.draw(pixel,
+                                cx+(col-4)*1.5f-0.75f,
+                                cy+(4-row)*1.5f,
+                                1.5f,1.5f);
+                    }
+                }
+            }
+        }
+
+        batch.setColor(Color.WHITE);
     }
 
     private void draw() {
@@ -1327,10 +1418,16 @@ public class GameScreen implements Screen {
                 itemEffects.drawRing(batch, cx, cy,
                         34f, Color.GOLD, 0.8f);
 
+                float labelY = target.y + target.height + 25f;
+                batch.setColor(Color.valueOf("B6A365"));
+                batch.draw(tutorialPanelTexture,cx-74f,labelY,148f,24f);
+                batch.setColor(Color.valueOf("17291F"));
+                batch.draw(tutorialPanelTexture,cx-73f,labelY+1f,146f,22f);
+                batch.setColor(Color.WHITE);
                 game.getFont(16).setColor(Color.GOLD);
-                game.getFont(16).draw(batch, "TRAINING GOOSE",
-                        cx - 80f, target.y + target.height + 48f,
-                        160f, com.badlogic.gdx.utils.Align.center, false);
+                game.getFont(16).draw(batch,"Training Goose",
+                        cx-74f,labelY+18f,148f,
+                        com.badlogic.gdx.utils.Align.center,false);
                 game.getFont(16).setColor(Color.WHITE);
             }
 
@@ -1342,28 +1439,6 @@ public class GameScreen implements Screen {
                 game.getFont(16).setColor(Color.WHITE);
             }
         }
-
-        // Draw boss feeding progress above the goose and its warning.
-        for (Geese goose : geese) {
-            if (goose.isBoss()) {
-                tactical.drawBossProgress(
-                        batch, game.getFont(16),
-                        goose.getBoundingRectangle(),
-                        goose.getFeedLevel());
-            } else {
-                tactical.drawFeedingProgress(
-                        batch, goose.getBoundingRectangle(),
-                        goose.getFeedLevel());
-            }
-
-            tactical.drawFeedCount(
-                    batch, game.getFont(16),
-                    goose.getBoundingRectangle(),
-                    goose.getCompletedFeeds(),
-                    goose.getRequiredFeeds(),
-                    goose.isBoss());
-        }
-
 
         if (pressureNumberTime > 0f) {
             game.getFont(16).setColor(Color.ORANGE);
@@ -1398,6 +1473,13 @@ public class GameScreen implements Screen {
                     basketArea.radius(), Color.GREEN, 0.45f);
         }
 
+        for (Geese goose : geese) {
+            if (!goose.getFlownAway()) {
+                drawFeedSegments(batch, goose,
+                        goose.getCompletedFeeds());
+            }
+        }
+
         // Preview both casting distance and the selected item's effect.
         if (state == GameState.RUNNING
                 && (!tutorialMode || tutorial.allowsFeeding())
@@ -1420,12 +1502,43 @@ public class GameScreen implements Screen {
                         .GameplayBalance.withinCastRange(
                                 px, py, cursor.x, cursor.y);
 
+                boolean food = selected instanceof Oats
+                        || selected instanceof Bread
+                        || selected instanceof GoldenCorn;
+
+                var targets = inRange
+                        ? uk.ac.york.eng1.goosepatrol.item
+                            .FeedingTargets.select(
+                                selected,cursor.x,cursor.y,geese)
+                        : java.util.List.<uk.ac.york.eng1.goosepatrol.item
+                            .Feedable>of();
+
                 tactical.drawTargeting(
                         batch, game.getFont(16),
                         px, py, cursor.x, cursor.y,
                         uk.ac.york.eng1.goosepatrol.item
                                 .GameplayBalance.CAST_RANGE,
-                        radius, inRange);
+                        radius, inRange,
+                        !food || !targets.isEmpty());
+
+                for (var target : targets) {
+                    if (!(target instanceof Geese goose)) continue;
+
+                    Rectangle bounds = goose.getBoundingRectangle();
+                    float cx = bounds.x+bounds.width/2f;
+                    float cy = bounds.y+bounds.height/2f;
+
+                    itemEffects.drawRing(batch,cx,cy,
+                            Math.max(bounds.width,bounds.height)/2f+5f,
+                            Color.valueOf("B6DC87"),0.65f);
+
+                    int current = goose.getCompletedFeeds();
+                    int required = goose.getRequiredFeeds();
+                    int next = Math.min(required,current
+                            + (selected instanceof GoldenCorn ? 3 : 1));
+
+                    drawFeedSegments(batch, goose, next);
+                }
             }
         }
 
@@ -1623,8 +1736,9 @@ public class GameScreen implements Screen {
             heading.draw(batch,
                     step == TutorialProgress.Step.COMPLETE
                         ? "TRAINING COMPLETE"
-                        : "STEP " + (step.ordinal()+1) + " / 6"
-                          + "  -  " + step.name(),
+                        : "STEP " + (step.ordinal()+1) + " / " + TutorialProgress.Step.COMPLETE.ordinal()
+                          + "  -  " + (step == TutorialProgress.Step.SWITCH
+                              ? "SWITCH ITEMS" : step.name()),
                     panelX + 12f, panelY + 100f,
                     panelWidth - 24f,
                     com.badlogic.gdx.utils.Align.center, true);

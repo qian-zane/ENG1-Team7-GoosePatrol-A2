@@ -16,9 +16,6 @@ public final class InventoryView {
     private final Inventory inventory;
     private final ItemIcons icons;
     private final Texture pixel;
-    private int lastSelected = -1;
-    private Item lastSelectedItem;
-    private float selectionHintTime = 0f;
 
     public InventoryView(Inventory inventory, ItemIcons icons) {
         this.inventory = inventory;
@@ -63,7 +60,8 @@ public final class InventoryView {
 
     private float slotY(int index) {
         int rows = 10 / columns();
-        return 12f + (rows - 1 - index / columns())
+        return 12f + (index == inventory.getSelectedIndex() ? 6f : 0f)
+                + (rows - 1 - index / columns())
                 * (slotSize() + 4f);
     }
 
@@ -110,20 +108,6 @@ public final class InventoryView {
 
         int selectedIndex = inventory.getSelectedIndex();
 
-        Item currentItem = selectedIndex >= 0
-                && selectedIndex < inventory.getItems().size()
-                ? inventory.getItems().get(selectedIndex) : null;
-
-        if (selectedIndex != lastSelected
-                || currentItem != lastSelectedItem) {
-            selectionHintTime = lastSelected == -1 ? 8f : 6f;
-            lastSelected = selectedIndex;
-            lastSelectedItem = currentItem;
-        } else {
-            selectionHintTime = Math.max(0f,
-                    selectionHintTime - Gdx.graphics.getDeltaTime());
-        }
-
         for (int i = 0; i < 10; i++) {
             float x = slotX(i);
             float y = slotY(i);
@@ -135,12 +119,19 @@ public final class InventoryView {
                     selected ? new Color(0.95f, 0.80f, 0.38f, 0.95f)
                              : (i < inventory.getFoodCount()
     ? new Color(0.82f, 0.72f, 0.43f, 0.65f)
-    : new Color(0.72f, 0.76f, 0.70f, 0.45f)),
+    : new Color(0.43f, 0.69f, 0.85f, 0.65f)),
                     x, y, size, size);
 
             rectangle(batch,
                     new Color(0.07f, 0.13f, 0.10f, 0.68f),
                     x + 2, y + 2, size - 4, size - 4);
+
+            if (i < inventory.getItems().size()) {
+                rectangle(batch,
+                        i < inventory.getFoodCount()
+                            ? Color.GOLD : Color.SKY,
+                        x+2f,y+size-4f,size-4f,2f);
+            }
 
             font.draw(batch,
                     Integer.toString((i + 1) % 10),
@@ -171,44 +162,31 @@ public final class InventoryView {
 
         int hover = hoveredSlot();
 
-        if (hover < 0 && selectionHintTime > 0f
-                && selectedIndex >= 0
+        if (hover < 0 && selectedIndex >= 0
                 && selectedIndex < inventory.getItems().size()) {
+            Item item = inventory.getItems().get(selectedIndex);
+            var info = ItemCatalog.forItem(item);
 
-            Item selectedItem = inventory.getItems().get(selectedIndex);
-            var info = ItemCatalog.forItem(selectedItem);
+            float width = Math.min(270f,UiScale.width()-16f);
+            float x = Math.max(8f,Math.min(
+                    slotX(selectedIndex),
+                    UiScale.width()-width-8f));
+            float y = slotY(0)+size+14f;
 
-            float width = Math.min(400f, UiScale.width() - 24f);
-            float x = (UiScale.width() - width) / 2f;
-            float y = slotY(0) + size + 8f;
-            float alpha = Math.min(1f, selectionHintTime * 2f);
+            rectangle(batch,Color.valueOf("B6A365"),
+                    x,y,width,46f);
+            rectangle(batch,Color.valueOf("172B20"),
+                    x+1f,y+1f,width-2f,44f);
 
-            rectangle(batch,
-                    new Color(0.07f, 0.13f, 0.10f, 0.82f * alpha),
-                    x, y, width, 94f);
+            batch.draw(icons.get(item),x+6f,y+8f,30f,30f);
 
-            font.setColor(1f, 0.86f, 0.50f, alpha);
-            font.draw(batch,
-                    info.name() + "  x" + selectedItem.getUses(),
-                    x + 6, y + 84f, width - 12f,
-                    com.badlogic.gdx.utils.Align.center, false);
-
-            font.setColor(1f, 1f, 1f, alpha);
-            font.draw(batch,
-                    selectedItem.getUses() > 0
-                            ? info.description() : "Unavailable",
-                    x + 8, y + 59f, width - 16f,
-                    com.badlogic.gdx.utils.Align.center, true);
-
-            font.setColor(0.75f,0.94f,0.75f,alpha);
-            font.draw(batch,
-                    selectedItem.getUses() > 0
-                            ? info.usageHint()
-                            : "Select another item.",
-                    x + 8, y + 24f, width - 16f,
-                    com.badlogic.gdx.utils.Align.center, true);
-
+            font.setColor(Color.GOLD);
+            font.draw(batch,info.name(),x+42f,y+38f);
             font.setColor(Color.WHITE);
+
+            font.draw(batch,
+                    item.getUses()==0 ? "Empty" : compactEffect(item),
+                    x+42f,y+17f);
         }
 
         if (hover >= 0 && hover < inventory.getItems().size()) {
@@ -221,7 +199,7 @@ public final class InventoryView {
             float x = Math.max(8f, Math.min(
                     slotX(hover),
                     UiScale.width() - width - 8f));
-            float y = slotY(0) + size + 12f;
+            float y = slotY(0) + size + 14f;
 
             rectangle(batch,
                     new Color(0.07f, 0.13f, 0.10f, 0.90f),
@@ -244,6 +222,22 @@ public final class InventoryView {
                     x + 10, y + 32,
                     width - 20, 8, true);
         }
+    }
+
+    private String compactEffect(Item item) {
+        return switch (ItemCatalog.forItem(item).name()) {
+            case "Oats" -> "+1 feed / 1 goose";
+            case "Bread" -> "+1 each / max 3 geese";
+            case "Golden Corn" -> "+3 feeds / 1 goose";
+            case "Energy Drink" -> "Speed +50% | 8s";
+            case "Frozen Peas" -> "Slow 50% | 6s";
+            case "Time Watch" -> "Freeze | 4s";
+            case "Rubber Duck" -> "Decoy | 8s";
+            case "Umbrella" -> "Repel | 6s";
+            case "Picnic Basket" -> "3 geese | 6s";
+            case "Mystery Potion" -> "? Random effect";
+            default -> "Click to use";
+        };
     }
 
     public void dispose() {

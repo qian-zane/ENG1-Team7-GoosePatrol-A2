@@ -467,6 +467,12 @@ class GameScreenIntegrationTest {
     private void completeTutorialSkills() throws Exception {
         TutorialProgress t=field("tutorial",TutorialProgress.class);
         t.observe(64,false,false,false);
+        assertEquals(TutorialProgress.Step.SWITCH,t.getStep());
+        t.observeSwitch(true,false);
+        assertEquals(TutorialProgress.Step.SWITCH,t.getStep());
+        t.observeSwitch(false,true);
+        assertEquals(TutorialProgress.Step.SELECT,t.getStep());
+
         t.observe(0,true,false,false);
         t.observe(0,false,true,false);
         t.observe(64,false,false,true);
@@ -579,6 +585,144 @@ class GameScreenIntegrationTest {
         supply.update(2f,true,true,false,false);
         screen.pauseGame();
         assertEquals(0f,supply.progress(),0.001f);
+    }
+
+
+
+    @Test
+    void tutorialSwitchRequiresActualQAndEInput() throws Exception {
+        recreateRound(Difficulty.NORMAL,true);
+        var t=field("tutorial",TutorialProgress.class);
+        var bag=field("bag",Inventory.class);
+
+        t.observe(64,false,false,false);
+        bag.select(1);
+
+        screen.render(0.016f);
+        assertEquals(TutorialProgress.Step.SWITCH,t.getStep());
+
+        when(input.isKeyJustPressed(Input.Keys.Q)).thenReturn(true);
+        screen.render(0.016f);
+        assertTrue(t.previousDemonstrated());
+        assertFalse(t.nextDemonstrated());
+        assertEquals(TutorialProgress.Step.SWITCH,t.getStep());
+
+        when(input.isKeyJustPressed(Input.Keys.Q)).thenReturn(false);
+        when(input.isKeyJustPressed(Input.Keys.E)).thenReturn(true);
+        screen.render(0.016f);
+        assertEquals(TutorialProgress.Step.SELECT,t.getStep());
+
+        when(input.isKeyJustPressed(Input.Keys.E)).thenReturn(false);
+        when(input.isKeyJustPressed(Input.Keys.NUM_1)).thenReturn(true);
+        screen.render(0.016f);
+
+        assertEquals(TutorialProgress.Step.FEED,t.getStep());
+        assertTrue(bag.getSelected() instanceof Oats);
+    }
+
+    @Test
+    void earlyWorldClickCannotConsumeTutorialFood() throws Exception {
+        recreateRound(Difficulty.NORMAL,true);
+        var bag=field("bag",Inventory.class);
+        var item=bag.getSelected();
+        int before=item.getUses();
+
+        when(input.isButtonJustPressed(Input.Buttons.LEFT))
+            .thenReturn(true);
+
+        screen.render(0.016f);
+
+        assertEquals(before,item.getUses());
+        assertEquals("Complete the current step first.",
+                field("eventMessage",String.class));
+    }
+
+    @Test
+    void selectingOtherItemAndClickingCannotBypassTutorial()
+            throws Exception {
+        recreateRound(Difficulty.NORMAL,true);
+        var t=field("tutorial",TutorialProgress.class);
+        var bag=field("bag",Inventory.class);
+
+        t.observe(64,false,false,false);
+        t.observeSwitch(true,true);
+        t.observe(0,true,false,false);
+
+        bag.select(0);
+
+        var bread=bag.getItems().get(1);
+        int before=bread.getUses();
+
+        when(input.isKeyJustPressed(Input.Keys.NUM_2))
+            .thenReturn(true);
+        when(input.isButtonJustPressed(Input.Buttons.LEFT))
+            .thenReturn(true);
+
+        screen.render(0.016f);
+
+        assertSame(bread,bag.getSelected());
+        assertEquals(before,bread.getUses());
+        assertEquals("Complete the current step first.",
+                field("eventMessage",String.class));
+    }
+
+    @Test
+    void completedTrainingGooseAdvancesToSprint() throws Exception {
+        recreateRound(Difficulty.NORMAL,true);
+        var t=field("tutorial",TutorialProgress.class);
+
+        t.observe(64,false,false,false);
+        t.observeSwitch(true,true);
+        t.observe(0,true,false,false);
+
+        for(var goose:geese())
+            while(goose.isHungry()) goose.feed();
+
+        screen.render(0.016f);
+
+        assertEquals(TutorialProgress.Step.SPRINT,t.getStep());
+        assertEquals("Step completed!",
+                field("eventMessage",String.class));
+        assertEquals(300f,timer.getRemaining(),0.001f);
+    }
+
+    @Test
+    void stationaryResupplyAddsFoodAndStartsCooldown()
+            throws Exception {
+        var bag=field("bag",Inventory.class);
+        var supply=field("supply",SupplyStation.class);
+        var bounds=field("supplyBounds",Rectangle.class);
+        var player=field("player",Player.class);
+
+        assertNotNull(bounds);
+
+        float px=bounds.x+bounds.width/2f-16f;
+        float py=bounds.y+bounds.height/2f-16f;
+
+        when(player.getX()).thenReturn(px);
+        when(player.getY()).thenReturn(py);
+        when(player.getBoundingRectangle())
+                .thenReturn(new Rectangle(px,py,32,32));
+
+        int oats=bag.getItems().get(0).getUses();
+        int bread=bag.getItems().get(1).getUses();
+
+        screen.resumeGame();
+
+        when(input.isKeyPressed(Input.Keys.R)).thenReturn(true);
+
+        // Exercise the same supply handler used by render.
+        var method=GameScreen.class.getDeclaredMethod(
+                "updateSupply",float.class,boolean.class,boolean.class);
+        method.setAccessible(true);
+
+        assertEquals(false,method.invoke(screen,2f,false,false));
+        assertEquals(true,method.invoke(screen,1f,false,false));
+
+        assertEquals(oats+5,bag.getItems().get(0).getUses());
+        assertEquals(bread+2,bag.getItems().get(1).getUses());
+        assertEquals(20f,supply.cooldown(),0.001f);
+        assertEquals(false,method.invoke(screen,3f,false,false));
     }
 
 }

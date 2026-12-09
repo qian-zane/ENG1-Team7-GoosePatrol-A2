@@ -120,4 +120,49 @@ class StatusPanelTest {
         assertEquals(0,StatusPanel.composureWarningLevel(
                 vitals.getComposure()));
     }
+
+
+    @Test
+    void lowComposureDisplaysCautionMessage() {
+        var vitals=mock(PlayerVitals.class);
+        when(vitals.getComposure()).thenReturn(25);
+        panel.drawPlayer(batch,font,vitals,720,125,4,2);
+        verify(font).draw(eq(batch),eq("Low calm! Move away"),
+                anyFloat(),anyFloat());
+    }
+
+    @Test
+    void criticalComposureDisplaysDangerMessageAndBorder() {
+        var previous=com.badlogic.gdx.Gdx.graphics;
+        try {
+            com.badlogic.gdx.Gdx.graphics=
+                mock(com.badlogic.gdx.Graphics.class);
+            when(com.badlogic.gdx.Gdx.graphics.getWidth())
+                .thenReturn(1280);
+            when(com.badlogic.gdx.Gdx.graphics.getHeight())
+                .thenReturn(720);
+
+            var vitals=mock(PlayerVitals.class);
+            when(vitals.getComposure()).thenReturn(10);
+            panel.drawPlayer(batch,font,vitals,720,125,4,2);
+
+            verify(font).draw(eq(batch),eq("DANGER! Move away!"),
+                    anyFloat(),anyFloat());
+
+            verify(batch,atLeastOnce()).draw(
+                    any(Texture.class),eq(0f),eq(0f),
+                    anyFloat(),eq(5f));
+
+            clearInvocations(font);
+            when(vitals.getComposure()).thenReturn(80);
+            panel.drawPlayer(batch,font,vitals,720,125,4,2);
+
+            verify(font,never()).draw(
+                    eq(batch),eq("DANGER! Move away!"),
+                    anyFloat(),anyFloat());
+        } finally {
+            com.badlogic.gdx.Gdx.graphics=previous;
+        }
+    }
+
 }
