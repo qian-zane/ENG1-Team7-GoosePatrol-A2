@@ -111,3 +111,16 @@ present targeting, feeding and item-selection feedback.
 
 These interfaces are implemented in PR55 and PR56.
 Cross-process persistence acceptance remains outstanding.
+
+## Interface update: 9 December 2026
+
+| Provider | Consumer | Interface |
+|---|---|---|
+| FeedingTargets | Food items and GameScreen | select(Item, float, float, List) |
+| ItemInput | GameScreen | updateSelection(); useSelected(boolean, float, float) |
+| TutorialProgress | GameScreen | observeSwitch(boolean, boolean) |
+| TutorialProgress | Training controls | previousDemonstrated(); nextDemonstrated() |
+| SpawnPositionFinder | GameScreen | findNearby(Rectangle, float, float, List) |
+
+These interfaces are implemented on the v1.7.1 branch.
+Independent acceptance and cross-platform CI remain pending.

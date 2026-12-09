@@ -2,7 +2,7 @@
 
 Contributor: Qian Cao
 Team: Team 7 (Nuketown)
-Last updated: 8 December 2026
+Last updated: 9 December 2026
 
 ## Contributions to date
 
@@ -650,3 +650,35 @@ Branch coverage: 77.23%.
 Implementation and documentation were AI-assisted.
 Changes were executed and reviewed locally by Qian Cao.
 Independent participant evaluation is not claimed as completed.
+
+## 9 December 2026: Evaluation-driven improvements
+
+Contributor: Qian Cao (qian-zane).
+
+- Expanded the interactive tutorial from its previous
+  shorter sequence to seven demonstrated skills.
+- Added directional guidance, live key feedback and
+  safe training target placement.
+- Refined supply guidance, radar position and composure warnings.
+- Introduced shared feeding target selection, prediction
+  indicators, compact inventory descriptions and boss identification.
+- Corrected same-frame selection and tutorial use restrictions.
+- Added targeted regression tests and preserved raw evidence.
+- Updated architecture decisions, diagrams and requirement traceability.
+- Maintained a separate branch to preserve the evaluation baseline.
+
+Implementation commits:
+85f93e1, f4653bd, 374193e, 243a314, 1a0557d,
+1dc0b1b and 69f0e9e.
+
+Evidence commit: 7a9fab9.
+
+Local verification: 672 tests passed; no failures, errors
+or skips. Line coverage 90.19%; branch coverage 77.31%.
+
+[Verification evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/7a9fab9/docs/testing/evidence/2026-12-09-v1.7.1).
+
+AI assistance supported implementation, testing and documentation.
+Qian Cao directed the changes, executed the local commands and
+reviewed the reported test and visual results.
+Independent participant retesting remains pending.

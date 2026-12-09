@@ -19,13 +19,13 @@ not measured probabilities.
 | R1 Requirements | CD01, CD07 and CD08 confirmed | Eight client questions remain pending |
 | R2 Schedule | v1.7 development candidate verified | M1 overdue; evaluation and reports outstanding |
 | R4 Integration | Five relevant CI checks passed in PR56 and PR59 | Future integration failures |
-| R5 Defects | 641 automated tests passed | Untested behaviour and usability |
+| R5 Defects | 641 baseline; 672 candidate tests passed | Untested behaviour and usability |
 | R8 Documentation | Nine PDF previews generated | Final consistency and visual review |
 | R14 Licensing | Provenance and dependency review in PR60 | Redistribution obligations unresolved |
-| R17 Testability | 91.12% line and 77.44% branch coverage | Graphical behaviour and untested paths |
+| R17 Testability | Candidate: 90.19% line; 77.31% branch | Graphical behaviour and untested paths |
 | R18 Recruitment | Evaluation materials prepared | Approval, recruitment and results |
 | R19 Privacy and ethics | Local leaderboard storage clarified | Research consent and data handling |
-| R20 Deployment | Published v1.6.0 checksum verified | Future publication errors |
+| R20 Deployment | Published executable checksum verified | Future publication errors |
 | R21 Balance | Resupply added; developer completed Hard mode | Independent difficulty calibration |
 | R24 Compatibility | Three-platform automated checks passed | Interactive runtime verification |
 

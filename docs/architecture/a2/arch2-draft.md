@@ -85,8 +85,14 @@ cooldown. PlayerAnimation separates animation state from
 player rendering. TacticalOverlay projects world obstacles,
 geese, pickups and supply locations onto the radar.
 
-GameScreen coordinates these components and remains the
-principal integration point.
+FeedingTargets centralises target selection for both item
+execution and visual previews. This prevents inconsistent
+targeting rules. ItemInput separates selection from use so
+tutorial restrictions apply to the newly selected item.
+
+TutorialProgress tracks seven training stages, including
+both cyclic selection directions, collection and resupply.
+GameScreen remains the principal integration point.
 
 ## 4. Behavioural architecture
 

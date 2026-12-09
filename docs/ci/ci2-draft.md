@@ -58,3 +58,13 @@ Automated platform checks establish build and test compatibility, not complete i
 Tested revision: `2f2f103` (v1.7.0).
 
 - [Candidate verification records](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/187dde1/docs/testing/evidence/2026-12-08-v1.7.0-candidate)
+
+## Subsequent development candidate
+
+The v1.7.1 branch preserves the published evaluation baseline.
+Its local regression suite passed 672 tests, with 90.19% line
+and 77.31% branch coverage.
+
+[Raw verification evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/7a9fab9/docs/testing/evidence/2026-12-09-v1.7.1).
+
+Remote candidate checks must be recorded separately.

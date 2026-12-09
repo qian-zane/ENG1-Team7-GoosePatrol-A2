@@ -36,6 +36,7 @@ flowchart TB
         Inventory
         ItemCatalog
         GameplayBalance
+        FeedingTargets
         Item
         AdventureEvent
         EffectManager
@@ -120,3 +121,6 @@ flowchart TB
     LeaderboardStorage --> Preferences["Local libGDX Preferences"]
     GameScreen --> GameplayBalance
     ItemInput --> GameplayBalance
+
+GameScreen --> FeedingTargets
+    FeedingTargets --> GameplayBalance

@@ -4,7 +4,7 @@ Project: Goose Patrol
 
 Team: Team 7 (Nuketown)
 
-Evaluation baseline: v1.6.0; v1.7 candidate awaiting selection
+Evaluation baseline: v1.7.0; verify against each participant record.
 
 Status: Independent evaluation outstanding.
 
@@ -47,7 +47,7 @@ severity ratings using the agreed evaluation protocol.
 
 ## Results and analysis
 
-No independent participant results have yet been collected.
+Participant records require consolidation and ethics verification before final aggregate results are reported.
 
 The final analysis will report actual participant numbers,
 task completion, observed usability problems, severity ratings,

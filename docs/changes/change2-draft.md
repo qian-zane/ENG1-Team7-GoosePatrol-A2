@@ -173,3 +173,19 @@ These figures include source code, assets, tests, documentation and website chan
 [Development history](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/main/docs/planning/development-history)
 
 The recorded changes distinguish inherited functionality, new requirements, defect corrections and usability refinements. Historical evidence remains available through Git commits and pull requests.
+
+## Post-baseline usability correction
+
+Preliminary feedback and developer inspection motivated
+clearer onboarding, item descriptions, composure warnings,
+radar placement and feeding previews.
+
+A separate branch preserves the v1.7.0 evaluation baseline.
+Shared target selection was preferred over duplicate preview
+rules. The tutorial now demonstrates seven skills.
+
+The candidate passed 672 local automated tests.
+Independent retesting and candidate CI remain pending.
+
+[Implementation](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/commit/69f0e9e65411bc2ee573be65771fafb6258e555d) |
+[Verification evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/7a9fab9/docs/testing/evidence/2026-12-09-v1.7.1).

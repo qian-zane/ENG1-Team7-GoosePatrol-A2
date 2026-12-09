@@ -86,7 +86,7 @@ criteria are satisfied and supporting evidence is available.
 
 ## 6. Current development baseline
 
-The published baseline remains v1.6.0. The v1.7 development candidate is verified at 2f2f103 and awaits final acceptance and release.
+The published evaluation baseline is v1.7.0. The v1.7.1 development candidate is maintained separately pending acceptance.
 
 PR55 introduced persistent local leaderboards following
 customer clarification. PR56 refined gameplay balance
@@ -97,7 +97,7 @@ PR58 simplified website navigation. PR59 updated CI
 configuration and traceability. PR60 reviewed asset
 provenance and dependency licence metadata.
 
-The latest recorded regression suite passed 641 tests.
+The v1.7.0 baseline passed 641 tests; the v1.7.1 branch passed 672 tests.
 Automated verification passed on Windows, macOS and Linux.
 Independent graphical and usability acceptance remain
 separate activities.

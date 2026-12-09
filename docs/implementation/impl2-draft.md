@@ -31,8 +31,8 @@ Licence notices and provenance records are maintained in the repository. Remaini
 
 - [Versioned candidate source](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/2f2f103)
 - [Source code](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2)
-- [Published baseline executable v1.6.0](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/GoosePatrol-1.6.0.jar)
+- [Published evaluation baseline v1.7.0](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/GoosePatrol-1.7.0.jar)
 - [Asset and dependency records](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/main/docs/licensing)
 - [Development history](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/main/docs/planning/development-history)
 
-The latest recorded Java regression suite passed all 641 tests. Detailed verification and limitations are reported in Test2.
+The separate v1.7.1 candidate adds seven-stage training and shared feeding previews. All 672 local tests passed; independent retesting and candidate CI remain pending.

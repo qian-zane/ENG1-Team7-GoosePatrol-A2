@@ -41,6 +41,12 @@ classDiagram
     Item <|-- Oats
     Item <|-- Bread
     Item <|-- GoldenCorn
+    Oats ..> FeedingTargets
+    Bread ..> FeedingTargets
+    GoldenCorn ..> FeedingTargets
+    GameScreen ..> FeedingTargets
+    FeedingTargets ..> Feedable
+    FeedingTargets ..> GameplayBalance
     Item <|-- EffectItem
     Item <|-- AreaItem
     Item <|-- MysteryPotion

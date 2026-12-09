@@ -124,11 +124,11 @@ All 29 user requirements are linked to system requirements.
 All 47 system requirements have acceptance criteria and
 planned test mappings.
 
-The published baseline remains v1.6.0. The v1.7 development candidate is verified at 2f2f103 and awaits final acceptance and release. Automated verification,
+The published evaluation baseline is v1.7.0. The v1.7.1 development candidate is maintained separately pending acceptance. Automated verification,
 developer-reported checks and independent acceptance are
 recorded separately.
 
-The latest recorded regression suite passed 641 tests.
+The v1.7.0 baseline passed 641 tests; the v1.7.1 branch passed 672 tests.
 Independent usability, learnability and win-rate evaluation
 remain outstanding.
 

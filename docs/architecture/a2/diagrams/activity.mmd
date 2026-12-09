@@ -2,10 +2,11 @@ flowchart TD
     A([Launch game]) --> B[Main menu]
     B --> AA{Play selected}
     AA --> AB{Start tutorial?}
-    AB -->|Yes| AC[Practise movement, selection, feeding and sprinting]
+    AB -->|Yes| AC[Move, Q/E, select, feed, sprint, collect, resupply]
     AC --> AD{Tutorial completed?}
     AD -->|No| AC
     AD -->|Yes| C[Select difficulty and start]
+    AC -->|ESC: Skip| C
     AB -->|Skip| C
     C --> D[Initialise round]
     D --> E[Initially paused]

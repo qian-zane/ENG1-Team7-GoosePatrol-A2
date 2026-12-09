@@ -34,8 +34,9 @@ The requirements traceability matrix records requirement identifiers, implementa
 | PR #55 | 541 |
 | PR #56 | 555 |
 | PR #63 | 641 |
+| v1.7.1 development branch | 672 |
 
-The latest recorded Java regression result is 641 passing tests, with zero failures, errors or skipped tests. Website packaging has six passing automated tests.
+The v1.7.0 baseline passed 641 tests; the separate v1.7.1 candidate passed 672 tests, with zero failures, errors or skips. Website packaging has six passing automated tests.
 
 The coverage-focused PR #52 increased line coverage to 88.42%. Subsequent production changes expanded the measured codebase.
 
@@ -133,3 +134,19 @@ A separate developer application exit and relaunch check passed on macOS.
 Tested revision: `2f2f103` (v1.7.0).
 
 - [Candidate verification records](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/187dde1/docs/testing/evidence/2026-12-08-v1.7.0-candidate)
+
+## Post-baseline regression
+
+The seven-stage tutorial initially caused three integration
+test failures because the completion helper omitted Q/E.
+The helper and assertions were updated for the intended
+new sequence. A same-frame selection/use restriction defect
+was also corrected.
+
+The candidate passed 672 tests, with 90.19% line and 77.31%
+branch coverage. New tests verify shared feeding selection,
+tutorial inputs, resupply, spawn safety and composure warnings.
+
+[Raw candidate evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/7a9fab9/docs/testing/evidence/2026-12-09-v1.7.1).
+
+These results do not establish independent usability acceptance.
