@@ -988,8 +988,8 @@ public class GameScreen implements Screen {
     }
 
     private void prepareTrainingSupply() {
-        supplyBounds = nearbyTrainingTarget(48f,40f);
-        if (supplyBounds == null) supplyBounds = findSupplyPosition();
+        supplyBounds = findSupplyPosition();
+        radarVisible = true;
         if (supplyBounds == null) return;
 
         var pixel = new com.badlogic.gdx.graphics.Pixmap(
@@ -1287,8 +1287,9 @@ public class GameScreen implements Screen {
 
         inventoryView.draw(batch, game.getFont(16));
 
-        if (!tutorialMode && radarVisible
-                && state == GameState.RUNNING) {
+        if (radarVisible && state == GameState.RUNNING
+                && (!tutorialMode
+                    || tutorial.getStep() == TutorialProgress.Step.RESUPPLY)) {
             List<Rectangle> gooseMarkers = new ArrayList<>();
             List<Rectangle> pickupMarkers = new ArrayList<>();
 

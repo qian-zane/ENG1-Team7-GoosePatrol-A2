@@ -25,3 +25,9 @@ These changes are not evidence that previously identified usability
 problems have already been resolved.
 
 Implementation assisted by AI.
+
+## Supply location refinement
+The training supply station uses the same fixed location as normal
+gameplay, rather than spawning near the player. The minimap becomes
+visible during the resupply stage to teach navigation and resupply
+together. This preserves spatial familiarity with the campus.

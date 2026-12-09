@@ -58,7 +58,7 @@ public final class TutorialProgress {
             case FEED -> "Use oats. Aim at the marked goose and click until it is full.";
             case SPRINT -> "Hold SHIFT while moving with WASD to sprint.";
             case COLLECT -> "Walk over the highlighted item to collect it.";
-            case RESUPPLY -> "Approach the supply box. Stand still and hold R for 3 seconds.";
+            case RESUPPLY -> "Find supplies using the minimap. Stand nearby and hold R for 3 seconds.";
             case COMPLETE -> "Feed every wave before time runs out. Watch your composure!";
         };
     }
