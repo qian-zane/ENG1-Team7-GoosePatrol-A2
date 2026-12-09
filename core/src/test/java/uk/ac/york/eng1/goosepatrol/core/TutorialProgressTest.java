@@ -26,6 +26,10 @@ class TutorialProgressTest {
         t.observe(64,false,false,false);
         assertEquals(TutorialProgress.Step.SPRINT,t.getStep());
         t.observe(64,false,false,true);
+        assertEquals(TutorialProgress.Step.COLLECT,t.getStep());
+        t.observe(0,false,false,false,true,false);
+        assertEquals(TutorialProgress.Step.RESUPPLY,t.getStep());
+        t.observe(0,false,false,false,false,true);
         assertEquals(TutorialProgress.Step.COMPLETE,t.getStep());
     }
 
@@ -46,7 +50,11 @@ class TutorialProgressTest {
         t.observe(0,false,true,false);
         assertTrue(t.instruction().contains("SHIFT"));
         t.observe(64,false,false,true);
-        assertTrue(t.instruction().contains("ready"));
+        assertTrue(t.instruction().contains("collect"));
+        t.observe(0,false,false,false,true,false);
+        assertTrue(t.instruction().contains("hold R"));
+        t.observe(0,false,false,false,false,true);
+        assertTrue(t.instruction().contains("composure"));
         t.observe(100,true,true,true);
         assertEquals(TutorialProgress.Step.COMPLETE,t.getStep());
     }
@@ -59,4 +67,31 @@ class TutorialProgressTest {
         assertEquals(TutorialProgress.Step.SELECT,t.getStep());
     }
 
+
+    @Test void feedingOnlyAllowedDuringFeedingStep() {
+        var t = new TutorialProgress();
+        assertFalse(t.allowsFeeding());
+        t.observe(64,false,true,false);
+        assertFalse(t.allowsFeeding());
+        t.observe(0,true,false,false);
+        assertTrue(t.allowsFeeding());
+        t.observe(0,false,true,false);
+        assertFalse(t.allowsFeeding());
+    }
+
+    @Test void earlyPickupAndSupplyDoNotSkipSteps() {
+        var t = new TutorialProgress();
+        t.observe(64,true,true,true,true,true);
+        assertEquals(TutorialProgress.Step.SELECT,t.getStep());
+        t.observe(0,true,false,false,true,true);
+        t.observe(0,false,true,false,true,true);
+        t.observe(64,false,false,true,true,true);
+        assertEquals(TutorialProgress.Step.COLLECT,t.getStep());
+        t.observe(0,false,false,false,false,true);
+        assertEquals(TutorialProgress.Step.COLLECT,t.getStep());
+        t.observe(0,false,false,false,true,false);
+        assertEquals(TutorialProgress.Step.RESUPPLY,t.getStep());
+        t.observe(0,false,false,false,false,true);
+        assertEquals(TutorialProgress.Step.COMPLETE,t.getStep());
+    }
 }

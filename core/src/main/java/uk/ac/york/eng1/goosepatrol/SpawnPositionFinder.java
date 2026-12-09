@@ -47,6 +47,39 @@ public final class SpawnPositionFinder {
         return true;
     }
 
+    /** Finds a nearby, unobstructed training target. */
+    public Optional<Vector2> findNearby(
+            Rectangle origin, float width, float height,
+            List<Rectangle> occupied) {
+        float cx = origin.x + origin.width / 2f;
+        float cy = origin.y + origin.height / 2f;
+
+        for (float distance = 96f; distance <= 256f; distance += 16f) {
+            for (int direction = 0; direction < 16; direction++) {
+                double angle = direction * Math.PI / 8;
+                float x = cx + (float)Math.cos(angle)*distance-width/2f;
+                float y = cy + (float)Math.sin(angle)*distance-height/2f;
+                Rectangle candidate = new Rectangle(x,y,width,height);
+                if (!isValid(candidate, occupied)) continue;
+
+                boolean clear = true;
+                for (int i = 1; i <= 16; i++) {
+                    float t = i / 16f;
+                    Rectangle route = new Rectangle(
+                        origin.x + (x-origin.x)*t,
+                        origin.y + (y-origin.y)*t,
+                        origin.width, origin.height);
+                    if (!world.contains(route) || collision.collidesWith(route)) {
+                        clear = false;
+                        break;
+                    }
+                }
+                if (clear) return Optional.of(new Vector2(x,y));
+            }
+        }
+        return Optional.empty();
+    }
+
     public Optional<Vector2> find(
             float width,
             float height,

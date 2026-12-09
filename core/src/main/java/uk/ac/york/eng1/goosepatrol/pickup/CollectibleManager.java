@@ -48,6 +48,11 @@ public final class CollectibleManager {
         pickups.addAll(generated);
     }
 
+    public void placeTrainingPickup(Item item, float x, float y) {
+        pickups.clear();
+        pickups.add(new Pickup(Objects.requireNonNull(item), x, y));
+    }
+
     public List<Pickup> getPickups() {
         return List.copyOf(pickups);
     }

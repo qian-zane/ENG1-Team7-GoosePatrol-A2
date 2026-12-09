@@ -240,7 +240,7 @@ public class GameScreen implements Screen {
             }
         }
 
-        collectibles.spawn(
+        if (!tutorialMode) collectibles.spawn(
                 List.of(
                     new GoldenCorn(3),
                     new Umbrella(2, effects),
@@ -337,6 +337,9 @@ public class GameScreen implements Screen {
             if (Gdx.input.isKeyJustPressed(Input.Keys.TAB)) {
                 radarVisible = !radarVisible;
             }
+            var trainingStep = tutorial.getStep();
+            boolean collectedTrainingItem = false;
+            boolean completedTrainingSupply = false;
             int previousSlot = bag.getSelectedIndex();
             float oldX = player.getX();
             float oldY = player.getY();
@@ -427,6 +430,11 @@ public class GameScreen implements Screen {
                 updateSupply(delta, actuallyMoved,
                         vitals.getComposure() < calmBeforeUpdate);
             }
+            if (tutorialMode
+                    && trainingStep == TutorialProgress.Step.RESUPPLY) {
+                completedTrainingSupply =
+                        updateSupply(delta, actuallyMoved, false);
+            }
             effects.update(delta, false);
             areas.removeExpired();
             visualTime += delta;
@@ -453,13 +461,24 @@ public class GameScreen implements Screen {
 
             if (!timer.isFinished()) {
                 updateWorldCamera();
-                input.update(inventoryClick,
+                boolean blockTrainingUse = tutorialMode
+                        && !tutorial.allowsFeeding();
+
+                if (blockTrainingUse && !inventoryClick
+                        && Gdx.input.isButtonJustPressed(Input.Buttons.LEFT)) {
+                    eventMessage = "Complete the current step first.";
+                    eventMessageTime = 2f;
+                }
+
+                input.update(inventoryClick || blockTrainingUse,
                         player.getX() + player.getWidth() / 2f,
                         player.getY() + player.getHeight() / 2f);
                 itemEffects.add(input.pollFeedback());
-                if (!tutorialMode) {
-                    collectibles.collect(
+                if (!tutorialMode
+                        || trainingStep == TutorialProgress.Step.COLLECT) {
+                    var collected = collectibles.collect(
                             player.getBoundingRectangle(), bag);
+                    collectedTrainingItem = !collected.isEmpty();
                 }
             }
             waveManager.removeFlownGeese();
@@ -473,7 +492,28 @@ public class GameScreen implements Screen {
                         || (bag.getSelected() instanceof Oats
                             && Gdx.input.isKeyJustPressed(Input.Keys.NUM_1)),
                         waveManager.getGeeseSatisfied() > 0,
-                        sprint && actuallyMoved);
+                        vitals.isSprinting() && actuallyMoved,
+                        collectedTrainingItem,
+                        completedTrainingSupply);
+
+                if (trainingStep != tutorial.getStep()) {
+                    eventMessage = "Step completed!";
+                    eventMessageTime = 2f;
+
+                    switch (tutorial.getStep()) {
+                        case SELECT -> bag.select(1);
+                        case FEED -> {
+                            bag.select(0);
+                            if (!geese.isEmpty()) {
+                                geese.get(0).placeTrainingSpawn(
+                                    mapManager.getCollisionManager(), player);
+                            }
+                        }
+                        case COLLECT -> prepareTrainingPickup();
+                        case RESUPPLY -> prepareTrainingSupply();
+                        default -> {}
+                    }
+                }
             }
 
             if (!tutorialMode && checkEndConditions()) {
@@ -898,10 +938,10 @@ public class GameScreen implements Screen {
         return dx*dx + dy*dy <= SupplyStation.RANGE*SupplyStation.RANGE;
     }
 
-    private void updateSupply(float delta, boolean moving,
+    private boolean updateSupply(float delta, boolean moving,
             boolean attacked) {
         if (supplyBounds == null || timer.isFinished()
-                || vitals.isOverwhelmed()) return;
+                || vitals.isOverwhelmed()) return false;
 
         if (supply.update(delta,
                 Gdx.input.isKeyPressed(Input.Keys.R),
@@ -915,7 +955,49 @@ public class GameScreen implements Screen {
             eventMessageTime = 3f;
             uk.ac.york.eng1.goosepatrol.audio.GameAudio
                     .playSound("audio/event.wav", 0.5f);
+            return true;
         }
+        return false;
+    }
+
+    private Rectangle nearbyTrainingTarget(float width, float height) {
+        Rectangle origin = player.getBoundingRectangle();
+        List<Rectangle> occupied = new ArrayList<>();
+        occupied.add(origin);
+        for (Geese goose : geese) {
+            occupied.add(goose.getBoundingRectangle());
+        }
+
+        return mapManager.createSpawnPositionFinder(new Random())
+                .findNearby(origin, width, height, occupied)
+                .map(p -> new Rectangle(p.x,p.y,width,height))
+                .orElse(null);
+    }
+
+    private void prepareTrainingPickup() {
+        Rectangle target = nearbyTrainingTarget(32f,32f);
+        if (target != null) {
+            collectibles.placeTrainingPickup(
+                    new GoldenCorn(3),target.x,target.y);
+        } else {
+            collectibles.spawn(
+                    List.of(new GoldenCorn(3)),
+                    mapManager.createSpawnPositionFinder(new Random()),
+                    List.of(player.getBoundingRectangle()));
+        }
+    }
+
+    private void prepareTrainingSupply() {
+        supplyBounds = nearbyTrainingTarget(48f,40f);
+        if (supplyBounds == null) supplyBounds = findSupplyPosition();
+        if (supplyBounds == null) return;
+
+        var pixel = new com.badlogic.gdx.graphics.Pixmap(
+                1,1,com.badlogic.gdx.graphics.Pixmap.Format.RGBA8888);
+        pixel.setColor(Color.WHITE);
+        pixel.fill();
+        supplyPixel = new Texture(pixel);
+        pixel.dispose();
     }
 
     private void supplyRect(SpriteBatch batch, Color color,
@@ -945,6 +1027,11 @@ public class GameScreen implements Screen {
         font.draw(batch, "SUPPLIES", x-25,y+65,
                 98f, com.badlogic.gdx.utils.Align.center,false);
         font.setColor(Color.WHITE);
+
+        if (tutorialMode) {
+            itemEffects.drawRing(batch,x+24f,y+20f,
+                    38f,Color.GOLD,0.8f);
+        }
 
         if (!nearSupply()) return;
 
@@ -1009,6 +1096,17 @@ public class GameScreen implements Screen {
 
             batch.draw(itemIcons.get(pickup.item()),
                     pickup.x(), pickup.y() + bob, 32f, 32f);
+
+            if (tutorialMode) {
+                itemEffects.drawRing(batch,
+                    pickup.x()+16f,pickup.y()+16f,
+                    28f,Color.GOLD,0.8f);
+                game.getFont(16).setColor(Color.GOLD);
+                game.getFont(16).draw(batch,"COLLECT THIS",
+                    pickup.x()-44f,pickup.y()+60f,
+                    120f,com.badlogic.gdx.utils.Align.center,false);
+                game.getFont(16).setColor(Color.WHITE);
+            }
         }
 
         for (Geese goose : geese) {
@@ -1189,7 +1287,8 @@ public class GameScreen implements Screen {
 
         inventoryView.draw(batch, game.getFont(16));
 
-        if (radarVisible && state == GameState.RUNNING) {
+        if (!tutorialMode && radarVisible
+                && state == GameState.RUNNING) {
             List<Rectangle> gooseMarkers = new ArrayList<>();
             List<Rectangle> pickupMarkers = new ArrayList<>();
 
@@ -1347,7 +1446,7 @@ public class GameScreen implements Screen {
             heading.draw(batch,
                     step == TutorialProgress.Step.COMPLETE
                         ? "TRAINING COMPLETE"
-                        : "STEP " + (step.ordinal()+1) + " / 4"
+                        : "STEP " + (step.ordinal()+1) + " / 6"
                           + "  -  " + step.name(),
                     panelX + 12f, panelY + 130f,
                     panelWidth - 24f,
@@ -1359,6 +1458,13 @@ public class GameScreen implements Screen {
                     panelX + 20f, panelY + 92f,
                     panelWidth - 40f,
                     com.badlogic.gdx.utils.Align.center, true);
+
+            if (step == TutorialProgress.Step.COMPLETE) {
+                game.getFont(16).draw(batch,
+                    "TAB: Map | P / ESC: Pause | SHIFT: Sprint",
+                    panelX+12f,panelY+52f,panelWidth-24f,
+                    com.badlogic.gdx.utils.Align.center,true);
+            }
 
             game.getFont(16).draw(batch,
                     step == TutorialProgress.Step.COMPLETE

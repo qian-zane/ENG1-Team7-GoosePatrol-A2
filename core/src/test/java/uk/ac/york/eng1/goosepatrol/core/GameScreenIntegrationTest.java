@@ -470,11 +470,13 @@ class GameScreenIntegrationTest {
         t.observe(0,true,false,false);
         t.observe(0,false,true,false);
         t.observe(64,false,false,true);
+        t.observe(0,false,false,false,true,false);
+        t.observe(0,false,false,false,false,true);
         assertEquals(TutorialProgress.Step.COMPLETE,t.getStep());
     }
 
     @Test
-    void tutorialHasOneGooseAndNoSupplyStation() throws Exception {
+    void tutorialStartsWithOneGooseAndNoSupplyStation() throws Exception {
         recreateRound(Difficulty.NORMAL,true);
         assertEquals(1,geese().size());
         assertNull(field("supplyBounds",Rectangle.class));

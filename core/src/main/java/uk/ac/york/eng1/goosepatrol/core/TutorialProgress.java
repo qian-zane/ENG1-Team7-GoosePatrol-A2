@@ -3,7 +3,7 @@ package uk.ac.york.eng1.goosepatrol.core;
 /** Tracks demonstrated skills independently of competitive rounds. */
 public final class TutorialProgress {
     public enum Step {
-        MOVE, SELECT, FEED, SPRINT, COMPLETE
+        MOVE, SELECT, FEED, SPRINT, COLLECT, RESUPPLY, COMPLETE
     }
 
     private Step step = Step.MOVE;
@@ -13,6 +13,16 @@ public final class TutorialProgress {
 
     public void observe(float moved, boolean selected,
                         boolean fed, boolean sprinted) {
+        observe(moved, selected, fed, sprinted, false, false);
+    }
+
+    public boolean allowsFeeding() {
+        return step == Step.FEED;
+    }
+
+    public void observe(float moved, boolean selected,
+                        boolean fed, boolean sprinted,
+                        boolean collected, boolean resupplied) {
         switch (step) {
             case MOVE -> {
                 distance += Math.max(0f, moved);
@@ -29,7 +39,13 @@ public final class TutorialProgress {
             }
             case SPRINT -> {
                 if (sprinted) distance += Math.max(0f, moved);
-                if (distance >= 64f) step = Step.COMPLETE;
+                if (distance >= 64f) step = Step.COLLECT;
+            }
+            case COLLECT -> {
+                if (collected) step = Step.RESUPPLY;
+            }
+            case RESUPPLY -> {
+                if (resupplied) step = Step.COMPLETE;
             }
             case COMPLETE -> {}
         }
@@ -41,7 +57,9 @@ public final class TutorialProgress {
             case SELECT -> "Select Oats: press 1 or switch to the first food slot.";
             case FEED -> "Use oats. Aim at the marked goose and click until it is full.";
             case SPRINT -> "Hold SHIFT while moving with WASD to sprint.";
-            case COMPLETE -> "You are ready for your first patrol!";
+            case COLLECT -> "Walk over the highlighted item to collect it.";
+            case RESUPPLY -> "Approach the supply box. Stand still and hold R for 3 seconds.";
+            case COMPLETE -> "Feed every wave before time runs out. Watch your composure!";
         };
     }
 }
