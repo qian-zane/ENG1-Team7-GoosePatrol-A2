@@ -17,6 +17,7 @@ public final class InventoryView {
     private final ItemIcons icons;
     private final Texture pixel;
     private int lastSelected = -1;
+    private Item lastSelectedItem;
     private float selectionHintTime = 0f;
 
     public InventoryView(Inventory inventory, ItemIcons icons) {
@@ -109,9 +110,15 @@ public final class InventoryView {
 
         int selectedIndex = inventory.getSelectedIndex();
 
-        if (selectedIndex != lastSelected) {
+        Item currentItem = selectedIndex >= 0
+                && selectedIndex < inventory.getItems().size()
+                ? inventory.getItems().get(selectedIndex) : null;
+
+        if (selectedIndex != lastSelected
+                || currentItem != lastSelectedItem) {
+            selectionHintTime = lastSelected == -1 ? 8f : 6f;
             lastSelected = selectedIndex;
-            selectionHintTime = 2.5f;
+            lastSelectedItem = currentItem;
         } else {
             selectionHintTime = Math.max(0f,
                     selectionHintTime - Gdx.graphics.getDeltaTime());
@@ -171,25 +178,34 @@ public final class InventoryView {
             Item selectedItem = inventory.getItems().get(selectedIndex);
             var info = ItemCatalog.forItem(selectedItem);
 
-            float width = Math.min(380f, UiScale.width() - 24f);
+            float width = Math.min(400f, UiScale.width() - 24f);
             float x = (UiScale.width() - width) / 2f;
             float y = slotY(0) + size + 8f;
             float alpha = Math.min(1f, selectionHintTime * 2f);
 
             rectangle(batch,
                     new Color(0.07f, 0.13f, 0.10f, 0.82f * alpha),
-                    x, y, width, 62f);
+                    x, y, width, 94f);
 
             font.setColor(1f, 0.86f, 0.50f, alpha);
-            font.draw(batch, info.name(),
-                    x + 6, y + 54f, width - 12f,
+            font.draw(batch,
+                    info.name() + "  x" + selectedItem.getUses(),
+                    x + 6, y + 84f, width - 12f,
                     com.badlogic.gdx.utils.Align.center, false);
 
             font.setColor(1f, 1f, 1f, alpha);
             font.draw(batch,
                     selectedItem.getUses() > 0
                             ? info.description() : "Unavailable",
-                    x + 8, y + 32f, width - 16f,
+                    x + 8, y + 59f, width - 16f,
+                    com.badlogic.gdx.utils.Align.center, true);
+
+            font.setColor(0.75f,0.94f,0.75f,alpha);
+            font.draw(batch,
+                    selectedItem.getUses() > 0
+                            ? info.usageHint()
+                            : "Select another item.",
+                    x + 8, y + 24f, width - 16f,
                     com.badlogic.gdx.utils.Align.center, true);
 
             font.setColor(Color.WHITE);
@@ -212,7 +228,8 @@ public final class InventoryView {
                     x, y, width, 110f);
 
             font.setColor(Color.GOLD);
-            font.draw(batch, metadata.name(),
+            font.draw(batch,
+                    metadata.name() + "  x" + item.getUses(),
                     x + 10, y + 98);
 
             font.setColor(Color.WHITE);

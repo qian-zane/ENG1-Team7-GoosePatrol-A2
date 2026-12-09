@@ -158,7 +158,7 @@ class TacticalOverlayRegressionTest {
             overlay.drawTargeting(batch,font,
                 100,100,400,100,220,70,false);
 
-            verify(font).draw(batch,"Too far",350f,125f,
+            verify(font).draw(batch,"Move closer",350f,125f,
                 100f,com.badlogic.gdx.utils.Align.center,false);
             verify(font).setColor(Color.WHITE);
             overlay.dispose();

@@ -93,4 +93,31 @@ class StatusPanelTest {
         verify(batch,never()).draw(eq(icon),
             anyFloat(),anyFloat(),anyFloat(),anyFloat());
     }
+
+    @Test
+    void composureWarningThresholds() {
+        assertEquals(0,StatusPanel.composureWarningLevel(100));
+        assertEquals(0,StatusPanel.composureWarningLevel(31));
+        assertEquals(1,StatusPanel.composureWarningLevel(30));
+        assertEquals(1,StatusPanel.composureWarningLevel(16));
+        assertEquals(2,StatusPanel.composureWarningLevel(15));
+        assertEquals(2,StatusPanel.composureWarningLevel(0));
+    }
+
+    @Test
+    void composureWarningClearsAfterRecovery() {
+        PlayerVitals vitals = new PlayerVitals();
+
+        vitals.applyGoosePressure(90);
+        assertEquals(2,StatusPanel.composureWarningLevel(
+                vitals.getComposure()));
+
+        vitals.restoreComposure(15);
+        assertEquals(1,StatusPanel.composureWarningLevel(
+                vitals.getComposure()));
+
+        vitals.restoreComposure(10);
+        assertEquals(0,StatusPanel.composureWarningLevel(
+                vitals.getComposure()));
+    }
 }

@@ -293,15 +293,21 @@ public final class TacticalOverlay {
         circle(batch, cursorX, cursorY,
                 effectRadius, target, 1.5f, false);
 
-        line(batch, cursorX - 4, cursorY,
-                cursorX + 4, cursorY, 1.5f, target);
+        Color outline = new Color(0.08f,0.12f,0.08f,0.9f);
 
-        line(batch, cursorX, cursorY - 4,
-                cursorX, cursorY + 4, 1.5f, target);
+        line(batch,cursorX-9f,cursorY,
+                cursorX+9f,cursorY,4f,outline);
+        line(batch,cursorX,cursorY-9f,
+                cursorX,cursorY+9f,4f,outline);
+
+        line(batch,cursorX-8f,cursorY,
+                cursorX+8f,cursorY,2f,target);
+        line(batch,cursorX,cursorY-8f,
+                cursorX,cursorY+8f,2f,target);
 
         if (!inRange) {
             font.setColor(Color.SALMON);
-            font.draw(batch, "Too far",
+            font.draw(batch, "Move closer",
                     cursorX - 50f, cursorY + 25f,
                     100f, com.badlogic.gdx.utils.Align.center, false);
             font.setColor(Color.WHITE);
