@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="uk.ac.york.eng1.goosepatrol.mechanics.MovementDirectionTest" tests="18" skipped="0" failures="0" errors="0" timestamp="2026-12-09T23:47:13.693Z" hostname="ZanedeMacBook-Pro.local" time="0.004">
+  <properties/>
+  <testcase name="horizontalOppositesCancel()" classname="uk.ac.york.eng1.goosepatrol.mechanics.MovementDirectionTest" time="0.0"/>
+  <testcase name="allDiagonalDirectionsHaveEqualSpeed()" classname="uk.ac.york.eng1.goosepatrol.mechanics.MovementDirectionTest" time="0.0"/>
+  <testcase name="verticalOppositesCancel()" classname="uk.ac.york.eng1.goosepatrol.mechanics.MovementDirectionTest" time="0.0"/>
+  <testcase name="movesRight()" classname="uk.ac.york.eng1.goosepatrol.mechanics.MovementDirectionTest" time="0.0"/>
+  <testcase name="rejectsNegativeDelta()" classname="uk.ac.york.eng1.goosepatrol.mechanics.MovementDirectionTest" time="0.001"/>
+  <testcase name="rejectsNegativeSpeed()" classname="uk.ac.york.eng1.goosepatrol.mechanics.MovementDirectionTest" time="0.0"/>
+  <testcase name="diagonalDisplacementHasSameDistance()" classname="uk.ac.york.eng1.goosepatrol.mechanics.MovementDirectionTest" time="0.0"/>
+  <testcase name="diagonalMovementIsNormalised()" classname="uk.ac.york.eng1.goosepatrol.mechanics.MovementDirectionTest" time="0.0"/>
+  <testcase name="rejectsNonFiniteValues()" classname="uk.ac.york.eng1.goosepatrol.mechanics.MovementDirectionTest" time="0.0"/>
+  <testcase name="allDirectionsCancel()" classname="uk.ac.york.eng1.goosepatrol.mechanics.MovementDirectionTest" time="0.0"/>
+  <testcase name="oppositeHorizontalInputsPreserveVerticalMovement()" classname="uk.ac.york.eng1.goosepatrol.mechanics.MovementDirectionTest" time="0.0"/>
+  <testcase name="noInputDoesNotMove()" classname="uk.ac.york.eng1.goosepatrol.mechanics.MovementDirectionTest" time="0.0"/>
+  <testcase name="zeroDeltaDoesNotMove()" classname="uk.ac.york.eng1.goosepatrol.mechanics.MovementDirectionTest" time="0.0"/>
+  <testcase name="zeroSpeedDoesNotMove()" classname="uk.ac.york.eng1.goosepatrol.mechanics.MovementDirectionTest" time="0.0"/>
+  <testcase name="displacementUsesSpeedAndDelta()" classname="uk.ac.york.eng1.goosepatrol.mechanics.MovementDirectionTest" time="0.001"/>
+  <testcase name="movesDown()" classname="uk.ac.york.eng1.goosepatrol.mechanics.MovementDirectionTest" time="0.0"/>
+  <testcase name="movesLeft()" classname="uk.ac.york.eng1.goosepatrol.mechanics.MovementDirectionTest" time="0.0"/>
+  <testcase name="movesUp()" classname="uk.ac.york.eng1.goosepatrol.mechanics.MovementDirectionTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

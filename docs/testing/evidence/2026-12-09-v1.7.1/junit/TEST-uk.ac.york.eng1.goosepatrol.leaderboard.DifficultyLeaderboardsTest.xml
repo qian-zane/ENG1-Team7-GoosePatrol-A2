@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="uk.ac.york.eng1.goosepatrol.leaderboard.DifficultyLeaderboardsTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-09T23:47:13.549Z" hostname="ZanedeMacBook-Pro.local" time="0.002">
+  <properties/>
+  <testcase name="normalScoresDoNotAppearInHard()" classname="uk.ac.york.eng1.goosepatrol.leaderboard.DifficultyLeaderboardsTest" time="0.0"/>
+  <testcase name="eachDifficultyHasFivePlaces()" classname="uk.ac.york.eng1.goosepatrol.leaderboard.DifficultyLeaderboardsTest" time="0.0"/>
+  <testcase name="easyScoresDoNotAppearInNormal()" classname="uk.ac.york.eng1.goosepatrol.leaderboard.DifficultyLeaderboardsTest" time="0.0"/>
+  <testcase name="nullDifficultyRejected()" classname="uk.ac.york.eng1.goosepatrol.leaderboard.DifficultyLeaderboardsTest" time="0.001"/>
+  <testcase name="rankingsSurviveDifficultySwitching()" classname="uk.ac.york.eng1.goosepatrol.leaderboard.DifficultyLeaderboardsTest" time="0.0"/>
+  <testcase name="newSessionStartsEmpty()" classname="uk.ac.york.eng1.goosepatrol.leaderboard.DifficultyLeaderboardsTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

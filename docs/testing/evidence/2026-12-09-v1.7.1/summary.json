@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-09",
+  "version": "v1.7.1 development candidate",
+  "tested_commit": "69f0e9e65411bc2ee573be65771fafb6258e555d",
+  "tests": {
+    "tests": 672,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "coverage": {
+    "INSTRUCTION": {
+      "missed": 2131,
+      "covered": 18706,
+      "percentage": 89.77
+    },
+    "BRANCH": {
+      "missed": 499,
+      "covered": 1700,
+      "percentage": 77.31
+    },
+    "LINE": {
+      "missed": 390,
+      "covered": 3587,
+      "percentage": 90.19
+    },
+    "COMPLEXITY": {
+      "missed": 483,
+      "covered": 1247,
+      "percentage": 72.08
+    },
+    "METHOD": {
+      "missed": 50,
+      "covered": 531,
+      "percentage": 91.39
+    },
+    "CLASS": {
+      "missed": 4,
+      "covered": 93,
+      "percentage": 95.88
+    }
+  },
+  "independent_user_retest": "Pending"
+}

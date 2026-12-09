@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="uk.ac.york.eng1.goosepatrol.item.FeedingTargetsTest" tests="15" skipped="0" failures="0" errors="0" timestamp="2026-12-09T23:47:13.473Z" hostname="ZanedeMacBook-Pro.local" time="0.014">
+  <properties/>
+  <testcase name="cornPreservesFirstTargetTieRule()" classname="uk.ac.york.eng1.goosepatrol.item.FeedingTargetsTest" time="0.008"/>
+  <testcase name="cornSelectsOneNearestGoose()" classname="uk.ac.york.eng1.goosepatrol.item.FeedingTargetsTest" time="0.0"/>
+  <testcase name="breadLimitsTargetsToThree()" classname="uk.ac.york.eng1.goosepatrol.item.FeedingTargetsTest" time="0.001"/>
+  <testcase name="cornAppliesAtMostThreeFeeds()" classname="uk.ac.york.eng1.goosepatrol.item.FeedingTargetsTest" time="0.001"/>
+  <testcase name="actualBreadFeedingMatchesPreview()" classname="uk.ac.york.eng1.goosepatrol.item.FeedingTargetsTest" time="0.0"/>
+  <testcase name="actualOatsFeedingMatchesPreview()" classname="uk.ac.york.eng1.goosepatrol.item.FeedingTargetsTest" time="0.0"/>
+  <testcase name="oatsIncludesExactBoundary()" classname="uk.ac.york.eng1.goosepatrol.item.FeedingTargetsTest" time="0.0"/>
+  <testcase name="depletedFoodHasNoTargets()" classname="uk.ac.york.eng1.goosepatrol.item.FeedingTargetsTest" time="0.0"/>
+  <testcase name="breadExcludesFullAndDistantGeese()" classname="uk.ac.york.eng1.goosepatrol.item.FeedingTargetsTest" time="0.0"/>
+  <testcase name="emptyWorldHasNoTargets()" classname="uk.ac.york.eng1.goosepatrol.item.FeedingTargetsTest" time="0.0"/>
+  <testcase name="oatsSelectNearestHungryGoose()" classname="uk.ac.york.eng1.goosepatrol.item.FeedingTargetsTest" time="0.001"/>
+  <testcase name="oatsExcludesOutsideBoundary()" classname="uk.ac.york.eng1.goosepatrol.item.FeedingTargetsTest" time="0.0"/>
+  <testcase name="cornStopsFeedingWhenGooseIsFull()" classname="uk.ac.york.eng1.goosepatrol.item.FeedingTargetsTest" time="0.0"/>
+  <testcase name="previewDoesNotFeedOrConsumeItems()" classname="uk.ac.york.eng1.goosepatrol.item.FeedingTargetsTest" time="0.001"/>
+  <testcase name="oatsPreservesLastTargetTieRule()" classname="uk.ac.york.eng1.goosepatrol.item.FeedingTargetsTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

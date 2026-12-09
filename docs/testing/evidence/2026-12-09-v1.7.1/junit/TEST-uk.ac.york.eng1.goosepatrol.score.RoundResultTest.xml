@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="uk.ac.york.eng1.goosepatrol.score.RoundResultTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-09T23:47:13.840Z" hostname="ZanedeMacBook-Pro.local" time="0.001">
+  <properties/>
+  <testcase name="includesAchievementBonusInFinalScore()" classname="uk.ac.york.eng1.goosepatrol.score.RoundResultTest" time="0.0"/>
+  <testcase name="protectsAchievementCollection()" classname="uk.ac.york.eng1.goosepatrol.score.RoundResultTest" time="0.001"/>
+  <testcase name="calculatesCloseLossAchievement()" classname="uk.ac.york.eng1.goosepatrol.score.RoundResultTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
