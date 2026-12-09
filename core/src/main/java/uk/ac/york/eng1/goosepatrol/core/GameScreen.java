@@ -462,7 +462,8 @@ public class GameScreen implements Screen {
             if (!timer.isFinished()) {
                 updateWorldCamera();
                 boolean blockTrainingUse = tutorialMode
-                        && !tutorial.allowsFeeding();
+                        && (!tutorial.allowsFeeding()
+                            || !(bag.getSelected() instanceof Oats));
 
                 if (blockTrainingUse && !inventoryClick
                         && Gdx.input.isButtonJustPressed(Input.Buttons.LEFT)) {
@@ -490,7 +491,9 @@ public class GameScreen implements Screen {
                         (bag.getSelectedIndex() != previousSlot
                             && bag.getSelected() instanceof Oats)
                         || (bag.getSelected() instanceof Oats
-                            && Gdx.input.isKeyJustPressed(Input.Keys.NUM_1)),
+                            && (Gdx.input.isKeyJustPressed(Input.Keys.NUM_1)
+                                || (inventoryClick
+                                    && Gdx.input.isButtonJustPressed(Input.Buttons.LEFT)))),
                         waveManager.getGeeseSatisfied() > 0,
                         vitals.isSprinting() && actuallyMoved,
                         collectedTrainingItem,
@@ -1073,6 +1076,142 @@ public class GameScreen implements Screen {
         camera.update();
     }
 
+    /** Returns the active training objective in world coordinates. */
+    private Rectangle trainingTarget() {
+        return switch (tutorial.getStep()) {
+            case FEED -> geese.isEmpty() ? null
+                    : geese.get(0).getBoundingRectangle();
+            case COLLECT -> collectibles.getPickups().isEmpty() ? null
+                    : collectibles.getPickups().get(0).bounds();
+            case RESUPPLY -> supplyBounds;
+            default -> null;
+        };
+    }
+
+    private void drawTrainingArrow(SpriteBatch batch) {
+        Rectangle target = trainingTarget();
+        if (target == null) return;
+
+        Rectangle pb = player.getBoundingRectangle();
+        float px = pb.x + pb.width/2f;
+        float py = pb.y + pb.height/2f;
+        float dx = target.x + target.width/2f - px;
+        float dy = target.y + target.height/2f - py;
+        float distance = (float)Math.hypot(dx,dy);
+
+        if (distance < 52f
+                || (tutorial.getStep() == TutorialProgress.Step.RESUPPLY
+                    && nearSupply())) return;
+
+        float ux = dx/distance;
+        float uy = dy/distance;
+        float radius = 43f + 3f*(float)Math.sin(visualTime*5f);
+        float ax = px + ux*radius;
+        float ay = py + uy*radius;
+        float angle = (float)Math.toDegrees(Math.atan2(dy,dx));
+
+        batch.setColor(Color.valueOf("493B18"));
+        trainingArrowBar(batch,ax,ay,angle,21f,7f);
+        trainingArrowBar(batch,ax+ux*8f,ay+uy*8f,angle+135f,13f,7f);
+        trainingArrowBar(batch,ax+ux*8f,ay+uy*8f,angle-135f,13f,7f);
+
+        batch.setColor(Color.GOLD);
+        trainingArrowBar(batch,ax,ay,angle,20f,4f);
+        trainingArrowBar(batch,ax+ux*8f,ay+uy*8f,angle+135f,12f,4f);
+        trainingArrowBar(batch,ax+ux*8f,ay+uy*8f,angle-135f,12f,4f);
+        batch.setColor(Color.WHITE);
+    }
+
+    private void trainingArrowBar(SpriteBatch batch,
+            float x,float y,float angle,float length,float thickness) {
+        batch.draw(tutorialPanelTexture,
+                x-length/2f,y-thickness/2f,
+                length/2f,thickness/2f,
+                length,thickness,1f,1f,angle,
+                0,0,1,1,false,false);
+    }
+
+    private void trainingKey(SpriteBatch batch,String label,
+            float x,float y,float w,boolean relevant,boolean pressed) {
+        batch.setColor(pressed ? Color.valueOf("F5D66B")
+                : relevant ? Color.valueOf("D7BE68")
+                : Color.valueOf("65776A"));
+        batch.draw(tutorialPanelTexture,x,y,w,32f);
+
+        batch.setColor(pressed ? Color.valueOf("E2B83F")
+                : Color.valueOf("24372C"));
+        batch.draw(tutorialPanelTexture,x+2f,y+2f,w-4f,28f);
+        batch.setColor(Color.WHITE);
+
+        var font = game.getFont(16);
+        font.setColor(pressed ? Color.valueOf("26331E")
+                : relevant ? Color.WHITE : Color.LIGHT_GRAY);
+        font.draw(batch,label,x,y+22f,w,
+                com.badlogic.gdx.utils.Align.center,false);
+        font.setColor(Color.WHITE);
+    }
+
+    private void drawTrainingControls(SpriteBatch batch,
+            float width,float height) {
+        var step = tutorial.getStep();
+        if (step == TutorialProgress.Step.COMPLETE) return;
+
+        float x = width-194f;
+        float y = height-220f;
+
+        batch.setColor(Color.valueOf("17291F"));
+        batch.draw(tutorialPanelTexture,x-10f,y-232f,184f,264f);
+        batch.setColor(Color.WHITE);
+
+        var font = game.getFont(16);
+        font.setColor(Color.GOLD);
+        font.draw(batch,"CONTROLS",x,y+22f,164f,
+                com.badlogic.gdx.utils.Align.center,false);
+        font.setColor(Color.WHITE);
+
+        boolean movement = step == TutorialProgress.Step.MOVE
+                || step == TutorialProgress.Step.SPRINT
+                || step == TutorialProgress.Step.COLLECT
+                || step == TutorialProgress.Step.RESUPPLY;
+
+        trainingKey(batch,"W",x+65f,y-20f,34f,movement,
+                Gdx.input.isKeyPressed(Input.Keys.W)
+                || Gdx.input.isKeyPressed(Input.Keys.UP));
+        trainingKey(batch,"A",x+27f,y-58f,34f,movement,
+                Gdx.input.isKeyPressed(Input.Keys.A)
+                || Gdx.input.isKeyPressed(Input.Keys.LEFT));
+        trainingKey(batch,"S",x+65f,y-58f,34f,movement,
+                Gdx.input.isKeyPressed(Input.Keys.S)
+                || Gdx.input.isKeyPressed(Input.Keys.DOWN));
+        trainingKey(batch,"D",x+103f,y-58f,34f,movement,
+                Gdx.input.isKeyPressed(Input.Keys.D)
+                || Gdx.input.isKeyPressed(Input.Keys.RIGHT));
+
+        trainingKey(batch,"SHIFT",x,y-96f,78f,
+                step == TutorialProgress.Step.SPRINT,
+                Gdx.input.isKeyPressed(Input.Keys.SHIFT_LEFT)
+                || Gdx.input.isKeyPressed(Input.Keys.SHIFT_RIGHT));
+
+        trainingKey(batch,"1",x+86f,y-96f,78f,
+                step == TutorialProgress.Step.SELECT,
+                Gdx.input.isKeyPressed(Input.Keys.NUM_1));
+
+        trainingKey(batch,"LEFT CLICK",x,y-134f,164f,
+                step == TutorialProgress.Step.FEED,
+                Gdx.input.isButtonPressed(Input.Buttons.LEFT));
+
+        trainingKey(batch,"R",x,y-172f,78f,
+                step == TutorialProgress.Step.RESUPPLY,
+                Gdx.input.isKeyPressed(Input.Keys.R));
+
+        trainingKey(batch,"TAB",x+86f,y-172f,78f,
+                step == TutorialProgress.Step.RESUPPLY,
+                Gdx.input.isKeyPressed(Input.Keys.TAB));
+
+        trainingKey(batch,"ESC - Skip",x,y-210f,164f,false,
+                Gdx.input.isKeyPressed(Input.Keys.ESCAPE));
+    }
+
     private void draw() {
         ScreenUtils.clear(0.15f, 0.15f, 0.2f, 1f);
 
@@ -1255,6 +1394,7 @@ public class GameScreen implements Screen {
             }
         }
 
+        if (tutorialMode) drawTrainingArrow(batch);
         itemEffects.draw(batch);
 
 
@@ -1431,6 +1571,7 @@ public class GameScreen implements Screen {
             float panelWidth = Math.min(680f, tw - 48f);
             float panelX = (tw - panelWidth) / 2f;
             float panelY = th - 170f;
+            drawTrainingControls(batch,tw,th);
 
             batch.setColor(0.08f, 0.13f, 0.10f, 1f);
             batch.draw(tutorialPanelTexture,

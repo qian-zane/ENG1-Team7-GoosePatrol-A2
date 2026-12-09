@@ -31,3 +31,15 @@ The training supply station uses the same fixed location as normal
 gameplay, rather than spawning near the player. The minimap becomes
 visible during the resupply stage to teach navigation and resupply
 together. This preserves spatial familiarity with the campus.
+
+## Directional guidance and control visibility
+- Added a player-relative directional arrow for feeding,
+  collection and resupply objectives.
+- Added a persistent training control panel with stage-specific
+  highlights and live keyboard/mouse feedback.
+- Retained the normal campus supply location.
+- Allowed explicit mouse selection of the Oats inventory slot.
+- Restricted training feeding to Oats.
+- Directional guidance indicates bearing, not an obstacle-aware route.
+
+Manual visual and usability verification remains pending.
