@@ -486,13 +486,13 @@ class GameScreenIntegrationTest {
     }
 
     @Test
-    void unfinishedTutorialEscapeReturnsToMainMenu() throws Exception {
+    void unfinishedTutorialEscapeOpensDifficultyMenu() throws Exception {
         recreateRound(Difficulty.NORMAL,true);
         when(input.isKeyJustPressed(Input.Keys.ESCAPE))
             .thenReturn(true);
         screen.render(0.016f);
-        verify(game).showMainMenu();
-        verify(game,never()).showDifficultyMenu();
+        verify(game).showDifficultyMenu();
+        verify(game,never()).showMainMenu();
     }
 
     @Test

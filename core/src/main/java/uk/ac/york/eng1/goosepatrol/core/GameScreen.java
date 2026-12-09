@@ -196,6 +196,11 @@ public class GameScreen implements Screen {
         }
         // Create the first goose wave for this round.
         this.waveManager.NewWave(mapManager.getCollisionManager(), player);
+        if (tutorialMode && !geese.isEmpty()) {
+            geese.get(0).placeTrainingSpawn(
+                    mapManager.getCollisionManager(), player);
+            radarVisible = false;
+        }
         // A2: Register five distinct hidden events for this round.
 
         hiddenEvents.add(new AdventureEvent(
@@ -284,11 +289,7 @@ public class GameScreen implements Screen {
 
         if (tutorialMode) {
             if (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)) {
-                if (tutorial.getStep() == TutorialProgress.Step.COMPLETE) {
-                    game.showDifficultyMenu();
-                } else {
-                    game.showMainMenu();
-                }
+                game.showDifficultyMenu();
                 return;
             }
             if (tutorial.getStep() == TutorialProgress.Step.COMPLETE) {
@@ -441,6 +442,15 @@ public class GameScreen implements Screen {
                 inventoryView.handleClick();
             }
 
+            if (tutorialMode
+                    && tutorial.getStep() == TutorialProgress.Step.FEED) {
+                for (Item item : bag.getItems()) {
+                    if (item instanceof Oats && item.getUses() == 0) {
+                        item.addUses(5);
+                    }
+                }
+            }
+
             if (!timer.isFinished()) {
                 updateWorldCamera();
                 input.update(inventoryClick,
@@ -458,7 +468,10 @@ public class GameScreen implements Screen {
                 tutorial.observe(
                         (float)Math.hypot(player.getX()-oldX,
                                           player.getY()-oldY),
-                        bag.getSelectedIndex() != previousSlot,
+                        (bag.getSelectedIndex() != previousSlot
+                            && bag.getSelected() instanceof Oats)
+                        || (bag.getSelected() instanceof Oats
+                            && Gdx.input.isKeyJustPressed(Input.Keys.NUM_1)),
                         waveManager.getGeeseSatisfied() > 0,
                         sprint && actuallyMoved);
             }
@@ -1035,6 +1048,21 @@ public class GameScreen implements Screen {
 
             batch.setColor(Color.WHITE);
 
+            if (tutorialMode && !goose.getFlownAway()) {
+                Rectangle target = goose.getBoundingRectangle();
+                float cx = target.x + target.width / 2f;
+                float cy = target.y + target.height / 2f;
+
+                itemEffects.drawRing(batch, cx, cy,
+                        34f, Color.GOLD, 0.8f);
+
+                game.getFont(16).setColor(Color.GOLD);
+                game.getFont(16).draw(batch, "TRAINING GOOSE",
+                        cx - 80f, target.y + target.height + 48f,
+                        160f, com.badlogic.gdx.utils.Align.center, false);
+                game.getFont(16).setColor(Color.WHITE);
+            }
+
             if (warning) {
                 game.getFont(16).setColor(Color.ORANGE);
                 game.getFont(16).draw(batch, "!",
@@ -1302,7 +1330,7 @@ public class GameScreen implements Screen {
 
             float panelWidth = Math.min(680f, tw - 48f);
             float panelX = (tw - panelWidth) / 2f;
-            float panelY = th - 260f;
+            float panelY = th - 170f;
 
             batch.setColor(0.08f, 0.13f, 0.10f, 1f);
             batch.draw(tutorialPanelTexture,
@@ -1335,7 +1363,7 @@ public class GameScreen implements Screen {
             game.getFont(16).draw(batch,
                     step == TutorialProgress.Step.COMPLETE
                         ? "ENTER / ESC: Continue"
-                        : "No time limit  |  ESC: Exit training",
+                        : "No time limit  |  ESC: Skip tutorial",
                     panelX + 12f, panelY + 24f,
                     panelWidth - 24f,
                     com.badlogic.gdx.utils.Align.center, true);

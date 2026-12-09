@@ -37,10 +37,10 @@ public final class TutorialProgress {
 
     public String instruction() {
         return switch (step) {
-            case MOVE -> "Move around using WASD or the arrow keys.";
-            case SELECT -> "Select another item using Q, E or number keys.";
-            case FEED -> "Select oats or bread. Aim at the goose and click.";
-            case SPRINT -> "Hold SHIFT and move to sprint.";
+            case MOVE -> "Use WASD or arrow keys to move a short distance.";
+            case SELECT -> "Select Oats: press 1 or switch to the first food slot.";
+            case FEED -> "Use oats. Aim at the marked goose and click until it is full.";
+            case SPRINT -> "Hold SHIFT while moving with WASD to sprint.";
             case COMPLETE -> "You are ready for your first patrol!";
         };
     }

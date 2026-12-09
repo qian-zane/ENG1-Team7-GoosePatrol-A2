@@ -63,6 +63,40 @@ public class Geese implements Feedable
         throw new IllegalStateException("No clear goose spawn position found");
     }
 
+    /**
+     * Places a training goose close to the player on clear ground.
+     * Preserves its existing safe spawn if no nearby position is available.
+     */
+    public boolean placeTrainingSpawn(
+            CollisionManager collision, PolygonSprite player) {
+        Rectangle pb = player.getBoundingRectangle();
+        float px = pb.x + pb.width / 2f;
+        float py = pb.y + pb.height / 2f;
+
+        for (float distance : new float[]{76f, 96f, 120f}) {
+            for (int direction = 0; direction < 8; direction++) {
+                double angle = direction * Math.PI / 4;
+                float x = px + (float)Math.cos(angle) * distance
+                        - GooseWidth / 2f;
+                float y = py + (float)Math.sin(angle) * distance
+                        - GooseHeight / 2f;
+                Rectangle candidate = new Rectangle(
+                        x, y, GooseWidth, GooseHeight);
+
+                if (x < 0 || y < 0
+                        || x + GooseWidth > collision.getWorldWidth()
+                        || y + GooseHeight > collision.getWorldHeight()
+                        || candidate.overlaps(pb)
+                        || collision.collidesWith(candidate)) continue;
+
+                GooseX = x;
+                GooseY = y;
+                return true;
+            }
+        }
+        return false;
+    }
+
     public Geese() {
         this(3, false);
     }
