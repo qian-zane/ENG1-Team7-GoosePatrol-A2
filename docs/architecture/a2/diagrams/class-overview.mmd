@@ -1,18 +1,31 @@
 classDiagram
     direction TB
     CoreMain --> GameScreen
-    CoreMain --> EndScreen
-    GameScreen --> Player
-    GameScreen --> GooseWaveManager
-    GameScreen --> Inventory
-    GameScreen --> TutorialProgress
-    GameScreen --> SupplyStation
+    CoreMain --> DifficultyLeaderboards
+    GameScreen *-- TutorialProgress
+    GameScreen *-- SupplyStation
+    GameScreen *-- Player
+    GameScreen *-- MapManager
+    GameScreen *-- GooseWaveManager
+    GameScreen *-- Inventory
+    GameScreen --> ItemInput
+    GameScreen ..> FeedingTargets
     GameScreen --> RoundResult
-    Player --> PlayerAnimation
-    GooseWaveManager --> Geese
-    Geese --> ObstacleSteering
-    Inventory --> Item
-    RoundResult --> ScoreCalculator
-    RoundResult --> AchievementManager
-    EndScreen --> Leaderboard
-    Leaderboard --> LeaderboardStorage : persistence callback
+    GameScreen --> InventoryView
+    GameScreen --> TacticalOverlay
+    MapManager *-- CollisionManager
+    MapManager ..> SpawnPositionFinder
+    GooseWaveManager o-- Geese
+    Feedable <|.. Geese
+    Inventory o-- Item
+    ItemInput --> Inventory
+    Item <|-- Oats
+    Item <|-- Bread
+    Item <|-- GoldenCorn
+    Oats ..> FeedingTargets
+    Bread ..> FeedingTargets
+    GoldenCorn ..> FeedingTargets
+    FeedingTargets ..> Feedable
+    DifficultyLeaderboards --> LeaderboardStorage
+    RoundResult ..> ScoreCalculator
+    RoundResult ..> AchievementManager
