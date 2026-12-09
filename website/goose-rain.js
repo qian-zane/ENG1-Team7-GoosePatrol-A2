@@ -17,7 +17,16 @@
   document.body.appendChild(toggle);
 
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const mobile = matchMedia("(max-width: 640px)");
+  const mobile = matchMedia("(max-width: 1200px)");
+
+  function laneWidth() {
+    const main = document.querySelector("main");
+    if (!main) return 0;
+    const rect = main.getBoundingClientRect();
+    return Math.max(0, Math.min(
+      rect.left, innerWidth - rect.right
+    ) - 12);
+  }
   const random = (a,b) => a + Math.random() * (b-a);
 
   let enabled = !reduced.matches;
@@ -47,7 +56,9 @@
   }
 
   function spawn(initial=false) {
-    const limit = mobile.matches ? 20 : 40;
+    const limit = 24;
+    const lane = laneWidth();
+    if (mobile.matches || lane < 100) return;
     if (!enabled || document.hidden ||
         layer.querySelectorAll(".falling-goose").length >= limit) return;
 
@@ -57,14 +68,18 @@
     goose.alt = "";
     goose.draggable = false;
 
-    const size = random(20, mobile.matches ? 32 : 43);
+    const size = random(20, 36);
     const duration = random(10,19);
 
-    goose.style.left = `${random(0,Math.max(0,innerWidth-size))}px`;
+    const offset = random(45, lane - size - 20);
+    const left = Math.random() < 0.5
+      ? offset
+      : innerWidth - offset - size;
+    goose.style.left = `${left}px`;
     goose.style.setProperty("--size", `${size}px`);
     goose.style.setProperty("--duration", `${duration}s`);
     goose.style.setProperty("--angle", `${random(-25,25)}deg`);
-    goose.style.setProperty("--drift", `${random(-35,35)}px`);
+    goose.style.setProperty("--drift", `${random(-12,12)}px`);
 
     if (initial) {
       goose.style.animationDelay = `${-random(0,duration*.9)}s`;
@@ -113,8 +128,11 @@
     toggle.textContent = enabled ? "Goose rain: On" : "Goose rain: Off";
     toggle.setAttribute("aria-pressed",String(enabled));
 
-    if (enabled && !document.hidden) {
-      for (let i=0;i<(mobile.matches?12:24);i++) spawn(true);
+    const available = !mobile.matches && laneWidth() >= 100;
+    toggle.hidden = !available;
+
+    if (enabled && !document.hidden && available) {
+      for (let i=0;i<16;i++) spawn(true);
       timer = setInterval(spawn,350);
     }
   }
@@ -128,6 +146,7 @@
   });
 
   document.addEventListener("visibilitychange",refresh);
+  window.addEventListener("resize",refresh);
 
   reduced.addEventListener("change",event => {
     if (event.matches) {

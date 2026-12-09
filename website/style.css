@@ -393,3 +393,15 @@ th {
 .falling-goose.near-pointer {
   opacity: .85;
 }
+
+
+/* Keep decorative animation away from the main content. */
+#goose-toggle[hidden] {
+  display: none !important;
+}
+@media (max-width: 1200px) {
+  #goose-rain,
+  #goose-toggle {
+    display: none !important;
+  }
+}
