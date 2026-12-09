@@ -1110,25 +1110,59 @@ public class GameScreen implements Screen {
         float ay = py + uy*radius;
         float angle = (float)Math.toDegrees(Math.atan2(dy,dx));
 
-        batch.setColor(Color.valueOf("493B18"));
-        trainingArrowBar(batch,ax,ay,angle,21f,7f);
-        trainingArrowBar(batch,ax+ux*8f,ay+uy*8f,angle+135f,13f,7f);
-        trainingArrowBar(batch,ax+ux*8f,ay+uy*8f,angle-135f,13f,7f);
+        float pulse = 0.85f + 0.15f*(float)Math.sin(visualTime*5f);
 
-        batch.setColor(Color.GOLD);
-        trainingArrowBar(batch,ax,ay,angle,20f,4f);
-        trainingArrowBar(batch,ax+ux*8f,ay+uy*8f,angle+135f,12f,4f);
-        trainingArrowBar(batch,ax+ux*8f,ay+uy*8f,angle-135f,12f,4f);
+        drawTrainingChevron(batch,ax,ay,angle,pulse);
+        drawTrainingChevron(batch,ax+ux*13f,ay+uy*13f,angle,pulse);
+
         batch.setColor(Color.WHITE);
     }
 
-    private void trainingArrowBar(SpriteBatch batch,
-            float x,float y,float angle,float length,float thickness) {
-        batch.draw(tutorialPanelTexture,
-                x-length/2f,y-thickness/2f,
-                length/2f,thickness/2f,
-                length,thickness,1f,1f,angle,
-                0,0,1,1,false,false);
+    private void drawTrainingChevron(SpriteBatch batch,
+            float x,float y,float angle,float alpha) {
+        String[] pixels = {
+            "1100000",
+            "1110000",
+            "0111000",
+            "0011100",
+            "0001110",
+            "0000111",
+            "0001110",
+            "0011100",
+            "0111000",
+            "1110000",
+            "1100000"
+        };
+
+        float size = 1.65f;
+        float radians = (float)Math.toRadians(angle);
+        float cos = (float)Math.cos(radians);
+        float sin = (float)Math.sin(radians);
+
+        for (int pass=0;pass<2;pass++) {
+            batch.setColor(pass==0
+                    ? new Color(0.22f,0.17f,0.05f,alpha)
+                    : new Color(1f,0.85f,0.25f,alpha));
+
+            float block = pass==0 ? size+1.4f : size+0.1f;
+
+            for (int row=0;row<pixels.length;row++) {
+                for (int col=0;col<pixels[row].length();col++) {
+                    if (pixels[row].charAt(col)!='1') continue;
+
+                    float dx = (col-3)*size;
+                    float dy = (5-row)*size;
+                    float px = x+dx*cos-dy*sin;
+                    float py = y+dx*sin+dy*cos;
+
+                    batch.draw(tutorialPanelTexture,
+                        px-block/2f,py-block/2f,
+                        block/2f,block/2f,
+                        block,block,1f,1f,angle,
+                        0,0,1,1,false,false);
+                }
+            }
+        }
     }
 
     private void trainingKey(SpriteBatch batch,String label,
@@ -1160,12 +1194,12 @@ public class GameScreen implements Screen {
         float y = height-220f;
 
         batch.setColor(Color.valueOf("17291F"));
-        batch.draw(tutorialPanelTexture,x-10f,y-232f,184f,264f);
+        batch.draw(tutorialPanelTexture,x-10f,y-264f,184f,306f);
         batch.setColor(Color.WHITE);
 
         var font = game.getFont(16);
         font.setColor(Color.GOLD);
-        font.draw(batch,"CONTROLS",x,y+22f,164f,
+        font.draw(batch,"CONTROLS",x,y+32f,164f,
                 com.badlogic.gdx.utils.Align.center,false);
         font.setColor(Color.WHITE);
 
@@ -1187,16 +1221,16 @@ public class GameScreen implements Screen {
                 Gdx.input.isKeyPressed(Input.Keys.D)
                 || Gdx.input.isKeyPressed(Input.Keys.RIGHT));
 
-        trainingKey(batch,"SHIFT",x,y-96f,78f,
+        trainingKey(batch,"SHIFT",x+27f,y-96f,110f,
                 step == TutorialProgress.Step.SPRINT,
                 Gdx.input.isKeyPressed(Input.Keys.SHIFT_LEFT)
                 || Gdx.input.isKeyPressed(Input.Keys.SHIFT_RIGHT));
 
-        trainingKey(batch,"1",x+86f,y-96f,78f,
+        trainingKey(batch,"1",x,y-134f,42f,
                 step == TutorialProgress.Step.SELECT,
                 Gdx.input.isKeyPressed(Input.Keys.NUM_1));
 
-        trainingKey(batch,"LEFT CLICK",x,y-134f,164f,
+        trainingKey(batch,"LEFT CLICK",x+50f,y-134f,114f,
                 step == TutorialProgress.Step.FEED,
                 Gdx.input.isButtonPressed(Input.Buttons.LEFT));
 
@@ -1366,6 +1400,7 @@ public class GameScreen implements Screen {
 
         // Preview both casting distance and the selected item's effect.
         if (state == GameState.RUNNING
+                && (!tutorialMode || tutorial.allowsFeeding())
                 && inventoryView.hoveredSlot() < 0) {
 
             Item selected = bag.getSelected();
@@ -1445,7 +1480,7 @@ public class GameScreen implements Screen {
             }
 
             tactical.drawMap(batch, game.getFont(16),
-                    20f, 220f, 160f, 128f,
+                    16f, 42f, 128f, 102f,
                     mapManager.getWorldBounds().getWidth(),
                     mapManager.getWorldBounds().getHeight(),
                     player.getBoundingRectangle(),
@@ -1460,11 +1495,11 @@ public class GameScreen implements Screen {
                     "FPS: " + displayedFps
                     + " | Max frame: " + Math.round(displayedWorstMs)
                     + "ms | F3",
-                    20f,105f);
+                    16f,190f);
         }
 
         itemEffects.drawStatus(
-                batch, game.getFont(16), 20f, 168f);
+                batch, game.getFont(16), 16f, 216f);
 
 
         // A2: Graphical timed-effect indicators.
@@ -1568,18 +1603,18 @@ public class GameScreen implements Screen {
             float tw = uk.ac.york.eng1.goosepatrol.ui.UiScale.width();
             float th = uk.ac.york.eng1.goosepatrol.ui.UiScale.height();
 
-            float panelWidth = Math.min(680f, tw - 48f);
+            float panelWidth = Math.min(580f, tw - 48f);
             float panelX = (tw - panelWidth) / 2f;
-            float panelY = th - 170f;
+            float panelY = th - 204f;
             drawTrainingControls(batch,tw,th);
 
             batch.setColor(0.08f, 0.13f, 0.10f, 1f);
             batch.draw(tutorialPanelTexture,
-                    panelX, panelY, panelWidth, 150f);
+                    panelX, panelY, panelWidth, 116f);
 
             batch.setColor(0.85f, 0.73f, 0.28f, 1f);
             batch.draw(tutorialPanelTexture,
-                    panelX, panelY + 146f, panelWidth, 4f);
+                    panelX, panelY + 112f, panelWidth, 4f);
             batch.setColor(Color.WHITE);
 
             var step = tutorial.getStep();
@@ -1590,21 +1625,21 @@ public class GameScreen implements Screen {
                         ? "TRAINING COMPLETE"
                         : "STEP " + (step.ordinal()+1) + " / 6"
                           + "  -  " + step.name(),
-                    panelX + 12f, panelY + 130f,
+                    panelX + 12f, panelY + 100f,
                     panelWidth - 24f,
                     com.badlogic.gdx.utils.Align.center, true);
             heading.setColor(Color.WHITE);
 
-            game.getFont(24).draw(batch,
+            game.getFont(16).draw(batch,
                     tutorial.instruction(),
-                    panelX + 20f, panelY + 92f,
+                    panelX + 20f, panelY + 70f,
                     panelWidth - 40f,
                     com.badlogic.gdx.utils.Align.center, true);
 
             if (step == TutorialProgress.Step.COMPLETE) {
                 game.getFont(16).draw(batch,
                     "TAB: Map | P / ESC: Pause | SHIFT: Sprint",
-                    panelX+12f,panelY+52f,panelWidth-24f,
+                    panelX+12f,panelY+39f,panelWidth-24f,
                     com.badlogic.gdx.utils.Align.center,true);
             }
 
@@ -1612,7 +1647,7 @@ public class GameScreen implements Screen {
                     step == TutorialProgress.Step.COMPLETE
                         ? "ENTER / ESC: Continue"
                         : "No time limit  |  ESC: Skip tutorial",
-                    panelX + 12f, panelY + 24f,
+                    panelX + 12f, panelY + 18f,
                     panelWidth - 24f,
                     com.badlogic.gdx.utils.Align.center, true);
         }

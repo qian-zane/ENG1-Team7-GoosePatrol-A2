@@ -43,3 +43,13 @@ together. This preserves spatial familiarity with the campus.
 - Directional guidance indicates bearing, not an obstacle-aware route.
 
 Manual visual and usability verification remains pending.
+
+## Visual refinement
+Following developer visual inspection:
+- Replaced the line-based directional arrow with pixel-art chevrons.
+- Gave SHIFT a dedicated wide keycap with live pressed-state feedback.
+- Relocated the radar to the lower-left corner.
+- Reduced the tutorial panel size and separated it from the top HUD.
+- Restricted aiming previews to the feeding stage during training.
+
+Final layout and manual interaction verification remain pending.
