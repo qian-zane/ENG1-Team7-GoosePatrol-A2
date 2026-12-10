@@ -53,3 +53,13 @@ actions and residual evidence.
 - [Risk register](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/main/docs/risk/risk-register.csv)
 - [Licensing review](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/main/docs/licensing)
 - [Project issues](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/issues)
+
+## Weather-related usability risk
+
+Risk: weather graphics obscure players, geese or navigation.
+
+Mitigation: maximum one rendered cloud, reduced opacity and
+size, intermittent appearances and an opening grace period.
+
+Developer playtesting informed the mitigation. Residual
+usability risk remains subject to independent evaluation.

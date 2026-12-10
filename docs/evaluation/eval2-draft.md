@@ -77,3 +77,10 @@ Results cannot establish usability for every potential player.
 Record the actual executable version and testing environment
 for each session. Any subsequent changes require separate
 verification.
+
+## Candidate version control
+
+v1.7.2 is a separate development candidate. Existing participant
+results must retain their original tested version. Future
+evaluation should record the exact candidate commit and JAR
+checksum. Developer playtesting is not independent evaluation.

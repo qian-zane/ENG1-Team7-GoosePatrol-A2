@@ -89,3 +89,9 @@ Gameplay revision: `442c5b69434f9f1975c2c854f96a2297be3b065e`.
 - docs/planning/development-history/2026-12-07-boss-goose.md
 - docs/evaluation/evaluation-baseline-v2.md
 - docs/contributions/qian-cao.md
+
+## v1.7.2 candidate evidence
+
+- [Weather development record](../evidence/v1.7.2/development-record.md)
+- [Initial verification](../evidence/v1.7.2/verification.txt)
+- [Packaging verification](../evidence/v1.7.2/packaging/)

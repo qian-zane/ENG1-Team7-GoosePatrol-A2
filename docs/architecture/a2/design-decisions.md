@@ -218,3 +218,11 @@ The trade-off is additional GameScreen integration logic.
 Independent evaluation of these improvements remains pending.
 
 Implementation evidence: [69f0e9e](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/commit/69f0e9e65411bc2ee573be65771fafb6258e555d).
+
+## Intermittent weather decision — 10 December 2026
+
+Five persistent clouds were rejected after developer playtesting
+identified excessive visual obstruction. One intermittent,
+translucent cloud was selected instead. An opening grace period
+and coordinated activation protect early gameplay readability.
+Independent user validation remains pending.

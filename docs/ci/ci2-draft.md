@@ -67,3 +67,9 @@ The latest local regression suite passed 723 tests, with 91.27% line and 77.12% 
 [Raw verification evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/857ee81/docs/testing/evidence/2026-12-10-campus-regression).
 
 Remote candidate checks must be recorded separately.
+
+## v1.7.2 candidate CI checkpoint
+
+Local weather regression verification passed 732 core tests.
+Remote CI and platform results must be recorded against the
+new candidate commit, not inherited from v1.7.1.

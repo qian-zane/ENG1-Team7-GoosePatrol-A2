@@ -152,3 +152,16 @@ tutorial inputs, resupply, spawn safety and composure warnings.
 [Raw candidate evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/857ee81/docs/testing/evidence/2026-12-10-campus-regression).
 
 These results do not establish independent usability acceptance.
+
+## v1.7.2 verification checkpoint
+
+The initial weather candidate passed 732 core tests with zero
+failures, errors or skips. Nine new tests cover initial absence,
+opening delay, appearance, movement, zero-delta behaviour,
+expiry, bounds, invalid time and round reset.
+
+These tests primarily verify the weather model. Developer
+playtesting is recorded separately; independent evaluation
+and full integration acceptance remain pending.
+
+[Evidence](../evidence/v1.7.2/)

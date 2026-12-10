@@ -741,3 +741,17 @@ Ranitaya CC BY 4.0 attribution.
 - [Licensing review](../licensing/review-2026-12-10.md)
 
 Outstanding licensing obligations remain documented.
+
+## 10 December 2026 — Dynamic weather
+
+Qian Cao executed and playtested successive weather prototypes,
+identified visibility and opening-timing problems, and selected
+the intermittent single-cloud design.
+
+Implementation, regression tests and documentation were developed
+with ChatGPT assistance.
+
+- Implementation commit: `91b35bd`
+- Initial evidence commit: `da29865`
+- Initial verification: 732 passing core tests.
+- [Development record](../evidence/v1.7.2/development-record.md)

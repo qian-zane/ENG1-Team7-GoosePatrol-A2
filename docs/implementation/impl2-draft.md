@@ -36,3 +36,11 @@ Licence notices and provenance records are maintained in the repository. Remaini
 - [Development history](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/main/docs/planning/development-history)
 
 The separate v1.7.1 candidate adds seven-stage training, shared feeding previews, a 53.6% larger campus, spatial events and an optional secret garden. All 723 local tests passed; candidate CI passed at `857ee81`; independent retesting remains pending.
+
+## v1.7.2 implementation refinement
+
+Implemented intermittent dynamic weather using PersistentWeather,
+procedural cloud rendering and active-round timing.
+The original spatial rain hazard remains separate from ambient
+weather. Nine dedicated regression tests were added.
+Initial candidate verification recorded 732 passing core tests.

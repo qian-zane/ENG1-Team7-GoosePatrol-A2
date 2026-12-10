@@ -92,3 +92,14 @@ assistance from OpenAI Codex is also disclosed on the website.
 - The legacy download URL remains available as a compatibility alias.
 - Previous evaluation tags and historical evidence are retained.
 - Release history: [CHANGELOG.md](CHANGELOG.md).
+
+## Latest development candidate: v1.7.2
+
+The v1.7.2 candidate introduces intermittent moving storm clouds
+with a 30-second opening grace period and reduced visual obstruction.
+
+The existing evaluation baseline and its historical download
+references are retained. The candidate is not yet a published release.
+
+- [Candidate source](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/feature/dynamic-rain-clouds)
+- [Development and verification evidence](docs/evidence/v1.7.2/)

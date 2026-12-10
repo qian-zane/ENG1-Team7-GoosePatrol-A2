@@ -153,3 +153,15 @@ of QR_NEWBIE or QR_WINNABLE.
 - [Acceptance criteria](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/main/docs/requirements/acceptance-criteria.md)
 - [Test traceability](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/main/docs/requirements/traceability.csv)
 - [Customer decisions](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/main/docs/requirements/client-decisions.md)
+
+## v1.7.2 candidate refinement
+
+The latest development candidate is v1.7.2. Ambient weather
+must not activate during the first 30 seconds of active gameplay.
+At most one storm cloud should be rendered at a time.
+Weather should pause with gameplay and remain within map bounds.
+Ambient weather is visual only; the original hidden rain event
+retains its local puddle slowdown.
+
+These are candidate design refinements, not newly confirmed
+client requirements. Independent acceptance remains pending.

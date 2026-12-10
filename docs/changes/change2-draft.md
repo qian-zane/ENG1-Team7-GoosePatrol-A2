@@ -191,3 +191,14 @@ Independent retesting and candidate CI remain pending.
 
 [Implementation](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/commit/69f0e9e65411bc2ee573be65771fafb6258e555d) |
 [Verification evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/857ee81/docs/testing/evidence/2026-12-10-campus-regression).
+
+## Dynamic weather refinement — v1.7.2
+
+The static rain presentation was replaced with a moving
+procedural storm cloud. A five-cloud persistent prototype
+was rejected because it obstructed gameplay. Subsequent
+iterations reduced the system to one intermittent cloud
+and introduced an opening grace period.
+
+This change was driven by developer playtesting rather than
+independent participant feedback.

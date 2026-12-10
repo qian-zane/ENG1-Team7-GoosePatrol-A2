@@ -144,3 +144,10 @@ changes, followed by regression testing and final report updates.
 
 Licensing review and team approval must be completed before
 the submission package is finalised.
+
+## 10 December 2026 — Weather candidate checkpoint
+
+Implemented and locally verified v1.7.2 dynamic weather.
+The previous evaluation baseline remains preserved.
+Candidate packaging, website integration, CI review and
+independent evaluation are tracked separately.

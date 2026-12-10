@@ -145,3 +145,11 @@ from the global timed effects associated with inventory items.
 The map expansion retains the existing map-loading and collision interfaces.
 Real-map traversal and independent usability acceptance remain separate
 from automated verification.
+
+## Dynamic weather interface
+
+| Module | Responsibility | Interface |
+|---|---|---|
+| PersistentWeather | Random weather scheduling and movement | initialise(width,height); update(delta); clouds() |
+| GameScreen | Round lifecycle, rendering and activation coordination | drawPersistentWeather; drawStormCloud |
+| CampusEventZones | Hidden rain and local movement effects | rain(); puddles(); playerMultiplier() |
