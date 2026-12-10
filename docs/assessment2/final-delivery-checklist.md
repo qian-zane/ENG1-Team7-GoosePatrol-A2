@@ -1,0 +1,47 @@
+# Assessment 2 final delivery checklist
+
+Submission deadline: 11 January 2027, 12:00 UK time.
+
+## Verified development baseline
+
+- [x] Preserve inherited A1 baseline and development history.
+- [x] Publish versioned v1.7.2 preview executable.
+- [x] Record 732 passing automated tests.
+- [x] Record automated platform verification.
+- [x] Verify release and website executable checksums.
+- [x] Generate nine assessment report previews.
+- [x] Preserve developer screenshots and verification evidence.
+
+## Remaining acceptance activities
+
+- [ ] Confirm outstanding customer decisions.
+- [ ] Review requirements and architecture with the team.
+- [ ] Confirm risk owners and residual ratings.
+- [ ] Verify graphical runtime on Windows, macOS and Linux.
+- [ ] Complete requirement-level acceptance checks.
+- [ ] Confirm evaluation ethics and approved consent materials.
+- [ ] Complete required independent participant sessions.
+- [ ] Record actual usability findings and participant severity.
+- [ ] Resolve outstanding asset and dependency obligations.
+- [ ] Verify individual contributions and AI-use declarations.
+- [ ] Inspect final report layout and subsection page limits.
+- [ ] Obtain team approval of final reports.
+- [ ] Prepare and rehearse five-minute presentation.
+
+## Final submission package
+
+- [ ] url2.txt
+- [ ] Change2.pdf
+- [ ] Impl2.pdf
+- [ ] Test2.pdf
+- [ ] Eval2.pdf
+- [ ] CI2.pdf
+- [ ] Complete source code and build configuration
+- [ ] Executable JAR including required dependencies
+- [ ] Updated A1 deliverables accessible through website
+- [ ] Original inherited A1 deliverables accessible
+- [ ] Website and repository links verified
+- [ ] Final ZIP extracted and tested independently
+
+Review previews must not be represented as approved submission
+documents. Outstanding activities require actual evidence.

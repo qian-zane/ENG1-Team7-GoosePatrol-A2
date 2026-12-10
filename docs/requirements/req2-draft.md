@@ -138,7 +138,7 @@ licensing and graphical platform acceptance remain open.
 
 ## Additional usability refinements
 
-The v1.7 candidate introduces an optional interactive tutorial,
+The published v1.7.2 preview includes an optional interactive tutorial,
 difficulty-specific wave counts, tactical resupply, improved
 obstacle navigation, grouped inventory and expanded radar feedback.
 
@@ -154,7 +154,7 @@ of QR_NEWBIE or QR_WINNABLE.
 - [Test traceability](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/main/docs/requirements/traceability.csv)
 - [Customer decisions](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/main/docs/requirements/client-decisions.md)
 
-## v1.7.2 candidate refinement
+## v1.7.2 weather acceptance criteria
 
 The current published preview release is v1.7.2. Ambient weather
 must not activate during the first 30 seconds of active gameplay.

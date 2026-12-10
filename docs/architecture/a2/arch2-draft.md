@@ -118,7 +118,7 @@ Additional refactoring before evaluation would introduce
 regression risk. Current priorities are stable integration,
 independent evaluation and evidence-based corrections.
 
-The diagrams now incorporate v1.7 navigation and usability components alongside persistent
+The diagrams incorporate v1.7.2 navigation and weather and usability components alongside persistent
 storage and centralised gameplay balance. Successful rendering
 does not constitute complete source-level diagram validation.
 
@@ -144,14 +144,3 @@ mutual exclusion with CampusEventZones.
 CampusEventZones retains the original spatial hazard and
 puddle slowdown responsibilities. Weather is disabled in training.
 The design introduces no external asset dependency.
-
-## Consolidated v1.7.2 verification
-
-PersistentWeather represents intermittent ambient weather.
-GameScreen coordinates its timing and rendering with the
-existing CampusEventZones rain hazard.
-
-The ambient effect does not itself impose a movement
-penalty. Spatial puddles retain their separate gameplay
-effect. This separation supports independent model testing
-and limits changes to existing event behaviour.

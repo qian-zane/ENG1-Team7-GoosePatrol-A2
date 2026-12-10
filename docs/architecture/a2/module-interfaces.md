@@ -122,8 +122,7 @@ Cross-process persistence acceptance remains outstanding.
 | TutorialProgress | Training controls | previousDemonstrated(); nextDemonstrated() |
 | SpawnPositionFinder | GameScreen | findNearby(Rectangle, float, float, List) |
 
-These interfaces are implemented on the v1.7.1 branch.
-Independent acceptance and cross-platform CI remain pending.
+These interfaces were introduced during v1.7.1 development and retained in v1.7.2. Cross-platform automated verification passed; independent interactive acceptance remains pending.
 
 ## Campus expansion interfaces
 

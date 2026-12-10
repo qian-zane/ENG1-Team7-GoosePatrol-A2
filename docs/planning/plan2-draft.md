@@ -29,7 +29,7 @@ documentation and evaluation evidence.
 
 ## 3. Original schedule and actual progress
 
-Progress snapshot: 8 December 2026.
+Historical milestone snapshot: 8 December 2026.
 
 | Milestone | Original target | Closed | Open |
 |---|---|---:|---:|
@@ -145,12 +145,11 @@ changes, followed by regression testing and final report updates.
 Licensing review and team approval must be completed before
 the submission package is finalised.
 
-## 10 December 2026 — Weather candidate checkpoint
+## 10 December 2026 — Weather release checkpoint
 
 Implemented and locally verified v1.7.2 dynamic weather.
 The previous evaluation baseline remains preserved.
-Candidate packaging, website integration, CI review and
-independent evaluation are tracked separately.
+Packaging, release publication, automated verification and website deployment are complete for v1.7.2. Independent acceptance and final delivery remain outstanding.
 
 ## Consolidated v1.7.2 verification
 
