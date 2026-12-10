@@ -202,3 +202,20 @@ This establishes download integrity, not independent usability
 or complete interactive platform compatibility.
 
 [Deployment evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/48638171478).
+
+
+## Requirement-level verification
+
+The specification contains 47 system requirements and
+29 linked user requirements. All 732 automated tests
+passed in the recorded regression run. A review located
+explicitly named executed test suites for 25 system
+requirements; the remaining 22 require further evidence
+review, including manual tests and existing regression
+records.
+
+Candidate test-method mappings and a separate manual
+acceptance checklist support the remaining review.
+Keyword matching alone does not establish requirement
+satisfaction. Independent usability, balance and final
+acceptance remain outstanding.

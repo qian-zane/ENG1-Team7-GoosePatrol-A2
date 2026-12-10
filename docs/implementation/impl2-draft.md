@@ -13,7 +13,7 @@ developer testing.
 
 ## Outstanding requirements
 
-- FR_TOKENS: optional token-based purchasing is not implemented.
+- FR_TOKENS: optional token-based purchasing (Could priority) is not implemented. It remains a documented scope limitation.
 - FR_PICKUP_ITEMS: final acceptance of random placement remains pending.
 - QR_EXTENSIBLE: adding an item still requires catalogue registration.
 - QR_NEWBIE and QR_WINNABLE: independent user evaluation is outstanding.
