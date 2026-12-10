@@ -7,6 +7,7 @@ flowchart TB
         Difficulty
         RoundOutcome
         TutorialProgress
+        GardenArena
     end
 
     subgraph PC["Player Control"]
@@ -36,8 +37,12 @@ flowchart TB
         Inventory
         ItemCatalog
         GameplayBalance
+        FeedingTargets
         Item
         AdventureEvent
+        CampusEventZones
+        PersistentWeather
+        SecretGardenChallenge
         EffectManager
         AreaEffects
         FeedingZone
@@ -61,6 +66,7 @@ flowchart TB
         InventoryView
         TacticalOverlay
         ItemUseEffects
+        EventFeedback
         PauseMenu
         EndScreen
         GameAudio
@@ -120,3 +126,21 @@ flowchart TB
     LeaderboardStorage --> Preferences["Local libGDX Preferences"]
     GameScreen --> GameplayBalance
     ItemInput --> GameplayBalance
+
+GameScreen --> FeedingTargets
+    FeedingTargets --> GameplayBalance
+
+    GameScreen --> GardenArena
+    GameScreen --> SecretGardenChallenge
+    GameScreen --> CampusEventZones
+    GameScreen --> PersistentWeather
+    GameScreen --> EventFeedback
+    AdventureEvent --> CampusEventZones
+    GardenArena --> SecretGardenChallenge
+    GardenArena --> Inventory
+    GardenArena --> GameTimer
+    GardenArena --> Geese
+    SecretGardenChallenge --> Inventory
+    SecretGardenChallenge --> PlayerVitals
+    GameScreen --> AchievementManager
+    GameScreen --> ScoreCalculator

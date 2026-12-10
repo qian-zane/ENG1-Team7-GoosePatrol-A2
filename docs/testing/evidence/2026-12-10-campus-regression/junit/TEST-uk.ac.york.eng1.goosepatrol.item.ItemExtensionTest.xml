@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="uk.ac.york.eng1.goosepatrol.item.ItemExtensionTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-10T03:17:32.625Z" hostname="ZanedeMacBook-Pro.local" time="0.003">
+  <properties/>
+  <testcase name="acceptsUnknownItemSubclass()" classname="uk.ac.york.eng1.goosepatrol.item.ItemExtensionTest" time="0.0"/>
+  <testcase name="executesNewItemBehaviour()" classname="uk.ac.york.eng1.goosepatrol.item.ItemExtensionTest" time="0.0"/>
+  <testcase name="unknownItemReceivesFallbackMetadata()" classname="uk.ac.york.eng1.goosepatrol.item.ItemExtensionTest" time="0.002"/>
+  <testcase name="combinesUsesOfNewItemSubclass()" classname="uk.ac.york.eng1.goosepatrol.item.ItemExtensionTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

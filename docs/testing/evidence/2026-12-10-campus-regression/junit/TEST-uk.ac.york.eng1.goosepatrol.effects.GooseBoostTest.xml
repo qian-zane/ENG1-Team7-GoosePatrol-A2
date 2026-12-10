@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="uk.ac.york.eng1.goosepatrol.effects.GooseBoostTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-10T03:17:32.471Z" hostname="ZanedeMacBook-Pro.local" time="0.001">
+  <properties/>
+  <testcase name="pausePreservesDuration()" classname="uk.ac.york.eng1.goosepatrol.effects.GooseBoostTest" time="0.0"/>
+  <testcase name="expiresAfterGameplayTime()" classname="uk.ac.york.eng1.goosepatrol.effects.GooseBoostTest" time="0.0"/>
+  <testcase name="slowAndBoostCombine()" classname="uk.ac.york.eng1.goosepatrol.effects.GooseBoostTest" time="0.0"/>
+  <testcase name="freezeOverridesBoost()" classname="uk.ac.york.eng1.goosepatrol.effects.GooseBoostTest" time="0.0"/>
+  <testcase name="repeatedBoostDoesNotStackSpeed()" classname="uk.ac.york.eng1.goosepatrol.effects.GooseBoostTest" time="0.0"/>
+  <testcase name="increasesSpeed()" classname="uk.ac.york.eng1.goosepatrol.effects.GooseBoostTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

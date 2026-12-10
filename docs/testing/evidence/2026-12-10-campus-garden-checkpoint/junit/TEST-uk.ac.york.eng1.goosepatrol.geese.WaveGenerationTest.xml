@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="uk.ac.york.eng1.goosepatrol.geese.WaveGenerationTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-10T02:51:28.934Z" hostname="ZanedeMacBook-Pro.local" time="0.004">
+  <properties/>
+  <testcase name="bossAppearsOnlyInConfiguredFinalWave()" classname="uk.ac.york.eng1.goosepatrol.geese.WaveGenerationTest" time="0.001"/>
+  <testcase name="finalWaveBossDoesNotOverlapOtherGeese()" classname="uk.ac.york.eng1.goosepatrol.geese.WaveGenerationTest" time="0.001"/>
+  <testcase name="generatedGeeseDoNotOverlap()" classname="uk.ac.york.eng1.goosepatrol.geese.WaveGenerationTest" time="0.0"/>
+  <testcase name="failedSpawnDoesNotAdvanceWave()" classname="uk.ac.york.eng1.goosepatrol.geese.WaveGenerationTest" time="0.0"/>
+  <testcase name="failedWavePreservesExistingGeese()" classname="uk.ac.york.eng1.goosepatrol.geese.WaveGenerationTest" time="0.001"/>
+  <testcase name="invalidBossConfigurationIsRejected()" classname="uk.ac.york.eng1.goosepatrol.geese.WaveGenerationTest" time="0.0"/>
+  <testcase name="secondWaveContainsThreeNewGeese()" classname="uk.ac.york.eng1.goosepatrol.geese.WaveGenerationTest" time="0.001"/>
+  <testcase name="generatedGeeseDoNotOverlapPlayer()" classname="uk.ac.york.eng1.goosepatrol.geese.WaveGenerationTest" time="0.0"/>
+  <testcase name="firstWaveContainsTwoGeese()" classname="uk.ac.york.eng1.goosepatrol.geese.WaveGenerationTest" time="0.0"/>
+  <system-out><![CDATA[Collision areas loaded:0
+Collision areas loaded:0
+Collision areas loaded:0
+Collision areas loaded:0
+Collision areas loaded:0
+Collision areas loaded:0
+Collision areas loaded:0
+Collision areas loaded:1
+Collision areas loaded:1
+Collision areas loaded:0
+Collision areas loaded:0
+Collision areas loaded:0
+Collision areas loaded:0
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

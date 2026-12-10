@@ -1,19 +1,25 @@
 flowchart TD
     A([Launch]) --> B[Main menu]
     B --> C{Tutorial?}
-    C -->|Yes| D[Practise controls]
-    D --> E{Completed?}
-    E -->|No| D
-    E -->|Yes| F[Select difficulty]
-    C -->|Skip| F
-    D -->|Exit before completion| B
-    F --> G[Initialise paused round]
-    G --> H[Resume gameplay]
-    H --> I[Update active round]
-    I -->|Pause| G
+    C -->|Yes| D[Move, Q/E, select, feed, sprint, collect, resupply]
+    D --> E[Select difficulty]
+    C -->|Skip| E
+    D -->|ESC| E
+    E --> F[Initialise paused round]
+    F --> G[Running]
+    G --> GA{Enter secret garden?}
+    GA -->|No| H[Movement, spatial events and item use]
+    GA -->|Yes| GB[Optional arena: shared timer]
+    GB --> GC[Return or claim reward]
+    GC --> GD{Time expired?}
+    GD -->|No| G
+    GD -->|Yes| K
+    H --> WX[Update weather during active play]
+    WX --> I[Wave progression and supply]
     I --> J{Round finished?}
-    J -->|No| I
-    J -->|Yes| K[Calculate results]
-    K --> L[Results and optional ranking]
-    L -->|Restart| G
-    L -->|Main menu| B
+    J -->|No| G
+    G -->|Pause| F
+    J -->|Yes| K[Score and achievements]
+    K --> L[Results and optional local ranking]
+    L -->|Replay| F
+    L -->|Menu| B

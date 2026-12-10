@@ -128,4 +128,47 @@ class SpawnPositionFinderTest {
 
         assertEquals(5, occupied.size());
     }
+
+
+    @Test
+    void nearbyPositionIsValidAndReachable() {
+        Rectangle origin=new Rectangle(10,120,16,16);
+        var p=finder.findNearby(origin,16,16,List.of(origin))
+                .orElseThrow();
+
+        assertTrue(finder.isValid(
+                new Rectangle(p.x,p.y,16,16),List.of(origin)));
+
+        for(int i=1;i<=16;i++) {
+            float t=i/16f;
+            var route=new Rectangle(
+                    origin.x+(p.x-origin.x)*t,
+                    origin.y+(p.y-origin.y)*t,16,16);
+            assertTrue(world.contains(route));
+            assertFalse(collision.collidesWith(route));
+        }
+    }
+
+    @Test
+    void nearbyPositionFailsWhenWorldIsOccupied() {
+        assertTrue(finder.findNearby(
+                new Rectangle(10,10,16,16),16,16,
+                List.of(new Rectangle(0,0,200,200))).isEmpty());
+    }
+
+    @Test
+    void nearbyPositionAvoidsBlockedDirectRoute() {
+        Rectangle origin=new Rectangle(10,60,16,16);
+        var p=finder.findNearby(origin,16,16,List.of(origin))
+                .orElseThrow();
+
+        for(int i=1;i<=16;i++) {
+            float t=i/16f;
+            var route=new Rectangle(
+                    origin.x+(p.x-origin.x)*t,
+                    origin.y+(p.y-origin.y)*t,16,16);
+            assertFalse(collision.collidesWith(route));
+        }
+    }
+
 }

@@ -27,6 +27,16 @@ public final class StatusPanel {
     private static final Color GOLD =
             new Color(0.95f, 0.76f, 0.31f, 1f);
 
+    private static final Color CAUTION =
+            Color.valueOf("F5AE42");
+
+    private static final Color DANGER =
+            Color.valueOf("FF514D");
+
+    public static int composureWarningLevel(int composure) {
+        return composure <= 15 ? 2 : composure <= 30 ? 1 : 0;
+    }
+
     public StatusPanel() {
         Pixmap p = new Pixmap(1, 1, Pixmap.Format.RGBA8888);
         p.setColor(Color.WHITE);
@@ -66,8 +76,12 @@ public final class StatusPanel {
 
         font.draw(batch, "CALM", x + 8, y + 77);
 
+        int warning = composureWarningLevel(vitals.getComposure());
+        Color calmColor = warning == 2 ? DANGER
+                : warning == 1 ? CAUTION : COMPOSURE;
+
         bar(batch, x + 60, y + 62, 142, 12,
-                vitals.getComposure() / 100f, COMPOSURE);
+                vitals.getComposure() / 100f, calmColor);
 
         font.draw(batch, vitals.getComposure() + "/100",
                 x + 95, y + 75);
@@ -87,6 +101,32 @@ public final class StatusPanel {
 
         bar(batch, x + 72, y + 17, 130, 8,
                 seconds / 300f, GOLD);
+
+        if (warning > 0) {
+            rect(batch,x,y-30f,210f,26f,PANEL);
+            font.setColor(calmColor);
+            font.draw(batch,
+                    warning == 2 ? "DANGER! Move away!"
+                                 : "Low calm! Move away",
+                    x+8f,y-11f);
+            font.setColor(Color.WHITE);
+        }
+
+        if (warning == 2) {
+            float w = UiScale.width();
+            Color edge = new Color(1f,0.12f,0.08f,0.25f);
+            Color inner = new Color(1f,0.12f,0.08f,0.08f);
+
+            rect(batch,0,0,w,5f,edge);
+            rect(batch,0,height-5f,w,5f,edge);
+            rect(batch,0,5f,5f,height-10f,edge);
+            rect(batch,w-5f,5f,5f,height-10f,edge);
+
+            rect(batch,5f,5f,w-10f,8f,inner);
+            rect(batch,5f,height-13f,w-10f,8f,inner);
+            rect(batch,5f,13f,8f,height-26f,inner);
+            rect(batch,w-13f,13f,8f,height-26f,inner);
+        }
     }
 
     public void drawCounters(SpriteBatch batch, BitmapFont font,

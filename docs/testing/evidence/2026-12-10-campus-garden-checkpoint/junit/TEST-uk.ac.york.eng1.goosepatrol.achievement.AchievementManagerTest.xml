@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="uk.ac.york.eng1.goosepatrol.achievement.AchievementManagerTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-10T02:51:27.043Z" hostname="ZanedeMacBook-Pro.local" time="0.007">
+  <properties/>
+  <testcase name="unlocksCloseLoss()" classname="uk.ac.york.eng1.goosepatrol.achievement.AchievementManagerTest" time="0.001"/>
+  <testcase name="rejectsInvalidInputs()" classname="uk.ac.york.eng1.goosepatrol.achievement.AchievementManagerTest" time="0.001"/>
+  <testcase name="calculatesCombinedBonus()" classname="uk.ac.york.eng1.goosepatrol.achievement.AchievementManagerTest" time="0.002"/>
+  <testcase name="unlocksExplorerWhenAllEventsTriggered()" classname="uk.ac.york.eng1.goosepatrol.achievement.AchievementManagerTest" time="0.001"/>
+  <testcase name="unlocksFastVictoryAtBoundary()" classname="uk.ac.york.eng1.goosepatrol.achievement.AchievementManagerTest" time="0.0"/>
+  <testcase name="doesNotUnlockExplorerForIncompleteEvents()" classname="uk.ac.york.eng1.goosepatrol.achievement.AchievementManagerTest" time="0.0"/>
+  <testcase name="zeroEventsDoesNotUnlockExplorer()" classname="uk.ac.york.eng1.goosepatrol.achievement.AchievementManagerTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

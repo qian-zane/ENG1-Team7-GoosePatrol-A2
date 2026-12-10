@@ -86,7 +86,7 @@ criteria are satisfied and supporting evidence is available.
 
 ## 6. Current development baseline
 
-The published baseline remains v1.6.0. The v1.7 development candidate is verified at 2f2f103 and awaits final acceptance and release.
+The published evaluation baseline is v1.7.0. The v1.7.1 development candidate is maintained separately pending acceptance.
 
 PR55 introduced persistent local leaderboards following
 customer clarification. PR56 refined gameplay balance
@@ -97,7 +97,7 @@ PR58 simplified website navigation. PR59 updated CI
 configuration and traceability. PR60 reviewed asset
 provenance and dependency licence metadata.
 
-The latest recorded regression suite passed 641 tests.
+The v1.7.0 baseline passed 641 tests; the latest v1.7.1 candidate passed 723 local tests. Independent candidate evaluation remains pending.
 Automated verification passed on Windows, macOS and Linux.
 Independent graphical and usability acceptance remain
 separate activities.
@@ -144,3 +144,25 @@ changes, followed by regression testing and final report updates.
 
 Licensing review and team approval must be completed before
 the submission package is finalised.
+
+## 10 December 2026 — Weather candidate checkpoint
+
+Implemented and locally verified v1.7.2 dynamic weather.
+The previous evaluation baseline remains preserved.
+Candidate packaging, website integration, CI review and
+independent evaluation are tracked separately.
+
+## Consolidated v1.7.2 verification
+
+Repository issue snapshot, 10 December 2026:
+
+- Closed issues: 12
+- Open issues: 15
+- Total tracked issues: 27
+
+These figures cover repository issues and are not
+directly equivalent to the earlier milestone-only snapshot.
+
+The v1.7.2 candidate is packaged and documented.
+Remaining work concerns independent evaluation,
+licensing, team review and final delivery.

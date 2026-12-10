@@ -1,0 +1,12 @@
+commit 91b35bd1e469007165648edad447d3addcc5dd68
+Author: Qian Cao <qq490138867@gmail.com>
+Date:   Thu Dec 10 03:39:51 2026 +0000
+
+    feat(weather): add intermittent campus storm cloud
+
+ .../ac/york/eng1/goosepatrol/core/GameScreen.java  |  88 +++++++++++-
+ .../goosepatrol/hidden_event/CampusEventZones.java |  12 ++
+ .../hidden_event/PersistentWeather.java            | 109 +++++++++++++++
+ .../ac/york/eng1/goosepatrol/ui/EventFeedback.java |   2 +-
+ .../hidden_event/PersistentWeatherTest.java        | 147 +++++++++++++++++++++
+ 5 files changed, 351 insertions(+), 7 deletions(-)

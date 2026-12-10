@@ -188,3 +188,41 @@ top-five rankings using libGDX Preferences.
 This supersedes ADR019. Automated persistence regression
 tests passed. Manual verification across separate application
 processes remains outstanding.
+
+## ADR-024: Shared feeding target selection
+
+Date: 9 December 2026.
+Status: Implemented on the v1.7.1 development branch.
+
+Separate preview and execution calculations were rejected
+because independently maintained rules could diverge.
+FeedingTargets now provides the same target selection
+for Oats, Bread, Golden Corn and their previews.
+
+The helper does not consume items or feed targets.
+Existing distance limits, selection order and tie rules
+are retained. Regression tests verify preview consistency.
+
+## ADR-025: Progressive interactive onboarding
+
+The original shorter tutorial was expanded into seven
+demonstrated skills rather than adding more static text.
+Training uses actual selection, movement, feeding,
+collection and resupply mechanics.
+
+Both Q and E must be demonstrated. Directional indicators
+and live key feedback guide the player. The tutorial can
+still be skipped.
+
+The trade-off is additional GameScreen integration logic.
+Independent evaluation of these improvements remains pending.
+
+Implementation evidence: [69f0e9e](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/commit/69f0e9e65411bc2ee573be65771fafb6258e555d).
+
+## Intermittent weather decision — 10 December 2026
+
+Five persistent clouds were rejected after developer playtesting
+identified excessive visual obstruction. One intermittent,
+translucent cloud was selected instead. An opening grace period
+and coordinated activation protect early gameplay readability.
+Independent user validation remains pending.

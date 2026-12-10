@@ -1,0 +1,24 @@
+Registered requirements: 76
+Unique requirements: 76
+Duplicate identifiers: []
+UR_ 29
+FR_ 28
+QR_ 19
+
+FILE: acceptance-criteria.md
+Registered IDs referenced: 76
+Missing references: 0
+
+Unknown identifiers: []
+
+FILE: req2-draft.md
+Registered IDs referenced: 76
+Missing references: 0
+
+Unknown identifiers: []
+
+FILE: traceability.csv
+Registered IDs referenced: 47
+Missing references: 29
+UR_ACCESS, UR_AVATAR, UR_BOUNDS, UR_CONTROLS, UR_COUNTERS, UR_DIFFICULTY, UR_EVENTS, UR_FEED, UR_GEESE, UR_GROUP, UR_INVENTORY, UR_MAINTENANCE, UR_MAP, UR_MAP_ITEMS, UR_MUSIC, UR_NONVIOLENT, UR_NO_DATA, UR_NO_EXPERIENCE, UR_PAUSE, UR_PLAYABLE, UR_RESTART, UR_RESULT, UR_SCORE, UR_STATS, UR_THEME, UR_TIMER, UR_TOKENS, UR_WAVES, UR_WIN_CONDITION
+Unknown identifiers: []

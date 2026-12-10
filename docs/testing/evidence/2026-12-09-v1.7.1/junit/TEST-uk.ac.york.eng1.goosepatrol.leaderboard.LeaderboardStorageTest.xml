@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="uk.ac.york.eng1.goosepatrol.leaderboard.LeaderboardStorageTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-09T23:47:13.551Z" hostname="ZanedeMacBook-Pro.local" time="0.018">
+  <properties/>
+  <testcase name="restoresScoreInNewInstance()" classname="uk.ac.york.eng1.goosepatrol.leaderboard.LeaderboardStorageTest" time="0.003"/>
+  <testcase name="preservesIndependentDifficultyRankings()" classname="uk.ac.york.eng1.goosepatrol.leaderboard.LeaderboardStorageTest" time="0.001"/>
+  <testcase name="rejectedScoreDoesNotRewriteStorage()" classname="uk.ac.york.eng1.goosepatrol.leaderboard.LeaderboardStorageTest" time="0.007"/>
+  <testcase name="acceptedScoreFlushesImmediately()" classname="uk.ac.york.eng1.goosepatrol.leaderboard.LeaderboardStorageTest" time="0.001"/>
+  <testcase name="malformedRecordsDoNotPreventValidRecordsLoading()" classname="uk.ac.york.eng1.goosepatrol.leaderboard.LeaderboardStorageTest" time="0.0"/>
+  <testcase name="emptyStorageStartsEmpty()" classname="uk.ac.york.eng1.goosepatrol.leaderboard.LeaderboardStorageTest" time="0.0"/>
+  <testcase name="persistsOnlyFiveHighestScores()" classname="uk.ac.york.eng1.goosepatrol.leaderboard.LeaderboardStorageTest" time="0.002"/>
+  <testcase name="preservesEqualScoreOrder()" classname="uk.ac.york.eng1.goosepatrol.leaderboard.LeaderboardStorageTest" time="0.001"/>
+  <testcase name="failedSaveRestoresPreviousRanking()" classname="uk.ac.york.eng1.goosepatrol.leaderboard.LeaderboardStorageTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

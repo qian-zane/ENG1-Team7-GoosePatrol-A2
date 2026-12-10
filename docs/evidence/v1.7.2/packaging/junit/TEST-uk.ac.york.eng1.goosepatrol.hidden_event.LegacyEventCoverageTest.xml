@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="uk.ac.york.eng1.goosepatrol.hidden_event.LegacyEventCoverageTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-10T03:41:28.211Z" hostname="ZanedeMacBook-Pro.local" time="0.058">
+  <properties/>
+  <testcase name="speedEventBoostsAndRestoresEveryGoose()" classname="uk.ac.york.eng1.goosepatrol.hidden_event.LegacyEventCoverageTest" time="0.035"/>
+  <testcase name="pauseAndResumePreserveRemainingDuration()" classname="uk.ac.york.eng1.goosepatrol.hidden_event.LegacyEventCoverageTest" time="0.001"/>
+  <testcase name="itemEventAddsBothFoodTypes()" classname="uk.ac.york.eng1.goosepatrol.hidden_event.LegacyEventCoverageTest" time="0.022"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

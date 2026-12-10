@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="uk.ac.york.eng1.goosepatrol.core.DifficultyTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-10T03:17:30.169Z" hostname="ZanedeMacBook-Pro.local" time="0.004">
+  <properties/>
+  <testcase name="hardHasShorterWarning()" classname="uk.ac.york.eng1.goosepatrol.core.DifficultyTest" time="0.0"/>
+  <testcase name="hardAttackDealsFifteenDamage()" classname="uk.ac.york.eng1.goosepatrol.core.DifficultyTest" time="0.002"/>
+  <testcase name="hardChargesMoreFrequently()" classname="uk.ac.york.eng1.goosepatrol.core.DifficultyTest" time="0.0"/>
+  <testcase name="normalAttackDealsTenDamage()" classname="uk.ac.york.eng1.goosepatrol.core.DifficultyTest" time="0.0"/>
+  <testcase name="threeDifficultyLevels()" classname="uk.ac.york.eng1.goosepatrol.core.DifficultyTest" time="0.001"/>
+  <testcase name="easyAttackDealsFiveDamage()" classname="uk.ac.york.eng1.goosepatrol.core.DifficultyTest" time="0.0"/>
+  <testcase name="speedIncreasesWithDifficulty()" classname="uk.ac.york.eng1.goosepatrol.core.DifficultyTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -68,3 +68,9 @@ Outstanding:
 - Final PDF reports and page-limit checks.
 - Published JAR verification.
 - Final team-7.zip inspection.
+
+## v1.7.2 candidate readiness
+
+Initial local verification passed. Candidate CI, independent
+evaluation, unresolved licensing provenance, final report
+approval and publication must be verified separately.

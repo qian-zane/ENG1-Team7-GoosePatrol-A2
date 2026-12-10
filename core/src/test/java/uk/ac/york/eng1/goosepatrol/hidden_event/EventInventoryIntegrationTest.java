@@ -13,7 +13,7 @@ class EventInventoryIntegrationTest {
 
     private final Inventory inventory = new Inventory(List.of());
     private final PlayerVitals vitals = new PlayerVitals();
-    private final EffectManager effects = new EffectManager();
+    private final CampusEventZones zones = new CampusEventZones();
 
     private AdventureEvent backpack() {
         return new AdventureEvent(
@@ -22,19 +22,19 @@ class EventInventoryIntegrationTest {
 
     @Test
     void backpackAddsFiveOats() {
-        backpack().trigger(inventory, vitals, effects);
+        backpack().trigger(inventory, zones);
         assertEquals(25, inventory.getItems().get(0).getUses());
     }
 
     @Test
     void backpackAddsTwoBread() {
-        backpack().trigger(inventory, vitals, effects);
+        backpack().trigger(inventory, zones);
         assertEquals(12, inventory.getItems().get(1).getUses());
     }
 
     @Test
     void backpackMergesExistingItemTypes() {
-        backpack().trigger(inventory, vitals, effects);
+        backpack().trigger(inventory, zones);
         assertEquals(2, inventory.getItems().size());
     }
 
@@ -42,8 +42,8 @@ class EventInventoryIntegrationTest {
     void backpackCannotBeCollectedTwice() {
         var event = backpack();
 
-        assertTrue(event.trigger(inventory, vitals, effects));
-        assertFalse(event.trigger(inventory, vitals, effects));
+        assertTrue(event.trigger(inventory, zones));
+        assertFalse(event.trigger(inventory, zones));
 
         assertEquals(25, inventory.getItems().get(0).getUses());
         assertEquals(12, inventory.getItems().get(1).getUses());
@@ -51,14 +51,14 @@ class EventInventoryIntegrationTest {
 
     @Test
     void backpackDoesNotCountAsItemUse() {
-        backpack().trigger(inventory, vitals, effects);
+        backpack().trigger(inventory, zones);
         assertEquals(0, inventory.getUsed());
     }
 
     @Test
     void backpackPreservesSelectedSlot() {
         inventory.select(1);
-        backpack().trigger(inventory, vitals, effects);
+        backpack().trigger(inventory, zones);
         assertEquals(1, inventory.getSelectedIndex());
     }
 
@@ -74,28 +74,28 @@ class EventInventoryIntegrationTest {
     }
 
     @Test
-    void rainAndAngryGeeseCanCoexist() {
-        new AdventureEvent(100, 100, AdventureEvent.Type.RAIN)
-                .trigger(inventory, vitals, effects);
+    void rainAndAmbushCanCoexistIndependently() {
+        new AdventureEvent(100,100,AdventureEvent.Type.RAIN)
+                .trigger(inventory,zones);
 
-        new AdventureEvent(200, 200, AdventureEvent.Type.ANGRY_GEESE)
-                .trigger(inventory, vitals, effects);
+        new AdventureEvent(200,200,AdventureEvent.Type.ANGRY_GEESE)
+                .trigger(inventory,zones);
 
-        assertEquals(0.7f, effects.getPlayerSpeedMultiplier(), 0.001f);
-        assertEquals(1.3f, effects.getGooseSpeedMultiplier(), 0.001f);
+        assertEquals(0.7f,zones.playerMultiplier(100,100));
+        assertEquals(1.3f,zones.gooseMultiplier(200,200));
     }
 
     @Test
-    void rainExpiresBeforeAngryGeese() {
-        new AdventureEvent(100, 100, AdventureEvent.Type.RAIN)
-                .trigger(inventory, vitals, effects);
+    void ambushExpiresBeforeRain() {
+        new AdventureEvent(100,100,AdventureEvent.Type.RAIN)
+                .trigger(inventory,zones);
 
-        new AdventureEvent(200, 200, AdventureEvent.Type.ANGRY_GEESE)
-                .trigger(inventory, vitals, effects);
+        new AdventureEvent(200,200,AdventureEvent.Type.ANGRY_GEESE)
+                .trigger(inventory,zones);
 
-        effects.update(4f, false);
+        zones.update(10f,false,100,100,false,vitals);
 
-        assertFalse(effects.isActive(EffectType.PLAYER_SLOW));
-        assertEquals(6f, effects.getRemaining(EffectType.GOOSE_BOOST));
+        assertNull(zones.ambush());
+        assertEquals(2f,zones.rainRemaining());
     }
 }

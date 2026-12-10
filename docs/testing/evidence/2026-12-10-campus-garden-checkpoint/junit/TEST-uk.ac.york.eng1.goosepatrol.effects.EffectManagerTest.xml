@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="uk.ac.york.eng1.goosepatrol.effects.EffectManagerTest" tests="22" skipped="0" failures="0" errors="0" timestamp="2026-12-10T02:51:28.902Z" hostname="ZanedeMacBook-Pro.local" time="0.006">
+  <properties/>
+  <testcase name="startsWithoutEffects()" classname="uk.ac.york.eng1.goosepatrol.effects.EffectManagerTest" time="0.0"/>
+  <testcase name="repeatedBoostDoesNotStack()" classname="uk.ac.york.eng1.goosepatrol.effects.EffectManagerTest" time="0.0"/>
+  <testcase name="gooseSlowEffect()" classname="uk.ac.york.eng1.goosepatrol.effects.EffectManagerTest" time="0.0"/>
+  <testcase name="largeDeltaExpiresEffectsSafely()" classname="uk.ac.york.eng1.goosepatrol.effects.EffectManagerTest" time="0.0"/>
+  <testcase name="pausePreservesDuration()" classname="uk.ac.york.eng1.goosepatrol.effects.EffectManagerTest" time="0.0"/>
+  <testcase name="gooseSlowExpires()" classname="uk.ac.york.eng1.goosepatrol.effects.EffectManagerTest" time="0.0"/>
+  <testcase name="rejectsInvalidDuration()" classname="uk.ac.york.eng1.goosepatrol.effects.EffectManagerTest" time="0.0"/>
+  <testcase name="restartClearsAllEffects()" classname="uk.ac.york.eng1.goosepatrol.effects.EffectManagerTest" time="0.0"/>
+  <testcase name="slowContinuesAfterFreezeExpires()" classname="uk.ac.york.eng1.goosepatrol.effects.EffectManagerTest" time="0.0"/>
+  <testcase name="gooseSlowOnlyAffectsNearbyGeese()" classname="uk.ac.york.eng1.goosepatrol.effects.EffectManagerTest" time="0.0"/>
+  <testcase name="freezeOverridesSlow()" classname="uk.ac.york.eng1.goosepatrol.effects.EffectManagerTest" time="0.0"/>
+  <testcase name="rejectsInvalidDelta()" classname="uk.ac.york.eng1.goosepatrol.effects.EffectManagerTest" time="0.0"/>
+  <testcase name="slowAndBoostCombineOnlyWithinRange()" classname="uk.ac.york.eng1.goosepatrol.effects.EffectManagerTest" time="0.0"/>
+  <testcase name="slowIncludesExactRangeBoundary()" classname="uk.ac.york.eng1.goosepatrol.effects.EffectManagerTest" time="0.0"/>
+  <testcase name="shorterEffectDoesNotReduceDuration()" classname="uk.ac.york.eng1.goosepatrol.effects.EffectManagerTest" time="0.0"/>
+  <testcase name="playerSlowEffect()" classname="uk.ac.york.eng1.goosepatrol.effects.EffectManagerTest" time="0.0"/>
+  <testcase name="boostIncreasesPlayerSpeed()" classname="uk.ac.york.eng1.goosepatrol.effects.EffectManagerTest" time="0.0"/>
+  <testcase name="boostExpires()" classname="uk.ac.york.eng1.goosepatrol.effects.EffectManagerTest" time="0.0"/>
+  <testcase name="activeEffectsCannotBeModifiedExternally()" classname="uk.ac.york.eng1.goosepatrol.effects.EffectManagerTest" time="0.002"/>
+  <testcase name="playerEffectsCombine()" classname="uk.ac.york.eng1.goosepatrol.effects.EffectManagerTest" time="0.0"/>
+  <testcase name="resumeContinuesCountdown()" classname="uk.ac.york.eng1.goosepatrol.effects.EffectManagerTest" time="0.0"/>
+  <testcase name="freezeOverridesBothNearbyAndDistantEffects()" classname="uk.ac.york.eng1.goosepatrol.effects.EffectManagerTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

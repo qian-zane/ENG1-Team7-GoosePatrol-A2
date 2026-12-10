@@ -31,8 +31,26 @@ Licence notices and provenance records are maintained in the repository. Remaini
 
 - [Versioned candidate source](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/2f2f103)
 - [Source code](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2)
-- [Published baseline executable v1.6.0](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/GoosePatrol-1.6.0.jar)
+- [Published evaluation baseline v1.7.0](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/GoosePatrol-1.7.0.jar)
 - [Asset and dependency records](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/main/docs/licensing)
 - [Development history](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/main/docs/planning/development-history)
 
-The latest recorded Java regression suite passed all 641 tests. Detailed verification and limitations are reported in Test2.
+The separate v1.7.1 candidate adds seven-stage training, shared feeding previews, a 53.6% larger campus, spatial events and an optional secret garden. All 723 local tests passed; candidate CI passed at `857ee81`; independent retesting remains pending.
+
+## v1.7.2 implementation refinement
+
+Implemented intermittent dynamic weather using PersistentWeather,
+procedural cloud rendering and active-round timing.
+The original spatial rain hazard remains separate from ambient
+weather. Nine dedicated regression tests were added.
+Initial candidate verification recorded 732 passing core tests.
+
+## Consolidated v1.7.2 verification
+
+Executable: GoosePatrol-1.7.2.jar
+
+SHA-256:
+2457ab5fdb2761614e17e67b3bb6bcee0e67658fe92cb0422a689bd17984210f
+
+Archive integrity and local website download checks passed.
+The candidate is not yet the final published release.

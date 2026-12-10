@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="uk.ac.york.eng1.goosepatrol.CollisionManagerTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-10T03:41:24.098Z" hostname="ZanedeMacBook-Pro.local" time="0.034">
+  <properties/>
+  <testcase name="rejectsMissingCollisionLayer()" classname="uk.ac.york.eng1.goosepatrol.CollisionManagerTest" time="0.016"/>
+  <testcase name="detectsFirstObstacle()" classname="uk.ac.york.eng1.goosepatrol.CollisionManagerTest" time="0.006"/>
+  <testcase name="detectsSecondObstacle()" classname="uk.ac.york.eng1.goosepatrol.CollisionManagerTest" time="0.001"/>
+  <testcase name="detectsPartialOverlap()" classname="uk.ac.york.eng1.goosepatrol.CollisionManagerTest" time="0.0"/>
+  <testcase name="permitsAdjacentRectangle()" classname="uk.ac.york.eng1.goosepatrol.CollisionManagerTest" time="0.001"/>
+  <testcase name="permitsOpenSpace()" classname="uk.ac.york.eng1.goosepatrol.CollisionManagerTest" time="0.001"/>
+  <system-out><![CDATA[Collision areas loaded:2
+Collision areas loaded:2
+Collision areas loaded:2
+Collision areas loaded:2
+Collision areas loaded:2
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

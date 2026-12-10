@@ -1,0 +1,79 @@
+===== DEVELOPMENT DOCUMENTS =====
+PASS docs/assessment1/Req1.pdf
+PASS docs/assessment1/Arch1.pdf
+PASS docs/assessment1/Plan1.pdf
+PASS docs/assessment1/Risk1.pdf
+PASS docs/assessment1/Impl1.pdf
+PASS docs/requirements/requirements-register.csv
+PASS docs/requirements/traceability.csv
+PASS docs/architecture/a2/arch2-draft.md
+PASS docs/requirements/req2-draft.md
+PASS docs/implementation/impl2-draft.md
+PASS docs/testing/test2-draft.md
+PASS docs/ci/ci2-draft.md
+PASS docs/changes/change2-draft.md
+PASS docs/planning/plan2-draft.md
+PASS docs/risk/risk2-draft.md
+PASS docs/evaluation/eval2-draft.md
+PASS docs/licensing/asset-register.csv
+
+===== AUTOMATED TESTS =====
+{'tests': 732, 'failures': 0, 'errors': 0, 'skipped': 0}
+
+===== EXECUTABLE JAR =====
+Expected game version: 1.7.2
+Executable entry point: uk.ac.york.eng1.goosepatrol.lwjgl3.Lwjgl3Launcher
+GoosePatrol-1.7.2.jar 22720850 bytes
+Archive integrity: PASS
+
+===== LICENSING REVIEW =====
+REVIEW: assets/audio/eat.wav Modification confirmed; individual generation provenance pending
+REVIEW: assets/audio/event.wav Modification confirmed; individual generation provenance pending
+REVIEW: assets/audio/flap.wav Modification confirmed; individual generation provenance pending
+REVIEW: assets/audio/honk.wav Modification confirmed; individual generation provenance pending
+REVIEW: assets/audio/lose.wav Modification confirmed; individual generation provenance pending
+REVIEW: assets/audio/wave.wav Modification confirmed; individual generation provenance pending
+REVIEW: assets/audio/win.wav Modification confirmed; individual generation provenance pending
+REVIEW: assets/font/font.ttf Commercial use confirmed by author; redistribution pending
+REVIEW: assets/libgdx.png Template provenance confirmed; removal or permission review pending
+REVIEW: assets/licenses/Apache-2.0.txt Notice retained; dependency obligations pending
+REVIEW: assets/licenses/GLFW-zlib.txt Notice retained; dependency obligations pending
+REVIEW: assets/licenses/LGPL-2.0.txt Notice retained; dependency obligations pending
+REVIEW: assets/licenses/LGPL-2.1.txt Notice retained; dependency obligations pending
+REVIEW: assets/licenses/LWJGL-BSD-3-Clause.txt Notice retained; dependency obligations pending
+REVIEW: assets/licenses/OFL-1.1.txt Notice retained; dependency obligations pending
+REVIEW: assets/licenses/jemalloc-BSD-2-Clause.txt Notice retained; dependency obligations pending
+REVIEW: assets/licenses/stb-MIT-or-Unlicense.txt Notice retained; dependency obligations pending
+REVIEW: assets/maps/cozy_world_kit_32_free/LICENSE.txt Standalone redistribution clarification required
+REVIEW: assets/maps/cozy_world_kit_32_free/README.txt Standalone redistribution clarification required
+REVIEW: assets/maps/cozy_world_kit_32_free/fills/grass/grass_fill_04.png Standalone redistribution clarification required
+REVIEW: assets/maps/cozy_world_kit_32_free/fills/grass/grass_variant_10.png Standalone redistribution clarification required
+REVIEW: assets/maps/cozy_world_kit_32_free/fills/grass/grass_variant_13.png Standalone redistribution clarification required
+REVIEW: assets/maps/cozy_world_kit_32_free/fills/grass/grass_variant_15.png Standalone redistribution clarification required
+REVIEW: assets/maps/cozy_world_kit_32_free/fills/grass/grass_variant_16.png Standalone redistribution clarification required
+REVIEW: assets/maps/cozy_world_kit_32_free/props/props_32/berry_bush.png Standalone redistribution clarification required
+REVIEW: assets/maps/cozy_world_kit_32_free/props/props_32/blue_flowers_patch.png Standalone redistribution clarification required
+REVIEW: assets/maps/cozy_world_kit_32_free/props/props_32/red_mushrooms.png Standalone redistribution clarification required
+REVIEW: assets/maps/cozy_world_kit_32_free/props/props_32/small_rocks_cluster.png Standalone redistribution clarification required
+REVIEW: assets/maps/cozy_world_kit_32_free/props/props_32/small_round_bush.png Standalone redistribution clarification required
+REVIEW: assets/maps/cozy_world_kit_32_free/props/props_32/street_lamp_post.png Standalone redistribution clarification required
+REVIEW: assets/maps/cozy_world_kit_32_free/props/props_32/tall_grass_tuft.png Standalone redistribution clarification required
+REVIEW: assets/maps/cozy_world_kit_32_free/props/props_32/wooden_bench.png Standalone redistribution clarification required
+REVIEW: assets/maps/cozy_world_kit_32_free/props/props_32/yellow_flowers_patch.png Standalone redistribution clarification required
+REVIEW: assets/maps/cozy_world_kit_32_free/props/props_64/large_oak_tree.png Standalone redistribution clarification required
+REVIEW: assets/maps/cozy_world_kit_32_free/props/props_64/large_willow_tree.png Standalone redistribution clarification required
+REVIEW: assets/maps/cozy_world_kit_32_free/props/water_64/cattail_reeds_bank.png Standalone redistribution clarification required
+REVIEW: assets/maps/cozy_world_kit_32_free/props/water_64/lily_pads_lotus.png Standalone redistribution clarification required
+REVIEW: assets/maps/cozy_world_kit_32_free/props/water_64/small_wooden_rowboat_floating.png Standalone redistribution clarification required
+REVIEW: assets/maps/cozy_world_kit_32_free/terrain/grass_dirt/grass_dirt_uuuu.png Standalone redistribution clarification required
+REVIEW: assets/maps/cozy_world_kit_32_free/terrain/grass_water/grass_water_llll.png Standalone redistribution clarification required
+REVIEW: assets/maps/cozy_world_kit_32_free/terrain/grass_water/grass_water_uuuu.png Standalone redistribution clarification required
+REVIEW: assets/textures/events/backpack.png Inherited identity confirmed; individual provenance pending
+REVIEW: assets/textures/events/duck.png Inherited identity confirmed; individual provenance pending
+REVIEW: assets/textures/geese/goose.png Inherited identity confirmed; individual provenance pending
+REVIEW: assets/textures/player/student.png Inherited identity confirmed; individual provenance pending
+
+===== RESULT =====
+Development checks failed: 0
+Final acceptance, licensing, runtime compatibility
+and independent user evaluation require separate review.

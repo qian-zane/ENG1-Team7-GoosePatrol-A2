@@ -1,0 +1,17 @@
+{
+  "version": "1.7.2",
+  "jar": "GoosePatrol-1.7.2.jar",
+  "sha256": "2457ab5fdb2761614e17e67b3bb6bcee0e67658fe92cb0422a689bd17984210f",
+  "size_bytes": 22720850,
+  "archive_integrity": "PASS",
+  "embedded_version": "1.7.2",
+  "website_download": "PASS",
+  "core_tests": {
+    "tests": 732,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "independent_evaluation": "PENDING",
+  "publication": "NOT PERFORMED"
+}

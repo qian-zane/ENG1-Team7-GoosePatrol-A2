@@ -51,7 +51,11 @@ public class CoreMain extends Game {
     private BitmapFont createFont(FreeTypeFontGenerator generator, int size) {
         FreeTypeFontParameter parameter = new FreeTypeFontParameter();
         parameter.size = size;
-        return generator.generateFont(parameter);
+        parameter.minFilter = com.badlogic.gdx.graphics.Texture.TextureFilter.Nearest;
+        parameter.magFilter = com.badlogic.gdx.graphics.Texture.TextureFilter.Nearest;
+        BitmapFont font = generator.generateFont(parameter);
+        font.setUseIntegerPositions(true);
+        return font;
     }
 
     /**

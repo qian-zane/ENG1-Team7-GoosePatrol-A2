@@ -20,6 +20,14 @@ sequenceDiagram
     R->>S: Calculate score
     S-->>R: Final score
     R-->>G: RoundResult
+    opt Secret garden completed
+        G->>G: Add SECRET_GARDEN_CONQUEROR
+        G->>A: Recalculate achievement bonus
+        A-->>G: Updated bonus
+        G->>S: Recalculate score
+        S-->>G: Updated score
+        G->>G: Reconstruct RoundResult
+    end
     G->>C: Display result and outcome reason
     C->>E: Create results screen
     E->>L: Check score qualification

@@ -2,7 +2,7 @@
 
 Contributor: Qian Cao
 Team: Team 7 (Nuketown)
-Last updated: 8 December 2026
+Last updated: 9 December 2026
 
 ## Contributions to date
 
@@ -650,3 +650,108 @@ Branch coverage: 77.23%.
 Implementation and documentation were AI-assisted.
 Changes were executed and reviewed locally by Qian Cao.
 Independent participant evaluation is not claimed as completed.
+
+## 9 December 2026: Evaluation-driven improvements
+
+Contributor: Qian Cao (qian-zane).
+
+- Expanded the interactive tutorial from its previous
+  shorter sequence to seven demonstrated skills.
+- Added directional guidance, live key feedback and
+  safe training target placement.
+- Refined supply guidance, radar position and composure warnings.
+- Introduced shared feeding target selection, prediction
+  indicators, compact inventory descriptions and boss identification.
+- Corrected same-frame selection and tutorial use restrictions.
+- Added targeted regression tests and preserved raw evidence.
+- Updated architecture decisions, diagrams and requirement traceability.
+- Maintained a separate branch to preserve the evaluation baseline.
+
+Implementation commits:
+85f93e1, f4653bd, 374193e, 243a314, 1a0557d,
+1dc0b1b and 69f0e9e.
+
+Evidence commit: 7a9fab9.
+
+Local verification: 672 tests passed; no failures, errors
+or skips. Line coverage 90.19%; branch coverage 77.31%.
+
+[Verification evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/7a9fab9/docs/testing/evidence/2026-12-09-v1.7.1).
+
+AI assistance supported implementation, testing and documentation.
+Qian Cao directed the changes, executed the local commands and
+reviewed the reported test and visual results.
+Independent participant retesting remains pending.
+
+## 10 December 2026: Campus and hidden event expansion
+
+Implemented and iteratively playtested the campus expansion,
+secret garden challenge, spatial hidden events, event feedback,
+road connectivity, supply station presentation and camera scale.
+
+- Source commit: `23d5c62180adce67a348fb0c570ea4910f339635`
+- Local regression results: 696 tests, zero failures,
+  errors or skipped tests.
+- Development record: [Campus and hidden events](../planning/development-history/2026-12-10-campus-and-hidden-events.md)
+- Test evidence: [Checkpoint evidence](../testing/evidence/2026-12-10-campus-garden-checkpoint/)
+
+AI-assisted development was used for implementation suggestions,
+patch generation and documentation. Local execution, visual
+review and acceptance were performed by the developer.
+
+## 10 December 2026: Campus regression strengthening
+
+Added 27 automated regression tests for the expanded campus,
+secret garden, spatial events, reward handling and tutorial
+integration.
+
+- Tested source commit: `ab104551aa58970b75b517a2bfeac7d7cbd77ff5`
+- Local result: 723 tests passed with no failures, errors or skips.
+- Instruction coverage: 90.96%.
+- Branch coverage: 77.12%.
+- Line coverage: 91.27%.
+- [Development record](../planning/development-history/2026-12-10-campus-regression.md)
+- [Raw verification evidence](../testing/evidence/2026-12-10-campus-regression/)
+
+AI assistance supported test generation and debugging.
+The developer executed the tests and verified the results.
+
+## 10 December 2026: Campus documentation consolidation
+
+Updated architecture diagrams, module interfaces, requirements
+traceability, candidate reports and website interaction guidance
+to reflect the campus expansion and secret garden implementation.
+
+- Linked the 723-test regression evidence.
+- Regenerated and checked report previews.
+- Verified candidate CI at `857ee81`.
+- Preserved historical baseline and independent evaluation records.
+
+[Development record](../planning/development-history/2026-12-10-campus-documentation.md)
+
+AI assistance supported documentation updates and consistency checks.
+
+## 10 December 2026: Candidate packaging and licensing
+
+Corrected the candidate version to 1.7.1, verified executable
+contents and startup, updated asset provenance, and added
+Ranitaya CC BY 4.0 attribution.
+
+- [Packaging evidence](../testing/evidence/2026-12-10-v1.7.1-package/summary.json)
+- [Licensing review](../licensing/review-2026-12-10.md)
+
+Outstanding licensing obligations remain documented.
+
+## 10 December 2026 — Dynamic weather
+
+Qian Cao executed and playtested successive weather prototypes,
+identified visibility and opening-timing problems, and selected
+the intermittent single-cloud design.
+
+Implementation, regression tests and documentation were developed
+with ChatGPT assistance.
+
+- Implementation commit: `91b35bd`
+- Initial evidence commit: `da29865`
+- Initial verification: 732 passing core tests.
+- [Development record](../evidence/v1.7.2/development-record.md)

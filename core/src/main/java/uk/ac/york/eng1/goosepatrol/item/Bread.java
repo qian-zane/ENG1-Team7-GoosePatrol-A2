@@ -36,30 +36,11 @@ public class Bread extends Item {
      * @return true if at least one target was fed
      */
     @Override
-    protected boolean apply(
-        float x, float y, List<? extends Feedable> geese
-    ) {
-        int fed = 0;
-        double limit = (double) this.radius * this.radius;
-
-        for (Feedable goose : geese) {
-            if (goose.isHungry()) {
-                double dx = (double) goose.getTargetX() - x;
-                double dy = (double) goose.getTargetY() - y;
-                double dist = dx * dx + dy * dy;
-
-                if (dist <= limit) {
-                    goose.feed();
-                    fed++;
-                    if (fed >= GameplayBalance.BREAD_MAX_TARGETS) {
-                        break;
-                    }
-                }
-            }
-        }
-
-        // The parent class spends one use for the whole group.
-        return fed > 0;
+    protected boolean apply(float x, float y,
+            List<? extends Feedable> geese) {
+        var targets = FeedingTargets.select(this,x,y,geese);
+        for (Feedable target : targets) target.feed();
+        return !targets.isEmpty();
     }
 
     /** Returns the actual item targeting radius. */

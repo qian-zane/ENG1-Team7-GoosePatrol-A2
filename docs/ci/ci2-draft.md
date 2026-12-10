@@ -58,3 +58,39 @@ Automated platform checks establish build and test compatibility, not complete i
 Tested revision: `2f2f103` (v1.7.0).
 
 - [Candidate verification records](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/187dde1/docs/testing/evidence/2026-12-08-v1.7.0-candidate)
+
+## Subsequent development candidate
+
+The v1.7.1 branch preserves the published evaluation baseline.
+The latest local regression suite passed 723 tests, with 91.27% line and 77.12% branch coverage. The tested commit is `ab10455`; raw JUnit and JaCoCo results are archived in [candidate evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/857ee81/docs/testing/evidence/2026-12-10-campus-regression/summary.json). The subsequent evidence checkpoint `857ee81` passed [Java regression](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/48463319270), [website packaging](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/48463319260) and [three-platform verification](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/48463319283). Deployment remains separate from candidate verification.
+
+[Raw verification evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/857ee81/docs/testing/evidence/2026-12-10-campus-regression).
+
+Remote candidate checks must be recorded separately.
+
+## v1.7.2 candidate CI checkpoint
+
+Local weather regression verification passed 732 core tests.
+Remote CI and platform results must be recorded against the
+new candidate commit, not inherited from v1.7.1.
+
+## Consolidated v1.7.2 verification
+
+Packaged candidate: v1.7.2.
+Local regression: 732 passing tests.
+Line coverage: 90.82%.
+Branch coverage: 76.58%.
+
+PR #71 status snapshot at revision
+24a5b56fa535:
+
+- build-and-test: SUCCESS
+- build: SUCCESS
+- verify (ubuntu-latest): SUCCESS
+- verify (windows-latest): SUCCESS
+- verify (macos-latest): IN_PROGRESS
+- deploy: SKIPPED
+
+Publication remains separate from verification.
+Automated platform checks do not establish complete
+interactive graphical compatibility.

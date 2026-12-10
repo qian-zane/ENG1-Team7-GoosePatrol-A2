@@ -47,8 +47,8 @@ styles.add(ParagraphStyle(
     name="ReportBody",
     fontName="Helvetica",
     fontSize=11,
-    leading=13,
-    spaceAfter=4
+    leading=12.5,
+    spaceAfter=3
 ))
 
 styles.add(ParagraphStyle(
@@ -63,9 +63,9 @@ styles.add(ParagraphStyle(
     fontName="Helvetica-Bold",
     fontSize=13,
     leading=15,
-    spaceBefore=9,
-    spaceAfter=5,
-    keepWithNext=False
+    spaceBefore=7,
+    spaceAfter=4,
+    keepWithNext=True
 ))
 
 def inline(text):
@@ -210,7 +210,7 @@ def render_markdown(source):
                     ("BOTTOMPADDING", (0,0), (-1,-1), 2),
                 ]))
 
-                story.append(KeepTogether([table]) if len(rows) <= 9 else table)
+                story.append(table)
                 story.append(Spacer(1, 6))
 
             continue
@@ -264,7 +264,7 @@ def add_diagrams(story):
         if not path.exists():
             continue
 
-        story.append(PageBreak())
+        story.append(Spacer(1, 10))
 
         story.append(Paragraph(
             name.replace("-", " ").title(),

@@ -111,3 +111,45 @@ present targeting, feeding and item-selection feedback.
 
 These interfaces are implemented in PR55 and PR56.
 Cross-process persistence acceptance remains outstanding.
+
+## Interface update: 9 December 2026
+
+| Provider | Consumer | Interface |
+|---|---|---|
+| FeedingTargets | Food items and GameScreen | select(Item, float, float, List) |
+| ItemInput | GameScreen | updateSelection(); useSelected(boolean, float, float) |
+| TutorialProgress | GameScreen | observeSwitch(boolean, boolean) |
+| TutorialProgress | Training controls | previousDemonstrated(); nextDemonstrated() |
+| SpawnPositionFinder | GameScreen | findNearby(Rectangle, float, float, List) |
+
+These interfaces are implemented on the v1.7.1 branch.
+Independent acceptance and cross-platform CI remain pending.
+
+## Campus expansion interfaces
+
+| Component | Responsibility | Integration |
+|---|---|---|
+| GardenArena | Optional challenge rendering and gameplay | GameScreen, shared GameTimer, temporary Inventory |
+| SecretGardenChallenge | Discovery, challenge state and reward eligibility | GardenArena, Inventory, PlayerVitals |
+| CampusEventZones | Spatial event activation, duration and local modifiers | AdventureEvent, GameScreen |
+| EventFeedback | Event notices and visual feedback | GameScreen |
+| Expanded campus TMX | Additional paths, exploration areas and obstacles | MapManager, CollisionManager, WorldBounds |
+
+The garden returns an outcome to GameScreen. Rewards are applied through
+SecretGardenChallenge, and the main round resumes unless its timer has expired.
+The garden achievement is included during final score calculation.
+
+Spatial events are updated during active gameplay. Their effects are distinct
+from the global timed effects associated with inventory items.
+
+The map expansion retains the existing map-loading and collision interfaces.
+Real-map traversal and independent usability acceptance remain separate
+from automated verification.
+
+## Dynamic weather interface
+
+| Module | Responsibility | Interface |
+|---|---|---|
+| PersistentWeather | Random weather scheduling and movement | initialise(width,height); update(delta); clouds() |
+| GameScreen | Round lifecycle, rendering and activation coordination | drawPersistentWeather; drawStormCloud |
+| CampusEventZones | Hidden rain and local movement effects | rain(); puddles(); playerMultiplier() |

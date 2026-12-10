@@ -173,3 +173,46 @@ These figures include source code, assets, tests, documentation and website chan
 [Development history](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/main/docs/planning/development-history)
 
 The recorded changes distinguish inherited functionality, new requirements, defect corrections and usability refinements. Historical evidence remains available through Git commits and pull requests.
+
+## Post-baseline usability correction
+
+Preliminary feedback and developer inspection motivated
+clearer onboarding, item descriptions, composure warnings,
+radar placement and feeding previews.
+
+A separate branch preserves the v1.7.0 evaluation baseline.
+Shared target selection was preferred over duplicate preview
+rules. The tutorial now demonstrates seven skills.
+
+The candidate subsequently expanded the campus from 50 x 40 to 64 x 48 tiles, introduced a secret garden and replaced global hidden-event effects with spatial interactions. The larger map provides exploration space while retaining the five-minute round and existing wave sizes. Temporary garden inventory and one-time rewards limit interference with the main round.
+
+The latest candidate passed 723 local automated tests, with 91.27% line and 77.12% branch coverage. Independent retesting remains pending. See [development evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/commit/23d5c62) and [regression evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/857ee81/docs/testing/evidence/2026-12-10-campus-regression/summary.json).
+Independent retesting and candidate CI remain pending.
+
+[Implementation](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/commit/69f0e9e65411bc2ee573be65771fafb6258e555d) |
+[Verification evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/857ee81/docs/testing/evidence/2026-12-10-campus-regression).
+
+## Dynamic weather refinement — v1.7.2
+
+The static rain presentation was replaced with a moving
+procedural storm cloud. A five-cloud persistent prototype
+was rejected because it obstructed gameplay. Subsequent
+iterations reduced the system to one intermittent cloud
+and introduced an opening grace period.
+
+This change was driven by developer playtesting rather than
+independent participant feedback.
+
+## Consolidated v1.7.2 verification
+
+The v1.7.2 weather refinement preserves the inherited
+rain event while introducing intermittent ambient weather.
+
+Developer playtesting rejected the initial five-cloud
+prototype because of visual obstruction. The selected
+design limits visible weather to one cloud, reduces
+its visual footprint and introduces an opening grace period.
+
+Nine additional automated tests increased the regression
+suite from 723 to 732. Independent participant feedback
+must be recorded separately from developer observations.

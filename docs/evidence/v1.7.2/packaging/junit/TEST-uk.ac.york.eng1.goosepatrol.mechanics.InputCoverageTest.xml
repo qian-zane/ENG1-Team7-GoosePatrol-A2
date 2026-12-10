@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="uk.ac.york.eng1.goosepatrol.mechanics.InputCoverageTest" tests="25" skipped="0" failures="0" errors="0" timestamp="2026-12-10T03:41:28.362Z" hostname="ZanedeMacBook-Pro.local" time="0.106">
+  <properties/>
+  <testcase name="controlsCanBeReplaced()" classname="uk.ac.york.eng1.goosepatrol.mechanics.InputCoverageTest" time="0.0"/>
+  <testcase name="cancelInputPreservesPosition()" classname="uk.ac.york.eng1.goosepatrol.mechanics.InputCoverageTest" time="0.001"/>
+  <testcase name="oppositeDirectionsCancel()" classname="uk.ac.york.eng1.goosepatrol.mechanics.InputCoverageTest" time="0.0"/>
+  <testcase name="pauseDelegatesToScreen()" classname="uk.ac.york.eng1.goosepatrol.mechanics.InputCoverageTest" time="0.001"/>
+  <testcase name="inventoryClickDoesNotCastItem()" classname="uk.ac.york.eng1.goosepatrol.mechanics.InputCoverageTest" time="0.029"/>
+  <testcase name="[1] LEFT, -80, 0" classname="uk.ac.york.eng1.goosepatrol.mechanics.InputCoverageTest" time="0.007"/>
+  <testcase name="[2] RIGHT, 80, 0" classname="uk.ac.york.eng1.goosepatrol.mechanics.InputCoverageTest" time="0.0"/>
+  <testcase name="[3] UP, 0, 80" classname="uk.ac.york.eng1.goosepatrol.mechanics.InputCoverageTest" time="0.001"/>
+  <testcase name="[4] DOWN, 0, -80" classname="uk.ac.york.eng1.goosepatrol.mechanics.InputCoverageTest" time="0.0"/>
+  <testcase name="[5] NW, -56.56854, 56.56854" classname="uk.ac.york.eng1.goosepatrol.mechanics.InputCoverageTest" time="0.0"/>
+  <testcase name="[6] NE, 56.56854, 56.56854" classname="uk.ac.york.eng1.goosepatrol.mechanics.InputCoverageTest" time="0.001"/>
+  <testcase name="[7] SE, 56.56854, -56.56854" classname="uk.ac.york.eng1.goosepatrol.mechanics.InputCoverageTest" time="0.0"/>
+  <testcase name="[8] SW, -56.56854, -56.56854" classname="uk.ac.york.eng1.goosepatrol.mechanics.InputCoverageTest" time="0.001"/>
+  <testcase name="diagonalKeyboardMovementIsNormalised()" classname="uk.ac.york.eng1.goosepatrol.mechanics.InputCoverageTest" time="0.001"/>
+  <testcase name="boostDoesNotStack()" classname="uk.ac.york.eng1.goosepatrol.mechanics.InputCoverageTest" time="0.0"/>
+  <testcase name="distantCastDoesNotConsumeItem()" classname="uk.ac.york.eng1.goosepatrol.mechanics.InputCoverageTest" time="0.001"/>
+  <testcase name="[1] A, LEFT" classname="uk.ac.york.eng1.goosepatrol.mechanics.InputCoverageTest" time="0.028"/>
+  <testcase name="[2] LEFT, LEFT" classname="uk.ac.york.eng1.goosepatrol.mechanics.InputCoverageTest" time="0.001"/>
+  <testcase name="[3] D, RIGHT" classname="uk.ac.york.eng1.goosepatrol.mechanics.InputCoverageTest" time="0.0"/>
+  <testcase name="[4] RIGHT, RIGHT" classname="uk.ac.york.eng1.goosepatrol.mechanics.InputCoverageTest" time="0.0"/>
+  <testcase name="[5] W, UP" classname="uk.ac.york.eng1.goosepatrol.mechanics.InputCoverageTest" time="0.001"/>
+  <testcase name="[6] UP, UP" classname="uk.ac.york.eng1.goosepatrol.mechanics.InputCoverageTest" time="0.0"/>
+  <testcase name="[7] S, DOWN" classname="uk.ac.york.eng1.goosepatrol.mechanics.InputCoverageTest" time="0.001"/>
+  <testcase name="[8] DOWN, DOWN" classname="uk.ac.york.eng1.goosepatrol.mechanics.InputCoverageTest" time="0.0"/>
+  <testcase name="inactiveKeyDoesNotMovePlayer()" classname="uk.ac.york.eng1.goosepatrol.mechanics.InputCoverageTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

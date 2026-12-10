@@ -43,6 +43,27 @@ public class Inventory {
         addItem(new FrozenPeas(stock.frozenPeas(), effects));
     }
 
+    /**
+     * Creates an isolated inventory with explicitly supplied items.
+     * Used by optional challenges without changing the main inventory.
+     */
+    public static Inventory withItems(
+            List<? extends Feedable> geese,
+            List<? extends Item> stock) {
+        if (stock.isEmpty()) {
+            throw new IllegalArgumentException("Empty inventory");
+        }
+
+        Inventory inventory = new Inventory(geese);
+        inventory.items.clear();
+
+        for (Item item : stock) {
+            inventory.addItem(item);
+        }
+
+        return inventory;
+    }
+
     private int slot;
     private int used;
 

@@ -6,6 +6,7 @@
   <title>Goose Patrol · ENG1 Team 7 · Assessment 2</title>
   <meta name="description" content="Goose Patrol: Assessment 2 by Team 7 (Nuketown), building on Team 2's Assessment 1 at the University of York. Documents, game and testing evidence.">
   <link rel="stylesheet" href="style.css">
+<script src="gallery.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#content">Skip to content</a>
@@ -162,6 +163,7 @@
           <tr><td>Use selected item</td><td>Left mouse button</td></tr>
           <tr><td>Toggle radar</td><td>Tab</td></tr>
           <tr><td>Resupply</td><td>Hold R for three seconds at the supply station</td></tr>
+          <tr><td>Interact</td><td>Press F when prompted near a discovered secret entrance</td></tr>
           <tr><td>Start / Resume</td><td>Space</td></tr>
           <tr><td>Pause</td><td>P / Esc</td></tr>
           <tr><td>Performance diagnostics</td><td>F3</td></tr>
@@ -227,6 +229,44 @@
     </footer>
 
 
+
+
+<section id="weather-candidate-v172"
+         style="max-width:1100px;margin:2rem auto;padding:1.5rem">
+  <h2>Latest development candidate — v1.7.2</h2>
+  <p>Intermittent moving storm clouds introduce environmental
+     variety without continuous visual obstruction.</p>
+  <ul>
+    <li>One translucent moving cloud at a time.</li>
+    <li>Clear opening period of at least 30 seconds.</li>
+    <li>Random weather timing and map positions.</li>
+    <li>Original hidden rain and puddle mechanics retained.</li>
+  </ul>
+  <p>Initial local verification: 732 passing core tests.
+     Independent evaluation and release approval remain pending.</p>
+  <p><a href="https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/feature/dynamic-rain-clouds/docs/evidence/v1.7.2">
+     Candidate development evidence</a></p>
+  <p>The existing published evaluation download is retained
+     until candidate publication is approved.</p>
+</section>
+
+
+<!-- V172-GAMEPLAY-START -->
+<section id="gameplay-evidence">
+  <h2>Gameplay Gallery</h2>
+  <p>Actual screenshots from the v1.7.2 developer
+  playtesting session on 10 December 2026.
+  These are not independent participant evaluation results.</p>
+  <div id="gameplay-gallery" class="grid">
+    <p>Gameplay screenshots are available in supported builds.</p>
+  </div>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      showGallery("gameplay", "gameplay-gallery");
+    });
+  </script>
+</section>
+<!-- V172-GAMEPLAY-END -->
 
 </main>
 

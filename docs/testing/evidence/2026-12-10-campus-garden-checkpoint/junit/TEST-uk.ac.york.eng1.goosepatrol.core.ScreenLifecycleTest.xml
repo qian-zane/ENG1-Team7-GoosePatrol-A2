@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="uk.ac.york.eng1.goosepatrol.core.ScreenLifecycleTest" tests="16" skipped="0" failures="0" errors="0" timestamp="2026-12-10T02:51:28.708Z" hostname="ZanedeMacBook-Pro.local" time="0.158">
+  <properties/>
+  <testcase name="mainMenuKeyNavigatesBack()" classname="uk.ac.york.eng1.goosepatrol.core.ScreenLifecycleTest" time="0.002"/>
+  <testcase name="restartKeyStartsFreshRound()" classname="uk.ac.york.eng1.goosepatrol.core.ScreenLifecycleTest" time="0.001"/>
+  <testcase name="enterKeyRestartsRound()" classname="uk.ac.york.eng1.goosepatrol.core.ScreenLifecycleTest" time="0.001"/>
+  <testcase name="victoryScreenDrawsResultAndNavigation()" classname="uk.ac.york.eng1.goosepatrol.core.ScreenLifecycleTest" time="0.004"/>
+  <testcase name="resultDisplaysScoreTimeAndAchievements()" classname="uk.ac.york.eng1.goosepatrol.core.ScreenLifecycleTest" time="0.004"/>
+  <testcase name="nullDifficultyIsRejected()" classname="uk.ac.york.eng1.goosepatrol.core.ScreenLifecycleTest" time="0.003"/>
+  <testcase name="applicationInitialisesAndDisposesResources()" classname="uk.ac.york.eng1.goosepatrol.core.ScreenLifecycleTest" time="0.071"/>
+  <testcase name="invalidResizeDoesNotBreakScreen()" classname="uk.ac.york.eng1.goosepatrol.core.ScreenLifecycleTest" time="0.002"/>
+  <testcase name="difficultyLeaderboardsRemainSeparate()" classname="uk.ac.york.eng1.goosepatrol.core.ScreenLifecycleTest" time="0.002"/>
+  <testcase name="emptyNicknameDoesNotCreateEntry()" classname="uk.ac.york.eng1.goosepatrol.core.ScreenLifecycleTest" time="0.006"/>
+  <testcase name="nicknameCancellationDoesNotStoreScore()" classname="uk.ac.york.eng1.goosepatrol.core.ScreenLifecycleTest" time="0.026"/>
+  <testcase name="applicationPauseAndResumeReachCurrentScreen()" classname="uk.ac.york.eng1.goosepatrol.core.ScreenLifecycleTest" time="0.021"/>
+  <testcase name="defeatScreenDrawsTimeout()" classname="uk.ac.york.eng1.goosepatrol.core.ScreenLifecycleTest" time="0.002"/>
+  <testcase name="nicknameInputLimitsLengthAndSupportsBackspace()" classname="uk.ac.york.eng1.goosepatrol.core.ScreenLifecycleTest" time="0.005"/>
+  <testcase name="nicknameSubmissionUpdatesSessionLeaderboard()" classname="uk.ac.york.eng1.goosepatrol.core.ScreenLifecycleTest" time="0.005"/>
+  <testcase name="hidingNicknameDialogRestoresPreviousInput()" classname="uk.ac.york.eng1.goosepatrol.core.ScreenLifecycleTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

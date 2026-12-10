@@ -1,0 +1,65 @@
+[
+  {
+    "report": "Req2",
+    "file": "docs/report-previews/Req2-preview.pdf",
+    "total_pages": 5,
+    "sha256": "8e97bae9a5c25aeaa57e0f747d025589ad030e7590eb06ba1c214a2baa241298",
+    "review_draft_marker": true
+  },
+  {
+    "report": "Arch2",
+    "file": "docs/report-previews/Arch2-preview.pdf",
+    "total_pages": 7,
+    "sha256": "f65e776a51b7fa933ca4e0841b85f43b87d8032325885c57a5fcfde9b0048867",
+    "review_draft_marker": true
+  },
+  {
+    "report": "Plan2",
+    "file": "docs/report-previews/Plan2-preview.pdf",
+    "total_pages": 4,
+    "sha256": "13fb965e650828f0d03ff5a4fb1391691a818bc481e1758f2f757eb6d7a58e56",
+    "review_draft_marker": true
+  },
+  {
+    "report": "Risk2",
+    "file": "docs/report-previews/Risk2-preview.pdf",
+    "total_pages": 8,
+    "sha256": "3372595325e2f981fd7f210a18db549c2cce3284368afab10f7d345322345850",
+    "review_draft_marker": true
+  },
+  {
+    "report": "Change2",
+    "file": "docs/report-previews/Change2-preview.pdf",
+    "total_pages": 5,
+    "sha256": "e4d638eb02fd69efa62f6e02a2d0713f74a158eef3c1a3ed21083029b86e56ef",
+    "review_draft_marker": true
+  },
+  {
+    "report": "Impl2",
+    "file": "docs/report-previews/Impl2-preview.pdf",
+    "total_pages": 2,
+    "sha256": "770b731041a77b049ddd45fb27ce6b5d41657fae76ad1379422f3db2cbc9cd93",
+    "review_draft_marker": true
+  },
+  {
+    "report": "Test2",
+    "file": "docs/report-previews/Test2-preview.pdf",
+    "total_pages": 4,
+    "sha256": "a00103dc8e2834b4a4f543e9f5f1bd588c46b81a4e22f485079e4d8f79eca5e8",
+    "review_draft_marker": true
+  },
+  {
+    "report": "CI2",
+    "file": "docs/report-previews/CI2-preview.pdf",
+    "total_pages": 3,
+    "sha256": "cf71bde6c97f45c1b001045ae014edd540c394e0ac53b432010dc95dc812b9f0",
+    "review_draft_marker": true
+  },
+  {
+    "report": "Eval2",
+    "file": "docs/report-previews/Eval2-preview.pdf",
+    "total_pages": 3,
+    "sha256": "2f07a2d1670e319a06b584c46fe4b09c6f53b8714f437ad03ee14aed61060815",
+    "review_draft_marker": true
+  }
+]

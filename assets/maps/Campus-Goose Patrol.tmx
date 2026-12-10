@@ -1,57 +1,57 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="50" height="40" tilewidth="32" tileheight="32" infinite="0" nextlayerid="9" nextobjectid="91">
- <tileset firstgid="1" source="Cozy_World.tsx"/>
- <tileset firstgid="56" source="stone1.tsx"/>
- <tileset firstgid="57" source="Buildingsss.tsx"/>
- <layer id="1" name="ForeGround" width="50" height="40">
+<?xml version='1.0' encoding='utf-8'?>
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="64" height="48" tilewidth="32" tileheight="32" infinite="0" nextlayerid="9" nextobjectid="120">
+ <tileset firstgid="1" source="Cozy_World.tsx" />
+ <tileset firstgid="56" source="stone1.tsx" />
+ <tileset firstgid="57" source="Buildingsss.tsx" />
+ <layer id="1" name="ForeGround" width="64" height="48">
   <data encoding="base64" compression="zlib">
-   eJztl0sKgDAMRLPQ4jV6/0u6EqFMmta2+UgXgyiC85wJxouIrgVKykIejoA8M/1aMq3olEW3VnJo8pz0zgQ3F6P82nmk4rnP9ZP8+dbo1R84LBi+9JzrmJV/iaOX2QvHSM+sGRBHAufes5D4OA6O36OkjCIwSF4jMfwhB8QSZR62tra2kNBeJt3nTdx+ifyXR0/i9i907oGjpSvl/pvBNY3vaK0faL9Fu28mmWElx5f/JvT+H1n9c81gaMkhAkdrFitZZmQROQ/kO9p81HokdcyaI3fKy3wgX73zbM1R68wogxZHzWskDg1tDl43lmo3/Q==
-  </data>
+eNrlmkmOxCAMRbPAX74G979kb6qlKGLyAJhkYUVRpRQ/TxiTdF1XchZW/Id+Vww8i9vzK0XzTghsA4MeVLhnwzuSkhWNd4+ykVNMefqxpw8564PK73C0Cyvid2aNYEVOkaPPufAcnPLCM8cs/iSjnuxc92fVW15Q77z0p4nxgwF/zhAsFksdeko60A6sjA1Pzp22SMq1g1+SA5L8p8m5v8MOtXWIOvZ59qqj+kfm19Y/PPTlW08UufbD2HOevvahwUqL138E4Ydh/W+xUTDunv9Twz4k9GNEv1vqX0n/k2K+xA/FnpcLfj7J9yj0tJI9by3Wa/wIxi6ZG+Lhewl/L0ZOzH8IbBCVXTMP68X/KX639r+je2sOzD6b/wThj/NrZ7Bv4tfMxt/m/x4zfYh/ZA5orTkY6Ad5U/8/M/95gJ8r1xX+J2P/r+mLavbYwZ+c+FkQ+/+SN+wVLf0Pd/yIxjkHHsx5016ZOjPwWix4zPzyTXafAdElOwPyYOdB9lXxz4L94Erfz7SB9IwdDvx5sOZFrn8e7BIb7Jh/e+d/K95zwPWv9W2lJs9HJFr+S+O/xCOtc5H4UfkmigV5nK+4Z4T3b0clvYCEMTr/yvp/Ej99mJ86939pJUm/
+</data>
  </layer>
- <layer id="4" name="Building" width="50" height="40">
+ <layer id="4" name="Building" width="64" height="48">
   <data encoding="base64" compression="zlib">
-   eJztzjEKACAMA0C/pYL+/1dOgpuTFfRuCjSQpgQATGXJfXOP0IL3IuXbDwDAQ+qhLgAAAPxmAM+iAaE=
-  </data>
+eNrt0bkNACAMA8CsBUiw/1a0SBQ0PAV3laW4ciIAAAAA/pKH3Bb3G6qXTJIJAACeKIe6AAAAAMAeHb2QAaE=
+</data>
  </layer>
- <layer id="5" name="Paths" width="50" height="40">
+ <layer id="5" name="Paths" width="64" height="48">
   <data encoding="base64" compression="zlib">
-   eJztllsOwyAMBDkW9z9ZfiMLNhjWjyQeCVUEY3tCRdtakZFOGhY1tTnRPAqtZ2YPzXqWviVf8XjC08MzN7vWyZ2jrYPmzPyRHqfv0cpDe89m9kC5Wb/nEUN6IO8TLM/jqdabPU7/o6HcLCLPg0nkeTDR9lUetpSHvo5F7H3Pnz3eMv7igdY1zz1j5b5dj9Wa2tgdZjVWztTCxcJj9Lm6fxbLiFnt4/6sgziUwxvZw2g+W0N5vJHvfnQ2o/idu9ESdg9RLtHfBxblkYvyyEV5xHAB8KZN4Q==
-  </data>
+eNrt2tEOgzAIhWEei/d/sl3tbjWuFHpofxJjllWTT9BiNzOCIPyyDf/4GnSp1dXH4ceP/05/5nM1OudW+Z8+K/clp/sj38/6DX+bvl3d7xf6I/PCKf7O+Y/mLcvv+KfPXdH/qbzL786/FeXf8KfWv6o/Y+2rw7tw9tpfVd+iVv/WLP/48Sv6PWks/j3+k3pg/OvGenH9e/GzM+LPyoeCf/XvE2/HKvl/7bNzq+D3gb/L/wki/qd1py7XYNY/qoV/58uOft9w7ynW/wmBHz9+/Pjxf+MDbYCFcQ==
+</data>
  </layer>
  <objectgroup color="#fdfdfd" id="8" name="Collision" opacity="0">
-  <object id="60" name="Solid" x="5.88235" y="585.294" width="155.882" height="308.824"/>
-  <object id="62" name="Solid" x="138.235" y="170.588" width="332.353" height="144.118"/>
-  <object id="63" name="Solid" x="394.118" y="1029.41" width="150" height="147.059"/>
-  <object id="64" name="Solid" x="491.176" y="517.647" width="688.235" height="114.706"/>
-  <object id="65" name="Solid" x="591.176" y="470.588" width="138.235" height="38.2353"/>
-  <object id="66" name="Solid" x="938.235" y="473.529" width="147.059" height="38.2353"/>
-  <object id="68" name="Solid" x="641.176" y="-2.94118" width="352.941" height="152.941"/>
-  <object id="69" name="Solid" x="711.765" y="155.882" width="214.706" height="32.3529"/>
-  <object id="70" name="solid" x="779.412" y="197.059" width="79.4118" height="20.5882"/>
-  <object id="73" name="S" x="708.824" y="1223.53" width="888.235" height="50"/>
-  <object id="74" name="s" x="741.176" y="1191.18" width="861.765" height="32.3529"/>
-  <object id="75" name="s" x="770.588" y="1158.82" width="829.412" height="29.4118"/>
-  <object id="76" name="s" x="797.059" y="1126.47" width="800" height="20.5882"/>
-  <object id="77" name="s" x="832.353" y="1091.18" width="767.647" height="29.4118"/>
-  <object id="78" name="s" x="870.588" y="1055.88" width="726.471" height="32.3529"/>
-  <object id="79" name="s" x="902.941" y="1026.47" width="694.118" height="23.5294"/>
-  <object id="80" name="s" x="935.294" y="991.176" width="670.588" height="50"/>
-  <object id="81" name="s" x="967.647" y="967.647" width="641.176" height="20.5882"/>
-  <object id="82" name="s" x="997.059" y="935.294" width="602.941" height="26.4706"/>
-  <object id="83" name="s" x="1276.47" y="191.176" width="264.706" height="129.412"/>
-  <object id="84" name="s" x="1370.59" y="150" width="158.824" height="41.1765"/>
-  <object id="85" name="s" x="1458.82" y="326.471" width="17.6471" height="32.3529"/>
-  <object id="86" name="s" x="423.529" y="517.647" width="50" height="123.529"/>
-  <object id="89" name="s" x="1185.29" y="511.765" width="55.8824" height="129.412"/>
- </objectgroup>
- <layer id="6" name="Pond" width="50" height="40">
+  <object id="60" name="Solid" x="5.88235" y="841.294" width="155.882" height="308.824" />
+  <object id="62" name="Solid" x="138.235" y="426.58799999999997" width="332.353" height="144.118" />
+  <object id="63" name="Solid" x="394.118" y="1285.41" width="150" height="147.059" />
+  <object id="64" name="Solid" x="491.176" y="773.647" width="688.235" height="114.706" />
+  <object id="65" name="Solid" x="591.176" y="726.588" width="138.235" height="38.2353" />
+  <object id="66" name="Solid" x="938.235" y="729.529" width="147.059" height="38.2353" />
+  <object id="68" name="Solid" x="641.176" y="253.05882" width="352.941" height="152.941" />
+  <object id="69" name="Solid" x="711.765" y="411.882" width="214.706" height="32.3529" />
+  <object id="70" name="solid" x="779.412" y="453.05899999999997" width="79.4118" height="20.5882" />
+  <object id="73" name="S" x="708.824" y="1479.53" width="888.235" height="50" />
+  <object id="74" name="s" x="741.176" y="1447.18" width="861.765" height="32.3529" />
+  <object id="75" name="s" x="770.588" y="1414.82" width="829.412" height="29.4118" />
+  <object id="76" name="s" x="797.059" y="1382.47" width="800" height="20.5882" />
+  <object id="77" name="s" x="832.353" y="1347.18" width="767.647" height="29.4118" />
+  <object id="78" name="s" x="870.588" y="1311.88" width="726.471" height="32.3529" />
+  <object id="79" name="s" x="902.941" y="1282.47" width="694.118" height="23.5294" />
+  <object id="80" name="s" x="935.294" y="1247.176" width="670.588" height="50" />
+  <object id="81" name="s" x="967.647" y="1223.647" width="641.176" height="20.5882" />
+  <object id="82" name="s" x="997.059" y="1191.2939999999999" width="602.941" height="26.4706" />
+  <object id="83" name="s" x="1276.47" y="447.176" width="264.706" height="129.412" />
+  <object id="84" name="s" x="1370.59" y="406.0" width="158.824" height="41.1765" />
+  <object id="85" name="s" x="1458.82" y="582.471" width="17.6471" height="32.3529" />
+  <object id="86" name="s" x="423.529" y="773.647" width="50" height="123.529" />
+  <object id="89" name="s" x="1185.29" y="767.765" width="55.8824" height="129.412" />
+ <object id="91" name="Expanded lake" x="1600" y="1184" width="256" height="32" /><object id="92" name="Expanded lake" x="1600" y="1216" width="256" height="32" /><object id="93" name="Expanded lake" x="1600" y="1248" width="256" height="32" /><object id="94" name="Expanded lake" x="1600" y="1280" width="256" height="32" /><object id="95" name="Expanded lake" x="1600" y="1312" width="256" height="32" /><object id="96" name="Expanded lake" x="1600" y="1344" width="256" height="32" /><object id="97" name="Expanded lake" x="1600" y="1376" width="256" height="32" /><object id="98" name="Expanded lake" x="1600" y="1408" width="256" height="32" /><object id="99" name="Expanded lake" x="1600" y="1440" width="256" height="32" /><object id="100" name="Expanded lake" x="1600" y="1472" width="256" height="32" /><object id="101" name="Expanded lake" x="1600" y="1504" width="256" height="32" /><object id="102" name="Tree trunk" x="248" y="44" width="18" height="18" /><object id="103" name="Tree trunk" x="440" y="44" width="18" height="18" /><object id="104" name="Tree trunk" x="664" y="44" width="18" height="18" /><object id="105" name="Tree trunk" x="952" y="44" width="18" height="18" /><object id="106" name="Tree trunk" x="1240" y="44" width="18" height="18" /><object id="107" name="Tree trunk" x="1592" y="44" width="18" height="18" /><object id="108" name="Tree trunk" x="280" y="204" width="18" height="18" /><object id="109" name="Tree trunk" x="632" y="204" width="18" height="18" /><object id="110" name="Tree trunk" x="1112" y="204" width="18" height="18" /><object id="111" name="Tree trunk" x="1368" y="204" width="18" height="18" /><object id="112" name="Tree trunk" x="1688" y="332" width="18" height="18" /><object id="113" name="Tree trunk" x="2008" y="332" width="18" height="18" /><object id="114" name="Tree trunk" x="1720" y="524" width="18" height="18" /><object id="115" name="Tree trunk" x="2008" y="556" width="18" height="18" /><object id="116" name="Tree trunk" x="1720" y="908" width="18" height="18" /><object id="117" name="Tree trunk" x="2008" y="876" width="18" height="18" /><object id="118" name="Tree trunk" x="2008" y="1132" width="18" height="18" /><object id="119" name="Tree trunk" x="2008" y="1388" width="18" height="18" /></objectgroup>
+ <layer id="6" name="Pond" width="64" height="48">
   <data encoding="base64" compression="zlib">
-   eJzt2EEKgCAQQFHP0A26gPc/Xm0EGVRyHBkn/oOBFoH+rE0p2crvXB8mG69rjY6z/KmjTG//ZSJotUTavxTt+QMAAAAAAGBdNhwvo3+OmvFg3aDpWD3THQ3aDu1/87o7aoc8u4gdrffvhI6Z76N3j3fHjFGnd8c92SDXsN7/7vMYNdTXVvMAXPAfnA==
-  </data>
+eNrt2cENhCAQQFFqoAMamBotXb0YYoAIBhiY/5I5rZfvMnrQOQAAgH/kGv9hhH766d+yXwr3If599+egZNqtvQ8sdgMAAAAAAAAA7JIxc9yjtd13Ho39o9p79KfOmNb2Xv2t33Hj++XHjYr+91mx1J/ak5X7a/Y/d82q++8a932X/tDwnJ907p/+MOH/L7Vr2v8TaNEzXw==
+</data>
  </layer>
- <layer id="7" name="Props" width="50" height="40">
+ <layer id="7" name="Props" width="64" height="48">
   <data encoding="base64" compression="zlib">
-   eJztmW0KwjAMhnOGHUHBqrM/Joj3v5krLlhj7YdrZ1LyQJhumeTN23QwAepyrJz3L4z3+ZKZx5FYn21mHgdy+yzBDwPv/aY+0OucwVoH7xxqkAjqkVq/oiiKoii82TH8/SkQPZCjg6Mfe3KvVD+wftQjVYf6wQv1gxe9+NHrc1Ap5zbHFZ5rwB1HeK1zs5w/zHEix2m5jrnjdiV/gBokw0EDeo1Rui+s0RD7H6IU+n6z5H0nahhSiVC35hB0pnJnzNeQo6M1rv+WfE9BNbho3e8Ubh7OXqTmI6ShxI/7DzXW5puGtevKplOq4e9Lqfq3rKuUmIYWc/4A5IIV0w==
-  </data>
+eNrtWm0KwyAM9QweoYG61fnDQtn9bzY2OhAn1o86U5MHIlYbfb6YRqgQ+VgyxirxX4TWpr0+nWhrCth4AyLvQKbdmB2VuFYo1GcR+LAljNGNfZbBiGE+aI/km1PGWKiYB05cRwsNSr5jKe+slbEQm0/dTh6XCo1kb1zNH53yItUxXsR0NQ31z41B0Hnve2rUWn/l6WsO+kfEl6MMcKcERZQ3FlC890xebsW+93tHgUF5riw1gyh0o7skg8H4zS+uYn+L5IQ2UCjDDqh/bA7w2iPoDxnnwd+HK/NfK/ZqJP1rzgE1/qz/mPovifcCivrPnP98dNdEuGLlue3fbLvX2jmPan/+9tW7V9u9H5DzS+FOERi4l87/9cnZ8cV/cX8g0E4dtFO4y85ca/5X0oWx1eUuL+TvIf1Npv4+d4nAl6Hi/C9OsQXcc/R/DhDnZQX/EMwF8iE3zh/xNmI8xLhLROt8AXbZIBs=
+</data>
  </layer>
 </map>

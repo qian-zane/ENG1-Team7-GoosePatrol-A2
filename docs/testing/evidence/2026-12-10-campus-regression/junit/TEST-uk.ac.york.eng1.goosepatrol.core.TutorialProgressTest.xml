@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="uk.ac.york.eng1.goosepatrol.core.TutorialProgressTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-10T03:17:32.460Z" hostname="ZanedeMacBook-Pro.local" time="0.001">
+  <properties/>
+  <testcase name="otherSkillsCannotSkipSwitchStage()" classname="uk.ac.york.eng1.goosepatrol.core.TutorialProgressTest" time="0.0"/>
+  <testcase name="movementAccumulates()" classname="uk.ac.york.eng1.goosepatrol.core.TutorialProgressTest" time="0.0"/>
+  <testcase name="skillsAdvanceInOrder()" classname="uk.ac.york.eng1.goosepatrol.core.TutorialProgressTest" time="0.0"/>
+  <testcase name="instructionsMatchEachSkill()" classname="uk.ac.york.eng1.goosepatrol.core.TutorialProgressTest" time="0.0"/>
+  <testcase name="stationaryPlayerCannotAdvance()" classname="uk.ac.york.eng1.goosepatrol.core.TutorialProgressTest" time="0.001"/>
+  <testcase name="feedingOnlyAllowedDuringFeedingStep()" classname="uk.ac.york.eng1.goosepatrol.core.TutorialProgressTest" time="0.0"/>
+  <testcase name="negativeMovementDoesNotUndoProgress()" classname="uk.ac.york.eng1.goosepatrol.core.TutorialProgressTest" time="0.0"/>
+  <testcase name="switchingRequiresBothDirections()" classname="uk.ac.york.eng1.goosepatrol.core.TutorialProgressTest" time="0.0"/>
+  <testcase name="earlyPickupAndSupplyDoNotSkipSteps()" classname="uk.ac.york.eng1.goosepatrol.core.TutorialProgressTest" time="0.0"/>
+  <testcase name="startsWithMovement()" classname="uk.ac.york.eng1.goosepatrol.core.TutorialProgressTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

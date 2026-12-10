@@ -113,3 +113,17 @@ using the evidence associated with each actual commit.
 - Removed the standalone website feeding demonstration.
 - Simplified homepage navigation towards assessment deliverables.
 - Game version at the time of this maintenance was v1.6.0.
+
+## v1.7.2 — Development candidate (10 December 2026)
+
+- Added intermittent, randomly positioned moving storm clouds.
+- Rejected the five-cloud prototype following developer playtesting.
+- Reduced cloud size, opacity and rain density.
+- Introduced a 30-second opening grace period.
+- Coordinated ambient weather and the original hidden rain event.
+- Retained local puddle slowdown and hidden-event discovery.
+- Added nine weather regression tests.
+- Initial candidate verification: 732 tests passed.
+- Independent evaluation and release approval remain pending.
+
+[Development evidence](docs/evidence/v1.7.2/development-record.md)

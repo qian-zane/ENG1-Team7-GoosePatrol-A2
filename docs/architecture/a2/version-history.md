@@ -26,3 +26,8 @@ Source baseline: d7f3241
 - Retained proposed status for unimplemented features.
 
 Status: Development snapshot; final team review pending.
+
+## v1.7.2 development candidate
+
+Added the round-owned PersistentWeather component and coordinated
+its lifecycle with GameScreen and CampusEventZones.

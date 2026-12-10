@@ -1,0 +1,30 @@
+User Requirement,Description,Related System Requirements,Related Test References,Traceability Status,Acceptance Status
+UR_AVATAR,Control an avatar representing a University of York student.,FR_AVATAR,TC023,Indirect,Requires acceptance review
+UR_GEESE,Deal with hungry geese approaching the player.,FR_ENEMY,TC028,Indirect,Requires acceptance review
+UR_INVENTORY,Use inventory items during gameplay to disperse geese.,FR_START_INVENTORY; QR_EXTENSIBLE,TC001; TC046,Indirect,Requires acceptance review
+UR_FEED,Feed geese to satisfy their hunger.,FR_MULTI_TARGET; FR_SINGLE_TARGET,TC026; TC027,Indirect,Requires acceptance review
+UR_GROUP,Interact with individual geese and groups.,FR_MULTI_TARGET,TC027,Indirect,Requires acceptance review
+UR_WIN_CONDITION,Satisfy all required geese within the time limit.,FR_WAVE_COMPLETE; QR_AVOID_EXTREME; QR_OBJECTIVES; QR_PROGRESSION; QR_WINNABLE,TC009; TC041; TC042; TC043; TC044,Indirect,Requires acceptance review
+UR_TIMER,View the remaining time of the five-minute session.,FR_TIMER,TC005,Indirect,Requires acceptance review
+UR_RESULT,Receive a win or loss outcome within five minutes.,FR_ACHIEVEMENTS; FR_JUDGEMENT; FR_TIMER; QR_OBJECTIVES,TC005; TC010; TC012; TC044,Indirect,Requires acceptance review
+UR_PAUSE,Pause gameplay at any time and start in a paused state.,FR_PAUSE_KEY; FR_START_PAUSED,TC006; TC007,Indirect,Requires acceptance review
+UR_COUNTERS,View item-use and triggered-event counts.,FR_COUNTERS,TC025,Indirect,Requires acceptance review
+UR_CONTROLS,Control the avatar using keyboard and mouse.,FR_CONTROLS,TC024,Indirect,Requires acceptance review
+UR_MAP,Explore a map resembling Campus East.,FR_CAMPUS_MAP; FR_POCKET_MAP,TC030; TC031,Indirect,Requires acceptance review
+UR_BOUNDS,Remain within map boundaries and respect solid obstacles and geese.,QR_COLLISION; QR_OUT_OF_BOUNDS,TC019; TC020,Indirect,Requires acceptance review
+UR_EVENTS,Discover hidden events affecting the player or geese.,FR_EVENTS; FR_EVENT_EFFECT; FR_EVENT_HINT; QR_EXTENSIBLE,TC003; TC004; TC029; TC046,Indirect,Requires acceptance review
+UR_WAVES,Experience multiple waves of geese.,FR_WAVES; QR_PROGRESSION,TC008; TC043,Indirect,Requires acceptance review
+UR_ACCESS,Understand gameplay without relying solely on colour or sound.,QR_ACCESS_CUES; QR_ALERT,TC018; TC039,Indirect,Requires acceptance review
+UR_NO_EXPERIENCE,Complete the game without prior genre experience.,QR_NEWBIE,TC040,Indirect,Requires acceptance review
+UR_NONVIOLENT,Interact with geese without violence.,QR_NO_HARM,TC021,Indirect,Requires acceptance review
+UR_PLAYABLE,"Play on Windows, macOS and Linux without obvious defects.",QR_DEV_SOFTWARE; QR_LICENSING; QR_PLATFORM; QR_STABLE,TC014; TC015; TC017; TC038,Indirect,Requires acceptance review
+UR_NO_DATA,Avoid saving or transmitting personal data; inherited requirement excludes leaderboards.,FR_LEADERBOARD; QR_NO_DATA,TC013; TC016,Indirect,Requires acceptance review
+UR_THEME,"Experience a humorous, family-friendly university theme.",FR_CAMPUS_MAP; QR_THEMATIC,TC030; TC045,Indirect,Requires acceptance review
+UR_MAINTENANCE,Support maintenance and patches after release.,QR_DOCUMENTATION,TC022,Indirect,Requires acceptance review
+UR_RESTART,Restart after winning or losing.,FR_REPLAY,TC032,Indirect,Requires acceptance review
+UR_STATS,Encounter geese with different characteristics.,FR_BOSS; FR_GOOSE_VAR; QR_EXTENSIBLE,TC034; TC035; TC046,Indirect,Requires acceptance review
+UR_DIFFICULTY,Start at low difficulty with possible higher-level unlocking.,FR_LEVELS; QR_AVOID_EXTREME,TC033; TC042,Indirect,Requires acceptance review
+UR_SCORE,Receive a score after each game.,FR_ACHIEVEMENTS; FR_LEADERBOARD; FR_SCORE; QR_BONUS_SCORE,TC011; TC012; TC013; TC047,Indirect,Requires acceptance review
+UR_MAP_ITEMS,Collect usable items from the map.,FR_PICKUP_ITEMS,TC002,Indirect,Requires acceptance review
+UR_TOKENS,Optionally receive tokens for purchasing items.,FR_TOKENS,TC036,Indirect,Requires acceptance review
+UR_MUSIC,Experience appropriate music and sound effects.,FR_MUSIC,TC037,Indirect,Requires acceptance review

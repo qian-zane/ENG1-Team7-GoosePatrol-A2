@@ -85,8 +85,14 @@ cooldown. PlayerAnimation separates animation state from
 player rendering. TacticalOverlay projects world obstacles,
 geese, pickups and supply locations onto the radar.
 
-GameScreen coordinates these components and remains the
-principal integration point.
+FeedingTargets centralises target selection for both item
+execution and visual previews. This prevents inconsistent
+targeting rules. ItemInput separates selection from use so
+tutorial restrictions apply to the newly selected item.
+
+TutorialProgress tracks seven training stages, including
+both cyclic selection directions, collection and resupply.
+GameScreen remains the principal integration point.
 
 ## 4. Behavioural architecture
 
@@ -123,3 +129,29 @@ does not constitute complete source-level diagram validation.
 - [Architecture traceability](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/main/docs/architecture/a2/architecture-traceability.csv)
 - [Persistent leaderboard PR55](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pull/55)
 - [Gameplay balance PR56](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pull/56)
+
+### Campus expansion and secret garden
+
+The expanded 64 x 48 tile map retains the existing collision and navigation interfaces. GameScreen coordinates the optional GardenArena, while SecretGardenChallenge manages discovery, completion and one-time rewards. The arena uses temporary inventory and the shared round timer. CampusEventZones manages local rain, ambush and recovery effects independently of global item effects. EventFeedback provides visual notices. Garden completion adds SECRET_GARDEN_CONQUEROR to the round achievements, then recalculates the score through AchievementManager and ScoreCalculator. The optional challenge does not replace the main wave objective.
+
+## v1.7.2 weather architecture
+
+PersistentWeather encapsulates round-owned weather scheduling,
+random generation, cloud movement and boundary handling.
+GameScreen coordinates active-time updates, rendering and
+mutual exclusion with CampusEventZones.
+
+CampusEventZones retains the original spatial hazard and
+puddle slowdown responsibilities. Weather is disabled in training.
+The design introduces no external asset dependency.
+
+## Consolidated v1.7.2 verification
+
+PersistentWeather represents intermittent ambient weather.
+GameScreen coordinates its timing and rendering with the
+existing CampusEventZones rain hazard.
+
+The ambient effect does not itself impose a movement
+penalty. Spatial puddles retain their separate gameplay
+effect. This separation supports independent model testing
+and limits changes to existing event behaviour.

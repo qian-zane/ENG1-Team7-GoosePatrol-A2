@@ -2,25 +2,37 @@ flowchart TD
     A([Launch game]) --> B[Main menu]
     B --> AA{Play selected}
     AA --> AB{Start tutorial?}
-    AB -->|Yes| AC[Practise movement, selection, feeding and sprinting]
+    AB -->|Yes| AC[Move, Q/E, select, feed, sprint, collect, resupply]
     AC --> AD{Tutorial completed?}
     AD -->|No| AC
     AD -->|Yes| C[Select difficulty and start]
+    AC -->|ESC: Skip| C
     AB -->|Skip| C
     C --> D[Initialise round]
     D --> E[Initially paused]
     E --> F{Resume?}
     F -->|No| E
     F -->|Yes| G[Running]
-    G --> H{Pause requested?}
+    G --> GA{Enter secret garden?}
+    GA -->|No| H{Pause requested?}
+    GA -->|Yes| GB[GardenArena with temporary inventory]
+    GB --> GC{Arena outcome?}
+    GC -->|Active| GB
+    GC -->|Completed| GD[Claim eligible reward]
+    GC -->|Abandoned| GE[Return to campus]
+    GD --> GE
+    GE --> GF{Round timer expired?}
+    GF -->|Yes| Q
+    GF -->|No| G
     H -->|Yes| E
     H -->|No| I[Process movement and collisions]
     I --> J[Update stamina and gameplay timer]
     J --> K[Update goose pressure and timed effects]
     K --> KA[Update obstacle-aware navigation]
     KA --> KB[Update supply interaction and cooldown]
-    KB --> L[Process events, item use and pickups]
-    L --> M[Update wave progression]
+    KB --> L[Process spatial events, item use and pickups]
+    L --> WX[Update intermittent weather]
+    WX --> M[Update wave progression]
     M --> N{Composure depleted?}
     N -->|Yes| O[Defeat: overwhelmed]
     N -->|No| P{Time expired?}
@@ -31,7 +43,7 @@ flowchart TD
     O --> T[Capture round statistics]
     Q --> T
     S --> T
-    T --> U[Evaluate achievements and score]
+    T --> U[Evaluate achievements including garden completion and score]
     U --> V[Display results]
     V --> W{Qualifying score?}
     W -->|Yes| X[Optional nickname submission]

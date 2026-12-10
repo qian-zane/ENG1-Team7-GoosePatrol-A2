@@ -19,15 +19,15 @@ assets/licenses/OFL-1.1.txt,.txt,Third-party licence notice,assets/licenses/OFL-
 assets/licenses/jemalloc-BSD-2-Clause.txt,.txt,Third-party licence notice,assets/licenses/jemalloc-BSD-2-Clause.txt,Notice retained; dependency obligations pending
 assets/licenses/stb-MIT-or-Unlicense.txt,.txt,Third-party licence notice,assets/licenses/stb-MIT-or-Unlicense.txt,Notice retained; dependency obligations pending
 assets/maps/Buildingsss.tsx,.tsx,Inherited Team 2 Tiled map definition,aad51a2; unchanged Git blob,Map provenance confirmed; underlying tileset terms apply
-assets/maps/Campus-Goose Patrol.tmx,.tmx,Inherited Team 2 Tiled map definition,aad51a2; unchanged Git blob,Map provenance confirmed; underlying tileset terms apply
+assets/maps/Campus-Goose Patrol.tmx,.tmx,Inherited Team 2 map expanded during A2,aad51a2; 23d5c62; underlying tileset licences,Expanded from 50 x 40 to 64 x 48; underlying asset obligations remain applicable
 assets/maps/Cozy_World.tsx,.tsx,Inherited Team 2 Tiled map definition,aad51a2; unchanged Git blob,Map provenance confirmed; underlying tileset terms apply
 assets/maps/Mini Nature Tileset Free/readme.txt.txt,.txt,Inherited Mini Nature Tileset,Local readme,Local redistribution terms reviewed
 assets/maps/Mini Nature Tileset Free/tiles/stone1.png,.png,Inherited Mini Nature Tileset,Local readme,Local redistribution terms reviewed
-assets/maps/Ranitaya’s 50+ City Essential Assets Pack/Buildings/Pngs/Building1.png,.png,Inherited Ranitaya asset pack,Original terms require confirmation,Original licence verification required
-assets/maps/Ranitaya’s 50+ City Essential Assets Pack/Buildings/Pngs/Building2.png,.png,Inherited Ranitaya asset pack,Original terms require confirmation,Original licence verification required
-assets/maps/Ranitaya’s 50+ City Essential Assets Pack/Buildings/Pngs/Building4.png,.png,Inherited Ranitaya asset pack,Original terms require confirmation,Original licence verification required
-assets/maps/Ranitaya’s 50+ City Essential Assets Pack/Buildings/Pngs/Building6.png,.png,Inherited Ranitaya asset pack,Original terms require confirmation,Original licence verification required
-assets/maps/Ranitaya’s 50+ City Essential Assets Pack/Buildings/Pngs/Building7.png,.png,Inherited Ranitaya asset pack,Original terms require confirmation,Original licence verification required
+assets/maps/Ranitaya’s 50+ City Essential Assets Pack/Buildings/Pngs/Building1.png,.png,Inherited Ranitaya asset pack,https://ranitaya-studios.itch.io/ranitayas-city-essential; https://creativecommons.org/licenses/by/4.0/; assets/licenses/Ranitaya-CC-BY-4.0.txt,CC BY 4.0 verified; bundled attribution added
+assets/maps/Ranitaya’s 50+ City Essential Assets Pack/Buildings/Pngs/Building2.png,.png,Inherited Ranitaya asset pack,https://ranitaya-studios.itch.io/ranitayas-city-essential; https://creativecommons.org/licenses/by/4.0/; assets/licenses/Ranitaya-CC-BY-4.0.txt,CC BY 4.0 verified; bundled attribution added
+assets/maps/Ranitaya’s 50+ City Essential Assets Pack/Buildings/Pngs/Building4.png,.png,Inherited Ranitaya asset pack,https://ranitaya-studios.itch.io/ranitayas-city-essential; https://creativecommons.org/licenses/by/4.0/; assets/licenses/Ranitaya-CC-BY-4.0.txt,CC BY 4.0 verified; bundled attribution added
+assets/maps/Ranitaya’s 50+ City Essential Assets Pack/Buildings/Pngs/Building6.png,.png,Inherited Ranitaya asset pack,https://ranitaya-studios.itch.io/ranitayas-city-essential; https://creativecommons.org/licenses/by/4.0/; assets/licenses/Ranitaya-CC-BY-4.0.txt,CC BY 4.0 verified; bundled attribution added
+assets/maps/Ranitaya’s 50+ City Essential Assets Pack/Buildings/Pngs/Building7.png,.png,Inherited Ranitaya asset pack,https://ranitaya-studios.itch.io/ranitayas-city-essential; https://creativecommons.org/licenses/by/4.0/; assets/licenses/Ranitaya-CC-BY-4.0.txt,CC BY 4.0 verified; bundled attribution added
 assets/maps/cozy_world_kit_32_free/LICENSE.txt,.txt,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
 assets/maps/cozy_world_kit_32_free/README.txt,.txt,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
 assets/maps/cozy_world_kit_32_free/fills/grass/grass_fill_04.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
@@ -67,3 +67,4 @@ assets/textures/items/rubber-duck.png,.png,A2 project-generated icon,tools/gener
 assets/textures/items/time-watch.png,.png,A2 project-generated icon,tools/generate_item_icons.py,Generation provenance recorded
 assets/textures/items/umbrella.png,.png,A2 project-generated icon,tools/generate_item_icons.py,Generation provenance recorded
 assets/textures/player/student.png,.png,Unchanged inherited Team 2 sprite,A1 implementation report and Git blob comparison,Inherited identity confirmed; individual provenance pending
+assets/licenses/Ranitaya-CC-BY-4.0.txt,.txt,A2 attribution notice,Original creator page and CC BY 4.0,Attribution notice added

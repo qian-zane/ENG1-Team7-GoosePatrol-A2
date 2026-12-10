@@ -1,0 +1,100 @@
+===== REQUIREMENT FILES =====
+docs/requirements/README.md
+docs/requirements/acceptance-criteria.md
+docs/requirements/change-log.md
+docs/requirements/client-decisions.md
+docs/requirements/final-acceptance-review.md
+docs/requirements/nonviolence-review.md
+docs/requirements/quality-acceptance-review.md
+docs/requirements/req2-draft.md
+docs/requirements/requirement-links.csv
+docs/requirements/requirements-register.csv
+docs/requirements/requirements-statements.csv
+docs/requirements/requirements-traceability-summary.csv
+docs/requirements/specification-audit.md
+docs/requirements/traceability.csv
+===== CSV SCHEMAS =====
+--- docs/requirements/requirement-links.csv ---
+System Requirement,Related User Requirements
+FR_AVATAR,UR_AVATAR
+FR_CONTROLS,UR_CONTROLS
+--- docs/requirements/requirements-statements.csv ---
+ID,Requirement,Priority,A1 Reported,A2 Decision
+UR_AVATAR,Control an avatar representing a University of York student.,Must,Yes,Retain
+UR_GEESE,Deal with hungry geese approaching the player.,Must,Yes,Retain
+--- docs/requirements/requirements-traceability-summary.csv ---
+Requirement ID,Related requirements,Test references,Traceability type,Verification interpretation
+FR_ACHIEVEMENTS,UR_RESULT; UR_SCORE,TC012,Direct,See detailed traceability and acceptance records
+FR_AVATAR,UR_AVATAR,TC023,Direct,See detailed traceability and acceptance records
+--- docs/requirements/traceability.csv ---
+Requirement ID,Description,Baseline Status,Implementation Reference,Planned Test ID,Verification Status,A2 Implementation Status,Actual Test Evidence
+FR_START_INVENTORY,Initial inventory,Partial,Inventory.java; ItemCatalog.java,TC001,Partial verification; final acceptance pending,Five starting item types implemented,Automated tests available; final gameplay verification pending; Developer-reported integrated regression: REG03
+FR_PICKUP_ITEMS,Collectible map items,Partial,CollectibleManager; SpawnPositionFinder; GameScreen,TC002,Partial verification; random placement criterion outstanding,Five additional collectible item types implemented,CollectibleManagerTest; SpawnPositionFinderTest; REG04
+--- docs/requirements/requirements-register.csv ---
+ID,Priority,A1 Reported,A2 Decision
+UR_AVATAR,Must,Yes,Retain
+UR_GEESE,Must,Yes,Retain
+===== REPORT GENERATOR =====
+7:    SimpleDocTemplate, Paragraph, Spacer,
+8:    PageBreak, Table, TableStyle, Image, KeepTogether
+11:    getSampleStyleSheet, ParagraphStyle
+46:styles.add(ParagraphStyle(
+54:styles.add(ParagraphStyle(
+61:styles.add(ParagraphStyle(
+68:    keepWithNext=False
+82:    def link(label, url):
+85:            f'<link href="{safe}" color="#24558A">'
+86:            f'{escape(label)}</link>'
+93:            parts.append(link(match.group(1), match.group(2)))
+97:            parts.append(link(url, url))
+186:                        Paragraph(
+219:            story.append(Paragraph(
+225:            story.append(Paragraph(
+246:            story.append(Paragraph(
+255:def add_diagrams(story):
+256:    diagrams = ROOT / "docs/architecture/a2/rendered"
+262:        path = diagrams / f"{name}.png"
+267:        story.append(PageBreak())
+269:        story.append(Paragraph(
+308:        Paragraph(
+312:        Paragraph(
+317:        Paragraph(
+321:        Paragraph(
+329:        story.append(Paragraph(
+335:        Paragraph(
+339:        PageBreak()
+348:        story.append(Paragraph(
+358:                entry.append(Paragraph(
+375:                    entry.append(Paragraph(
+382:        add_diagrams(story)
+===== DIAGRAM ASSETS =====
+docs/architecture/a2/diagrams/class.png
+docs/architecture/a2/diagrams/activity-overview.png
+docs/architecture/a2/diagrams/scoring-sequence.png
+docs/architecture/a2/diagrams/component.png
+docs/architecture/a2/diagrams/class-overview.png
+docs/architecture/a2/diagrams/component-overview.png
+docs/architecture/a2/diagrams/activity.png
+docs/architecture/a2/rendered/class.png
+docs/architecture/a2/rendered/class.svg
+docs/architecture/a2/rendered/activity-overview.png
+docs/architecture/a2/rendered/scoring-sequence.png
+docs/architecture/a2/rendered/component.png
+docs/architecture/a2/rendered/class-overview.png
+docs/architecture/a2/rendered/component-overview.png
+docs/architecture/a2/rendered/activity.png
+docs/architecture/a2/rendered/activity.svg
+docs/architecture/a2/rendered/component.svg
+docs/architecture/a2/rendered/scoring-sequence.svg
+===== LICENSING FILES =====
+docs/licensing/asset-register.csv
+docs/licensing/dependency-verification-2026-12-08.md
+docs/licensing/jar-verification.md
+docs/licensing/outstanding-review-2026-12-08.md
+docs/licensing/provenance-2026-12-08.md
+docs/licensing/review-2026-12-10.md
+docs/licensing/review.md
+docs/licensing/runtime-dependencies.txt
+===== GALLERY =====
+core/src/main/java/uk/ac/york/eng1/goosepatrol/ui/ScreenshotCapture.java
+website/gallery.js

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="uk.ac.york.eng1.goosepatrol.item.InventoryGroupingTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-10T02:51:29.022Z" hostname="ZanedeMacBook-Pro.local" time="0.042">
+  <properties/>
+  <testcase name="startingFoodIsGrouped()" classname="uk.ac.york.eng1.goosepatrol.item.InventoryGroupingTest" time="0.041"/>
+  <testcase name="foodPickupPreservesSelectedItem()" classname="uk.ac.york.eng1.goosepatrol.item.InventoryGroupingTest" time="0.0"/>
+  <testcase name="duplicateFoodDoesNotCreateAnotherSlot()" classname="uk.ac.york.eng1.goosepatrol.item.InventoryGroupingTest" time="0.0"/>
+  <testcase name="foodPickupJoinsFoodGroup()" classname="uk.ac.york.eng1.goosepatrol.item.InventoryGroupingTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

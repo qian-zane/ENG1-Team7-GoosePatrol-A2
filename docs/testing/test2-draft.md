@@ -34,8 +34,11 @@ The requirements traceability matrix records requirement identifiers, implementa
 | PR #55 | 541 |
 | PR #56 | 555 |
 | PR #63 | 641 |
+| v1.7.1 tutorial checkpoint | 672 |
+| Campus expansion checkpoint | 696 |
+| Latest campus regression | 723 |
 
-The latest recorded Java regression result is 641 passing tests, with zero failures, errors or skipped tests. Website packaging has six passing automated tests.
+The v1.7.0 baseline passed 641 tests; the latest v1.7.1 candidate passed 723 tests, with zero failures, errors or skips. Website packaging has six passing automated tests.
 
 The coverage-focused PR #52 increased line coverage to 88.42%. Subsequent production changes expanded the measured codebase.
 
@@ -133,3 +136,58 @@ A separate developer application exit and relaunch check passed on macOS.
 Tested revision: `2f2f103` (v1.7.0).
 
 - [Candidate verification records](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/187dde1/docs/testing/evidence/2026-12-08-v1.7.0-candidate)
+
+## Post-baseline regression
+
+The seven-stage tutorial initially caused three integration
+test failures because the completion helper omitted Q/E.
+The helper and assertions were updated for the intended
+new sequence. A same-frame selection/use restriction defect
+was also corrected.
+
+The latest candidate passed 723 tests, with 91.27% line and 77.12%
+branch coverage. New tests verify shared feeding selection,
+tutorial inputs, resupply, spawn safety and composure warnings.
+
+[Raw candidate evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/857ee81/docs/testing/evidence/2026-12-10-campus-regression).
+
+These results do not establish independent usability acceptance.
+
+## v1.7.2 verification checkpoint
+
+The initial weather candidate passed 732 core tests with zero
+failures, errors or skips. Nine new tests cover initial absence,
+opening delay, appearance, movement, zero-delta behaviour,
+expiry, bounds, invalid time and round reset.
+
+These tests primarily verify the weather model. Developer
+playtesting is recorded separately; independent evaluation
+and full integration acceptance remain pending.
+
+[Evidence](../evidence/v1.7.2/)
+
+## Consolidated v1.7.2 verification
+
+| Candidate | Passing tests |
+|---|---:|
+| v1.7.0 | 641 |
+| v1.7.1 | 723 |
+| v1.7.2 | 732 |
+
+The packaged v1.7.2 candidate recorded zero failures,
+errors or skipped tests.
+
+| Coverage measure | v1.7.2 |
+|---|---:|
+| Instructions | 90.67% |
+| Branches | 76.58% |
+| Lines | 90.82% |
+| Complexity | 71.09% |
+| Methods | 92.86% |
+| Classes | 96.33% |
+
+Earlier measurements remain historical checkpoints.
+Coverage changes reflect both additional tests and
+changes to the measured production code.
+
+Independent usability acceptance remains outstanding.

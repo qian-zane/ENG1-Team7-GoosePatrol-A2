@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-10",
+  "source_commit": "6166f66f49637dae622019caf9630af6755f1a79",
+  "version": "1.7.1",
+  "jar": "GoosePatrol-1.7.1.jar",
+  "size_bytes": 22721412,
+  "sha256": "845db9e00e966542394526cfc5adbafed00fd9a4cc5e7b7cfc17e99d9d8d690f",
+  "archive_integrity": "PASS",
+  "packaged_map_tiles": [
+    64,
+    48
+  ],
+  "java_launcher_exit_code": 0,
+  "ranitaya_attribution_present": true,
+  "published": false,
+  "licensing_clearance": "Partial",
+  "independent_user_evaluation": "Pending",
+  "previous_package_evidence": "../2026-12-10-candidate-package/summary.json"
+}

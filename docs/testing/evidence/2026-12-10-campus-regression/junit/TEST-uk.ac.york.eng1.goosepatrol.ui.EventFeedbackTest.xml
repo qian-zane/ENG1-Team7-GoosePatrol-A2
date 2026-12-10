@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="uk.ac.york.eng1.goosepatrol.ui.EventFeedbackTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-10T03:17:32.921Z" hostname="ZanedeMacBook-Pro.local" time="0.009">
+  <properties/>
+  <testcase name="noEventFeedbackBeforeDiscovery()" classname="uk.ac.york.eng1.goosepatrol.ui.EventFeedbackTest" time="0.0"/>
+  <testcase name="allFiveEventsHaveDistinctNotices()" classname="uk.ac.york.eng1.goosepatrol.ui.EventFeedbackTest" time="0.002"/>
+  <testcase name="worldBurstExpiresBeforeNotice()" classname="uk.ac.york.eng1.goosepatrol.ui.EventFeedbackTest" time="0.0"/>
+  <testcase name="invalidTimeIsRejected()" classname="uk.ac.york.eng1.goosepatrol.ui.EventFeedbackTest" time="0.0"/>
+  <testcase name="calmNoticeReportsActualRecovery()" classname="uk.ac.york.eng1.goosepatrol.ui.EventFeedbackTest" time="0.0"/>
+  <testcase name="simultaneousDiscoveriesAreNotLost()" classname="uk.ac.york.eng1.goosepatrol.ui.EventFeedbackTest" time="0.0"/>
+  <testcase name="invalidRainDimensionsDoNotRender()" classname="uk.ac.york.eng1.goosepatrol.ui.EventFeedbackTest" time="0.0"/>
+  <testcase name="expiredEventDoesNotDrawNotice()" classname="uk.ac.york.eng1.goosepatrol.ui.EventFeedbackTest" time="0.001"/>
+  <testcase name="allEventTypesRenderTheirNoticeAndWorldFeedback()" classname="uk.ac.york.eng1.goosepatrol.ui.EventFeedbackTest" time="0.004"/>
+  <testcase name="freshDiscoveryGetsFullNoticeDuration()" classname="uk.ac.york.eng1.goosepatrol.ui.EventFeedbackTest" time="0.0"/>
+  <testcase name="fullCalmDoesNotClaimTwentyFiveRecovery()" classname="uk.ac.york.eng1.goosepatrol.ui.EventFeedbackTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

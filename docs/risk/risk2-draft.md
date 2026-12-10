@@ -3,7 +3,7 @@
 ## Risk identification and assessment
 
 The inherited Risk1 register contains fourteen risks.
-Assessment 2 retains R1-R14 and adds R15-R24 to address
+Assessment 2 retains R1-R14 and adds R15-R25 to address
 takeover, regression, evaluation, deployment, privacy,
 licensing and compatibility.
 
@@ -19,13 +19,13 @@ not measured probabilities.
 | R1 Requirements | CD01, CD07 and CD08 confirmed | Eight client questions remain pending |
 | R2 Schedule | v1.7 development candidate verified | M1 overdue; evaluation and reports outstanding |
 | R4 Integration | Five relevant CI checks passed in PR56 and PR59 | Future integration failures |
-| R5 Defects | 641 automated tests passed | Untested behaviour and usability |
+| R5 Defects | 641 baseline; 723 candidate tests passed | Real-map behaviour and usability |
 | R8 Documentation | Nine PDF previews generated | Final consistency and visual review |
 | R14 Licensing | Provenance and dependency review in PR60 | Redistribution obligations unresolved |
-| R17 Testability | 91.12% line and 77.44% branch coverage | Graphical behaviour and untested paths |
+| R17 Testability | Candidate: 91.27% line; 77.12% branch | Graphical behaviour and untested paths |
 | R18 Recruitment | Evaluation materials prepared | Approval, recruitment and results |
 | R19 Privacy and ethics | Local leaderboard storage clarified | Research consent and data handling |
-| R20 Deployment | Published v1.6.0 checksum verified | Future publication errors |
+| R20 Deployment | Published executable checksum verified | Future publication errors |
 | R21 Balance | Resupply added; developer completed Hard mode | Independent difficulty calibration |
 | R24 Compatibility | Three-platform automated checks passed | Interactive runtime verification |
 
@@ -46,10 +46,32 @@ Risk ownership and ratings require team confirmation.
 Successful mitigation evidence does not automatically
 justify closing a risk.
 
-The accompanying risk register preserves all 24 identifiers,
+The accompanying risk register preserves all 25 identifiers,
 inherited ratings, current provisional ratings, mitigation
 actions and residual evidence.
 
 - [Risk register](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/main/docs/risk/risk-register.csv)
 - [Licensing review](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/main/docs/licensing)
 - [Project issues](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/issues)
+
+## Weather-related usability risk
+
+Risk: weather graphics obscure players, geese or navigation.
+
+Mitigation: maximum one rendered cloud, reduced opacity and
+size, intermittent appearances and an opening grace period.
+
+Developer playtesting informed the mitigation. Residual
+usability risk remains subject to independent evaluation.
+
+## Consolidated v1.7.2 verification
+
+The weather-related risk R25 is recorded in the risk
+register. The single-cloud design mitigates the observed
+visual obstruction but requires independent acceptance.
+
+Latest local verification: 732 passing tests,
+90.82% line coverage and
+76.58% branch coverage.
+
+Licensing, evaluation and team approval remain open.

@@ -87,7 +87,7 @@ class GameplayFeedbackTest {
         InventoryView view = new InventoryView(bag, icons);
         mouse((UiScale.width()-496)/2+20, 30);
         view.draw(batch, font);
-        verify(font).draw(eq(batch), eq("Oats"),
+        verify(font).draw(eq(batch), eq("Oats  x20"),
             anyFloat(), anyFloat());
         verify(icons).get(bag.getItems().get(0));
         view.dispose();

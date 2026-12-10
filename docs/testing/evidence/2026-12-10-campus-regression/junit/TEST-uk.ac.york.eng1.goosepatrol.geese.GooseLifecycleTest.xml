@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="uk.ac.york.eng1.goosepatrol.geese.GooseLifecycleTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-12-10T03:17:32.474Z" hostname="ZanedeMacBook-Pro.local" time="0.003">
+  <properties/>
+  <testcase name="newGooseIsHungry()" classname="uk.ac.york.eng1.goosepatrol.geese.GooseLifecycleTest" time="0.0"/>
+  <testcase name="firstFeedIncreasesFullness()" classname="uk.ac.york.eng1.goosepatrol.geese.GooseLifecycleTest" time="0.0"/>
+  <testcase name="thirdFeedDispersesGoose()" classname="uk.ac.york.eng1.goosepatrol.geese.GooseLifecycleTest" time="0.0"/>
+  <testcase name="initialGooseBoundsStayInsideMap()" classname="uk.ac.york.eng1.goosepatrol.geese.GooseLifecycleTest" time="0.0"/>
+  <testcase name="removalPreservesHungryGeese()" classname="uk.ac.york.eng1.goosepatrol.geese.GooseLifecycleTest" time="0.0"/>
+  <testcase name="repeatedRemovalDoesNotDuplicateScore()" classname="uk.ac.york.eng1.goosepatrol.geese.GooseLifecycleTest" time="0.0"/>
+  <testcase name="dispersedGooseCannotBeFedAgain()" classname="uk.ac.york.eng1.goosepatrol.geese.GooseLifecycleTest" time="0.0"/>
+  <testcase name="repeatedDispersalDoesNotReplaySound()" classname="uk.ac.york.eng1.goosepatrol.geese.GooseLifecycleTest" time="0.0"/>
+  <testcase name="secondFeedDoesNotDisperseGoose()" classname="uk.ac.york.eng1.goosepatrol.geese.GooseLifecycleTest" time="0.0"/>
+  <testcase name="newWaveManagerStartsAtZero()" classname="uk.ac.york.eng1.goosepatrol.geese.GooseLifecycleTest" time="0.001"/>
+  <testcase name="gooseTargetIsAtCentreOfBounds()" classname="uk.ac.york.eng1.goosepatrol.geese.GooseLifecycleTest" time="0.0"/>
+  <testcase name="satisfiedCounterAccumulatesAcrossRemovals()" classname="uk.ac.york.eng1.goosepatrol.geese.GooseLifecycleTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

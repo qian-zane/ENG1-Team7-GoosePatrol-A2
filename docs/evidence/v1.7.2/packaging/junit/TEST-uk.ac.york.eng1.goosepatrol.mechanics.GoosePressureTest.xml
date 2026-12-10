@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="uk.ac.york.eng1.goosepatrol.mechanics.GoosePressureTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-12-10T03:41:28.359Z" hostname="ZanedeMacBook-Pro.local" time="0.002">
+  <properties/>
+  <testcase name="freezingCancelsAttack()" classname="uk.ac.york.eng1.goosepatrol.mechanics.GoosePressureTest" time="0.0"/>
+  <testcase name="escapingCancelsAttack()" classname="uk.ac.york.eng1.goosepatrol.mechanics.GoosePressureTest" time="0.0"/>
+  <testcase name="warningPrecedesDamage()" classname="uk.ac.york.eng1.goosepatrol.mechanics.GoosePressureTest" time="0.0"/>
+  <testcase name="attackIncludesExactBoundary()" classname="uk.ac.york.eng1.goosepatrol.mechanics.GoosePressureTest" time="0.0"/>
+  <testcase name="sameGooseCannotAttackImmediatelyAgain()" classname="uk.ac.york.eng1.goosepatrol.mechanics.GoosePressureTest" time="0.0"/>
+  <testcase name="attackCanReachTouchingBounds()" classname="uk.ac.york.eng1.goosepatrol.mechanics.GoosePressureTest" time="0.0"/>
+  <testcase name="attackCannotReachBeyondBoundary()" classname="uk.ac.york.eng1.goosepatrol.mechanics.GoosePressureTest" time="0.0"/>
+  <testcase name="completedAttackDealsDamage()" classname="uk.ac.york.eng1.goosepatrol.mechanics.GoosePressureTest" time="0.001"/>
+  <testcase name="sameGooseCanAttackAfterCooldown()" classname="uk.ac.york.eng1.goosepatrol.mechanics.GoosePressureTest" time="0.0"/>
+  <testcase name="bossApproachDealsFifteenPressure()" classname="uk.ac.york.eng1.goosepatrol.mechanics.GoosePressureTest" time="0.0"/>
+  <testcase name="diagonalDistanceIsRespected()" classname="uk.ac.york.eng1.goosepatrol.mechanics.GoosePressureTest" time="0.0"/>
+  <testcase name="independentGooseAttacksStack()" classname="uk.ac.york.eng1.goosepatrol.mechanics.GoosePressureTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

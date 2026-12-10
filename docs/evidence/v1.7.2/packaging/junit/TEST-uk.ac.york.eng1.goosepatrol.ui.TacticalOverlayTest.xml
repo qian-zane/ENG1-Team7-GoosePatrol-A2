@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="uk.ac.york.eng1.goosepatrol.ui.TacticalOverlayTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-10T03:41:28.755Z" hostname="ZanedeMacBook-Pro.local" time="0.002">
+  <properties/>
+  <testcase name="originMapsToOrigin()" classname="uk.ac.york.eng1.goosepatrol.ui.TacticalOverlayTest" time="0.0"/>
+  <testcase name="centreMapsToCentre()" classname="uk.ac.york.eng1.goosepatrol.ui.TacticalOverlayTest" time="0.0"/>
+  <testcase name="verticalProjectionUsesWorldHeight()" classname="uk.ac.york.eng1.goosepatrol.ui.TacticalOverlayTest" time="0.0"/>
+  <testcase name="worldEdgeMapsToRadarEdge()" classname="uk.ac.york.eng1.goosepatrol.ui.TacticalOverlayTest" time="0.0"/>
+  <testcase name="invalidWorldSizeIsRejected()" classname="uk.ac.york.eng1.goosepatrol.ui.TacticalOverlayTest" time="0.0"/>
+  <testcase name="excessivePositionIsClamped()" classname="uk.ac.york.eng1.goosepatrol.ui.TacticalOverlayTest" time="0.0"/>
+  <testcase name="partiallyOutsideBuildingIsClipped()" classname="uk.ac.york.eng1.goosepatrol.ui.TacticalOverlayTest" time="0.0"/>
+  <testcase name="negativeDisplaySizeIsRejected()" classname="uk.ac.york.eng1.goosepatrol.ui.TacticalOverlayTest" time="0.0"/>
+  <testcase name="negativePositionIsClamped()" classname="uk.ac.york.eng1.goosepatrol.ui.TacticalOverlayTest" time="0.0"/>
+  <testcase name="buildingUsesCorrectMapCoordinates()" classname="uk.ac.york.eng1.goosepatrol.ui.TacticalOverlayTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

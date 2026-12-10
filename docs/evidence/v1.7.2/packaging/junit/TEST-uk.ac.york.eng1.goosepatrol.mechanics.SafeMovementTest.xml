@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="uk.ac.york.eng1.goosepatrol.mechanics.SafeMovementTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-10T03:41:28.601Z" hostname="ZanedeMacBook-Pro.local" time="0.002">
+  <properties/>
+  <testcase name="cannotTunnelThroughThinWall()" classname="uk.ac.york.eng1.goosepatrol.mechanics.SafeMovementTest" time="0.001"/>
+  <testcase name="fullyBlockedMovementDoesNotChangePosition()" classname="uk.ac.york.eng1.goosepatrol.mechanics.SafeMovementTest" time="0.0"/>
+  <testcase name="movesFreelyWithoutObstacles()" classname="uk.ac.york.eng1.goosepatrol.mechanics.SafeMovementTest" time="0.0"/>
+  <testcase name="respectsWorldBoundary()" classname="uk.ac.york.eng1.goosepatrol.mechanics.SafeMovementTest" time="0.0"/>
+  <testcase name="doesNotModifyOriginalRectangle()" classname="uk.ac.york.eng1.goosepatrol.mechanics.SafeMovementTest" time="0.001"/>
+  <testcase name="canSlideAlongWall()" classname="uk.ac.york.eng1.goosepatrol.mechanics.SafeMovementTest" time="0.0"/>
+  <testcase name="rejectsInvalidMovement()" classname="uk.ac.york.eng1.goosepatrol.mechanics.SafeMovementTest" time="0.0"/>
+  <testcase name="blockedSprintDoesNotConsumeStamina()" classname="uk.ac.york.eng1.goosepatrol.mechanics.SafeMovementTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -89,3 +89,7 @@ meeting records and planning images are retained
 as historical project evidence.
 
 Final approved PDFs belong in `assessment2/`.
+
+## Latest candidate evidence
+
+[Dynamic weather v1.7.2](evidence/v1.7.2/)
