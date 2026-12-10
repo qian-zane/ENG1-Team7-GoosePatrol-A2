@@ -216,3 +216,25 @@ its visual footprint and introduces an opening grace period.
 Nine additional automated tests increased the regression
 suite from 723 to 732. Independent participant feedback
 must be recorded separately from developer observations.
+
+
+## Source inheritance and change evidence
+
+The A1 baseline is preserved in Git. Comparison against that
+baseline identifies 62 new, 23 modified and six unchanged
+production Java files.
+
+A source review added explicit A2 annotations to 29 files.
+The subsequent regression run passed all 732 tests, with
+no failures, errors or skipped tests.
+
+File-level annotations are supported by a contextual source
+diff and a per-file change inventory. These identify the
+scope of inherited development without attributing inherited
+code to the A2 team.
+
+- [Original baseline](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/a1-baseline)
+- [Source review commit](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/commit/813198f)
+
+Individual authorship is established separately through
+recorded contributions and Git history.
