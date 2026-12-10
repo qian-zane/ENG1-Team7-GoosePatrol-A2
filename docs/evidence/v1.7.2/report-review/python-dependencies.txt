@@ -1,0 +1,6 @@
+chardet==5.2.0
+charset-normalizer==3.5.3
+pillow==11.3.0
+pypdf==5.9.0
+reportlab==4.2.5
+typing_extensions==4.16.0
