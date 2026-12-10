@@ -1,0 +1,9 @@
+Distribution: lwjgl3/build/libs/GoosePatrol-1.7.1.jar
+Size: 22720850 bytes
+SHA256: b776e0d3c5bddc4224644d525c740737fae22391ebdaf1a03e3313a511c4489d
+Archive integrity: PASS
+PersistentWeather.class: PRESENT
+Test tests: 732
+Test failures: 0
+Test errors: 0
+Test skipped: 0
