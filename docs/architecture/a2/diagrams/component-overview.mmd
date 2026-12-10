@@ -1,9 +1,9 @@
 flowchart TD
-    GM["Game management<br/>CoreMain / GameScreen<br/>TutorialProgress"]
+    GM["Game management<br/>CoreMain / GameScreen<br/>TutorialProgress / GardenArena"]
     PC["Player control<br/>KeyboardInput / ItemInput<br/>Player / PlayerVitals"]
-    GW["Game world<br/>MapManager / Geese<br/>SpawnPositionFinder"]
-    GL["Gameplay logic<br/>Inventory / FeedingTargets<br/>Effects / SupplyStation"]
-    UF["User feedback<br/>HUD / InventoryView<br/>StatusPanel / TacticalOverlay"]
+    GW["Game world<br/>Expanded campus / MapManager<br/>Geese / SpawnPositionFinder"]
+    GL["Gameplay logic<br/>Inventory / FeedingTargets<br/>CampusEventZones / Effects<br/>SupplyStation / SecretGardenChallenge"]
+    UF["User feedback<br/>HUD / InventoryView<br/>TacticalOverlay / EventFeedback"]
     RS["Round results<br/>ScoreCalculator / Achievements<br/>DifficultyLeaderboards"]
     DB["Local preferences"]
     GM --> PC

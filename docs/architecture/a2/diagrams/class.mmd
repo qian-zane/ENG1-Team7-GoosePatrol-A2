@@ -65,8 +65,7 @@ classDiagram
 
     HiddenEvent <|-- AdventureEvent
     AdventureEvent --> Inventory
-    AdventureEvent --> PlayerVitals
-    AdventureEvent --> EffectManager
+    AdventureEvent --> CampusEventZones
 
     GooseWaveManager o-- Geese
     Feedable <|.. Geese
@@ -106,3 +105,17 @@ classDiagram
     GoosePressure : setBoss(boolean boss)
     GooseCharge : setBoss(boolean boss)
     PlayerVitals : applyGoosePressure(int amount)
+
+    GameScreen *-- GardenArena
+    GameScreen *-- SecretGardenChallenge
+    GameScreen *-- CampusEventZones
+    GameScreen *-- EventFeedback
+    GardenArena --> SecretGardenChallenge
+    GardenArena --> GameTimer
+    GardenArena --> Inventory
+    GardenArena --> Geese
+    SecretGardenChallenge --> Inventory
+    SecretGardenChallenge --> PlayerVitals
+    EventFeedback ..> AdventureEvent
+    GameScreen ..> AchievementManager
+    GameScreen ..> ScoreCalculator

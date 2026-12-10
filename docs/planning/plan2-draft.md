@@ -97,7 +97,7 @@ PR58 simplified website navigation. PR59 updated CI
 configuration and traceability. PR60 reviewed asset
 provenance and dependency licence metadata.
 
-The v1.7.0 baseline passed 641 tests; the v1.7.1 branch passed 672 tests.
+The v1.7.0 baseline passed 641 tests; the latest v1.7.1 candidate passed 723 local tests. Independent candidate evaluation remains pending.
 Automated verification passed on Windows, macOS and Linux.
 Independent graphical and usability acceptance remain
 separate activities.

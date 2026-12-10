@@ -128,7 +128,7 @@ The published evaluation baseline is v1.7.0. The v1.7.1 development candidate is
 developer-reported checks and independent acceptance are
 recorded separately.
 
-The v1.7.0 baseline passed 641 tests; the v1.7.1 branch passed 672 tests.
+The v1.7.0 baseline passed 641 tests; the latest v1.7.1 candidate passed 723 local tests. Independent candidate evaluation remains pending.
 Independent usability, learnability and win-rate evaluation
 remain outstanding.
 

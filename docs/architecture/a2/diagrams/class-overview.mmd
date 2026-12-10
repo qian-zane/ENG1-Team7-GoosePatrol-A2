@@ -29,3 +29,11 @@ classDiagram
     DifficultyLeaderboards --> LeaderboardStorage
     RoundResult ..> ScoreCalculator
     RoundResult ..> AchievementManager
+
+    GameScreen *-- GardenArena
+    GameScreen *-- SecretGardenChallenge
+    GameScreen *-- CampusEventZones
+    GameScreen *-- EventFeedback
+    GardenArena --> SecretGardenChallenge
+    GardenArena --> GameTimer
+    GardenArena --> Inventory

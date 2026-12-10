@@ -129,3 +129,7 @@ does not constitute complete source-level diagram validation.
 - [Architecture traceability](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/main/docs/architecture/a2/architecture-traceability.csv)
 - [Persistent leaderboard PR55](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pull/55)
 - [Gameplay balance PR56](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pull/56)
+
+### Campus expansion and secret garden
+
+The expanded 64 x 48 tile map retains the existing collision and navigation interfaces. GameScreen coordinates the optional GardenArena, while SecretGardenChallenge manages discovery, completion and one-time rewards. The arena uses temporary inventory and the shared round timer. CampusEventZones manages local rain, ambush and recovery effects independently of global item effects. EventFeedback provides visual notices. Garden completion adds SECRET_GARDEN_CONQUEROR to the round achievements, then recalculates the score through AchievementManager and ScoreCalculator. The optional challenge does not replace the main wave objective.

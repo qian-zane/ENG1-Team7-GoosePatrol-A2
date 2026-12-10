@@ -715,3 +715,18 @@ integration.
 
 AI assistance supported test generation and debugging.
 The developer executed the tests and verified the results.
+
+## 10 December 2026: Campus documentation consolidation
+
+Updated architecture diagrams, module interfaces, requirements
+traceability, candidate reports and website interaction guidance
+to reflect the campus expansion and secret garden implementation.
+
+- Linked the 723-test regression evidence.
+- Regenerated and checked report previews.
+- Verified candidate CI at `857ee81`.
+- Preserved historical baseline and independent evaluation records.
+
+[Development record](../planning/development-history/2026-12-10-campus-documentation.md)
+
+AI assistance supported documentation updates and consistency checks.

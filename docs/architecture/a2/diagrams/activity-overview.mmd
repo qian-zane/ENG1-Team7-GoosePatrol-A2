@@ -7,7 +7,13 @@ flowchart TD
     D -->|ESC| E
     E --> F[Initialise paused round]
     F --> G[Running]
-    G --> H[Movement, effects, pressure and item use]
+    G --> GA{Enter secret garden?}
+    GA -->|No| H[Movement, spatial events and item use]
+    GA -->|Yes| GB[Optional arena: shared timer]
+    GB --> GC[Return or claim reward]
+    GC --> GD{Time expired?}
+    GD -->|No| G
+    GD -->|Yes| K
     H --> I[Wave progression and supply]
     I --> J{Round finished?}
     J -->|No| G

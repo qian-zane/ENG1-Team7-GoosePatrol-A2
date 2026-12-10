@@ -62,9 +62,8 @@ Tested revision: `2f2f103` (v1.7.0).
 ## Subsequent development candidate
 
 The v1.7.1 branch preserves the published evaluation baseline.
-Its local regression suite passed 672 tests, with 90.19% line
-and 77.31% branch coverage.
+The latest local regression suite passed 723 tests, with 91.27% line and 77.12% branch coverage. The tested commit is `ab10455`; raw JUnit and JaCoCo results are archived in [candidate evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/857ee81/docs/testing/evidence/2026-12-10-campus-regression/summary.json). The subsequent evidence checkpoint `857ee81` passed [Java regression](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/48463319270), [website packaging](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/48463319260) and [three-platform verification](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/48463319283). Deployment remains separate from candidate verification.
 
-[Raw verification evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/7a9fab9/docs/testing/evidence/2026-12-09-v1.7.1).
+[Raw verification evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/857ee81/docs/testing/evidence/2026-12-10-campus-regression).
 
 Remote candidate checks must be recorded separately.
