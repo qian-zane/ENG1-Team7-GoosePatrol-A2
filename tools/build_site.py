@@ -93,6 +93,20 @@ def build_site(root, jar):
                 "Download CSV"
             )
 
+    # Publish explicitly labelled review previews.
+    preview_destination = output / "docs" / "review"
+    preview_destination.mkdir(parents=True, exist_ok=True)
+
+    for report in REPORTS:
+        name = report.replace(".pdf", "-preview.pdf")
+        source = root / "docs" / "report-previews" / name
+        if source.is_file():
+            shutil.copy2(source, preview_destination / name)
+            available["review-" + report] = (
+                "docs/review/" + name,
+                "Review PDF"
+            )
+
     # Preserve the existing download URL even if the Gradle project version changes.
     shutil.copy2(jar, output / jar.name)
     if jar.name != "GoosePatrol-1.0.0.jar":

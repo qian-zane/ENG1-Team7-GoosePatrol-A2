@@ -1,0 +1,67 @@
+docs/architecture/a2/arch2-draft.md:137: ## v1.7.2 weather architecture
+docs/architecture/a2/arch2-draft.md:148: ## Consolidated v1.7.2 verification
+docs/changes/change2-draft.md:85: Optional token-based purchasing (FR_TOKENS) is not implemented.
+docs/changes/change2-draft.md:94: licensing and remaining manual verification are outstanding.
+docs/changes/change2-draft.md:200: The v1.7.0 and v1.7.1 baselines preserve earlier iterations.
+docs/changes/change2-draft.md:201: The published v1.7.2 preview provides a versioned executable
+docs/changes/change2-draft.md:211: responsibilities remain outstanding.
+docs/changes/change2-draft.md:234: | Evaluation recruitment | Structured protocol and anonymous participant identifiers; independent results remain outstanding. |
+docs/changes/change2-draft.md:238: The v1.7.2 regression suite passed 732 tests without failures,
+docs/ci/ci2-draft.md:30: For v1.7.2, PR73 introduced a release-artifact verification
+docs/evaluation/eval2-draft.md:7: Current evaluation executable: v1.7.2; retain the actual version used by each participant.
+docs/evaluation/eval2-draft.md:9: Status: Independent evaluation outstanding.
+docs/evaluation/eval2-draft.md:59: Developer playtesting and the 732 passing automated tests
+docs/evaluation/eval2-draft.md:81: ## Candidate version control
+docs/evaluation/eval2-draft.md:83: v1.7.2 is a published preview release. Existing participant
+docs/evaluation/eval2-draft.md:85: evaluation should record the exact candidate commit and JAR
+docs/implementation/impl2-draft.md:9: The published v1.7.2 preview includes difficulty-specific
+docs/implementation/impl2-draft.md:34: licence evidence and outstanding obligations. Dependency
+docs/implementation/impl2-draft.md:37: FR_TOKENS, optional token-based purchasing, is not implemented.
+docs/implementation/impl2-draft.md:43: acceptance are outstanding verification activities rather
+docs/implementation/impl2-draft.md:48: [Outstanding licensing review](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/issues/22)
+docs/planning/plan2-draft.md:49: schedule, with an integrated candidate available on
+docs/planning/plan2-draft.md:63: | Integrated build review | 4-6 Dec | Candidate available |
+docs/planning/plan2-draft.md:65: | Initial user evaluation | 7-11 Dec | Results outstanding |
+docs/planning/plan2-draft.md:69: | Official submission | 11 Jan | Outstanding |
+docs/planning/plan2-draft.md:89: The published evaluation baseline is v1.7.0. The v1.7.1 development candidate is maintained separately pending acceptance.
+docs/planning/plan2-draft.md:100: The v1.7.0 baseline passed 641 tests; the latest v1.7.1 candidate passed 723 local tests. Independent candidate evaluation remains pending.
+docs/planning/plan2-draft.md:112: ## 7. Outstanding work and dependencies
+docs/planning/plan2-draft.md:120: | #22 | Outstanding licensing obligations |
+docs/planning/plan2-draft.md:124: The evaluation candidate should remain stable during
+docs/planning/plan2-draft.md:148: ## 10 December 2026 — Weather candidate checkpoint
+docs/planning/plan2-draft.md:150: Implemented and locally verified v1.7.2 dynamic weather.
+docs/planning/plan2-draft.md:152: Candidate packaging, website integration, CI review and
+docs/planning/plan2-draft.md:155: ## Consolidated v1.7.2 verification
+docs/planning/plan2-draft.md:166: The v1.7.2 preview is published, documented and deployed.
+docs/requirements/req2-draft.md:22: CD02-CD06 and CD09-CD11 remain pending. Implemented
+docs/requirements/req2-draft.md:127: The published evaluation baseline is v1.7.0. The v1.7.1 development candidate is maintained separately pending acceptance. Automated verification,
+docs/requirements/req2-draft.md:131: The v1.7.0 baseline passed 641 tests; the latest v1.7.1 candidate passed 723 local tests. Independent candidate evaluation remains pending.
+docs/requirements/req2-draft.md:133: remain outstanding.
+docs/requirements/req2-draft.md:135: Optional token purchasing is not implemented. Strict
+docs/requirements/req2-draft.md:141: The v1.7 candidate introduces an optional interactive tutorial,
+docs/requirements/req2-draft.md:157: ## v1.7.2 candidate refinement
+docs/requirements/req2-draft.md:159: The latest development candidate is v1.7.2. Ambient weather
+docs/requirements/req2-draft.md:166: These are candidate design refinements, not newly confirmed
+docs/requirements/req2-draft.md:167: client requirements. Independent acceptance remains pending.
+docs/risk/risk2-draft.md:19: | R1 Requirements | CD01, CD07 and CD08 confirmed | Eight client questions remain pending |
+docs/risk/risk2-draft.md:20: | R2 Schedule | v1.7 development candidate verified | M1 overdue; evaluation and reports outstanding |
+docs/risk/risk2-draft.md:22: | R5 Defects | 732 v1.7.2 tests passed | Real-map behaviour and usability |
+docs/risk/risk2-draft.md:25: | R17 Testability | v1.7.2: 90.82% line; 76.58% branch | Graphical behaviour and untested paths |
+docs/risk/risk2-draft.md:35: complete independent participant sessions, review outstanding
+docs/risk/risk2-draft.md:39: Keep the evaluation candidate stable during participant
+docs/risk/risk2-draft.md:67: ## Consolidated v1.7.2 verification
+docs/risk/risk2-draft.md:73: Latest local verification: 732 passing tests,
+docs/testing/test2-draft.md:34: | Metric | v1.7.2 result |
+docs/testing/test2-draft.md:36: | Automated tests executed | 732 |
+docs/testing/test2-draft.md:37: | Passed | 732 |
+docs/testing/test2-draft.md:47: These coverage measurements belong to the recorded v1.7.2
+docs/testing/test2-draft.md:49: run also passed all 732 tests.
+docs/testing/test2-draft.md:51: Historical test counts are retained separately: the v1.7.0
+docs/testing/test2-draft.md:52: candidate recorded 641 tests, v1.7.1 recorded 723, and the
+docs/testing/test2-draft.md:53: v1.7.2 weather refinement added nine tests.
+docs/testing/test2-draft.md:72: No failures were recorded in the final 732-test regression
+docs/testing/test2-draft.md:94: Candidate mappings identify potentially relevant test
+docs/testing/test2-draft.md:106: outstanding.
+docs/testing/test2-draft.md:125: [Recorded v1.7.2 evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/main/docs/evidence/v1.7.2)
+docs/testing/test2-draft.md:127: Independent evaluation, semantic review of candidate test
+docs/testing/test2-draft.md:128: mappings and outstanding manual acceptance must be completed

@@ -17,7 +17,7 @@ not measured probabilities.
 | Risk | Evidence | Remaining exposure |
 |---|---|---|
 | R1 Requirements | CD01, CD07 and CD08 confirmed | Eight client questions remain pending |
-| R2 Schedule | v1.7 development candidate verified | M1 overdue; evaluation and reports outstanding |
+| R2 Schedule | v1.7.2 preview released and verified | M1 overdue; evaluation and reports outstanding |
 | R4 Integration | Five relevant CI checks passed in PR56 and PR59 | Future integration failures |
 | R5 Defects | 732 v1.7.2 tests passed | Real-map behaviour and usability |
 | R8 Documentation | Nine PDF previews generated | Final consistency and visual review |
