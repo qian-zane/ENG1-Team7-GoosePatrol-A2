@@ -65,7 +65,7 @@ styles.add(ParagraphStyle(
     leading=15,
     spaceBefore=9,
     spaceAfter=5,
-    keepWithNext=False
+    keepWithNext=True
 ))
 
 def inline(text):
