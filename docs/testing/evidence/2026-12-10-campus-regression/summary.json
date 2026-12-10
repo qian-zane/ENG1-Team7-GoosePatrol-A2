@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-10",
+  "source_commit": "ab104551aa58970b75b517a2bfeac7d7cbd77ff5",
+  "tests": {
+    "tests": 723,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "coverage": {
+    "INSTRUCTION": {
+      "missed": 2363,
+      "covered": 23786,
+      "percentage": 90.96
+    },
+    "BRANCH": {
+      "missed": 621,
+      "covered": 2093,
+      "percentage": 77.12
+    },
+    "LINE": {
+      "missed": 424,
+      "covered": 4432,
+      "percentage": 91.27
+    },
+    "COMPLEXITY": {
+      "missed": 590,
+      "covered": 1484,
+      "percentage": 71.55
+    },
+    "METHOD": {
+      "missed": 45,
+      "covered": 617,
+      "percentage": 93.2
+    },
+    "CLASS": {
+      "missed": 4,
+      "covered": 103,
+      "percentage": 96.26
+    }
+  },
+  "feature_coverage": {
+    "GardenArena": {
+      "missed": 7,
+      "covered": 274,
+      "line_coverage": 97.51
+    },
+    "GameScreen": {
+      "missed": 156,
+      "covered": 1129,
+      "line_coverage": 87.86
+    },
+    "SecretGardenChallenge": {
+      "missed": 0,
+      "covered": 53,
+      "line_coverage": 100.0
+    },
+    "EventFeedback": {
+      "missed": 0,
+      "covered": 116,
+      "line_coverage": 100.0
+    },
+    "CampusEventZones": {
+      "missed": 1,
+      "covered": 49,
+      "line_coverage": 98.0
+    }
+  },
+  "previous_checkpoint_tests": 696,
+  "net_additional_tests": 27,
+  "verification": "Local automated regression",
+  "independent_user_evaluation": false
+}

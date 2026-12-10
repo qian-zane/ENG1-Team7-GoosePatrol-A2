@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="uk.ac.york.eng1.goosepatrol.mechanics.GooseChargeTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-12-10T03:17:32.665Z" hostname="ZanedeMacBook-Pro.local" time="0.003">
+  <properties/>
+  <testcase name="distantPlayerDoesNotTriggerCharge()" classname="uk.ac.york.eng1.goosepatrol.mechanics.GooseChargeTest" time="0.0"/>
+  <testcase name="freezingCancelsCharge()" classname="uk.ac.york.eng1.goosepatrol.mechanics.GooseChargeTest" time="0.0"/>
+  <testcase name="warningCannotDamagePlayer()" classname="uk.ac.york.eng1.goosepatrol.mechanics.GooseChargeTest" time="0.0"/>
+  <testcase name="chargeDealsTwentyDamage()" classname="uk.ac.york.eng1.goosepatrol.mechanics.GooseChargeTest" time="0.0"/>
+  <testcase name="warnsBeforeCharging()" classname="uk.ac.york.eng1.goosepatrol.mechanics.GooseChargeTest" time="0.0"/>
+  <testcase name="independentChargesStack()" classname="uk.ac.york.eng1.goosepatrol.mechanics.GooseChargeTest" time="0.0"/>
+  <testcase name="normalAndChargePressureStack()" classname="uk.ac.york.eng1.goosepatrol.mechanics.GooseChargeTest" time="0.0"/>
+  <testcase name="missedChargeEntersRecovery()" classname="uk.ac.york.eng1.goosepatrol.mechanics.GooseChargeTest" time="0.0"/>
+  <testcase name="directionLocksDuringWarning()" classname="uk.ac.york.eng1.goosepatrol.mechanics.GooseChargeTest" time="0.0"/>
+  <testcase name="recoveryReturnsToChase()" classname="uk.ac.york.eng1.goosepatrol.mechanics.GooseChargeTest" time="0.0"/>
+  <testcase name="startsChasing()" classname="uk.ac.york.eng1.goosepatrol.mechanics.GooseChargeTest" time="0.0"/>
+  <testcase name="chargeCannotHitTwice()" classname="uk.ac.york.eng1.goosepatrol.mechanics.GooseChargeTest" time="0.0"/>
+  <testcase name="cooldownPreventsImmediateCharge()" classname="uk.ac.york.eng1.goosepatrol.mechanics.GooseChargeTest" time="0.0"/>
+  <testcase name="bossChargeDealsFortyPressure()" classname="uk.ac.york.eng1.goosepatrol.mechanics.GooseChargeTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="uk.ac.york.eng1.goosepatrol.core.SupplyStationTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-10T03:17:32.456Z" hostname="ZanedeMacBook-Pro.local" time="0.002">
+  <properties/>
+  <testcase name="pauseCancelsPartialInteraction()" classname="uk.ac.york.eng1.goosepatrol.core.SupplyStationTest" time="0.0"/>
+  <testcase name="requiresThreeSeconds()" classname="uk.ac.york.eng1.goosepatrol.core.SupplyStationTest" time="0.0"/>
+  <testcase name="releasingKeyInterrupts()" classname="uk.ac.york.eng1.goosepatrol.core.SupplyStationTest" time="0.0"/>
+  <testcase name="leavingRangeInterrupts()" classname="uk.ac.york.eng1.goosepatrol.core.SupplyStationTest" time="0.001"/>
+  <testcase name="cooldownPreventsImmediateResupply()" classname="uk.ac.york.eng1.goosepatrol.core.SupplyStationTest" time="0.0"/>
+  <testcase name="attackInterrupts()" classname="uk.ac.york.eng1.goosepatrol.core.SupplyStationTest" time="0.0"/>
+  <testcase name="movementInterrupts()" classname="uk.ac.york.eng1.goosepatrol.core.SupplyStationTest" time="0.0"/>
+  <testcase name="resupplyAvailableAfterCooldown()" classname="uk.ac.york.eng1.goosepatrol.core.SupplyStationTest" time="0.0"/>
+  <testcase name="progressIsNormalizedAndResetsAfterResupply()" classname="uk.ac.york.eng1.goosepatrol.core.SupplyStationTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

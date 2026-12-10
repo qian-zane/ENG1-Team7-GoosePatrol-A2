@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="uk.ac.york.eng1.goosepatrol.hidden_event.EventInventoryIntegrationTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-10T03:17:32.499Z" hostname="ZanedeMacBook-Pro.local" time="0.001">
+  <properties/>
+  <testcase name="backpackCannotBeCollectedTwice()" classname="uk.ac.york.eng1.goosepatrol.hidden_event.EventInventoryIntegrationTest" time="0.0"/>
+  <testcase name="rainAndAmbushCanCoexistIndependently()" classname="uk.ac.york.eng1.goosepatrol.hidden_event.EventInventoryIntegrationTest" time="0.0"/>
+  <testcase name="backpackAddsTwoBread()" classname="uk.ac.york.eng1.goosepatrol.hidden_event.EventInventoryIntegrationTest" time="0.0"/>
+  <testcase name="eventPositionCannotBeModifiedExternally()" classname="uk.ac.york.eng1.goosepatrol.hidden_event.EventInventoryIntegrationTest" time="0.0"/>
+  <testcase name="backpackMergesExistingItemTypes()" classname="uk.ac.york.eng1.goosepatrol.hidden_event.EventInventoryIntegrationTest" time="0.001"/>
+  <testcase name="backpackAddsFiveOats()" classname="uk.ac.york.eng1.goosepatrol.hidden_event.EventInventoryIntegrationTest" time="0.0"/>
+  <testcase name="backpackPreservesSelectedSlot()" classname="uk.ac.york.eng1.goosepatrol.hidden_event.EventInventoryIntegrationTest" time="0.0"/>
+  <testcase name="ambushExpiresBeforeRain()" classname="uk.ac.york.eng1.goosepatrol.hidden_event.EventInventoryIntegrationTest" time="0.0"/>
+  <testcase name="backpackDoesNotCountAsItemUse()" classname="uk.ac.york.eng1.goosepatrol.hidden_event.EventInventoryIntegrationTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

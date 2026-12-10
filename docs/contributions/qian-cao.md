@@ -698,3 +698,20 @@ road connectivity, supply station presentation and camera scale.
 AI-assisted development was used for implementation suggestions,
 patch generation and documentation. Local execution, visual
 review and acceptance were performed by the developer.
+
+## 10 December 2026: Campus regression strengthening
+
+Added 27 automated regression tests for the expanded campus,
+secret garden, spatial events, reward handling and tutorial
+integration.
+
+- Tested source commit: `ab104551aa58970b75b517a2bfeac7d7cbd77ff5`
+- Local result: 723 tests passed with no failures, errors or skips.
+- Instruction coverage: 90.96%.
+- Branch coverage: 77.12%.
+- Line coverage: 91.27%.
+- [Development record](../planning/development-history/2026-12-10-campus-regression.md)
+- [Raw verification evidence](../testing/evidence/2026-12-10-campus-regression/)
+
+AI assistance supported test generation and debugging.
+The developer executed the tests and verified the results.
