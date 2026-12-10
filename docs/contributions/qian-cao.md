@@ -730,3 +730,14 @@ to reflect the campus expansion and secret garden implementation.
 [Development record](../planning/development-history/2026-12-10-campus-documentation.md)
 
 AI assistance supported documentation updates and consistency checks.
+
+## 10 December 2026: Candidate packaging and licensing
+
+Corrected the candidate version to 1.7.1, verified executable
+contents and startup, updated asset provenance, and added
+Ranitaya CC BY 4.0 attribution.
+
+- [Packaging evidence](../testing/evidence/2026-12-10-v1.7.1-package/summary.json)
+- [Licensing review](../licensing/review-2026-12-10.md)
+
+Outstanding licensing obligations remain documented.
