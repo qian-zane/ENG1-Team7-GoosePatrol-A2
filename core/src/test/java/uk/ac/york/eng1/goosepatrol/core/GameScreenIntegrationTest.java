@@ -725,4 +725,728 @@ class GameScreenIntegrationTest {
         assertEquals(false,method.invoke(screen,3f,false,false));
     }
 
+
+    private GardenArena newGardenArenaForRegression(
+            SecretGardenChallenge challenge) {
+        assertTrue(challenge.discover());
+
+        Texture texture=mock(Texture.class);
+        when(texture.getWidth()).thenReturn(64);
+        when(texture.getHeight()).thenReturn(64);
+
+        return new GardenArena(game,challenge,
+                texture,texture,texture,mock(ItemIcons.class));
+    }
+
+    private GameTimer gardenRegressionTimer() {
+        GameTimer t=mock(GameTimer.class);
+        when(t.format()).thenReturn("04:59");
+        return t;
+    }
+
+    private <T> T gardenField(GardenArena arena,
+            String name,Class<T> type) throws Exception {
+        Field f=GardenArena.class.getDeclaredField(name);
+        f.setAccessible(true);
+        return type.cast(f.get(arena));
+    }
+
+    @Test
+    void gardenCreatesCorrectTargetsForEveryDifficulty() {
+        for(Difficulty difficulty:Difficulty.values()) {
+            when(game.getDifficulty()).thenReturn(difficulty);
+            var challenge=new SecretGardenChallenge(difficulty);
+            var arena=newGardenArenaForRegression(challenge);
+
+            try {
+                assertEquals(challenge.stock().geese(),
+                        challenge.remainingGeese());
+                assertEquals(SecretGardenChallenge.State.ACTIVE,
+                        challenge.state());
+                assertEquals(challenge.stock().oats(),
+                        challenge.inventory().getItems().get(0).getUses());
+            } finally {
+                arena.dispose();
+            }
+        }
+    }
+
+    @Test
+    void gardenActiveFrameUpdatesSharedTimer() {
+        var challenge=new SecretGardenChallenge(Difficulty.EASY);
+        var arena=newGardenArenaForRegression(challenge);
+        var t=gardenRegressionTimer();
+
+        try {
+            assertEquals(GardenArena.Outcome.ACTIVE,
+                    arena.render(0.016f,t));
+            verify(t).update(0.016f);
+            verify(batch,atLeastOnce()).begin();
+            verify(batch,atLeastOnce()).end();
+            assertEquals(5,challenge.remainingGeese());
+        } finally {
+            arena.dispose();
+        }
+    }
+
+    @Test
+    void gardenPauseFreezesTimerAndMovement() throws Exception {
+        var arena=newGardenArenaForRegression(
+                new SecretGardenChallenge(Difficulty.EASY));
+        var t=gardenRegressionTimer();
+
+        try {
+            var before=new Rectangle(
+                    gardenField(arena,"player",Rectangle.class));
+
+            arena.pause();
+            when(input.isKeyPressed(Input.Keys.D)).thenReturn(true);
+
+            assertEquals(GardenArena.Outcome.ACTIVE,
+                    arena.render(0.1f,t));
+
+            verify(t,never()).update(anyFloat());
+            assertEquals(before,
+                    gardenField(arena,"player",Rectangle.class));
+
+            when(input.isKeyJustPressed(Input.Keys.SPACE))
+                    .thenReturn(true);
+
+            assertEquals(GardenArena.Outcome.ACTIVE,
+                    arena.render(0.1f,t));
+
+            verify(t).update(0.1f);
+            assertTrue(gardenField(arena,"player",Rectangle.class).x
+                    >before.x);
+        } finally {
+            arena.dispose();
+        }
+    }
+
+    @Test
+    void gardenEscapeReturnsAbandonedOutcome() {
+        var arena=newGardenArenaForRegression(
+                new SecretGardenChallenge(Difficulty.EASY));
+        var t=gardenRegressionTimer();
+
+        try {
+            when(input.isKeyJustPressed(Input.Keys.ESCAPE))
+                    .thenReturn(true);
+
+            assertEquals(GardenArena.Outcome.ABANDONED,
+                    arena.render(0.1f,t));
+
+            verify(t,never()).update(anyFloat());
+        } finally {
+            arena.dispose();
+        }
+    }
+
+    @Test
+    void gardenCannotContinueAfterMainTimerExpires() {
+        var arena=newGardenArenaForRegression(
+                new SecretGardenChallenge(Difficulty.NORMAL));
+        var t=gardenRegressionTimer();
+
+        try {
+            when(t.isFinished()).thenReturn(true);
+
+            assertEquals(GardenArena.Outcome.TIME_UP,
+                    arena.render(0.1f,t));
+            verify(t).update(0.1f);
+        } finally {
+            arena.dispose();
+        }
+    }
+
+    @Test
+    void gardenMovementCannotCrossArenaBoundary() throws Exception {
+        var arena=newGardenArenaForRegression(
+                new SecretGardenChallenge(Difficulty.EASY));
+
+        try {
+            var p=gardenField(arena,"player",Rectangle.class);
+            p.setPosition(21,60);
+
+            when(input.isKeyPressed(Input.Keys.A)).thenReturn(true);
+
+            arena.render(0.1f,gardenRegressionTimer());
+
+            assertTrue(gardenField(arena,"player",Rectangle.class).x
+                    >=20f);
+        } finally {
+            arena.dispose();
+        }
+    }
+
+    @Test
+    void gardenTreasureCannotBeClaimedBeforeClearing() throws Exception {
+        var challenge=new SecretGardenChallenge(Difficulty.EASY);
+        var arena=newGardenArenaForRegression(challenge);
+
+        try {
+            gardenField(arena,"player",Rectangle.class)
+                    .setPosition(384,420);
+
+            when(input.isKeyJustPressed(Input.Keys.F))
+                    .thenReturn(true);
+
+            assertEquals(GardenArena.Outcome.ACTIVE,
+                    arena.render(0f,gardenRegressionTimer()));
+
+            assertFalse(challenge.completed());
+        } finally {
+            arena.dispose();
+        }
+    }
+
+    @Test
+    void gardenClearRequiresApproachingChestBeforeClaim() throws Exception {
+        var challenge=new SecretGardenChallenge(Difficulty.EASY);
+        var arena=newGardenArenaForRegression(challenge);
+        var t=gardenRegressionTimer();
+
+        try {
+            for(Object target:gardenField(arena,"geese",List.class)) {
+                Geese goose=(Geese)target;
+                for(int i=0;i<goose.getRequiredFeeds();i++)
+                    goose.feed();
+                assertFalse(goose.isHungry());
+            }
+
+            when(input.isKeyJustPressed(Input.Keys.F))
+                    .thenReturn(true);
+
+            assertEquals(GardenArena.Outcome.ACTIVE,
+                    arena.render(0f,t));
+            assertEquals(SecretGardenChallenge.State.CLEARED,
+                    challenge.state());
+
+            gardenField(arena,"player",Rectangle.class)
+                    .setPosition(384,420);
+
+            assertEquals(GardenArena.Outcome.CLAIMED,
+                    arena.render(0f,t));
+        } finally {
+            arena.dispose();
+        }
+    }
+
+    @Test
+    void gardenCameraKeepsArenaVisibleAtDifferentAspectRatios()
+            throws Exception {
+        var arena=newGardenArenaForRegression(
+                new SecretGardenChallenge(Difficulty.HARD));
+
+        try {
+            for(int[] size:new int[][]{
+                    {1280,720},{1024,768},{1920,1080},{800,1000}}) {
+
+                when(Gdx.graphics.getWidth()).thenReturn(size[0]);
+                when(Gdx.graphics.getHeight()).thenReturn(size[1]);
+
+                arena.render(0f,gardenRegressionTimer());
+
+                var cam=gardenField(arena,"camera",
+                        OrthographicCamera.class);
+
+                assertTrue(cam.viewportWidth>=800f);
+                assertTrue(cam.viewportHeight>=520f);
+                assertEquals((float)size[0]/size[1],
+                        cam.viewportWidth/cam.viewportHeight,0.001f);
+            }
+        } finally {
+            arena.dispose();
+        }
+    }
+
+    @Test
+    void gardenDrawsTargetPreviewForWorldPointer() throws Exception {
+        var arena=newGardenArenaForRegression(
+                new SecretGardenChallenge(Difficulty.EASY));
+        var t=gardenRegressionTimer();
+
+        try {
+            arena.render(0f,t);
+
+            Geese goose=(Geese)gardenField(
+                    arena,"geese",List.class).get(0);
+
+            gardenField(arena,"player",Rectangle.class)
+                    .setPosition(goose.getTargetX()-110f,
+                            goose.getTargetY()-16f);
+
+            var cam=gardenField(arena,"camera",
+                    OrthographicCamera.class);
+
+            var point=cam.project(new com.badlogic.gdx.math.Vector3(
+                    goose.getTargetX(),goose.getTargetY(),0f));
+
+            when(input.getX()).thenReturn(Math.round(point.x));
+            int mouseY=Gdx.graphics.getHeight()-Math.round(point.y);
+            when(input.getY()).thenReturn(mouseY);
+
+            arena.render(0f,t);
+
+            var tactical=gardenField(arena,"tactical",
+                    TacticalOverlay.class);
+
+            verify(tactical,atLeastOnce()).drawTargeting(
+                    eq(batch),any(BitmapFont.class),
+                    anyFloat(),anyFloat(),anyFloat(),anyFloat(),
+                    anyFloat(),anyFloat(),eq(true),eq(true));
+        } finally {
+            arena.dispose();
+        }
+    }
+
+
+    private Object campusCall(String name,Class<?>[] types,
+            Object... args) throws Exception {
+        var method=GameScreen.class.getDeclaredMethod(name,types);
+        method.setAccessible(true);
+        return method.invoke(screen,args);
+    }
+
+    private void campusSet(String name,Object value) throws Exception {
+        Field f=GameScreen.class.getDeclaredField(name);
+        f.setAccessible(true);
+        f.set(screen,value);
+    }
+
+    private uk.ac.york.eng1.goosepatrol.hidden_event.CampusEventZones
+            campusZones() throws Exception {
+        return field("campusEvents",
+                uk.ac.york.eng1.goosepatrol.hidden_event
+                        .CampusEventZones.class);
+    }
+
+    private int campusStock(Class<? extends Item> type)
+            throws Exception {
+        return field("bag",Inventory.class).getItems().stream()
+                .filter(type::isInstance)
+                .mapToInt(Item::getUses).sum();
+    }
+
+    private GardenArena enterGardenNormally() throws Exception {
+        screen.resumeGame();
+
+        campusSet("gardenEntrance",new Rectangle(800,500,32,32));
+
+        String old=System.getProperty("goose.debugGarden");
+
+        try {
+            System.setProperty("goose.debugGarden","false");
+
+            when(input.isKeyJustPressed(Input.Keys.F))
+                    .thenReturn(true);
+
+            assertEquals(true,campusCall(
+                    "updateGardenEntrance",new Class<?>[0]));
+
+            var arena=field("gardenArena",GardenArena.class);
+            assertNotNull(arena);
+
+            when(input.isKeyJustPressed(Input.Keys.F))
+                    .thenReturn(false);
+
+            return arena;
+        } finally {
+            if(old==null) System.clearProperty("goose.debugGarden");
+            else System.setProperty("goose.debugGarden",old);
+        }
+    }
+
+    @Test
+    void campusGardenCannotBeEnteredFromFarAway() throws Exception {
+        screen.resumeGame();
+
+        campusSet("gardenEntrance",new Rectangle(100,100,32,32));
+
+        when(input.isKeyJustPressed(Input.Keys.F)).thenReturn(true);
+
+        assertEquals(false,campusCall(
+                "updateGardenEntrance",new Class<?>[0]));
+
+        assertNull(field("gardenArena",GardenArena.class));
+
+        assertEquals(SecretGardenChallenge.State.HIDDEN,
+                field("garden",SecretGardenChallenge.class).state());
+    }
+
+    @Test
+    void campusGardenNaturalEntryAndAbandonmentPreserveInventory()
+            throws Exception {
+
+        int oats=campusStock(Oats.class);
+        int bread=campusStock(Bread.class);
+        int corn=campusStock(GoldenCorn.class);
+
+        enterGardenNormally();
+
+        assertEquals(SecretGardenChallenge.State.ACTIVE,
+                field("garden",SecretGardenChallenge.class).state());
+
+        when(input.isKeyJustPressed(Input.Keys.ESCAPE))
+                .thenReturn(true);
+
+        screen.render(0f);
+
+        assertNull(field("gardenArena",GardenArena.class));
+
+        assertEquals(SecretGardenChallenge.State.FAILED,
+                field("garden",SecretGardenChallenge.class).state());
+
+        assertEquals(oats,campusStock(Oats.class));
+        assertEquals(bread,campusStock(Bread.class));
+        assertEquals(corn,campusStock(GoldenCorn.class));
+    }
+
+    @Test
+    void campusGardenTreasureRewardsMainInventoryOnce()
+            throws Exception {
+
+        int oats=campusStock(Oats.class);
+        int bread=campusStock(Bread.class);
+        int corn=campusStock(GoldenCorn.class);
+
+        var arena=enterGardenNormally();
+        var challenge=field("garden",SecretGardenChallenge.class);
+
+        for(Object target:gardenField(arena,"geese",List.class)) {
+            Geese goose=(Geese)target;
+
+            for(int i=0;i<goose.getRequiredFeeds();i++)
+                goose.feed();
+        }
+
+        gardenField(arena,"player",Rectangle.class)
+                .setPosition(384,420);
+
+        when(input.isKeyJustPressed(Input.Keys.F))
+                .thenReturn(true);
+
+        screen.render(0f);
+
+        assertNull(field("gardenArena",GardenArena.class));
+        assertTrue(challenge.completed());
+
+        assertEquals(oats+10,campusStock(Oats.class));
+        assertEquals(bread+4,campusStock(Bread.class));
+        assertEquals(corn+2,campusStock(GoldenCorn.class));
+
+        assertFalse(challenge.claimReward(
+                field("bag",Inventory.class),
+                field("vitals",PlayerVitals.class)));
+
+        assertEquals(oats+10,campusStock(Oats.class));
+    }
+
+    @SuppressWarnings("unchecked")
+    private List<Geese> campusAmbushTargets() throws Exception {
+        List<Geese> targets=field("geese",List.class);
+        targets.clear();
+
+        Rectangle bounds=new Rectangle(0,0,1600,1280);
+
+        for(int i=0;i<3;i++) {
+            Geese goose=new Geese();
+
+            goose.placeArenaSpawn(100+i*80,100,bounds);
+
+            targets.add(goose);
+        }
+
+        return targets;
+    }
+
+    private void activateCampusAmbush() throws Exception {
+        campusZones().discover(
+                uk.ac.york.eng1.goosepatrol.hidden_event
+                        .AdventureEvent.Type.ANGRY_GEESE,
+                816,516);
+
+        campusCall("startGooseAmbush",new Class<?>[0]);
+    }
+
+    @Test
+    void campusAmbushPreservesGooseCountAndFeeding()
+            throws Exception {
+
+        var targets=campusAmbushTargets();
+
+        targets.get(0).feed();
+        int feeds=targets.get(0).getCompletedFeeds();
+
+        activateCampusAmbush();
+
+        assertEquals(3,targets.size());
+        assertEquals(feeds,targets.get(0).getCompletedFeeds());
+
+        long nearby=targets.stream()
+                .filter(g->Math.hypot(g.getTargetX()-816,
+                        g.getTargetY()-516)<=230)
+                .count();
+
+        assertEquals(2,nearby);
+
+        for(int i=0;i<targets.size();i++) {
+            for(int j=i+1;j<targets.size();j++) {
+                assertFalse(targets.get(i).getBoundingRectangle()
+                        .overlaps(targets.get(j).getBoundingRectangle()));
+            }
+        }
+    }
+
+    @Test
+    void campusAmbushDoesNotSpawnInsideBlockedTerrain()
+            throws Exception {
+
+        var targets=campusAmbushTargets();
+
+        var before=targets.stream()
+                .map(g->new Rectangle(g.getBoundingRectangle()))
+                .toList();
+
+        when(map.getCollisionManager()
+                .collidesWith(any(Rectangle.class)))
+                .thenReturn(true);
+
+        activateCampusAmbush();
+
+        assertEquals(3,targets.size());
+
+        for(int i=0;i<targets.size();i++) {
+            assertEquals(before.get(i),
+                    targets.get(i).getBoundingRectangle());
+        }
+    }
+
+    @Test
+    void campusActiveZonesRenderTheirSpatialFeedback()
+            throws Exception {
+
+        var zones=campusZones();
+
+        zones.discover(
+                uk.ac.york.eng1.goosepatrol.hidden_event
+                        .AdventureEvent.Type.ANGRY_GEESE,816,516);
+
+        zones.discover(
+                uk.ac.york.eng1.goosepatrol.hidden_event
+                        .AdventureEvent.Type.RAIN,816,516);
+
+        zones.discover(
+                uk.ac.york.eng1.goosepatrol.hidden_event
+                        .AdventureEvent.Type.RELAXATION_BREAK,400,400);
+
+        campusCall("drawCampusEventZones",
+                new Class<?>[]{SpriteBatch.class},batch);
+
+        verify(field("itemEffects",ItemUseEffects.class),
+                atLeast(5)).drawRing(
+                eq(batch),anyFloat(),anyFloat(),
+                anyFloat(),any(Color.class),anyFloat());
+
+        assertEquals(0.7f,zones.playerMultiplier(816,516));
+        assertEquals(1.3f,zones.gooseMultiplier(816,516));
+        assertEquals(25,zones.restRemaining());
+    }
+
+    @Test
+    void campusRainDisplaysSlowdownStatus() throws Exception {
+        campusZones().discover(
+                uk.ac.york.eng1.goosepatrol.hidden_event
+                        .AdventureEvent.Type.RAIN,816,516);
+
+        campusCall("drawCampusStatus",
+                new Class<?>[]{SpriteBatch.class,float.class,float.class},
+                batch,1280f,720f);
+
+        var font=game.getFont(16);
+
+        verify(font).draw(
+                eq(batch),
+                eq("SLOWED -30% | Leave the puddle"),
+                anyFloat(),anyFloat(),anyFloat(),
+                anyInt(),eq(false));
+    }
+
+    @Test
+    void campusExpiredAmbushCannotBeReactivatedByRecentering()
+            throws Exception {
+
+        var zones=campusZones();
+
+        zones.discover(
+                uk.ac.york.eng1.goosepatrol.hidden_event
+                        .AdventureEvent.Type.ANGRY_GEESE,100,100);
+
+        zones.update(10f,false,100,100,false,
+                field("vitals",PlayerVitals.class));
+
+        zones.recenterAmbush(816,516);
+
+        assertNull(zones.ambush());
+        assertEquals(1f,zones.gooseMultiplier(816,516));
+    }
+
+
+    @Test
+    void campusGardenTimeoutEndsWholeRound() throws Exception {
+        int oats=campusStock(Oats.class);
+
+        enterGardenNormally();
+
+        timer.timeRemaining=0.1f;
+
+        screen.render(0.2f);
+
+        assertTrue(timer.isFinished());
+        assertNull(field("gardenArena",GardenArena.class));
+
+        assertEquals(SecretGardenChallenge.State.FAILED,
+                field("garden",SecretGardenChallenge.class).state());
+
+        assertEquals(GameState.LOST,
+                field("state",GameState.class));
+
+        assertEquals(oats,campusStock(Oats.class));
+
+        verify(game).showEndScreen(any(),eq("TIME IS UP!"));
+    }
+
+    @Test
+    void campusGardenPausePreservesSharedCountdown()
+            throws Exception {
+
+        var arena=enterGardenNormally();
+
+        float remaining=timer.getRemaining();
+
+        arena.pause();
+
+        screen.render(1f);
+
+        assertEquals(remaining,timer.getRemaining(),0.001f);
+        assertSame(arena,field("gardenArena",GardenArena.class));
+
+        when(input.isKeyJustPressed(Input.Keys.P))
+                .thenReturn(true);
+
+        screen.render(0.1f);
+
+        when(input.isKeyJustPressed(Input.Keys.P))
+                .thenReturn(false);
+
+        screen.render(0.1f);
+
+        assertTrue(timer.getRemaining()<remaining);
+    }
+
+    @Test
+    void campusGardenDiscoveryDoesNotAutomaticallyEnter()
+            throws Exception {
+
+        screen.resumeGame();
+
+        campusSet("gardenEntrance",
+                new Rectangle(800,500,32,32));
+
+        assertEquals(false,campusCall(
+                "updateGardenEntrance",new Class<?>[0]));
+
+        assertEquals(SecretGardenChallenge.State.DISCOVERED,
+                field("garden",SecretGardenChallenge.class).state());
+
+        assertNull(field("gardenArena",GardenArena.class));
+
+        campusCall("drawGardenEntrance",
+                new Class<?>[]{SpriteBatch.class},batch);
+
+        when(input.isKeyJustPressed(Input.Keys.F))
+                .thenReturn(true);
+
+        assertEquals(true,campusCall(
+                "updateGardenEntrance",new Class<?>[0]));
+
+        assertNotNull(field("gardenArena",GardenArena.class));
+    }
+
+    @Test
+    void campusGardenAchievementIncludedInFinalResult()
+            throws Exception {
+
+        var arena=enterGardenNormally();
+
+        for(Object target:gardenField(arena,"geese",List.class)) {
+            Geese goose=(Geese)target;
+
+            for(int i=0;i<goose.getRequiredFeeds();i++)
+                goose.feed();
+        }
+
+        gardenField(arena,"player",Rectangle.class)
+                .setPosition(384,420);
+
+        when(input.isKeyJustPressed(Input.Keys.F))
+                .thenReturn(true);
+
+        screen.render(0f);
+
+        assertTrue(field("garden",
+                SecretGardenChallenge.class).completed());
+
+        campusCall("finishRound",
+                new Class<?>[]{boolean.class},true);
+
+        verify(game).showEndScreen(
+                argThat(result->result.achievements().contains(
+                    uk.ac.york.eng1.goosepatrol.achievement
+                        .Achievement.SECRET_GARDEN_CONQUEROR)),
+                eq("YOU WIN!"));
+    }
+
+    @Test
+    void campusTrainingTargetAvoidsPlayerAndGeese()
+            throws Exception {
+
+        Rectangle target=(Rectangle)campusCall(
+                "nearbyTrainingTarget",
+                new Class<?>[]{float.class,float.class},
+                32f,32f);
+
+        assertNotNull(target);
+        assertTrue(map.getWorldBounds().contains(target));
+
+        assertFalse(target.overlaps(
+                new Rectangle(800,500,32,32)));
+
+        for(Object obj:field("geese",List.class)) {
+            Geese goose=(Geese)obj;
+
+            assertFalse(target.overlaps(
+                    goose.getBoundingRectangle()));
+        }
+
+        campusCall("prepareTrainingPickup",
+                new Class<?>[0]);
+    }
+
+    @Test
+    void campusTrainingSupplyUsesValidNearbyPosition()
+            throws Exception {
+
+        campusCall("prepareTrainingSupply",
+                new Class<?>[0]);
+
+        Rectangle target=field("supplyBounds",Rectangle.class);
+
+        assertNotNull(target);
+        assertTrue(map.getWorldBounds().contains(target));
+
+        assertFalse(target.overlaps(
+                new Rectangle(800,500,32,32)));
+    }
+
 }

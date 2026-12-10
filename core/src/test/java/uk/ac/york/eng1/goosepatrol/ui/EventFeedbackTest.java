@@ -83,4 +83,70 @@ class EventFeedbackTest {
         assertThrows(IllegalArgumentException.class,
                 ()->f.update(Float.NaN));
     }
+
+    @Test
+    void allEventTypesRenderTheirNoticeAndWorldFeedback() {
+        var batch=org.mockito.Mockito.mock(
+                com.badlogic.gdx.graphics.g2d.SpriteBatch.class);
+        var font=org.mockito.Mockito.mock(
+                com.badlogic.gdx.graphics.g2d.BitmapFont.class);
+        var pixel=org.mockito.Mockito.mock(
+                com.badlogic.gdx.graphics.Texture.class);
+        var icons=org.mockito.Mockito.mock(ItemIcons.class);
+
+        org.mockito.Mockito.when(icons.getByPath(
+                org.mockito.ArgumentMatchers.anyString()))
+                .thenReturn(pixel);
+
+        for(Type type:Type.values()) {
+            var f=new EventFeedback();
+            f.add(type,200,300,10);
+
+            f.drawWorld(batch,pixel,font,icons);
+            f.drawNotice(batch,pixel,font,icons,1280,720);
+
+            org.mockito.Mockito.verify(font,
+                    org.mockito.Mockito.atLeastOnce()).draw(
+                    org.mockito.ArgumentMatchers.eq(batch),
+                    org.mockito.ArgumentMatchers.eq(f.currentNotice().title()),
+                    org.mockito.ArgumentMatchers.anyFloat(),
+                    org.mockito.ArgumentMatchers.anyFloat());
+
+            assertEquals(type,f.currentNotice().type());
+        }
+    }
+
+    @Test
+    void expiredEventDoesNotDrawNotice() {
+        var batch=org.mockito.Mockito.mock(
+                com.badlogic.gdx.graphics.g2d.SpriteBatch.class);
+        var font=org.mockito.Mockito.mock(
+                com.badlogic.gdx.graphics.g2d.BitmapFont.class);
+        var pixel=org.mockito.Mockito.mock(
+                com.badlogic.gdx.graphics.Texture.class);
+        var icons=org.mockito.Mockito.mock(ItemIcons.class);
+
+        var f=new EventFeedback();
+        f.add(Type.RAIN,0,0,0);
+        f.update(4f);
+
+        f.drawNotice(batch,pixel,font,icons,1280,720);
+
+        org.mockito.Mockito.verifyNoInteractions(batch,font,icons);
+    }
+
+    @Test
+    void invalidRainDimensionsDoNotRender() {
+        var batch=org.mockito.Mockito.mock(
+                com.badlogic.gdx.graphics.g2d.SpriteBatch.class);
+        var pixel=org.mockito.Mockito.mock(
+                com.badlogic.gdx.graphics.Texture.class);
+
+        var f=new EventFeedback();
+        f.drawRain(batch,pixel,0,0,0,500,1);
+        f.drawRain(batch,pixel,0,0,500,-1,1);
+
+        org.mockito.Mockito.verifyNoInteractions(batch);
+    }
+
 }
