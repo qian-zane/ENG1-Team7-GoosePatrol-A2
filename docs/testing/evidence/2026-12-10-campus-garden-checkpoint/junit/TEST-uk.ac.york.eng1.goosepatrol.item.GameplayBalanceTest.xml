@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="uk.ac.york.eng1.goosepatrol.item.GameplayBalanceTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-10T02:51:29.021Z" hostname="ZanedeMacBook-Pro.local" time="0.001">
+  <properties/>
+  <testcase name="castOutsideBoundaryIsRejected()" classname="uk.ac.york.eng1.goosepatrol.item.GameplayBalanceTest" time="0.0"/>
+  <testcase name="diagonalDistanceUsesCircularBoundary()" classname="uk.ac.york.eng1.goosepatrol.item.GameplayBalanceTest" time="0.0"/>
+  <testcase name="nonFiniteTargetIsRejected()" classname="uk.ac.york.eng1.goosepatrol.item.GameplayBalanceTest" time="0.0"/>
+  <testcase name="castAtPlayerPositionIsAllowed()" classname="uk.ac.york.eng1.goosepatrol.item.GameplayBalanceTest" time="0.0"/>
+  <testcase name="castAtExactBoundaryIsAllowed()" classname="uk.ac.york.eng1.goosepatrol.item.GameplayBalanceTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

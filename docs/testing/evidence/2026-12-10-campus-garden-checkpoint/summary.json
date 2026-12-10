@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-10",
+  "source_commit": "23d5c62180adce67a348fb0c570ea4910f339635",
+  "tests": {
+    "tests": 696,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "coverage": {
+    "INSTRUCTION": {
+      "covered": 20441,
+      "missed": 5708,
+      "percentage": 78.17
+    },
+    "BRANCH": {
+      "covered": 1866,
+      "missed": 848,
+      "percentage": 68.75
+    },
+    "LINE": {
+      "covered": 3901,
+      "missed": 955,
+      "percentage": 80.33
+    },
+    "COMPLEXITY": {
+      "covered": 1356,
+      "missed": 718,
+      "percentage": 65.38
+    },
+    "METHOD": {
+      "covered": 584,
+      "missed": 78,
+      "percentage": 88.22
+    },
+    "CLASS": {
+      "covered": 101,
+      "missed": 6,
+      "percentage": 94.39
+    }
+  },
+  "verification": "Local automated regression checkpoint",
+  "independent_user_evaluation": false
+}

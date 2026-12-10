@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="uk.ac.york.eng1.goosepatrol.SpawnPositionFinderTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-12-10T02:51:27.021Z" hostname="ZanedeMacBook-Pro.local" time="0.013">
+  <properties/>
+  <testcase name="rejectsInvalidAttemptLimit()" classname="uk.ac.york.eng1.goosepatrol.SpawnPositionFinderTest" time="0.002"/>
+  <testcase name="nearbyPositionIsValidAndReachable()" classname="uk.ac.york.eng1.goosepatrol.SpawnPositionFinderTest" time="0.001"/>
+  <testcase name="acceptsValidPickupPosition()" classname="uk.ac.york.eng1.goosepatrol.SpawnPositionFinderTest" time="0.0"/>
+  <testcase name="nearbyPositionAvoidsBlockedDirectRoute()" classname="uk.ac.york.eng1.goosepatrol.SpawnPositionFinderTest" time="0.0"/>
+  <testcase name="stopsWhenNoPositionIsAvailable()" classname="uk.ac.york.eng1.goosepatrol.SpawnPositionFinderTest" time="0.001"/>
+  <testcase name="rejectsPickupOutsideWorld()" classname="uk.ac.york.eng1.goosepatrol.SpawnPositionFinderTest" time="0.001"/>
+  <testcase name="rejectsOverlapWithExistingPickup()" classname="uk.ac.york.eng1.goosepatrol.SpawnPositionFinderTest" time="0.0"/>
+  <testcase name="nearbyPositionFailsWhenWorldIsOccupied()" classname="uk.ac.york.eng1.goosepatrol.SpawnPositionFinderTest" time="0.0"/>
+  <testcase name="rejectsPickupInsideObstacle()" classname="uk.ac.york.eng1.goosepatrol.SpawnPositionFinderTest" time="0.0"/>
+  <testcase name="detectsObstacleCollision()" classname="uk.ac.york.eng1.goosepatrol.SpawnPositionFinderTest" time="0.0"/>
+  <testcase name="rejectsOversizedPickup()" classname="uk.ac.york.eng1.goosepatrol.SpawnPositionFinderTest" time="0.001"/>
+  <testcase name="generatesFiveNonOverlappingPositions()" classname="uk.ac.york.eng1.goosepatrol.SpawnPositionFinderTest" time="0.0"/>
+  <testcase name="findsValidRandomPosition()" classname="uk.ac.york.eng1.goosepatrol.SpawnPositionFinderTest" time="0.0"/>
+  <testcase name="permitsUnobstructedArea()" classname="uk.ac.york.eng1.goosepatrol.SpawnPositionFinderTest" time="0.001"/>
+  <system-out><![CDATA[Collision areas loaded:1
+Collision areas loaded:1
+Collision areas loaded:1
+Collision areas loaded:1
+Collision areas loaded:1
+Collision areas loaded:1
+Collision areas loaded:1
+Collision areas loaded:1
+Collision areas loaded:1
+Collision areas loaded:1
+Collision areas loaded:1
+Collision areas loaded:1
+Collision areas loaded:1
+Collision areas loaded:1
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

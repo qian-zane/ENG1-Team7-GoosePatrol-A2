@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="uk.ac.york.eng1.goosepatrol.hidden_event.AdventureEventTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-12-10T02:51:28.939Z" hostname="ZanedeMacBook-Pro.local" time="0.002">
+  <properties/>
+  <testcase name="quietCornerRequiresTimeAndRestoresGradually()" classname="uk.ac.york.eng1.goosepatrol.hidden_event.AdventureEventTest" time="0.0"/>
+  <testcase name="quietCornerCannotBeFarmed()" classname="uk.ac.york.eng1.goosepatrol.hidden_event.AdventureEventTest" time="0.0"/>
+  <testcase name="supportsFiveDistinctTypes()" classname="uk.ac.york.eng1.goosepatrol.hidden_event.AdventureEventTest" time="0.001"/>
+  <testcase name="duckDiscoveryIsRecorded()" classname="uk.ac.york.eng1.goosepatrol.hidden_event.AdventureEventTest" time="0.0"/>
+  <testcase name="movingOrLeavingPreventsRecovery()" classname="uk.ac.york.eng1.goosepatrol.hidden_event.AdventureEventTest" time="0.0"/>
+  <testcase name="ambushOnlyAcceleratesNearbyGeese()" classname="uk.ac.york.eng1.goosepatrol.hidden_event.AdventureEventTest" time="0.0"/>
+  <testcase name="freshEventStartsUnactivated()" classname="uk.ac.york.eng1.goosepatrol.hidden_event.AdventureEventTest" time="0.0"/>
+  <testcase name="pauseFreezesHazardsAndRecovery()" classname="uk.ac.york.eng1.goosepatrol.hidden_event.AdventureEventTest" time="0.0"/>
+  <testcase name="rainOnlySlowsPlayersInsidePuddles()" classname="uk.ac.york.eng1.goosepatrol.hidden_event.AdventureEventTest" time="0.0"/>
+  <testcase name="hiddenZonesHaveNoEffectsBeforeDiscovery()" classname="uk.ac.york.eng1.goosepatrol.hidden_event.AdventureEventTest" time="0.0"/>
+  <testcase name="rediscoveryDoesNotRestartExpiredHazard()" classname="uk.ac.york.eng1.goosepatrol.hidden_event.AdventureEventTest" time="0.0"/>
+  <testcase name="unusedRecoveryIsPreservedAtFullHealth()" classname="uk.ac.york.eng1.goosepatrol.hidden_event.AdventureEventTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

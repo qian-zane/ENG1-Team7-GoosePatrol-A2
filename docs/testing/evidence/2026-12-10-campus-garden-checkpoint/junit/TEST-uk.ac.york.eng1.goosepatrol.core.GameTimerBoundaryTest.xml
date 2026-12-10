@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="uk.ac.york.eng1.goosepatrol.core.GameTimerBoundaryTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-10T02:51:28.533Z" hostname="ZanedeMacBook-Pro.local" time="0.002">
+  <properties/>
+  <testcase name="negativeDeltaRejected()" classname="uk.ac.york.eng1.goosepatrol.core.GameTimerBoundaryTest" time="0.0"/>
+  <testcase name="nonFiniteDeltaRejected()" classname="uk.ac.york.eng1.goosepatrol.core.GameTimerBoundaryTest" time="0.0"/>
+  <testcase name="repeatedPauseAndResume()" classname="uk.ac.york.eng1.goosepatrol.core.GameTimerBoundaryTest" time="0.0"/>
+  <testcase name="expiredTimerRemainsAtZero()" classname="uk.ac.york.eng1.goosepatrol.core.GameTimerBoundaryTest" time="0.0"/>
+  <testcase name="expiredTimerDisplaysZero()" classname="uk.ac.york.eng1.goosepatrol.core.GameTimerBoundaryTest" time="0.001"/>
+  <testcase name="resetAfterExpiry()" classname="uk.ac.york.eng1.goosepatrol.core.GameTimerBoundaryTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

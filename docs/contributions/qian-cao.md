@@ -682,3 +682,19 @@ AI assistance supported implementation, testing and documentation.
 Qian Cao directed the changes, executed the local commands and
 reviewed the reported test and visual results.
 Independent participant retesting remains pending.
+
+## 10 December 2026: Campus and hidden event expansion
+
+Implemented and iteratively playtested the campus expansion,
+secret garden challenge, spatial hidden events, event feedback,
+road connectivity, supply station presentation and camera scale.
+
+- Source commit: `23d5c62180adce67a348fb0c570ea4910f339635`
+- Local regression results: 696 tests, zero failures,
+  errors or skipped tests.
+- Development record: [Campus and hidden events](../planning/development-history/2026-12-10-campus-and-hidden-events.md)
+- Test evidence: [Checkpoint evidence](../testing/evidence/2026-12-10-campus-garden-checkpoint/)
+
+AI-assisted development was used for implementation suggestions,
+patch generation and documentation. Local execution, visual
+review and acceptance were performed by the developer.

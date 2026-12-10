@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="uk.ac.york.eng1.goosepatrol.core.DifficultyWaveTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-10T02:51:27.184Z" hostname="ZanedeMacBook-Pro.local" time="0.004">
+  <properties/>
+  <testcase name="normalProgression()" classname="uk.ac.york.eng1.goosepatrol.core.DifficultyWaveTest" time="0.0"/>
+  <testcase name="hardProgression()" classname="uk.ac.york.eng1.goosepatrol.core.DifficultyWaveTest" time="0.0"/>
+  <testcase name="completeWaveSchedules()" classname="uk.ac.york.eng1.goosepatrol.core.DifficultyWaveTest" time="0.002"/>
+  <testcase name="invalidWavesRejected()" classname="uk.ac.york.eng1.goosepatrol.core.DifficultyWaveTest" time="0.0"/>
+  <testcase name="easyProgression()" classname="uk.ac.york.eng1.goosepatrol.core.DifficultyWaveTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

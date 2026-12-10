@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="uk.ac.york.eng1.goosepatrol.item.SpecialItemTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-12-10T02:51:29.074Z" hostname="ZanedeMacBook-Pro.local" time="0.003">
+  <properties/>
+  <testcase name="pausePreservesItemDuration()" classname="uk.ac.york.eng1.goosepatrol.item.SpecialItemTest" time="0.0"/>
+  <testcase name="energyDrinkBoostsPlayer()" classname="uk.ac.york.eng1.goosepatrol.item.SpecialItemTest" time="0.0"/>
+  <testcase name="frozenPeasSlowGeese()" classname="uk.ac.york.eng1.goosepatrol.item.SpecialItemTest" time="0.0"/>
+  <testcase name="goldenCornFullyFeedsNearestGoose()" classname="uk.ac.york.eng1.goosepatrol.item.SpecialItemTest" time="0.0"/>
+  <testcase name="partiallyElapsedEffectCannotWasteAnotherItem()" classname="uk.ac.york.eng1.goosepatrol.item.SpecialItemTest" time="0.001"/>
+  <testcase name="exhaustedItemCannotActivateEffect()" classname="uk.ac.york.eng1.goosepatrol.item.SpecialItemTest" time="0.0"/>
+  <testcase name="boostExpiresAfterEightSeconds()" classname="uk.ac.york.eng1.goosepatrol.item.SpecialItemTest" time="0.0"/>
+  <testcase name="timeWatchFreezesGeese()" classname="uk.ac.york.eng1.goosepatrol.item.SpecialItemTest" time="0.0"/>
+  <testcase name="immediateRepeatedUseDoesNotWasteItem()" classname="uk.ac.york.eng1.goosepatrol.item.SpecialItemTest" time="0.0"/>
+  <testcase name="goldenCornMissPreservesQuantity()" classname="uk.ac.york.eng1.goosepatrol.item.SpecialItemTest" time="0.0"/>
+  <testcase name="goldenCornAppliesThreeFeedsToBossLikeTarget()" classname="uk.ac.york.eng1.goosepatrol.item.SpecialItemTest" time="0.001"/>
+  <testcase name="freezeTakesPriorityOverSlow()" classname="uk.ac.york.eng1.goosepatrol.item.SpecialItemTest" time="0.0"/>
+  <testcase name="effectCanBeRefreshedDuringFinalSecond()" classname="uk.ac.york.eng1.goosepatrol.item.SpecialItemTest" time="0.0"/>
+  <testcase name="potionSelectsOnlyAvailableEffect()" classname="uk.ac.york.eng1.goosepatrol.item.SpecialItemTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

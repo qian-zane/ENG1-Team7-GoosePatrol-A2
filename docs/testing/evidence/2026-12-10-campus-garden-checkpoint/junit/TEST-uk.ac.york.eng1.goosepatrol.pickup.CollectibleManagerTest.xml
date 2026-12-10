@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="uk.ac.york.eng1.goosepatrol.pickup.CollectibleManagerTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-10T02:51:29.374Z" hostname="ZanedeMacBook-Pro.local" time="0.003">
+  <properties/>
+  <testcase name="pickupsDoNotOverlap()" classname="uk.ac.york.eng1.goosepatrol.pickup.CollectibleManagerTest" time="0.001"/>
+  <testcase name="avoidsOccupiedArea()" classname="uk.ac.york.eng1.goosepatrol.pickup.CollectibleManagerTest" time="0.0"/>
+  <testcase name="clearRemovesAllPickups()" classname="uk.ac.york.eng1.goosepatrol.pickup.CollectibleManagerTest" time="0.0"/>
+  <testcase name="distantPlayerCannotCollect()" classname="uk.ac.york.eng1.goosepatrol.pickup.CollectibleManagerTest" time="0.0"/>
+  <testcase name="spawnsRequestedNumber()" classname="uk.ac.york.eng1.goosepatrol.pickup.CollectibleManagerTest" time="0.001"/>
+  <testcase name="pickupRemovedAfterCollection()" classname="uk.ac.york.eng1.goosepatrol.pickup.CollectibleManagerTest" time="0.0"/>
+  <testcase name="cannotCollectSamePickupTwice()" classname="uk.ac.york.eng1.goosepatrol.pickup.CollectibleManagerTest" time="0.0"/>
+  <testcase name="pickupAddsItemToInventory()" classname="uk.ac.york.eng1.goosepatrol.pickup.CollectibleManagerTest" time="0.001"/>
+  <testcase name="collectionDoesNotCountAsItemUse()" classname="uk.ac.york.eng1.goosepatrol.pickup.CollectibleManagerTest" time="0.0"/>
+  <testcase name="pickupListCannotBeModified()" classname="uk.ac.york.eng1.goosepatrol.pickup.CollectibleManagerTest" time="0.0"/>
+  <system-out><![CDATA[Collision areas loaded:0
+Collision areas loaded:0
+Collision areas loaded:0
+Collision areas loaded:0
+Collision areas loaded:0
+Collision areas loaded:0
+Collision areas loaded:0
+Collision areas loaded:0
+Collision areas loaded:0
+Collision areas loaded:0
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
