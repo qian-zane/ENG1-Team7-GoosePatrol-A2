@@ -64,6 +64,20 @@ jobs:
           if grep -q '^jacocoTestReport ' "$RUNNER_TEMP/core-tasks.txt"; then
             ./gradlew --no-daemon :core:jacocoTestReport
           fi
+      - name: Use verified v1.7.2 release artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(sed -n 's/^projectVersion=//p' gradle.properties | tr -d '\r')
+          if [ "$VERSION" = "1.7.2" ]; then
+            RELEASE_DIR=$(mktemp -d)
+            gh release download v1.7.2-delivery-review \
+              --pattern GoosePatrol-1.7.2.jar \
+              --dir "$RELEASE_DIR"
+            echo "2457ab5fdb2761614e17e67b3bb6bcee0e67658fe92cb0422a689bd17984210f  $RELEASE_DIR/GoosePatrol-1.7.2.jar" | sha256sum -c -
+            cp "$RELEASE_DIR/GoosePatrol-1.7.2.jar" lwjgl3/build/libs/GoosePatrol-1.7.2.jar
+            rm -rf "$RELEASE_DIR"
+          fi
       - name: Put the website and the deliverables together
         run: |
           python3 tools/build_site.py
