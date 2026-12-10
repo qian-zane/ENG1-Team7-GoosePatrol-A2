@@ -1,0 +1,29 @@
+core/src/main/java/uk/ac/york/eng1/goosepatrol/core/GameScreen.java:141:    private final KeyboardInput keyboard = new KeyboardInput();
+core/src/main/java/uk/ac/york/eng1/goosepatrol/core/GameScreen.java:346:        if (Gdx.input.isKeyJustPressed(Input.Keys.F3)) {
+core/src/main/java/uk/ac/york/eng1/goosepatrol/core/GameScreen.java:1087:                && Gdx.input.isKeyJustPressed(Input.Keys.F4)
+core/src/main/java/uk/ac/york/eng1/goosepatrol/core/GameScreen.java:1117:        if(Gdx.input.isKeyJustPressed(Input.Keys.F)) {
+core/src/main/java/uk/ac/york/eng1/goosepatrol/core/GardenArena.java:128:                    && Gdx.input.isKeyJustPressed(Input.Keys.F))
+core/src/main/java/uk/ac/york/eng1/goosepatrol/mechanics/KeyboardInput.java:73:            case Keys.F:
+core/src/main/java/uk/ac/york/eng1/goosepatrol/mechanics/KeyboardInput.java:76:            case Keys.C:
+core/src/main/java/uk/ac/york/eng1/goosepatrol/mechanics/KeyboardInput.java:78:            case Keys.T:
+core/src/main/java/uk/ac/york/eng1/goosepatrol/ui/FullscreenToggle.java:15:        if (!Gdx.input.isKeyJustPressed(Input.Keys.F11)) {
+core/src/main/java/uk/ac/york/eng1/goosepatrol/ui/ScreenshotCapture.java:18:        if (!Gdx.input.isKeyJustPressed(Input.Keys.F12)) {
+core/src/test/java/uk/ac/york/eng1/goosepatrol/core/GameScreenIntegrationTest.java:434:        when(input.isKeyJustPressed(Input.Keys.F3)).thenReturn(true);
+core/src/test/java/uk/ac/york/eng1/goosepatrol/core/GameScreenIntegrationTest.java:438:        when(input.isKeyJustPressed(Input.Keys.F3)).thenReturn(false);
+core/src/test/java/uk/ac/york/eng1/goosepatrol/core/GameScreenIntegrationTest.java:443:        when(input.isKeyJustPressed(Input.Keys.F3)).thenReturn(true);
+core/src/test/java/uk/ac/york/eng1/goosepatrol/core/GameScreenIntegrationTest.java:891:            when(input.isKeyJustPressed(Input.Keys.F))
+core/src/test/java/uk/ac/york/eng1/goosepatrol/core/GameScreenIntegrationTest.java:917:            when(input.isKeyJustPressed(Input.Keys.F))
+core/src/test/java/uk/ac/york/eng1/goosepatrol/core/GameScreenIntegrationTest.java:1041:            when(input.isKeyJustPressed(Input.Keys.F))
+core/src/test/java/uk/ac/york/eng1/goosepatrol/core/GameScreenIntegrationTest.java:1050:            when(input.isKeyJustPressed(Input.Keys.F))
+core/src/test/java/uk/ac/york/eng1/goosepatrol/core/GameScreenIntegrationTest.java:1066:        when(input.isKeyJustPressed(Input.Keys.F)).thenReturn(true);
+core/src/test/java/uk/ac/york/eng1/goosepatrol/core/GameScreenIntegrationTest.java:1126:        when(input.isKeyJustPressed(Input.Keys.F))
+core/src/test/java/uk/ac/york/eng1/goosepatrol/core/GameScreenIntegrationTest.java:1367:        when(input.isKeyJustPressed(Input.Keys.F))
+core/src/test/java/uk/ac/york/eng1/goosepatrol/core/GameScreenIntegrationTest.java:1392:        when(input.isKeyJustPressed(Input.Keys.F))
+core/src/test/java/uk/ac/york/eng1/goosepatrol/mechanics/InputCoverageTest.java:98:        new KeyboardInput().update(sprite,inventory);
+core/src/test/java/uk/ac/york/eng1/goosepatrol/mechanics/InputCoverageTest.java:107:        new KeyboardInput().update(sprite,inventory);
+core/src/test/java/uk/ac/york/eng1/goosepatrol/mechanics/InputCoverageTest.java:124:        var keyboard = new KeyboardInput(m);
+core/src/test/java/uk/ac/york/eng1/goosepatrol/mechanics/InputCoverageTest.java:127:        assertTrue(keyboard.processInput(code,sprite,inventory));
+core/src/test/java/uk/ac/york/eng1/goosepatrol/mechanics/InputCoverageTest.java:138:        assertFalse(new KeyboardInput().processInput(
+core/src/test/java/uk/ac/york/eng1/goosepatrol/mechanics/InputCoverageTest.java:145:        var k = new KeyboardInput();
+core/src/test/java/uk/ac/york/eng1/goosepatrol/mechanics/InputCoverageTest.java:159:        var k = new KeyboardInput();
+core/src/test/java/uk/ac/york/eng1/goosepatrol/ui/ResourceCoverageTest.java:38:        when(Gdx.input.isKeyJustPressed(Input.Keys.F11))
