@@ -59,6 +59,20 @@ def build_site(root, jar):
                        if item.is_file() and item.name != "files.json")
         (destination / "files.json").write_text(json.dumps(files), encoding="utf-8")
 
+    # Curated developer screenshots; do not copy private evaluation records.
+    screenshot_source = (
+        root / "docs/evidence/v1.7.2/visual-review/screenshots"
+    )
+    screenshot_destination = output / "gameplay"
+    screenshot_destination.mkdir(exist_ok=True)
+    screenshots = []
+    if screenshot_source.is_dir():
+        for item in sorted(screenshot_source.glob("goose-patrol_*.png")):
+            shutil.copy2(item, screenshot_destination / item.name)
+            screenshots.append(item.name)
+    (screenshot_destination / "files.json").write_text(
+        json.dumps(screenshots), encoding="utf-8")
+
     # Preserve the existing download URL even if the Gradle project version changes.
     shutil.copy2(jar, output / jar.name)
     if jar.name != "GoosePatrol-1.0.0.jar":
