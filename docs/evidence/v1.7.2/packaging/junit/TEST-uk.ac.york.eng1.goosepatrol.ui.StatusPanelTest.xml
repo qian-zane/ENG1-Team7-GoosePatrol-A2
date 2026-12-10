@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="uk.ac.york.eng1.goosepatrol.ui.StatusPanelTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-10T03:41:28.703Z" hostname="ZanedeMacBook-Pro.local" time="0.031">
+  <properties/>
+  <testcase name="lowComposureDisplaysCautionMessage()" classname="uk.ac.york.eng1.goosepatrol.ui.StatusPanelTest" time="0.025"/>
+  <testcase name="criticalComposureDisplaysDangerMessageAndBorder()" classname="uk.ac.york.eng1.goosepatrol.ui.StatusPanelTest" time="0.002"/>
+  <testcase name="wavesDisplayProgressAndRemainingGeese()" classname="uk.ac.york.eng1.goosepatrol.ui.StatusPanelTest" time="0.0"/>
+  <testcase name="countersDisplayActualItemAndEventTotals()" classname="uk.ac.york.eng1.goosepatrol.ui.StatusPanelTest" time="0.001"/>
+  <testcase name="composureWarningClearsAfterRecovery()" classname="uk.ac.york.eng1.goosepatrol.ui.StatusPanelTest" time="0.0"/>
+  <testcase name="barClampsNegativeAndExcessiveValues()" classname="uk.ac.york.eng1.goosepatrol.ui.StatusPanelTest" time="0.001"/>
+  <testcase name="composureWarningThresholds()" classname="uk.ac.york.eng1.goosepatrol.ui.StatusPanelTest" time="0.0"/>
+  <testcase name="playerStatusShowsComposureStaminaAndTime()" classname="uk.ac.york.eng1.goosepatrol.ui.StatusPanelTest" time="0.001"/>
+  <testcase name="effectDisplaysIconAndRoundedRemainingTime()" classname="uk.ac.york.eng1.goosepatrol.ui.StatusPanelTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

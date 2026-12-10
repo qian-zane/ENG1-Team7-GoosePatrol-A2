@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="uk.ac.york.eng1.goosepatrol.mechanics.PlayerAnimationTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-10T03:41:28.476Z" hostname="ZanedeMacBook-Pro.local" time="0.001">
+  <properties/>
+  <testcase name="startsIdle()" classname="uk.ac.york.eng1.goosepatrol.mechanics.PlayerAnimationTest" time="0.0"/>
+  <testcase name="stoppingRestoresIdle()" classname="uk.ac.york.eng1.goosepatrol.mechanics.PlayerAnimationTest" time="0.0"/>
+  <testcase name="blockedMovementDoesNotAnimate()" classname="uk.ac.york.eng1.goosepatrol.mechanics.PlayerAnimationTest" time="0.0"/>
+  <testcase name="facingFollowsHorizontalMovement()" classname="uk.ac.york.eng1.goosepatrol.mechanics.PlayerAnimationTest" time="0.001"/>
+  <testcase name="movementAdvancesAnimation()" classname="uk.ac.york.eng1.goosepatrol.mechanics.PlayerAnimationTest" time="0.0"/>
+  <testcase name="sprintAdvancesFaster()" classname="uk.ac.york.eng1.goosepatrol.mechanics.PlayerAnimationTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

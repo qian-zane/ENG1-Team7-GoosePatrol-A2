@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="uk.ac.york.eng1.goosepatrol.WorldBoundsTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-12-10T03:41:26.010Z" hostname="ZanedeMacBook-Pro.local" time="0.005">
+  <properties/>
+  <testcase name="acceptsRectangleInsideWorld()" classname="uk.ac.york.eng1.goosepatrol.WorldBoundsTest" time="0.0"/>
+  <testcase name="clampsVerticalMovement()" classname="uk.ac.york.eng1.goosepatrol.WorldBoundsTest" time="0.0"/>
+  <testcase name="rejectsNegativeCoordinates()" classname="uk.ac.york.eng1.goosepatrol.WorldBoundsTest" time="0.0"/>
+  <testcase name="acceptsExactWorldBoundary()" classname="uk.ac.york.eng1.goosepatrol.WorldBoundsTest" time="0.001"/>
+  <testcase name="supportsDifferentMapDimensions()" classname="uk.ac.york.eng1.goosepatrol.WorldBoundsTest" time="0.0"/>
+  <testcase name="centersOversizedCamera()" classname="uk.ac.york.eng1.goosepatrol.WorldBoundsTest" time="0.001"/>
+  <testcase name="rejectsInvalidWorldDimensions()" classname="uk.ac.york.eng1.goosepatrol.WorldBoundsTest" time="0.0"/>
+  <testcase name="rejectsRectangleOutsideRightBoundary()" classname="uk.ac.york.eng1.goosepatrol.WorldBoundsTest" time="0.0"/>
+  <testcase name="clampsCameraToWorldEdges()" classname="uk.ac.york.eng1.goosepatrol.WorldBoundsTest" time="0.0"/>
+  <testcase name="rejectsRectangleOutsideTopBoundary()" classname="uk.ac.york.eng1.goosepatrol.WorldBoundsTest" time="0.0"/>
+  <testcase name="rejectsZeroSizedRectangle()" classname="uk.ac.york.eng1.goosepatrol.WorldBoundsTest" time="0.0"/>
+  <testcase name="clampsHorizontalMovement()" classname="uk.ac.york.eng1.goosepatrol.WorldBoundsTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

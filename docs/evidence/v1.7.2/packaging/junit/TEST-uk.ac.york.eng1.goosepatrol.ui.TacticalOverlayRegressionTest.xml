@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="uk.ac.york.eng1.goosepatrol.ui.TacticalOverlayRegressionTest" tests="15" skipped="0" failures="0" errors="0" timestamp="2026-12-10T03:41:28.735Z" hostname="ZanedeMacBook-Pro.local" time="0.019">
+  <properties/>
+  <testcase name="outOfRangeTargetDisplaysWarning()" classname="uk.ac.york.eng1.goosepatrol.ui.TacticalOverlayRegressionTest" time="0.006"/>
+  <testcase name="validTargetDoesNotDisplayWarning()" classname="uk.ac.york.eng1.goosepatrol.ui.TacticalOverlayRegressionTest" time="0.007"/>
+  <testcase name="feedingProgressCannotExceedFullWidth()" classname="uk.ac.york.eng1.goosepatrol.ui.TacticalOverlayRegressionTest" time="0.0"/>
+  <testcase name="invalidDimensionsAreRejected()" classname="uk.ac.york.eng1.goosepatrol.ui.TacticalOverlayRegressionTest" time="0.001"/>
+  <testcase name="availableSupplyDisplaysReadyStatus()" classname="uk.ac.york.eng1.goosepatrol.ui.TacticalOverlayRegressionTest" time="0.0"/>
+  <testcase name="radarDrawsObstacleAtProjectedLocation()" classname="uk.ac.york.eng1.goosepatrol.ui.TacticalOverlayRegressionTest" time="0.0"/>
+  <testcase name="chargeWarningDrawsDashedArrow()" classname="uk.ac.york.eng1.goosepatrol.ui.TacticalOverlayRegressionTest" time="0.001"/>
+  <testcase name="projectionPreservesRelativePosition()" classname="uk.ac.york.eng1.goosepatrol.ui.TacticalOverlayRegressionTest" time="0.0"/>
+  <testcase name="supplyCooldownRoundsUpRemainingSeconds()" classname="uk.ac.york.eng1.goosepatrol.ui.TacticalOverlayRegressionTest" time="0.001"/>
+  <testcase name="obstacleProjectionPreservesGeometry()" classname="uk.ac.york.eng1.goosepatrol.ui.TacticalOverlayRegressionTest" time="0.0"/>
+  <testcase name="negativeFeedingProgressClampsToZero()" classname="uk.ac.york.eng1.goosepatrol.ui.TacticalOverlayRegressionTest" time="0.0"/>
+  <testcase name="obstacleProjectionClipsWorldEdges()" classname="uk.ac.york.eng1.goosepatrol.ui.TacticalOverlayRegressionTest" time="0.0"/>
+  <testcase name="radarMarkersRemainInsideBoundary()" classname="uk.ac.york.eng1.goosepatrol.ui.TacticalOverlayRegressionTest" time="0.001"/>
+  <testcase name="projectionClampsOutsideWorld()" classname="uk.ac.york.eng1.goosepatrol.ui.TacticalOverlayRegressionTest" time="0.0"/>
+  <testcase name="absentSupplyDoesNotDisplayCooldown()" classname="uk.ac.york.eng1.goosepatrol.ui.TacticalOverlayRegressionTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

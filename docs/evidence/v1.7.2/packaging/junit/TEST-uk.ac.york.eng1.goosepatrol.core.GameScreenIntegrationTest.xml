@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" tests="62" skipped="0" failures="0" errors="0" timestamp="2026-12-10T03:41:26.164Z" hostname="ZanedeMacBook-Pro.local" time="1.678">
+  <properties/>
+  <testcase name="sprintWithoutMovementDoesNotConsumeStamina()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.618"/>
+  <testcase name="tutorialSwitchRequiresActualQAndEInput()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.039"/>
+  <testcase name="gardenMovementCannotCrossArenaBoundary()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.078"/>
+  <testcase name="inventoryClickIsHandledDuringGameplay()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.022"/>
+  <testcase name="gardenClearRequiresApproachingChestBeforeClaim()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.05"/>
+  <testcase name="campusGardenCannotBeEnteredFromFarAway()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.005"/>
+  <testcase name="campusGardenAchievementIncludedInFinalResult()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.029"/>
+  <testcase name="finalWaveCreatesBossChargeState()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.057"/>
+  <testcase name="stationaryResupplyAddsFoodAndStartsCooldown()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.005"/>
+  <testcase name="campusGardenDiscoveryDoesNotAutomaticallyEnter()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.005"/>
+  <testcase name="easyRoundCompletesThreeWaves()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.02"/>
+  <testcase name="timeoutProducesOneFinalResult()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.007"/>
+  <testcase name="gardenDrawsTargetPreviewForWorldPointer()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.083"/>
+  <testcase name="gardenCannotContinueAfterMainTimerExpires()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.005"/>
+  <testcase name="pauseMenuCanChangeDifficulty()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.003"/>
+  <testcase name="freshRoundStartsPaused()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.003"/>
+  <testcase name="campusExpiredAmbushCannotBeReactivatedByRecentering()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.003"/>
+  <testcase name="selectingOtherItemAndClickingCannotBypassTutorial()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.012"/>
+  <testcase name="losingWindowFocusPausesRound()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.002"/>
+  <testcase name="gardenTreasureCannotBeClaimedBeforeClearing()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.035"/>
+  <testcase name="unfinishedTutorialEscapeOpensDifficultyMenu()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.004"/>
+  <testcase name="campusRainDisplaysSlowdownStatus()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.004"/>
+  <testcase name="tutorialStartsWithOneGooseAndNoSupplyStation()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.009"/>
+  <testcase name="completedTutorialEnterOpensDifficultyMenu()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.004"/>
+  <testcase name="pausePreservesSupplyCooldown()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.003"/>
+  <testcase name="campusActiveZonesRenderTheirSpatialFeedback()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.01"/>
+  <testcase name="completingAllWavesProducesVictory()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.018"/>
+  <testcase name="supplyProgressCancelsWhenRoundPaused()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.003"/>
+  <testcase name="activeEffectsAreDisplayedAndAdvance()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.013"/>
+  <testcase name="campusAmbushDoesNotSpawnInsideBlockedTerrain()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.005"/>
+  <testcase name="clearingFirstWaveStartsSecond()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.006"/>
+  <testcase name="pauseAndResumePreserveElapsedTime()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.016"/>
+  <testcase name="gardenActiveFrameUpdatesSharedTimer()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.036"/>
+  <testcase name="screenLifecyclePreservesPausedRound()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.002"/>
+  <testcase name="campusTrainingTargetAvoidsPlayerAndGeese()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.004"/>
+  <testcase name="gardenEscapeReturnsAbandonedOutcome()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.003"/>
+  <testcase name="campusTrainingSupplyUsesValidNearbyPosition()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.003"/>
+  <testcase name="completedTutorialWaitsForConfirmation()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.005"/>
+  <testcase name="escapePausesRunningRound()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.004"/>
+  <testcase name="overwhelmingPressureEndsRound()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.009"/>
+  <testcase name="radarCanBeToggled()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.016"/>
+  <testcase name="gardenCreatesCorrectTargetsForEveryDifficulty()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.004"/>
+  <testcase name="pauseMenuResumeStartsRound()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.004"/>
+  <testcase name="resumeAdvancesActiveTime()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.01"/>
+  <testcase name="completedTutorialEscapeOpensDifficultyMenu()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.004"/>
+  <testcase name="campusGardenTimeoutEndsWholeRound()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.003"/>
+  <testcase name="pausedFrameDoesNotConsumeTime()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.004"/>
+  <testcase name="performanceMonitorCanBeEnabledAndDisabled()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.034"/>
+  <testcase name="pauseMenuCanReturnToMainMenu()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.003"/>
+  <testcase name="earlyWorldClickCannotConsumeTutorialFood()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.006"/>
+  <testcase name="completedTrainingGooseAdvancesToSprint()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.007"/>
+  <testcase name="gardenCameraKeepsArenaVisibleAtDifferentAspectRatios()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.102"/>
+  <testcase name="campusGardenNaturalEntryAndAbandonmentPreserveInventory()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.004"/>
+  <testcase name="gardenPauseFreezesTimerAndMovement()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.049"/>
+  <testcase name="resizePreservesWorldAspectRatio()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.002"/>
+  <testcase name="hardRoundCompletesFiveWaves()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.017"/>
+  <testcase name="secondWaveCreatesChargeState()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.02"/>
+  <testcase name="campusGardenTreasureRewardsMainInventoryOnce()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.012"/>
+  <testcase name="pauseMenuQuitExitsApplication()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.041"/>
+  <testcase name="campusGardenPausePreservesSharedCountdown()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.073"/>
+  <testcase name="campusAmbushPreservesGooseCountAndFeeding()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.002"/>
+  <testcase name="pauseMenuCanRestartRound()" classname="uk.ac.york.eng1.goosepatrol.core.GameScreenIntegrationTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

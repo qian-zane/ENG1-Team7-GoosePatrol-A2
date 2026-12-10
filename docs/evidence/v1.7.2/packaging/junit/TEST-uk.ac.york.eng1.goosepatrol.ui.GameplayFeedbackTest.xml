@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="uk.ac.york.eng1.goosepatrol.ui.GameplayFeedbackTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-12-10T03:41:28.630Z" hostname="ZanedeMacBook-Pro.local" time="0.03">
+  <properties/>
+  <testcase name="normalFeedingProgressClampsBelowZero()" classname="uk.ac.york.eng1.goosepatrol.ui.GameplayFeedbackTest" time="0.001"/>
+  <testcase name="normalFeedingProgressClampsAboveOne()" classname="uk.ac.york.eng1.goosepatrol.ui.GameplayFeedbackTest" time="0.001"/>
+  <testcase name="outsideInventoryDoesNotChangeSelection()" classname="uk.ac.york.eng1.goosepatrol.ui.GameplayFeedbackTest" time="0.004"/>
+  <testcase name="inventorySelectsSecondSlot()" classname="uk.ac.york.eng1.goosepatrol.ui.GameplayFeedbackTest" time="0.002"/>
+  <testcase name="breadUsesSixteenParticles()" classname="uk.ac.york.eng1.goosepatrol.ui.GameplayFeedbackTest" time="0.001"/>
+  <testcase name="goldenCornUsesTwelveParticles()" classname="uk.ac.york.eng1.goosepatrol.ui.GameplayFeedbackTest" time="0.001"/>
+  <testcase name="depletedItemDisplaysUnavailable()" classname="uk.ac.york.eng1.goosepatrol.ui.GameplayFeedbackTest" time="0.006"/>
+  <testcase name="radarDisplaysPlayerGeeseAndItems()" classname="uk.ac.york.eng1.goosepatrol.ui.GameplayFeedbackTest" time="0.002"/>
+  <testcase name="successfulItemFeedbackExpires()" classname="uk.ac.york.eng1.goosepatrol.ui.GameplayFeedbackTest" time="0.002"/>
+  <testcase name="availableItemDisplaysTooltip()" classname="uk.ac.york.eng1.goosepatrol.ui.GameplayFeedbackTest" time="0.005"/>
+  <testcase name="failedItemUseDisplaysFailureWithoutIcon()" classname="uk.ac.york.eng1.goosepatrol.ui.GameplayFeedbackTest" time="0.002"/>
+  <testcase name="chargeWarningDrawsEightSegmentsAndArrowhead()" classname="uk.ac.york.eng1.goosepatrol.ui.GameplayFeedbackTest" time="0.001"/>
+  <testcase name="nullFeedbackProducesNoAnimation()" classname="uk.ac.york.eng1.goosepatrol.ui.GameplayFeedbackTest" time="0.0"/>
+  <testcase name="bossDisplaysLabelAndHalfProgress()" classname="uk.ac.york.eng1.goosepatrol.ui.GameplayFeedbackTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="uk.ac.york.eng1.goosepatrol.hidden_event.PersistentWeatherTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-10T03:41:28.270Z" hostname="ZanedeMacBook-Pro.local" time="0.007">
+  <properties/>
+  <testcase name="cloudMovesDuringActiveTime()" classname="uk.ac.york.eng1.goosepatrol.hidden_event.PersistentWeatherTest" time="0.001"/>
+  <testcase name="firstThirtySecondsRemainClear()" classname="uk.ac.york.eng1.goosepatrol.hidden_event.PersistentWeatherTest" time="0.0"/>
+  <testcase name="cloudEventuallyDisappears()" classname="uk.ac.york.eng1.goosepatrol.hidden_event.PersistentWeatherTest" time="0.0"/>
+  <testcase name="repeatedWeatherStaysWithinMap()" classname="uk.ac.york.eng1.goosepatrol.hidden_event.PersistentWeatherTest" time="0.005"/>
+  <testcase name="zeroDeltaFreezesWeather()" classname="uk.ac.york.eng1.goosepatrol.hidden_event.PersistentWeatherTest" time="0.0"/>
+  <testcase name="noCloudAtRoundStart()" classname="uk.ac.york.eng1.goosepatrol.hidden_event.PersistentWeatherTest" time="0.0"/>
+  <testcase name="rejectsInvalidTime()" classname="uk.ac.york.eng1.goosepatrol.hidden_event.PersistentWeatherTest" time="0.001"/>
+  <testcase name="cloudAppearsWithinFirstMinute()" classname="uk.ac.york.eng1.goosepatrol.hidden_event.PersistentWeatherTest" time="0.0"/>
+  <testcase name="newRoundResetsWeather()" classname="uk.ac.york.eng1.goosepatrol.hidden_event.PersistentWeatherTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

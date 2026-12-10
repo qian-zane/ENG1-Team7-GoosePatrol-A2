@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="uk.ac.york.eng1.goosepatrol.core.MenuInteractionTest" tests="21" skipped="0" failures="0" errors="0" timestamp="2026-12-10T03:41:27.848Z" hostname="ZanedeMacBook-Pro.local" time="0.133">
+  <properties/>
+  <testcase name="pauseAudioSelectionWrapsToBack()" classname="uk.ac.york.eng1.goosepatrol.core.MenuInteractionTest" time="0.041"/>
+  <testcase name="difficultyMenuSelectsHard()" classname="uk.ac.york.eng1.goosepatrol.core.MenuInteractionTest" time="0.004"/>
+  <testcase name="restartRequiresExplicitConfirmation()" classname="uk.ac.york.eng1.goosepatrol.core.MenuInteractionTest" time="0.003"/>
+  <testcase name="playOpensTutorialChoiceWithoutStartingRound()" classname="uk.ac.york.eng1.goosepatrol.core.MenuInteractionTest" time="0.002"/>
+  <testcase name="pauseHelpAndAudioPages()" classname="uk.ac.york.eng1.goosepatrol.core.MenuInteractionTest" time="0.014"/>
+  <testcase name="pauseConfirmationCanBeCancelledWithEscape()" classname="uk.ac.york.eng1.goosepatrol.core.MenuInteractionTest" time="0.005"/>
+  <testcase name="mainMenuStartsEasyRound()" classname="uk.ac.york.eng1.goosepatrol.core.MenuInteractionTest" time="0.004"/>
+  <testcase name="helpCanReplayInteractiveTutorial()" classname="uk.ac.york.eng1.goosepatrol.core.MenuInteractionTest" time="0.004"/>
+  <testcase name="difficultyMenuSelectsHardWithWasd()" classname="uk.ac.york.eng1.goosepatrol.core.MenuInteractionTest" time="0.002"/>
+  <testcase name="mainMenuExitWrapsSelection()" classname="uk.ac.york.eng1.goosepatrol.core.MenuInteractionTest" time="0.002"/>
+  <testcase name="pauseAudioKeyboardAdjustsSoundVolume()" classname="uk.ac.york.eng1.goosepatrol.core.MenuInteractionTest" time="0.005"/>
+  <testcase name="restartConfirmationDefaultsToCancel()" classname="uk.ac.york.eng1.goosepatrol.core.MenuInteractionTest" time="0.004"/>
+  <testcase name="pauseAudioCanPreviewAndReturn()" classname="uk.ac.york.eng1.goosepatrol.core.MenuInteractionTest" time="0.006"/>
+  <testcase name="leaderboardCyclesDifficulty()" classname="uk.ac.york.eng1.goosepatrol.core.MenuInteractionTest" time="0.004"/>
+  <testcase name="mainMenuSettingsAdjustMusicAndMute()" classname="uk.ac.york.eng1.goosepatrol.core.MenuInteractionTest" time="0.011"/>
+  <testcase name="pauseAudioMouseAdjustsMusicAndSound()" classname="uk.ac.york.eng1.goosepatrol.core.MenuInteractionTest" time="0.007"/>
+  <testcase name="tutorialChoiceEscapeReturnsToMainMenu()" classname="uk.ac.york.eng1.goosepatrol.core.MenuInteractionTest" time="0.003"/>
+  <testcase name="mainMenuHelpReturnsWithoutStartingGame()" classname="uk.ac.york.eng1.goosepatrol.core.MenuInteractionTest" time="0.005"/>
+  <testcase name="pauseMenuResumesWithKeyboard()" classname="uk.ac.york.eng1.goosepatrol.core.MenuInteractionTest" time="0.001"/>
+  <testcase name="pauseHelpEnterReturnsToMainPage()" classname="uk.ac.york.eng1.goosepatrol.core.MenuInteractionTest" time="0.005"/>
+  <testcase name="playCanStartInteractiveTutorial()" classname="uk.ac.york.eng1.goosepatrol.core.MenuInteractionTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
