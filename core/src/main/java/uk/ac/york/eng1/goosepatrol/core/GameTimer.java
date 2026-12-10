@@ -1,3 +1,4 @@
+// A2: Modified inherited source; original A1 code retained in Git history.
 package uk.ac.york.eng1.goosepatrol.core;
 
 /** 5-minute countdown, advanced by frame delta so it freezes when not updated. */

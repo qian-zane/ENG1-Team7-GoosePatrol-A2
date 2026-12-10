@@ -1,3 +1,4 @@
+// A2: New source file introduced during Assessment 2.
 package uk.ac.york.eng1.goosepatrol.pickup;
 
 import com.badlogic.gdx.math.Rectangle;
