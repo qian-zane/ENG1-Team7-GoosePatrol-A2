@@ -106,9 +106,20 @@ public class GameScreen implements Screen {
     private float worstFrameMs;
     private float displayedWorstMs;
     private int displayedFps;
+    private final uk.ac.york.eng1.goosepatrol.ui.EventFeedback
+            eventFeedback =
+                new uk.ac.york.eng1.goosepatrol.ui.EventFeedback();
+
     private String eventMessage = "";
     private float eventMessageTime;
     private boolean duckDiscovered;
+    private final SecretGardenChallenge garden;
+    private GardenArena gardenArena;
+    private Rectangle gardenEntrance;
+    private final uk.ac.york.eng1.goosepatrol.hidden_event
+            .CampusEventZones campusEvents =
+            new uk.ac.york.eng1.goosepatrol.hidden_event
+                    .CampusEventZones();
 
     private final ItemInput input;
     private final uk.ac.york.eng1.goosepatrol.ui.PauseMenu pauseMenu =
@@ -168,9 +179,16 @@ public class GameScreen implements Screen {
         }
 
         this.game = game;
+        this.garden = new SecretGardenChallenge(game.getDifficulty());
         this.totalWaves = game.getDifficulty().totalWaves();
         this.timer = new GameTimer();
         this.mapManager = new MapManager();
+        if (!tutorialMode) {
+            gardenEntrance=findGardenEntrance();
+            if (Boolean.getBoolean("goose.debugGarden")) {
+                System.out.println("[GARDEN] Entrance: "+gardenEntrance);
+            }
+        }
         this.playerTexture = new Texture(
             Gdx.files.internal("textures/player/student.png")
         );
@@ -186,7 +204,14 @@ public class GameScreen implements Screen {
             new PolygonRegion(playerFrame, vertices, triangles)
         );
         this.player.setPosition(800f, 500f);
-        this.mapManager.getCamera().zoom = 0.5f;
+        // Preserve the original gameplay scale independently of map size.
+        var worldCamera = this.mapManager.getCamera();
+        worldCamera.viewportHeight = 1280f;
+        worldCamera.viewportWidth = 1280f
+                * Math.max(1,Gdx.graphics.getWidth())
+                / Math.max(1,Gdx.graphics.getHeight());
+        worldCamera.zoom = 0.5f;
+        worldCamera.update();
         this.hud = new HUD();
         this.bag = new Inventory(this.geese, effects, areas, game.getDifficulty());
         this.itemIcons = new ItemIcons();
@@ -210,21 +235,29 @@ public class GameScreen implements Screen {
             radarVisible = false;
         }
         // A2: Register five distinct hidden events for this round.
+        boolean expandedCampus =
+                mapManager.getWorldBounds().getWidth() >= 2048f
+                && mapManager.getWorldBounds().getHeight() >= 1536f;
 
         hiddenEvents.add(new AdventureEvent(
                 400f, 300f, AdventureEvent.Type.BACKPACK));
 
         hiddenEvents.add(new AdventureEvent(
-                1200f, 800f, AdventureEvent.Type.ANGRY_GEESE));
+                expandedCampus ? 1760f : 1200f,
+                800f, AdventureEvent.Type.ANGRY_GEESE));
 
         hiddenEvents.add(new AdventureEvent(
-                250f, 850f, AdventureEvent.Type.RELAXATION_BREAK));
+                expandedCampus ? 448f : 250f,
+                expandedCampus ? 1392f : 850f,
+                AdventureEvent.Type.RELAXATION_BREAK));
 
         hiddenEvents.add(new AdventureEvent(
                 900f, 400f, AdventureEvent.Type.RAIN));
 
         hiddenEvents.add(new AdventureEvent(
-                1350f, 850f, AdventureEvent.Type.SECRET_DUCK));
+                expandedCampus ? 1904f : 1350f,
+                expandedCampus ? 560f : 850f,
+                AdventureEvent.Type.SECRET_DUCK));
 
         List<Rectangle> occupied = new ArrayList<>();
         occupied.add(player.getBoundingRectangle());
@@ -269,6 +302,32 @@ public class GameScreen implements Screen {
 
     /** Pause input -> if RUNNING: item input, update, end checks -> draw. */
     @Override public void render(float delta) {
+        if (gardenArena!=null) {
+            var outcome=gardenArena.render(delta,timer);
+
+            if(outcome==GardenArena.Outcome.ACTIVE) return;
+
+            if(outcome==GardenArena.Outcome.CLAIMED) {
+                garden.claimReward(bag,vitals);
+                eventMessage="Secret Garden conquered! +500 bonus";
+            } else {
+                garden.abandon();
+                eventMessage="Returned from Secret Garden";
+            }
+
+            gardenArena.dispose();
+            gardenArena=null;
+            eventMessageTime=4f;
+            updateWorldCamera();
+
+            if(timer.isFinished()) {
+                checkEndConditions();
+                return;
+            }
+        }
+
+        if (!tutorialMode && state==GameState.RUNNING
+                && updateGardenEntrance()) return;
         uk.ac.york.eng1.goosepatrol.ui.FullscreenToggle.update();
 
         if (Gdx.input.isKeyJustPressed(Input.Keys.F3)) {
@@ -373,6 +432,9 @@ public class GameScreen implements Screen {
             // A2: Derive movement speed without accumulating modifiers.
             keyboard.getControls().setPlayerVelocity(
                     basePlayerSpeed * effects.getPlayerSpeedMultiplier()
+                    * campusEvents.playerMultiplier(
+                        player.getX()+player.getWidth()/2f,
+                        player.getY()+player.getHeight()/2f)
 
 * (sprint && moving && vitals.canSprint()
         ? uk.ac.york.eng1.goosepatrol.mechanics
@@ -443,12 +505,18 @@ public class GameScreen implements Screen {
                 completedTrainingSupply =
                         updateSupply(delta, actuallyMoved, false);
             }
+            campusEvents.update(delta,false,
+                    player.getX()+player.getWidth()/2f,
+                    player.getY()+player.getHeight()/2f,
+                    actuallyMoved,vitals);
+
             effects.update(delta, false);
             areas.removeExpired();
             visualTime += delta;
             eventMessageTime =
                     Math.max(0f, eventMessageTime - delta);
             itemEffects.update(delta);
+            eventFeedback.update(delta);
 
             boolean inventoryClick =
                     inventoryView.hoveredSlot() >= 0;
@@ -560,6 +628,10 @@ public class GameScreen implements Screen {
 
     /** Window lost focus: pause the game. */
     @Override public void pause() {
+        if(gardenArena!=null) {
+            gardenArena.pause();
+            return;
+        }
         pauseGame();
     }
 
@@ -572,6 +644,10 @@ public class GameScreen implements Screen {
 
     /** Releases the map and HUD resources owned by this screen. */
     @Override public void dispose() {
+        if(gardenArena!=null) {
+            gardenArena.dispose();
+            gardenArena=null;
+        }
         if (tutorialPanelTexture != null) {
             tutorialPanelTexture.dispose();
             tutorialPanelTexture = null;
@@ -718,6 +794,7 @@ public class GameScreen implements Screen {
                     || (waveManager.getWaveCount() >= 3 && index < 2);
 
             float speed = effects.getGooseSpeedMultiplier(dx, dy)
+                    * campusEvents.gooseMultiplier(gooseX,gooseY)
                     * game.getDifficulty().gooseSpeed;
 
             var charge = gooseCharges.get(goose);
@@ -847,6 +924,23 @@ public class GameScreen implements Screen {
                 hiddenEvents.size(),
                 remaining, duckDiscovered);
 
+        if(garden.completed()) {
+            var achievements=java.util.EnumSet.noneOf(
+                    uk.ac.york.eng1.goosepatrol.achievement.Achievement.class);
+            achievements.addAll(result.achievements());
+            achievements.add(
+                uk.ac.york.eng1.goosepatrol.achievement.Achievement
+                    .SECRET_GARDEN_CONQUEROR);
+
+            int bonus=new uk.ac.york.eng1.goosepatrol.achievement
+                    .AchievementManager().calculateBonus(achievements);
+
+            int score=new uk.ac.york.eng1.goosepatrol.score
+                    .ScoreCalculator().calculate(result.stats(),bonus);
+
+            result=new RoundResult(result.stats(),achievements,score);
+        }
+
         result = new RoundResult(
                 result.stats(), result.achievements(),
                 result.score(), timer.getElapsedSeconds());
@@ -893,7 +987,22 @@ public class GameScreen implements Screen {
                     && !event.getIsActivated()
                     && event.isPlayerInActiveRange(player)) {
 
-                if (adventure.trigger(bag, vitals, effects)) {
+                int calmBeforeEvent = vitals.getComposure();
+
+                if (adventure.trigger(bag, campusEvents)) {
+
+                    if(adventure.getType()
+                            ==AdventureEvent.Type.ANGRY_GEESE) {
+                        startGooseAmbush();
+                    }
+                    if(adventure.getType()==AdventureEvent.Type.BACKPACK
+                            || adventure.getType()==AdventureEvent.Type.SECRET_DUCK) {
+                        eventFeedback.add(
+                            adventure.getType(),
+                            player.getX()+player.getWidth()/2f,
+                            player.getY()+player.getHeight()/2f,
+                            vitals.getComposure()-calmBeforeEvent);
+                    }
 
                     if (adventure.getType()
                             == AdventureEvent.Type.SECRET_DUCK) {
@@ -902,7 +1011,11 @@ public class GameScreen implements Screen {
 
                     eventMessage = adventure.getType().getMessage();
                     eventMessageTime = 3f;
-                    uk.ac.york.eng1.goosepatrol.audio.GameAudio.playSound("audio/event.wav", 0.65f);
+                    uk.ac.york.eng1.goosepatrol.audio.GameAudio
+                        .playSound(adventure.getType()
+                            == AdventureEvent.Type.ANGRY_GEESE
+                            ? "audio/honk.wav"
+                            : "audio/event.wav", 0.65f);
                 }
             }
         }
@@ -922,9 +1035,403 @@ public class GameScreen implements Screen {
     }
 
     /** Finds a clear location towards the upper-left map corner. */
+    private Rectangle findGardenEntrance() {
+        var world=mapManager.getWorldBounds();
+        var collision=mapManager.getCollisionManager();
+
+        if(world==null || collision==null) return null;
+
+        // Prefer the eastern open campus area, away from starting position.
+        for(int radius=0;radius<=320;radius+=32) {
+            for(int i=0;i<8;i++) {
+                double angle=i*Math.PI/4;
+                float x=(world.getWidth()>=2048f?1872f:1350f)
+                        +(float)Math.cos(angle)*radius;
+                float y=(world.getHeight()>=1536f?1216f:500f)
+                        +(float)Math.sin(angle)*radius;
+
+                Rectangle clear=new Rectangle(x-40f,y-40f,112f,112f);
+
+                if(world.contains(clear) && !collision.collidesWith(clear))
+                    return new Rectangle(x,y,32f,32f);
+            }
+        }
+        return null;
+    }
+
+    private boolean updateGardenEntrance() {
+        if(timer.isFinished()) return false;
+
+        if(Boolean.getBoolean("goose.debugGarden")
+                && Gdx.input.isKeyJustPressed(Input.Keys.F4)
+                && (garden.state()==SecretGardenChallenge.State.HIDDEN
+                    || garden.state()==SecretGardenChallenge.State.DISCOVERED)) {
+            garden.discover();
+            gardenArena=new GardenArena(
+                    game,garden,playerTexture,gooseTexture,
+                    progressPixel,itemIcons);
+            return true;
+        }
+
+        if(gardenEntrance==null) return false;
+
+        var state=garden.state();
+
+        if(state!=SecretGardenChallenge.State.HIDDEN
+                && state!=SecretGardenChallenge.State.DISCOVERED)
+            return false;
+
+        float dx=player.getX()+player.getWidth()/2f
+                -gardenEntrance.x-16f;
+        float dy=player.getY()+player.getHeight()/2f
+                -gardenEntrance.y-16f;
+
+        if(dx*dx+dy*dy>180f*180f) return false;
+
+        if(garden.discover()) {
+            eventMessage="Secret Garden discovered! Press F to enter";
+            eventMessageTime=4f;
+        }
+
+        if(Gdx.input.isKeyJustPressed(Input.Keys.F)) {
+            gardenArena=new GardenArena(
+                    game,garden,playerTexture,gooseTexture,
+                    progressPixel,itemIcons);
+            return true;
+        }
+        return false;
+    }
+
+    /**
+     * Reuses active normal geese instead of creating extra enemies.
+     * Spawn candidates must be clear and have a direct approach.
+     */
+    private void startGooseAmbush() {
+        float px=player.getX()+player.getWidth()/2f;
+        float py=player.getY()+player.getHeight()/2f;
+
+        campusEvents.recenterAmbush(px,py);
+
+        var world=mapManager.getWorldBounds();
+        var collision=mapManager.getCollisionManager();
+
+        Rectangle arena=new Rectangle(
+                0,0,world.getWidth(),world.getHeight());
+
+        int nearby=0;
+
+        for(Geese goose:geese) {
+            if(!goose.isHungry() || goose.getFlownAway())
+                continue;
+
+            if(Math.hypot(goose.getTargetX()-px,
+                    goose.getTargetY()-py)<=200f)
+                nearby++;
+        }
+
+        int needed=Math.max(0,2-nearby);
+
+        for(Geese goose:geese) {
+            if(needed==0) break;
+
+            if(!goose.isHungry()
+                    || goose.getFlownAway()
+                    || goose.isBoss())
+                continue;
+
+            if(Math.hypot(goose.getTargetX()-px,
+                    goose.getTargetY()-py)<=230f)
+                continue;
+
+            Rectangle b=goose.getBoundingRectangle();
+            boolean placed=false;
+
+            for(int radius=160;radius<=208 && !placed;radius+=16) {
+                for(int i=0;i<16;i++) {
+                    double angle=(i+needed*3)*Math.PI/8;
+
+                    float x=px+(float)Math.cos(angle)*radius-b.width/2f;
+                    float y=py+(float)Math.sin(angle)*radius-b.height/2f;
+
+                    Rectangle candidate=new Rectangle(
+                            x,y,b.width,b.height);
+
+                    if(!arena.contains(candidate)
+                            || collision.collidesWith(candidate)
+                            || candidate.overlaps(player.getBoundingRectangle()))
+                        continue;
+
+                    boolean blocked=false;
+
+                    for(Geese other:geese) {
+                        if(other!=goose && !other.getFlownAway()
+                                && candidate.overlaps(
+                                    other.getBoundingRectangle())) {
+                            blocked=true;
+                            break;
+                        }
+                    }
+
+                    if(blocked) continue;
+
+                    // Check the approach corridor for map obstacles.
+                    for(int step=1;step<=12;step++) {
+                        float t=step/12f;
+
+                        Rectangle probe=new Rectangle(
+                                x+(px-b.width/2f-x)*t,
+                                y+(py-b.height/2f-y)*t,
+                                b.width,b.height);
+
+                        if(!arena.contains(probe)
+                                || collision.collidesWith(probe)) {
+                            blocked=true;
+                            break;
+                        }
+                    }
+
+                    if(blocked) continue;
+
+                    goose.placeArenaSpawn(x,y,arena);
+                    needed--;
+                    placed=true;
+                    break;
+                }
+            }
+        }
+    }
+
+    private void drawCampusStatus(
+            SpriteBatch batch,float width,float height) {
+
+        if(progressPixel==null) return;
+
+        float px=player.getX()+player.getWidth()/2f;
+        float py=player.getY()+player.getHeight()/2f;
+
+        String label;
+        Color color;
+
+        if(campusEvents.playerMultiplier(px,py)<1f) {
+            label="SLOWED -30% | Leave the puddle";
+            color=Color.valueOf("A5E0FF");
+        } else if(campusEvents.ambush()!=null) {
+            label="AMBUSH | Geese speed +30% | "
+                    +(int)Math.ceil(campusEvents.ambushRemaining())+"s";
+
+            color=Color.valueOf("FFC18C");
+        } else if(campusEvents.rain()!=null) {
+            label="RAIN | Avoid blue puddles | "
+                    +(int)Math.ceil(campusEvents.rainRemaining())+"s";
+
+            color=Color.valueOf("A5E0FF");
+        } else {
+            return;
+        }
+
+        float w=Math.min(390f,width*0.55f);
+        float x=(width-w)/2f;
+        float y=height-108f;
+
+        batch.setColor(0.06f,0.11f,0.09f,0.94f);
+        batch.draw(progressPixel,x,y,w,32f);
+
+        batch.setColor(color);
+        batch.draw(progressPixel,x,y,3f,32f);
+
+        batch.setColor(Color.WHITE);
+
+        var font=game.getFont(16);
+        font.setColor(color);
+        font.draw(batch,label,x+5f,y+25f,w-10f,
+                com.badlogic.gdx.utils.Align.center,false);
+        font.setColor(Color.WHITE);
+    }
+
+    private void drawCampusEventZones(SpriteBatch batch) {
+        var ambush=campusEvents.ambush();
+
+        if(ambush!=null) {
+            for(Geese goose:geese) {
+                if(!goose.isHungry() || goose.getFlownAway())
+                    continue;
+
+                if(campusEvents.gooseMultiplier(
+                        goose.getTargetX(),goose.getTargetY())>1f) {
+                    Rectangle b=goose.getBoundingRectangle();
+
+                    itemEffects.drawRing(batch,
+                            b.x+b.width/2f,b.y+b.height/2f,
+                            26f,Color.valueOf("F29B62"),0.85f);
+                }
+            }
+
+            itemEffects.drawRing(batch,ambush.x(),ambush.y(),
+                    ambush.radius(),Color.valueOf("D99A68"),0.55f);
+
+            zoneLabel(batch,"GOOSE AMBUSH  "
+                    +(int)Math.ceil(campusEvents.ambushRemaining())+"s",
+                    ambush.x(),ambush.y()+40f,
+                    Color.valueOf("E7AA7A"));
+        }
+
+        var rain=campusEvents.rain();
+
+        if(rain!=null) {
+            for(var puddle:campusEvents.puddles()) {
+                drawPuddle(batch,puddle.x(),puddle.y(),puddle.radius());
+            }
+
+            drawRainStreaks(batch,rain.x(),rain.y());
+
+            zoneLabel(batch,"RAIN - Puddles slow movement by 30%",
+                    rain.x(),rain.y()+100f,
+                    Color.valueOf("A5D4EA"));
+        }
+
+        var quiet=campusEvents.quiet();
+
+        if(quiet!=null) {
+            itemEffects.drawRing(batch,quiet.x(),quiet.y(),
+                    quiet.radius(),Color.valueOf("A4D18A"),0.75f);
+
+            batch.setColor(0.60f,0.78f,0.43f,0.14f);
+            batch.draw(progressPixel,quiet.x()-35f,
+                    quiet.y()-35f,70f,70f);
+
+            // Pixel-art bench.
+            batch.setColor(Color.valueOf("725039"));
+            batch.draw(progressPixel,quiet.x()-22f,
+                    quiet.y()-8f,44f,9f);
+            batch.draw(progressPixel,quiet.x()-18f,
+                    quiet.y()-16f,5f,8f);
+            batch.draw(progressPixel,quiet.x()+13f,
+                    quiet.y()-16f,5f,8f);
+
+            batch.setColor(Color.valueOf("B99566"));
+            batch.draw(progressPixel,quiet.x()-22f,
+                    quiet.y()+3f,44f,7f);
+            batch.setColor(Color.WHITE);
+
+            zoneLabel(batch,"QUIET CORNER - Stand still",
+                    quiet.x(),quiet.y()+48f,
+                    Color.valueOf("BCE29D"));
+
+            zoneLabel(batch,"CALM available: +"
+                    +campusEvents.restRemaining(),
+                    quiet.x(),quiet.y()+25f,
+                    Color.valueOf("D5E8B5"));
+        }
+    }
+
+    private void drawRainStreaks(SpriteBatch batch,
+            float x,float y) {
+
+        batch.setColor(0.68f,0.86f,1f,0.65f);
+
+        for(int i=0;i<36;i++) {
+            float dx=(i*73)%230-115f;
+            float dy=(i*47)%220-110f;
+
+            if(dx*dx+dy*dy>120f*120f) continue;
+
+            float fall=(visualTime*145f+i*19f)%36f;
+
+            batch.draw(progressPixel,
+                    x+dx,y+dy-fall,2f,12f);
+        }
+
+        batch.setColor(Color.WHITE);
+    }
+
+    private void drawPuddle(SpriteBatch batch,
+            float x,float y,float radius) {
+
+        // Circular footprint matches the gameplay slowdown check.
+        for(float dy=-radius;dy<radius;dy+=4f) {
+            float half=(float)Math.sqrt(Math.max(0f,
+                    radius*radius-dy*dy));
+
+            batch.setColor(0.26f,0.51f,0.67f,0.32f);
+            batch.draw(progressPixel,x-half,y+dy,
+                    half*2f,4f);
+        }
+
+        batch.setColor(0.72f,0.87f,0.94f,0.50f);
+        batch.draw(progressPixel,x-radius*0.4f,
+                y+radius*0.25f,radius*0.65f,2f);
+
+        batch.setColor(Color.WHITE);
+
+        itemEffects.drawRing(batch,x,y,radius,
+                Color.valueOf("A5D4EA"),0.40f);
+    }
+
+    private void zoneLabel(SpriteBatch batch,String label,
+            float x,float y,Color color) {
+
+        var font=game.getFont(16);
+
+        font.setColor(color);
+        font.draw(batch,label,x-160f,y,320f,
+                com.badlogic.gdx.utils.Align.center,false);
+        font.setColor(Color.WHITE);
+    }
+
+    private void drawGardenEntrance(SpriteBatch batch) {
+        if(gardenEntrance==null
+                || garden.state()!=SecretGardenChallenge.State.DISCOVERED)
+            return;
+
+        float x=gardenEntrance.x,y=gardenEntrance.y;
+
+        batch.setColor(Color.valueOf("41364F"));
+        batch.draw(progressPixel,x-6,y-6,44,44);
+        batch.setColor(Color.valueOf("A18BC5"));
+        batch.draw(progressPixel,x-3,y-3,38,38);
+        batch.setColor(Color.valueOf("655287"));
+        batch.draw(progressPixel,x,y,32,32);
+
+        batch.setColor(Color.valueOf("E4C778"));
+        batch.draw(progressPixel,x+14,y+6,4,20);
+        batch.draw(progressPixel,x+6,y+14,20,4);
+        batch.setColor(Color.WHITE);
+
+        game.getFont(16).setColor(Color.GOLD);
+        game.getFont(16).draw(batch,
+                "Secret Garden",
+                x-70f,y+56f,172f,
+                com.badlogic.gdx.utils.Align.center,false);
+        game.getFont(16).setColor(Color.WHITE);
+
+        game.getFont(16).draw(batch,"F - Enter",
+                x-70f,y-8f,172f,
+                com.badlogic.gdx.utils.Align.center,false);
+    }
+
     private Rectangle findSupplyPosition() {
         var world = mapManager.getWorldBounds();
         var collision = mapManager.getCollisionManager();
+
+        // Keep the expanded-campus station away from the HUD-covered edge.
+        if (!tutorialMode && world.getWidth() >= 2048f) {
+            for (int radius=0;radius<=256;radius+=32) {
+                for (int i=0;i<16;i++) {
+                    double angle=i*Math.PI/8;
+                    float x=320f+(float)Math.cos(angle)*radius;
+                    float y=800f+(float)Math.sin(angle)*radius;
+
+                    Rectangle clear=new Rectangle(
+                            x-40f,y-40f,128f,128f);
+
+                    if(world.contains(clear)
+                            && !collision.collidesWith(clear)) {
+                        return new Rectangle(x,y,48f,40f);
+                    }
+                }
+            }
+        }
+
 
         for (float offset = 0; offset <= 640; offset += 32) {
             for (float dx = 0; dx <= offset; dx += 32) {
@@ -1543,6 +2050,30 @@ public class GameScreen implements Screen {
         }
 
         if (tutorialMode) drawTrainingArrow(batch);
+        if (!tutorialMode) {
+            eventFeedback.drawWorld(batch,progressPixel,
+                    game.getFont(16),itemIcons);
+
+            if (effects.isActive(EffectType.PLAYER_SLOW)) {
+                eventFeedback.drawRain(batch,progressPixel,
+                        camera.position.x,camera.position.y,
+                        camera.viewportWidth*camera.zoom,
+                        camera.viewportHeight*camera.zoom,
+                        visualTime);
+            }
+
+            if (effects.isActive(EffectType.GOOSE_BOOST)) {
+                for (Geese goose : geese) {
+                    if (!goose.getFlownAway()) {
+                        eventFeedback.drawAngry(batch,progressPixel,
+                                goose.getBoundingRectangle());
+                    }
+                }
+            }
+        }
+
+        drawCampusEventZones(batch);
+        drawGardenEntrance(batch);
         itemEffects.draw(batch);
 
 
@@ -1600,6 +2131,10 @@ public class GameScreen implements Screen {
                     gooseMarkers, pickupMarkers,
                     mapManager.getCollisionManager().getCollisionAreas(),
                     supplyBounds,supply.cooldown());
+        }
+
+        if (!tutorialMode && state==GameState.RUNNING) {
+            drawCampusStatus(batch,width,height);
         }
 
         if (performanceVisible) {
@@ -1692,7 +2227,12 @@ public class GameScreen implements Screen {
 
 
         // A2: Notify the player when a hidden event is discovered.
-        if (eventMessageTime > 0f) {
+        if (eventFeedback.hasNotice()) {
+            eventFeedback.drawNotice(batch,progressPixel,
+                    game.getFont(16),itemIcons,
+                    uk.ac.york.eng1.goosepatrol.ui.UiScale.width(),
+                    uk.ac.york.eng1.goosepatrol.ui.UiScale.height());
+        } else if (eventMessageTime > 0f) {
             var font = game.getFont(16);
 
             font.setColor(1f, 0.88f, 0.45f,

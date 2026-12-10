@@ -5,7 +5,8 @@ public enum Achievement {
     EVENT_EXPLORER(200),
     SO_CLOSE(100),
     SPEED_RUNNER(300),
-    DUCK_DISCOVERER(250);
+    DUCK_DISCOVERER(250),
+    SECRET_GARDEN_CONQUEROR(500);
 
     private final int bonus;
 

@@ -131,6 +131,43 @@ public class Geese implements Feedable
         GooseY = Math.max(0f, Math.min(GooseY, 1280f - GooseHeight));
     } // constructor ends here
 
+    /** Positions a new goose inside an optional challenge arena. */
+    public void placeArenaSpawn(float x,float y,Rectangle arena) {
+        Rectangle candidate=new Rectangle(x,y,GooseWidth,GooseHeight);
+        if(!arena.contains(candidate))
+            throw new IllegalArgumentException("Invalid arena spawn");
+
+        GooseX=x;
+        GooseY=y;
+    }
+
+    /** Moves within the isolated challenge boundary. */
+    public void moveInArena(Rectangle arena,Rectangle player,
+            List<Geese> others,float delta,float multiplier) {
+        if(hasFlownAway || multiplier<=0f) return;
+
+        float dx=player.x+player.width/2f-getTargetX();
+        float dy=player.y+player.height/2f-getTargetY();
+        float distance=(float)Math.hypot(dx,dy);
+
+        if(distance<=0f) return;
+
+        float movement=Math.min(distance,
+                DefaultGooseSpeed*multiplier*delta);
+
+        Rectangle resolved=
+                uk.ac.york.eng1.goosepatrol.mechanics.SafeMovement.resolve(
+                    getBoundingRectangle(),
+                    dx/distance*movement,
+                    dy/distance*movement,
+                    b->!arena.contains(b)
+                        || b.overlaps(player)
+                        || overlapsGoose(b,others));
+
+        GooseX=resolved.x;
+        GooseY=resolved.y;
+    }
+
     public int getRequiredFeeds() {
         return Math.round(MaxFullness / 4f);
     }
