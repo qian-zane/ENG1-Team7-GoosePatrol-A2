@@ -21,6 +21,7 @@ public final class CampusEventZones {
     }
 
     private Zone ambush,rain,quiet;
+    private float rainOriginX,rainOriginY;
     private float ambushRemaining,rainRemaining,restCredit;
     private int restored;
 
@@ -34,6 +35,8 @@ public final class CampusEventZones {
             }
             case RAIN -> {
                 if(rain==null) {
+                    rainOriginX=x;
+                    rainOriginY=y;
                     rain=new Zone(x,y,120f);
                     rainRemaining=RAIN_DURATION;
                 }
@@ -107,6 +110,15 @@ public final class CampusEventZones {
 
         ambushRemaining=Math.max(0f,ambushRemaining-delta);
         rainRemaining=Math.max(0f,rainRemaining-delta);
+
+        // Deterministic, slow drift based on active round time.
+        if(rain()!=null) {
+            float age=RAIN_DURATION-rainRemaining;
+            float dx=48f*(float)Math.sin(age*0.24f);
+            float dy=24f*(1f-(float)Math.cos(age*0.24f));
+            rain=new Zone(rainOriginX+dx,
+                    rainOriginY+dy,rain.radius());
+        }
 
         if(quiet()==null || moving || !quiet.contains(x,y)
                 || vitals.getComposure()>=100) {

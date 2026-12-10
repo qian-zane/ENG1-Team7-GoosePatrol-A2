@@ -43,7 +43,7 @@ public final class EventFeedback {
                 case BACKPACK -> "+5 Oats / +2 Bread";
                 case ANGRY_GEESE -> "Goose speed +30% / 10s";
                 case RELAXATION_BREAK -> "+"+calmRestored+" CALM";
-                case RAIN -> "Movement -30% / 4s";
+                case RAIN -> "Puddles slow movement by 30%";
                 case SECRET_DUCK -> "Duck Discoverer / +250 bonus";
             };
         }

@@ -94,6 +94,12 @@ public class GameScreen implements Screen {
     private final CollectibleManager collectibles =
             new CollectibleManager();
     private float visualTime;
+    private static final float WEATHER_GRACE_PERIOD = 30f;
+
+    private final uk.ac.york.eng1.goosepatrol.hidden_event
+            .PersistentWeather weather =
+            new uk.ac.york.eng1.goosepatrol.hidden_event
+                    .PersistentWeather();
 
     // A2: Optional tactical radar and approach warnings.
     private final uk.ac.york.eng1.goosepatrol.ui.TacticalOverlay tactical =
@@ -183,6 +189,12 @@ public class GameScreen implements Screen {
         this.totalWaves = game.getDifficulty().totalWaves();
         this.timer = new GameTimer();
         this.mapManager = new MapManager();
+
+        if (!tutorialMode) {
+            var bounds = mapManager.getWorldBounds();
+            weather.initialise(bounds.getWidth(),
+                    bounds.getHeight());
+        }
         if (!tutorialMode) {
             gardenEntrance=findGardenEntrance();
             if (Boolean.getBoolean("goose.debugGarden")) {
@@ -252,7 +264,8 @@ public class GameScreen implements Screen {
                 AdventureEvent.Type.RELAXATION_BREAK));
 
         hiddenEvents.add(new AdventureEvent(
-                900f, 400f, AdventureEvent.Type.RAIN));
+                expandedCampus ? 1500f : 1100f,
+                1050f, AdventureEvent.Type.RAIN));
 
         hiddenEvents.add(new AdventureEvent(
                 expandedCampus ? 1904f : 1350f,
@@ -513,6 +526,8 @@ public class GameScreen implements Screen {
             effects.update(delta, false);
             areas.removeExpired();
             visualTime += delta;
+            if (!tutorialMode && campusEvents.rain()==null)
+                weather.update(delta);
             eventMessageTime =
                     Math.max(0f, eventMessageTime - delta);
             itemEffects.update(delta);
@@ -987,6 +1002,12 @@ public class GameScreen implements Screen {
                     && !event.getIsActivated()
                     && event.isPlayerInActiveRange(player)) {
 
+                if (adventure.getType() == AdventureEvent.Type.RAIN
+                        && (visualTime < WEATHER_GRACE_PERIOD
+                            || !weather.clouds().isEmpty())) {
+                    continue;
+                }
+
                 int calmBeforeEvent = vitals.getComposure();
 
                 if (adventure.trigger(bag, campusEvents)) {
@@ -1283,9 +1304,10 @@ public class GameScreen implements Screen {
             }
 
             drawRainStreaks(batch,rain.x(),rain.y());
+            drawStormCloud(batch,rain.x(),rain.y());
 
-            zoneLabel(batch,"RAIN - Puddles slow movement by 30%",
-                    rain.x(),rain.y()+100f,
+            zoneLabel(batch,"RAIN CLOUD - Puddles slow movement by 30%",
+                    rain.x(),rain.y()+120f,
                     Color.valueOf("A5D4EA"));
         }
 
@@ -1324,18 +1346,68 @@ public class GameScreen implements Screen {
         }
     }
 
+    private void drawPersistentWeather(SpriteBatch batch) {
+        for (var cloud : weather.clouds()) {
+            drawRainStreaks(batch,cloud.x(),cloud.y());
+            drawStormCloud(batch,cloud.x(),cloud.y());
+        }
+    }
+
+    /** Procedural pixel-art cloud; no external asset required. */
+    private void drawStormCloud(SpriteBatch batch,
+            float x,float y) {
+
+        String[] cloud={
+            "000000111110000000000",
+            "000011111111100000000",
+            "000111111111111100000",
+            "011111111111111111000",
+            "111111111111111111110",
+            "111111111111111111111",
+            "011111111111111111110",
+            "000111111111111111000"
+        };
+
+        float unit=6f;
+        float left=x-cloud[0].length()*unit/2f;
+        float bottom=y+42f;
+
+        for(int r=0;r<cloud.length;r++) {
+            for(int c=0;c<cloud[r].length();c++) {
+                if(cloud[r].charAt(c)!='1') continue;
+
+                if(r<2)
+                    batch.setColor(0.43f,0.47f,0.54f,0.65f);
+                else if(r<5)
+                    batch.setColor(0.29f,0.33f,0.40f,0.65f);
+                else
+                    batch.setColor(0.18f,0.22f,0.29f,0.65f);
+
+                batch.draw(progressPixel,
+                        left+c*unit,
+                        bottom+(cloud.length-1-r)*unit,
+                        unit,unit);
+            }
+        }
+
+        batch.setColor(Color.WHITE);
+    }
+
     private void drawRainStreaks(SpriteBatch batch,
             float x,float y) {
 
         batch.setColor(0.68f,0.86f,1f,0.65f);
 
-        for(int i=0;i<36;i++) {
+        for(int i=0;i<24;i++) {
             float dx=(i*73)%230-115f;
             float dy=(i*47)%220-110f;
 
-            if(dx*dx+dy*dy>120f*120f) continue;
-
             float fall=(visualTime*145f+i*19f)%36f;
+            float fy=dy-fall;
+
+            if(dx*dx+fy*fy>120f*120f
+                    || dx*dx+(fy+12f)*(fy+12f)>120f*120f)
+                continue;
 
             batch.draw(progressPixel,
                     x+dx,y+dy-fall,2f,12f);
@@ -2073,6 +2145,10 @@ public class GameScreen implements Screen {
         }
 
         drawCampusEventZones(batch);
+        if (!tutorialMode
+                && visualTime >= WEATHER_GRACE_PERIOD
+                && campusEvents.rain()==null)
+            drawPersistentWeather(batch);
         drawGardenEntrance(batch);
         itemEffects.draw(batch);
 
