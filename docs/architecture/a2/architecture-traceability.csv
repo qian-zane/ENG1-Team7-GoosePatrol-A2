@@ -17,3 +17,4 @@ Pause and timing,FR_PAUSE_KEY;FR_TIMER,GameTimer;EffectManager;PauseMenu;GardenA
 Tactical radar,FR_POCKET_MAP,TacticalOverlay;GameScreen,REG11;PR56,Developer verified; independent evaluation pending
 Audio,FR_MUSIC;QR_ALERT,GameAudio;GameScreen,REG15;licensing review,Final review pending
 Secret garden challenge,FR_TIMER;FR_PAUSE_KEY;FR_ACHIEVEMENTS;QR_BONUS_SCORE,GardenArena;SecretGardenChallenge;GameScreen;Inventory,SecretGardenChallengeTest;GameScreenIntegrationTest;ab10455,Optional extension; automated regression passed; independent acceptance pending
+Intermittent campus weather,FR_PAUSE_KEY;QR_EXTENSIBLE,PersistentWeather;GameScreen;CampusEventZones,PersistentWeatherTest;developer playtesting;91b35bd,Implemented candidate refinement; independent acceptance pending

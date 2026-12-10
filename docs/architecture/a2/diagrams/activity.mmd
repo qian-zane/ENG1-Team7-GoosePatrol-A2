@@ -31,7 +31,8 @@ flowchart TD
     K --> KA[Update obstacle-aware navigation]
     KA --> KB[Update supply interaction and cooldown]
     KB --> L[Process spatial events, item use and pickups]
-    L --> M[Update wave progression]
+    L --> WX[Update intermittent weather]
+    WX --> M[Update wave progression]
     M --> N{Composure depleted?}
     N -->|Yes| O[Defeat: overwhelmed]
     N -->|No| P{Time expired?}

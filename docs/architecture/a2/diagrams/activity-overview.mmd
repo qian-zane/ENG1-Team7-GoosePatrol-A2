@@ -14,7 +14,8 @@ flowchart TD
     GC --> GD{Time expired?}
     GD -->|No| G
     GD -->|Yes| K
-    H --> I[Wave progression and supply]
+    H --> WX[Update weather during active play]
+    WX --> I[Wave progression and supply]
     I --> J{Round finished?}
     J -->|No| G
     G -->|Pause| F

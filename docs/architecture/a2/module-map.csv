@@ -13,3 +13,4 @@ Achievement System,Achievement;AchievementManager,Additional achievements,FR_ACH
 Leaderboard Data,Leaderboard;LeaderboardEntry;DifficultyLeaderboards;LeaderboardStorage,Local persistence and runtime verification,FR_LEADERBOARD;QR_NO_DATA,Qian,Persistent difficulty-specific rankings implemented; CD01 confirmed; manual restart verification pending
 User Interface,MainMenuScreen;PauseMenu;EndScreen;InventoryView;StatusPanel;TacticalOverlay,Leaderboard UI and expanded inventory display,FR_JUDGEMENT;QR_ACCESS_CUES,Kevin,"Extended menus, HUD and leaderboard interaction"
 Audio System,GameAudio;AudioSettings,Review existing sound cues,QR_ALERT;FR_MUSIC,Kevin,"Music, sound effects and audio settings implemented"
+Campus Weather,CampusEventZones;PersistentWeather;GameScreen,Intermittent visual weather and coordinated activation,FR_PAUSE_KEY;QR_EXTENSIBLE,Qian,Implemented; automated model regression passed
