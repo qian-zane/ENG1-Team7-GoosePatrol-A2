@@ -1,0 +1,15 @@
+Ranitaya's 50+ City Essential Assets Pack
+
+Creator: Ranitaya Studios
+Source:
+https://ranitaya-studios.itch.io/ranitayas-city-essential
+
+Licence: Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+Five building images were inherited from the original
+Goose Patrol project. Previous Git provenance verification
+identified the image files as unchanged from the A1 baseline.
+
+The campus layout was extended during A2.
+No endorsement by the asset creator is implied.
