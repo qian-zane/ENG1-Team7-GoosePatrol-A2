@@ -1,0 +1,6 @@
+deploy	skipping	0	https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/48466720738/job/148881006626	
+build	pass	1m6s	https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/48466720738/job/148880506367	
+build-and-test	pass	52s	https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/48466720831/job/148880505982	
+verify (ubuntu-latest)	pass	41s	https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/48466720759/job/148880505935	
+verify (windows-latest)	pass	56s	https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/48466720759/job/148880506024	
+verify (macos-latest)	pending	0	https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/48466720759/job/148880505617	

@@ -44,3 +44,13 @@ procedural cloud rendering and active-round timing.
 The original spatial rain hazard remains separate from ambient
 weather. Nine dedicated regression tests were added.
 Initial candidate verification recorded 732 passing core tests.
+
+## Consolidated v1.7.2 verification
+
+Executable: GoosePatrol-1.7.2.jar
+
+SHA-256:
+2457ab5fdb2761614e17e67b3bb6bcee0e67658fe92cb0422a689bd17984210f
+
+Archive integrity and local website download checks passed.
+The candidate is not yet the final published release.

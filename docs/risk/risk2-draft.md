@@ -3,7 +3,7 @@
 ## Risk identification and assessment
 
 The inherited Risk1 register contains fourteen risks.
-Assessment 2 retains R1-R14 and adds R15-R24 to address
+Assessment 2 retains R1-R14 and adds R15-R25 to address
 takeover, regression, evaluation, deployment, privacy,
 licensing and compatibility.
 
@@ -46,7 +46,7 @@ Risk ownership and ratings require team confirmation.
 Successful mitigation evidence does not automatically
 justify closing a risk.
 
-The accompanying risk register preserves all 24 identifiers,
+The accompanying risk register preserves all 25 identifiers,
 inherited ratings, current provisional ratings, mitigation
 actions and residual evidence.
 
@@ -63,3 +63,15 @@ size, intermittent appearances and an opening grace period.
 
 Developer playtesting informed the mitigation. Residual
 usability risk remains subject to independent evaluation.
+
+## Consolidated v1.7.2 verification
+
+The weather-related risk R25 is recorded in the risk
+register. The single-cloud design mitigates the observed
+visual obstruction but requires independent acceptance.
+
+Latest local verification: 732 passing tests,
+90.82% line coverage and
+76.58% branch coverage.
+
+Licensing, evaluation and team approval remain open.

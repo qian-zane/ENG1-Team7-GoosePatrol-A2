@@ -151,3 +151,18 @@ Implemented and locally verified v1.7.2 dynamic weather.
 The previous evaluation baseline remains preserved.
 Candidate packaging, website integration, CI review and
 independent evaluation are tracked separately.
+
+## Consolidated v1.7.2 verification
+
+Repository issue snapshot, 10 December 2026:
+
+- Closed issues: 12
+- Open issues: 15
+- Total tracked issues: 27
+
+These figures cover repository issues and are not
+directly equivalent to the earlier milestone-only snapshot.
+
+The v1.7.2 candidate is packaged and documented.
+Remaining work concerns independent evaluation,
+licensing, team review and final delivery.

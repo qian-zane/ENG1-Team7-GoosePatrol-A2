@@ -202,3 +202,17 @@ and introduced an opening grace period.
 
 This change was driven by developer playtesting rather than
 independent participant feedback.
+
+## Consolidated v1.7.2 verification
+
+The v1.7.2 weather refinement preserves the inherited
+rain event while introducing intermittent ambient weather.
+
+Developer playtesting rejected the initial five-cloud
+prototype because of visual obstruction. The selected
+design limits visible weather to one cloud, reduces
+its visual footprint and introduces an opening grace period.
+
+Nine additional automated tests increased the regression
+suite from 723 to 732. Independent participant feedback
+must be recorded separately from developer observations.

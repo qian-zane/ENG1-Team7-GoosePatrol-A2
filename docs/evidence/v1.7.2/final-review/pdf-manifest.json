@@ -1,0 +1,65 @@
+[
+  {
+    "file": "Arch2-preview.pdf",
+    "pages": 8,
+    "body_pages": 7,
+    "sha256": "a6dc20666148109367913d401326950fbc38c217ce331212ab57028c333f7409",
+    "draft": true
+  },
+  {
+    "file": "CI2-preview.pdf",
+    "pages": 3,
+    "body_pages": 2,
+    "sha256": "eff9e492e6930ac7e9053c4fa395f76dde8c4fa264be0159ae0862c20d6a5af4",
+    "draft": true
+  },
+  {
+    "file": "Change2-preview.pdf",
+    "pages": 6,
+    "body_pages": 5,
+    "sha256": "253c74e55475e5e127e1e219afe0a45796a6e62613690dbe84b8b114e1c31dab",
+    "draft": true
+  },
+  {
+    "file": "Eval2-preview.pdf",
+    "pages": 3,
+    "body_pages": 2,
+    "sha256": "06ef6c0a88d6722f6d32324d2b2059e5a80462a02395b919a867946e99e825a2",
+    "draft": true
+  },
+  {
+    "file": "Impl2-preview.pdf",
+    "pages": 3,
+    "body_pages": 2,
+    "sha256": "620748a1cadda4230643b3a55a2291f8dcd59bb5a97c02f383966b14a73dfd20",
+    "draft": true
+  },
+  {
+    "file": "Plan2-preview.pdf",
+    "pages": 4,
+    "body_pages": 3,
+    "sha256": "eb49d2aba8a329d4b482873bfa49e7d003a3ab7fd9677380d643d8fb0e9661fc",
+    "draft": true
+  },
+  {
+    "file": "Req2-preview.pdf",
+    "pages": 5,
+    "body_pages": 4,
+    "sha256": "629d778828e7a3e7802f2b6fffbbfb09d5fa2bb0f8afaa54aa97d5255e6ee311",
+    "draft": true
+  },
+  {
+    "file": "Risk2-preview.pdf",
+    "pages": 8,
+    "body_pages": 7,
+    "sha256": "e6b10c009ccf4131ce42a5adcd83120b0a48a513c00d39950fa16fb68f2d2156",
+    "draft": true
+  },
+  {
+    "file": "Test2-preview.pdf",
+    "pages": 5,
+    "body_pages": 4,
+    "sha256": "5bde8d69b7895ce49ba7e15480a7f3159fdbee344b5c1df8c0b0d356f2fd6d00",
+    "draft": true
+  }
+]

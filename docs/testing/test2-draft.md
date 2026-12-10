@@ -165,3 +165,29 @@ playtesting is recorded separately; independent evaluation
 and full integration acceptance remain pending.
 
 [Evidence](../evidence/v1.7.2/)
+
+## Consolidated v1.7.2 verification
+
+| Candidate | Passing tests |
+|---|---:|
+| v1.7.0 | 641 |
+| v1.7.1 | 723 |
+| v1.7.2 | 732 |
+
+The packaged v1.7.2 candidate recorded zero failures,
+errors or skipped tests.
+
+| Coverage measure | v1.7.2 |
+|---|---:|
+| Instructions | 90.67% |
+| Branches | 76.58% |
+| Lines | 90.82% |
+| Complexity | 71.09% |
+| Methods | 92.86% |
+| Classes | 96.33% |
+
+Earlier measurements remain historical checkpoints.
+Coverage changes reflect both additional tests and
+changes to the measured production code.
+
+Independent usability acceptance remains outstanding.

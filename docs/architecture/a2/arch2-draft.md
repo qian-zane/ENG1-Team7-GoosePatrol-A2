@@ -144,3 +144,14 @@ mutual exclusion with CampusEventZones.
 CampusEventZones retains the original spatial hazard and
 puddle slowdown responsibilities. Weather is disabled in training.
 The design introduces no external asset dependency.
+
+## Consolidated v1.7.2 verification
+
+PersistentWeather represents intermittent ambient weather.
+GameScreen coordinates its timing and rendering with the
+existing CampusEventZones rain hazard.
+
+The ambient effect does not itself impose a movement
+penalty. Spatial puddles retain their separate gameplay
+effect. This separation supports independent model testing
+and limits changes to existing event behaviour.
