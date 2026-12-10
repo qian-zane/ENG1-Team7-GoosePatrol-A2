@@ -1,0 +1,46 @@
+Asset,Category,Origin,Licence evidence,Review status
+assets/audio/eat.wav,.wav,Inherited sound effect modified during A2,A1 implementation report and Git blob comparison,Modification confirmed; individual generation provenance pending
+assets/audio/event.wav,.wav,Inherited sound effect modified during A2,A1 implementation report and Git blob comparison,Modification confirmed; individual generation provenance pending
+assets/audio/flap.wav,.wav,Inherited sound effect modified during A2,A1 implementation report and Git blob comparison,Modification confirmed; individual generation provenance pending
+assets/audio/honk.wav,.wav,Inherited sound effect modified during A2,A1 implementation report and Git blob comparison,Modification confirmed; individual generation provenance pending
+assets/audio/lose.wav,.wav,Inherited sound effect modified during A2,A1 implementation report and Git blob comparison,Modification confirmed; individual generation provenance pending
+assets/audio/wave.wav,.wav,Inherited sound effect modified during A2,A1 implementation report and Git blob comparison,Modification confirmed; individual generation provenance pending
+assets/audio/win.wav,.wav,Inherited sound effect modified during A2,A1 implementation report and Git blob comparison,Modification confirmed; individual generation provenance pending
+assets/font/font.ttf,.ttf,"Inherited VCR OSD Mono 1.001, Riciery Leal (MrManet)",https://www.dafont.com/vcr-osd-mono.font; author comment dated 2017-02-24,Commercial use confirmed by author; redistribution pending
+assets/libgdx.png,.png,Inherited gdx-liftoff template logo,"Historical assets/CREDITS.md, aad51a2",Template provenance confirmed; removal or permission review pending
+assets/licenses/Apache-2.0.txt,.txt,Third-party licence notice,assets/licenses/Apache-2.0.txt,Notice retained; dependency obligations pending
+assets/licenses/GLFW-zlib.txt,.txt,Third-party licence notice,assets/licenses/GLFW-zlib.txt,Notice retained; dependency obligations pending
+assets/licenses/LGPL-2.0.txt,.txt,Third-party licence notice,assets/licenses/LGPL-2.0.txt,Notice retained; dependency obligations pending
+assets/licenses/LGPL-2.1.txt,.txt,Third-party licence notice,assets/licenses/LGPL-2.1.txt,Notice retained; dependency obligations pending
+assets/licenses/LWJGL-BSD-3-Clause.txt,.txt,Third-party licence notice,assets/licenses/LWJGL-BSD-3-Clause.txt,Notice retained; dependency obligations pending
+assets/licenses/OFL-1.1.txt,.txt,Third-party licence notice,assets/licenses/OFL-1.1.txt,Notice retained; dependency obligations pending
+assets/licenses/jemalloc-BSD-2-Clause.txt,.txt,Third-party licence notice,assets/licenses/jemalloc-BSD-2-Clause.txt,Notice retained; dependency obligations pending
+assets/licenses/stb-MIT-or-Unlicense.txt,.txt,Third-party licence notice,assets/licenses/stb-MIT-or-Unlicense.txt,Notice retained; dependency obligations pending
+assets/maps/cozy_world_kit_32_free/LICENSE.txt,.txt,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
+assets/maps/cozy_world_kit_32_free/README.txt,.txt,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
+assets/maps/cozy_world_kit_32_free/fills/grass/grass_fill_04.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
+assets/maps/cozy_world_kit_32_free/fills/grass/grass_variant_10.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
+assets/maps/cozy_world_kit_32_free/fills/grass/grass_variant_13.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
+assets/maps/cozy_world_kit_32_free/fills/grass/grass_variant_15.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
+assets/maps/cozy_world_kit_32_free/fills/grass/grass_variant_16.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
+assets/maps/cozy_world_kit_32_free/props/props_32/berry_bush.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
+assets/maps/cozy_world_kit_32_free/props/props_32/blue_flowers_patch.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
+assets/maps/cozy_world_kit_32_free/props/props_32/red_mushrooms.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
+assets/maps/cozy_world_kit_32_free/props/props_32/small_rocks_cluster.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
+assets/maps/cozy_world_kit_32_free/props/props_32/small_round_bush.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
+assets/maps/cozy_world_kit_32_free/props/props_32/street_lamp_post.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
+assets/maps/cozy_world_kit_32_free/props/props_32/tall_grass_tuft.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
+assets/maps/cozy_world_kit_32_free/props/props_32/wooden_bench.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
+assets/maps/cozy_world_kit_32_free/props/props_32/yellow_flowers_patch.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
+assets/maps/cozy_world_kit_32_free/props/props_64/large_oak_tree.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
+assets/maps/cozy_world_kit_32_free/props/props_64/large_willow_tree.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
+assets/maps/cozy_world_kit_32_free/props/water_64/cattail_reeds_bank.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
+assets/maps/cozy_world_kit_32_free/props/water_64/lily_pads_lotus.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
+assets/maps/cozy_world_kit_32_free/props/water_64/small_wooden_rowboat_floating.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
+assets/maps/cozy_world_kit_32_free/terrain/grass_dirt/grass_dirt_uuuu.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
+assets/maps/cozy_world_kit_32_free/terrain/grass_water/grass_water_llll.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
+assets/maps/cozy_world_kit_32_free/terrain/grass_water/grass_water_uuuu.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
+assets/textures/events/backpack.png,.png,Unchanged inherited Team 2 sprite,A1 implementation report and Git blob comparison,Inherited identity confirmed; individual provenance pending
+assets/textures/events/duck.png,.png,Unchanged inherited Team 2 sprite,A1 implementation report and Git blob comparison,Inherited identity confirmed; individual provenance pending
+assets/textures/geese/goose.png,.png,Unchanged inherited Team 2 sprite,A1 implementation report and Git blob comparison,Inherited identity confirmed; individual provenance pending
+assets/textures/player/student.png,.png,Unchanged inherited Team 2 sprite,A1 implementation report and Git blob comparison,Inherited identity confirmed; individual provenance pending

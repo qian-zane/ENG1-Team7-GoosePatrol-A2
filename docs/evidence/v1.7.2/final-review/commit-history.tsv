@@ -1,0 +1,283 @@
+b4cc34cd9ff0600c380e7ca2fa13f1d300ddadf6	2026-12-10T03:52:27Z	Qian Cao	docs: integrate gameplay gallery and refine report pagination
+a7e9fae6c1238444f454f92d32d1e2ec53adaef8	2026-12-10T03:51:19Z	Qian Cao	evidence: preserve actual v1.7.2 gameplay screenshots
+c143a318f34da0d6a3f86de359447c8783b64098	2026-12-10T03:48:12Z	Qian Cao	docs: capture v1.7.2 gameplay evidence and improve report pagination
+99392a6f39020f10b0d526aa77e0b24c1be15598	2026-12-10T03:47:11Z	Qian Cao	docs: synchronise rendered architecture and user requirement mappings
+9a14b8b1ee6e1fae0d7b8ce138007d4bdfa8c6c3	2026-12-10T03:46:20Z	Qian Cao	docs: reconcile v1.7.2 verification and delivery records
+24a5b56fa5359324ba19afbee679b9d9ba33770c	2026-12-10T03:44:53Z	Qian Cao	docs: generate and audit v1.7.2 report previews
+3151fd8a4da8ff96a7942606481c79bdae24e26d	2026-12-10T03:42:40Z	Qian Cao	docs: synchronise weather architecture traceability and coverage
+c32d8ebf08a77b0139e0a0cfc571a02ab69736f4	2026-12-10T03:41:36Z	Qian Cao	docs(evidence): archive v1.7.2 package and website verification
+42c0e5af228226ec620dc2ec0a0575fb16de0156	2026-12-10T03:41:36Z	Qian Cao	chore: synchronise v1.7.2 packaging website and A2 reports
+da29865dc74ef069b88befca3cdd7bb0a153f63e	2026-12-10T03:39:51Z	Qian Cao	docs(evidence): record v1.7.2 weather validation
+91b35bd1e469007165648edad447d3addcc5dd68	2026-12-10T03:39:51Z	Qian Cao	feat(weather): add intermittent campus storm cloud
+f2b2a02193cc4bff9948bae799c3e7c251ded2cb	2026-12-10T03:29:35Z	Qian Cao	Archive correctly versioned candidate package evidence
+6166f66f49637dae622019caf9630af6755f1a79	2026-12-10T03:29:31Z	Qian Cao	Set candidate version 1.7.1 and include verified asset attribution
+be46722f73bb60bc868b6e49bc543ae431424591	2026-12-10T03:27:34Z	Qian Cao	Record campus candidate executable and developer acceptance evidence
+0a7a296bdf7805ce90ce6b3fa422548122eb2896	2026-12-10T03:21:07Z	Qian Cao	Synchronise campus architecture traceability reports and verification evidence
+857ee8178dd58db0a48957fdec3db7e80eb90841	2026-12-10T03:18:13Z	Qian Cao	Archive 723-test regression evidence and contribution records
+ab104551aa58970b75b517a2bfeac7d7cbd77ff5	2026-12-10T03:18:13Z	Qian Cao	Strengthen campus and secret garden integration regression coverage
+2d7809bad452b28125de6ae12eac3e9b6dd0c092	2026-12-10T02:54:17Z	Qian Cao	Archive campus expansion regression evidence and development history
+23d5c62180adce67a348fb0c570ea4910f339635	2026-12-10T02:54:17Z	Qian Cao	Expand campus and introduce interactive hidden events and secret garden challenge
+9937ff65b857fb527e5808872ce7dc277236da3c	2026-12-09T23:55:02Z	Qian Cao	Refresh full and compact architecture diagrams for v1.7.1
+4e383e43f35229b94c982a1fea06e1634159a9b7	2026-12-09T23:54:34Z	Qian Cao	Refresh full and compact architecture diagrams for v1.7.1
+106ee4f5f572f301f951cd7cd0d67cfcbb33c265	2026-12-09T23:52:44Z	Qian Cao	Synchronise architecture reports and contribution evidence for v1.7.1
+7a9fab992efa578e96c4bd1fcce452486ca7c6f8	2026-12-09T23:49:01Z	Qian Cao	Archive v1.7.1 regression evidence and development history
+69f0e9e65411bc2ee573be65771fafb6258e555d	2026-12-09T23:49:01Z	Qian Cao	Refine feeding previews and seven-stage tutorial with regression coverage
+1dc0b1bacab23e60e4928dbdc9831b73c29f8dc8	2026-12-09T23:22:50Z	Qian Cao	Improve composure warnings inventory guidance and aiming feedback
+1a0557df593d6cbc5e9139dac2c752dd7de939c6	2026-12-09T23:19:01Z	Qian Cao	Refine tutorial arrows keycaps and radar layout
+243a314e06f5ff646ac22850d42b8db1854ea0f1	2026-12-09T23:15:42Z	Qian Cao	Add directional tutorial guidance and live control highlights
+374193e3cabef6640d566eafb3231a08ac4ec3e7	2026-12-09T17:12:47Z	Qian Cao	Teach resupply at the standard campus supply location
+f4653bd864d6483f368210bf0bcdb3893f73508d	2026-12-09T17:10:53Z	Qian Cao	Expand tutorial into six interactive training stages
+85f93e193cce6333b41cf830f9ef61b71ce7cf4d	2026-12-09T17:02:50Z	Qian Cao	Improve tutorial visibility and onboarding after user evaluation
+2a0a947ee62b41321ffb0953674db73ac6f8f094	2026-12-09T11:09:15Z	Qian Cao	Restrict decorative goose rain to side margins
+b3ad2f67f708305d7cf79580cad4cc40e83ea147	2026-12-08T21:44:58Z	Qian Cao	Prevent goose rain from breaking generated document layouts
+c855f8a7b00201ba22d91105b01004740105687f	2026-12-08T21:33:37Z	Qian Cao	Correct rendered changelog evidence URLs
+2a6c74dfcce3745674f7972e97c4726f65c3ff4e	2026-12-08T21:26:27Z	Qian Cao	Fix changelog evidence links for public website
+951366ee46bebe662da32cc5f6a47984511dd043	2026-12-08T21:16:28Z	Qian Cao	Add historical development milestone dates
+80838101b62ad3cc1ba81be733a058c204e3f179	2026-12-08T21:06:24Z	Qian Cao	Improve report pagination and align candidate verification evidence
+dcda7668770c3af90c6f19f34cd24d6d90e50670	2026-12-08T21:02:48Z	Qian Cao	Record final candidate coverage and persistence in reports
+187dde1342186869a92cae6d175b34d2aec01b59	2026-12-08T21:02:09Z	Qian Cao	Archive v1.7.0 candidate verification evidence
+2f2f103d08172a4e387d17ca9158f3de9d285f94	2026-12-08T21:01:43Z	Qian Cao	Prepare v1.7.0 candidate and verify leaderboard persistence
+af784606a0da32e9675091dfa7ece3da0c10d6af	2026-12-08T20:53:47Z	Qian Cao	Synchronise A2 reports, architecture and gameplay guidance
+ea45b819f5a7e2a15eb0ab1a75a516c79daf1257	2026-12-08T20:46:44Z	Qian Cao	Finalise gameplay controls and developer acceptance evidence
+7d066930f9376ecc87ff97e3406041f7a285ffa7	2026-12-08T20:36:04Z	Qian Cao	Record successful cross-platform CI verification
+7e3cbcc2cf8ffc647697305f6a3ce48722451506	2026-12-08T20:33:35Z	Qian Cao	Complete regression testing with over 90 percent line coverage
+23263ba02ff455caa2d15bfad10232f2e03e3461	2026-12-08T20:32:15Z	Qian Cao	Verify tactical radar and targeting feedback
+ca1864daca9fc8e07dcfeb48a82b00c528a5eb78	2026-12-08T20:30:45Z	Qian Cao	Add targeted navigation and rendering regression tests
+7b3e25bf05364c71f2f41dfb0378dbd0594cdc94	2026-12-08T20:27:42Z	Qian Cao	Improve goose navigation, player animation and tactical radar
+91b861c34ce6a5985bac90d4ee823236740ff7da	2026-12-08T20:08:54Z	Qian Cao	Add interactive tutorial, inventory grouping and tactical resupply
+3455b74270f1580e372b1c58693765c4265d50e7	2026-12-08T16:52:08Z	Qian Cao	Improve round statistics and difficulty-aware help
+622bdcb85e9df5cb708deb1fec1ce2bd80fcd8dd	2026-12-08T16:28:50Z	Qian Cao	Add difficulty-specific wave schedules and regression tests
+52c82493a3f869e98b5522df0bd5d5cdafc28196	2026-12-08T16:27:30Z	Qian Cao	Enhance website with interactive pixel goose rain
+4161dee1bf389d54c48bcaedf3fa457d0079b746	2026-12-08T12:37:16Z	Qian Cao	docs: consolidate A2 reports and evidence for team review
+8e85a06a90cdf2fc65b8e03687a1dc1f1f33d306	2026-12-08T12:16:09Z	Qian Cao	docs: verify asset provenance and dependency licence metadata
+aff825bc4581abf08ee4d1b78c992608422cc70d	2026-12-08T12:09:33Z	Qian Cao	maintenance: update CI and reconcile A2 traceability
+0e4ce0c2312a7a0f746429f5d86906f6bb17d729	2026-12-08T12:01:14Z	Qian Cao	website: remove standalone feeding demonstration
+cec9b1c1e1dec698a26e8d24c08a6ef0010d3782	2026-12-08T11:53:07Z	Qian Cao	release: prepare v1.6.0 with complete development history
+cde74614f1d2520be9468775b9b123c53e44f7c1	2026-12-08T11:41:43Z	Qian Cao	feat: refine gameplay balance and usability feedback
+0917ee885dcd29cb199df2cb223ffd015cfe0858	2026-12-08T11:22:44Z	Qian Cao	feat: balance starting inventory and feeding ranges by difficulty
+7ef983612742ee387bce21e932266df00abbea28	2026-12-08T11:19:10Z	Qian Cao	feat: persist difficulty leaderboards across sessions
+f59de1f6d68d3a9ced97f7b1cd90651354fca46a	2026-12-08T09:56:24Z	Qian Cao	fix: support WASD navigation in main menu
+e58c1296ce93972c98135982818aaeec6b1761be	2026-12-08T00:25:02Z	Qian Cao	docs: synchronise A2 drafts with latest verified baseline
+64136905822cf080d7639795be2f45b3d60dbe76	2026-12-08T00:19:25Z	Qian Cao	test: expand gameplay and menu integration coverage to 88 percent
+6545faa99ad135bef66d9e84b6774f71b2be4ae5	2026-12-08T00:15:53Z	Qian Cao	test: verify resources and legacy events with 85 percent line coverage
+06114828aeac0410b1b798cbe401dcf3abeb4f2f	2026-12-08T00:13:35Z	Qian Cao	test: verify score submission and achieve 83 percent line coverage
+301174e557f4f5b192e3b139a23ca6d92193b969	2026-12-08T00:11:06Z	Qian Cao	test: verify core gameplay lifecycle and round outcomes
+fd0a0ad336c4f1120b27b7ba1544b03989b34d07	2026-12-08T00:08:52Z	Qian Cao	test: verify gameplay feedback and record 60 percent coverage
+a4aad225ac4b5c8307388a59c8c71cd199046ea7	2026-12-08T00:04:18Z	Qian Cao	test: verify menu interactions and screen navigation
+53d2cc62674815865d82d11e7598477ecb3cdf1c	2026-12-07T23:59:54Z	Qian Cao	test: expand UI audio and screen lifecycle coverage
+278a0564c34eaeaa736a35a5d78782c2cc8e70a5	2026-12-07T23:55:51Z	Qian Cao	test: consolidate release verification and requirement evidence
+a9ad9e2ee915dc71a8c558148a5029caf8944b35	2026-12-07T23:53:16Z	Qian Cao	test: improve movement input and UI scaling coverage
+dece4b7e02ea12746d536ee2a471cdc89f37413c	2026-12-07T23:43:19Z	Qian Cao	refactor: improve item extensibility and integration verification
+229437268d571f3cdc5f49d343fdac49ddf0b5c9	2026-12-07T23:42:08Z	Qian Cao	test: strengthen regression coverage and release verification
+9f38b8fc9457ac69244a10ce2b51c98d1169efca	2026-12-07T23:05:15Z	Qian Cao	docs: consolidate A2 reports and evaluation baseline
+c942f55a193eabeb51a7376f9b097b70e7202a3f	2026-12-07T23:01:30Z	Qian Cao	docs: record boss development and verification evidence
+1ebaab6e11d83c0e94d860d4fe45877e2de9907b	2026-12-07T23:01:30Z	Qian Cao	feat: add boss geese, feeding indicators and stacked pressure
+16a202d3e708e1c1565c61e393741b91123ddde3	2026-12-07T23:01:27Z	jtj534-cyber	Update asset licensing review and Impl2.
+aaa90a1424bdb7b1cb0073cc9a25cc0321c12b05	2026-12-07T22:46:39Z	Qian Cao	Add active round playtime to end screen
+2a3a61528b1c74e20599ec92720f69ee7b646e6e	2026-12-07T11:58:59Z	Qian Cao	Fix misleading tooltip for depleted inventory items
+906232ff1891f2fb0e4c8bc9853342d099b2a74d	2026-12-07T01:26:25Z	jtj534-cyber	Fix GameScreen Frozen Peas call 2.
+30993848a56f26bae59a2e30e85f3e6779d3bbe7	2026-12-07T01:13:34Z	jtj534-cyber	Fix Frozen Peas radius and add regression tests
+abf0a36e6ec45a90e652e9c9ce57907b331914df	2026-12-04T18:33:38Z	Qian Cao	Polish website with sage theme and interactive goose challenge
+5cf52c506226bed90cc1713a160a124f97a21f91	2026-12-04T18:27:06Z	Qian Cao	Clarify repository structure and assessment navigation
+4acf043ac92f9511163c58cc5d8bbb7200cd51a2	2026-12-04T18:24:40Z	Qian Cao	Improve report typography and link assessment evidence
+0c79d3d2e873ad6fd365a5306c65aa358318b5a2	2026-12-04T18:22:17Z	Qian Cao	Refine report limits and consolidate release verification
+f143a49569f667ac68b95b1f009d7d609407999b	2026-12-04T18:18:59Z	Qian Cao	Strengthen A2 design rationale and assessment traceability
+c955f1a6aab5ce84794f62794f4dd04bc10793ac	2026-12-04T18:13:47Z	Qian Cao	Align assessment reports with evaluation version and CI evidence
+4ff3cf94b7c6c8c6b4ebd831a9b9c74e340ef7ab	2026-12-04T18:12:05Z	Qian Cao	Consolidate evaluation verification and assessment evidence
+3238b727c023d0188f6da0ebcf14a544a51a08f3	2026-12-04T18:07:01Z	Qian Cao	Organise assessment documentation and index historical evidence
+c0741b575be2a8f2a65e849dfac4faef39831abe	2026-12-04T17:51:52Z	Qian Cao	Align architecture diagrams with nonviolent gameplay
+1977e973bd51aeb2ae47a7cea5395577f03e353f	2026-12-04T17:48:29Z	Qian Cao	Improve licensing evidence and preserve inherited deliverable links
+f57634b6274363a946a5b096707eadbedd2b47d0	2026-12-04T17:38:42Z	Qian Cao	Consolidate inherited requirements and document outstanding acceptance decisions
+ad1997cb5893d06ef45e0bc2c3363fb28baed6fc	2026-12-04T17:35:10Z	Qian Cao	Improve report generation and requirements completeness checks
+1eb0fa7bfec10246f798cf796c07a82e967244a0	2026-12-04T17:33:55Z	Qian Cao	Record item extensibility regression results
+68f761cec346607a9ef2b509bc2ba2bc8efaeb56	2026-12-04T17:33:42Z	Qian Cao	Add reproducible class-level coverage analysis
+38369e738ce879608e5fcef550809ab74c25854a	2026-12-04T17:33:38Z	Qian Cao	Verify polymorphic item extension and document remaining design limitations
+3be9ef064ba15a1fd6e718389d0add55bbf61e07	2026-12-04T17:32:19Z	Qian Cao	Audit inherited quality requirements and specification completeness
+c47ff2af095c1b68c9e01d3b734f17faa196dc2e	2026-12-04T17:31:59Z	Qian Cao	Align evaluation protocol with composure mechanics and acceptance criteria
+6829502dcfe24d89894b452b842db751cc370042	2026-12-04T17:31:55Z	Qian Cao	Enable integration checks for stacked development pull requests
+a23d2f2ecb9643358c1a8af3fbc41565d4909335	2026-12-04T17:29:51Z	Qian Cao	Index latest corrective development verification
+883137becb12d5f5d1f5359d6f70b299ddfde328	2026-12-04T17:26:27Z	Qian Cao	Record post-correction automated verification
+590d3a2b55bff0936fd12f30d159a4d1bf7d29b9	2026-12-04T17:26:20Z	Qian Cao	Document requirements-driven corrective design and update architecture evidence
+f18db5b72ce6a128d36f24f429e5addb9fca2667	2026-12-04T17:25:10Z	Qian Cao	Align pressure mechanics terminology and preserve regression evidence
+cdd9064371a139a40825a64fc81fbc3652594c4d	2026-12-04T17:24:15Z	Qian Cao	Refine nonviolent gameplay feedback and improve keyboard accessibility
+a4ef530d95eb0d6a4ab27d11e85ca2ada27358df	2026-12-04T17:18:11Z	Qian Cao	Identify inherited non-violence constraint and corrective design
+9e0212a6d02d0b536940791a22eb09c64e7b8b09	2026-12-04T17:15:06Z	Qian Cao	Link integrated regression evidence to requirement traceability
+e68ff8dac6c6bc86ea21b67043ae70174bf1da8d	2026-12-04T17:13:10Z	Qian Cao	Reconcile assessment reports with verified implementation evidence
+c905867eb929ce782445316572231a7369b48b18	2026-12-04T16:36:32Z	Qian Cao	Consolidate verified results and establish report generation tooling
+c45b284d93eaf681b68b1a9226986e52dd214c33	2026-12-04T16:34:21Z	Qian Cao	Define consistent usability evaluation rating criteria
+d4474cdd543094c587a51e6cb68217d5889ffeaa	2026-12-04T16:32:33Z	Qian Cao	Add report-ready architecture diagrams and clean-build evidence
+537e5bc55262988d16f3dc5ca7da52046aa0298c	2026-12-04T16:30:14Z	Qian Cao	Consolidate architecture and integrated verification evidence
+50e366c6768063789668ec0e9b7f5114ed350bc0	2026-12-04T16:30:01Z	Qian Cao	Extend radar and hidden event boundary verification
+76b071200d52e765a97c52b276cc8c95fe5ff4dc	2026-12-04T16:18:38Z	Qian Cao	Add repeatable development release readiness checks
+91a4a205ddeefd04800e6a744647c466d0b7b72d	2026-12-04T16:18:34Z	Qian Cao	Document cross-platform verification strategy
+5289f936d31da9086750268af7726a650e92e708	2026-12-04T16:18:31Z	Qian Cao	Add Java 17 cross-platform build verification
+d36f2d720066cc52ff9d8eda30ca1444e7aea1b1	2026-12-04T16:18:23Z	Qian Cao	Clarify asset provenance and outstanding licence obligations
+7d99ba1af387c276ef5f7b7b9a86c869ba4ebf2d	2026-12-04T16:16:55Z	Qian Cao	Record integrated issue acceptance status
+e811732c51227c41b98cb915295c0cd89c9dcfee	2026-12-04T16:16:40Z	Qian Cao	Prepare updated requirements specification
+8396f375659515b1f466802a5c417a33231575a5	2026-12-04T16:16:32Z	Qian Cao	Prepare updated architecture report and rendered design views
+84ff4d87470ba58ba50823652f4b1a1ef07ace6e	2026-12-04T16:15:48Z	Qian Cao	Complete implementation draft and synchronise assessment evidence
+0743b2919a3ad2e71d0eb4983d37457cc1b68ab0	2026-12-04T16:10:33Z	Qian Cao	Complete implementation draft and synchronise verification documentation
+2140bee3121751d48f43e3ff06462bb3cad07adf	2026-12-04T16:08:21Z	Qian Cao	Extend architecture class view and record test suite evidence
+fa91ef02a36fcc77cfd8a390945320b0bf087bc6	2026-12-04T16:08:04Z	Qian Cao	Record 361 passing automated tests
+1086f7b781d0d994f0c4ca71efdba17e6058a6e3	2026-12-04T16:06:40Z	Qian Cao	Add assessment submission readiness checklist
+8dbec2e5f7953b5f7561ca2bd60ef57cafb857d1	2026-12-04T16:06:34Z	Qian Cao	Prepare task-based user evaluation and evidence templates
+49bfddeb47da1d86a4c7e31df1a431e952a542f0	2026-12-04T16:05:09Z	Qian Cao	Extend inherited risk register for Assessment 2
+c3b792cb4cce7f038eb3c8282b408177c61ced71	2026-12-04T16:04:09Z	Qian Cao	Synchronise assessment report drafts with integrated implementation
+9f6fe57ecc2782230a549a2ef7f3082f32359086	2026-12-04T16:03:22Z	Qian Cao	Update architecture diagrams and report publication triggers
+ca36dc56eb922e89706aed23d3a529df3822f6f1	2026-12-04T16:01:39Z	Qian Cao	Review asset licensing and update integrated architecture and project schedule
+223469145ba5e3121b1906a4f5c33f4da531d28d	2026-12-04T16:00:15Z	Qian Cao	Record integrated gameplay manual regression results
+f3bff3de1a7fac19bfb03adf61a9b0912a9f7f22	2026-12-04T15:58:16Z	Qian Cao	Update A2 traceability contributions asset register and test evidence publishing
+c98eb5a8c02f416665e04af6f1afc5a978bb7134	2026-12-04T15:57:08Z	Qian Cao	Integrate tested round outcome logic into gameplay
+83be41b17acf4f4a0cd472bbe067c20a630299b4	2026-12-04T15:52:57Z	Qian Cao	Normalise simultaneous movement inputs and test directional boundaries
+24e9c03df68b36757e9d8a50a53f7f5cc0cdecf1	2026-12-04T15:48:09Z	Qian Cao	Extract round outcome decisions and verify terminal state precedence
+2917614d0924290a5188cbe57c8151f81bca8c02	2026-12-04T15:46:38Z	Qian Cao	Verify map dimensions wave generation and timer boundaries
+1b01134bacf0ca2d20844799ab26dd274e55b8e0	2026-12-04T15:38:57Z	Qian Cao	Improve goose lifecycle and wave consistency with integration tests
+b101be2e8c664210ddec029d5e21c0abf5a7ff0d	2026-12-04T15:37:51Z	Qian Cao	Record verified 294-test clean build
+3a97f89f91737ed5813547a28319e31482e403c2	2026-12-04T15:36:09Z	Qian Cao	Expand timer movement and audio boundary tests
+bf0cb8266edf4eaebabe3e3fef43e25afcd96da8	2026-12-04T15:32:12Z	Qian Cao	Fix leaderboard input and result screen layout
+910a41e192c1bef4eaa82f9f08a48ee1993f6139	2026-12-04T15:23:42Z	Qian Cao	Add tactical radar and directional charge warnings
+762cb23f51b840ee7a3635e83a0f616a29e7edb3	2026-12-04T15:18:05Z	Qian Cao	Improve audio accessibility, pause menu and combat balance
+bceb277e01e44212c4a3577bdc93173f5716923d	2026-12-04T15:02:13Z	Qian Cao	Implement difficulty selection, main menu and pause navigation
+3dda6f9bc0cef126f0240e465bbb186d193a4f34	2026-12-04T14:40:30Z	Qian Cao	Record cumulative gameplay development history
+45b08d0909e643d55b63d5450d9b8356ac4d9fe5	2026-12-04T14:40:30Z	Qian Cao	Extend hidden events, leaderboard and duck achievements
+3bfdf5713e5e7336192dc71724004d123013ccec	2026-12-04T14:34:22Z	Qian Cao	Update cumulative development evidence
+02da7ab11d9d816a01236b4021fc62f0e52b75f5	2026-12-04T14:34:22Z	Qian Cao	Improve movement collision, sprint stamina and attack direction
+0e32a503e7d3a55b359c994cffd5b16952597c7c	2026-12-04T14:31:44Z	Qian Cao	Automate cumulative A2 development history
+70cae2a0c50ff475813bbb55d51a0dc3572c6452	2026-12-04T14:29:34Z	Qian Cao	Add gameplay screenshot capture and evidence documentation
+36e1116ef57ea5ff9751dd83ad90a887be898f90	2026-12-04T14:24:22Z	Qian Cao	Document gameplay and UI design iterations
+bdd7698eb2e5f8ee2966717ff97be5f4eb100ee0	2026-12-04T14:22:44Z	Qian Cao	Implement expanded items, goose attacks, player vitals and responsive HUD
+c9d73056cfb4b9398392a27873b0d5128f721374	2026-12-04T13:44:40Z	Qian Cao	Implement expanded inventory and temporary gameplay effects
+3e6cbc3903eed74a39c3139dd108adbd34059485	2026-12-04T10:32:54Z	Qian Cao	Extend inventory selection and add regression tests
+7e86aa592004c5af7152a22cf768936217e14aaa	2026-12-04T10:28:56Z	Qian Cao	Document A2 architecture evolution and implemented interfaces
+70501e925ec93d9f3f728724ce5995907d71aa81	2026-12-04T10:17:07Z	Qian Cao	Implement dynamic map boundaries and safe spawn infrastructure
+9fe983369bd37f2b9e92b9cb74d3edc58904f67a	2026-12-04T10:04:38Z	Qian Cao	Record manual acceptance testing and A2 contribution evidence
+a6c7541693c911647e3d22229cb5921439e8fc55	2026-12-04T10:01:26Z	Qian Cao	Link verified requirements to test evidence and document leaderboard handover
+776ad1e0894b9879a84724792e4f99c9fc8854c4	2026-12-04T09:49:01Z	Qian Cao	Draft A2 planning CI and change reports with test evidence
+d8cfb439ba21db1ed58931dc9edf720ea4f46e46	2026-12-04T09:46:54Z	Qian Cao	Expand scoring achievement and leaderboard boundary tests
+23d1b225fdf16d2d0026167bc52a056d6e7403cd	2026-12-04T09:44:46Z	Qian Cao	Record A2 integration baseline and December progress review
+804340352793bb4d598adc2ff0543ff59118d945	2026-12-01T10:52:38Z	Qian Cao	Integrate round scoring and achievements into gameplay
+c5d0d07c6e0b316cb5f83f547eb339fce16ba9b7	2026-12-01T10:36:44Z	Qian Cao	Implement top-five leaderboard with validation and unit tests
+d0c24c9ac02aadb150e2d3195a0ec4000f44b7be	2026-12-01T10:35:28Z	Qian Cao	Implement scoring and achievement systems with unit tests
+0c1ee0b51b9bd328a8bb940575e09ac80c88b58e	2026-12-01T10:30:43Z	Qian Cao	Document proposed module integration contracts
+329468c83de9bd281dcce931d638ffa6463129da	2026-12-01T10:27:16Z	Qian Cao	Define proposed A2 architecture and module responsibilities
+58b7c1a736faed23ac4e503b399784fa0b248d63	2026-12-01T10:23:52Z	Qian Cao	Establish A2 requirements register and traceability
+a0945b268c127f13358469fef02d1d38de4240ec	2026-11-30T12:27:21Z	Qian Cao	Extend inherited website for Team 7 Assessment 2
+3ce118985a95914572981ec55d6ec76eab7c949b	2026-11-30T12:01:05Z	Qian Cao	Add A2 continuous integration and JaCoCo coverage
+ac6ffbec8f3fef9a7e8679ed1de9ef70364177ff	2026-11-15T18:35:28Z	Ahmet Ege Baykoz	Add the team's diagram versions and Gantt snapshot to the website
+fd1b7bfab10556ecd34e6abe2b385813ba754d14	2026-11-10T22:41:02Z	Ahmet Ege Baykoz	Show the team's own diagrams and plan snapshots on the website
+217ab1ea5122fa6dc954d899d6e5832bcc225720	2026-11-15T18:24:09Z	AlzYaPal	Arch1 and Impl1
+1689fb0958460aef907a22ec61e21cb488502c43	2026-11-15T17:53:12Z	AlzYaPal	3 feed per goose
+9b33752486df1f133332d8b3d96acda149bbccfc	2026-11-15T17:48:40Z	Ahmet Ege Baykoz	Stop speed event resetting geese every frame
+4020d8190126c337578a4f40507379138af71ef4	2026-11-15T17:39:05Z	Ahmet Ege Baykoz	Add pause instructions and correct hidden event positions and triggers
+8769004c853d01599494879c68f2b78d31627fff	2026-11-15T17:34:55Z	AlzYaPal	Removed Plan1.docx
+cb4e91ca6d885148ad2740ee50af95597b356915	2026-11-15T17:33:14Z	AlzYaPal	Goose Speed event update
+56ea90362f65d77bcb7e1fa23b9c133e34a6869a	2026-11-15T17:18:44Z	AlzYaPal	Tripled activation radius
+b38c24c97139d780a3a6a333f8c0c6d098089750	2026-11-15T17:13:29Z	Ahmet Ege Baykoz	Last small touches
+4f9e5761860a44ac369ecd4e764bad0032e5af46	2026-11-15T16:58:03Z	AlzYaPal	Quick changes
+5aa7d150c97db7a3b5261f11abd0f75f5d199be1	2026-11-15T16:56:07Z	Ahmet Ege Baykoz	feat add finishing touches.
+ccf6d088841e1701f5e1c7dba02828c19662eaaf	2026-11-15T16:40:10Z	AlzYaPal	More Events
+7a1be905b71f0013b7538cfb3c5b031c593827b3	2026-11-15T15:45:16Z	Ahmet Ege Baykoz	Revert PR #84 to restore compatible player implementation
+7dc8aaf6bff9dd4646f9e82e9d35ec03ca79035e	2026-11-15T15:26:35Z	Kevin	Player batch - please test the actual bounds of the polygon region for the player
+8daf97ff9104037cc16152ecdba07ed384e19421	2026-11-15T15:15:43Z	Ahmet Ege Baykoz	Integrate player movement, map collisions and follow camera
+ae4f415827bc0d799172b802022abac7719bb381	2026-11-15T15:11:38Z	Leo942371	Merge branch 'main' of https://github.com/E26180/ENG1-GoosePatrol-TeamN into feature/geese # Please enter a commit message to explain why this merge is necessary, # especially if it merges an updated upstream into a topic branch. # # Lines starting with '#' will be ignored, and an empty message aborts # the commit.
+532d3987e408b82a1207e672ddf2dc19ac8090bd	2026-11-15T13:48:59Z	Ahmet Ege Baykoz	Fix player movement, keyboard input and collision layer lookup
+1d9ea3c18a02bf5a248be5268db1a697ee1f69d3	2026-11-15T13:43:23Z	AlzYaPal	Merge Fuckup Avoidance
+897642537a2c48d38f7e9ad001866b688e5f683b	2026-11-15T13:29:41Z	Leo942371	Geese update (silly)
+004c830155800a8ed1ddecd7841a02b7e04e605b	2026-11-15T12:30:14Z	AlzYaPal	SFx for Geese and Hidden Events
+2ab34d2f6efcd9180ba55c6c1692dbda8e226349	2026-11-14T19:42:34Z	Ahmet Ege Baykoz	Match goose spawn height to the map bounds
+47e5626ef930e356b373acd945b28e2b2d4b37da	2026-11-14T19:31:56Z	Ahmet Ege Baykoz	Adjust goose spawn coordinates for the larger map
+c230e0f2cb7a37cfb5ce46b8d3dc3e019d158abe	2026-11-14T19:22:49Z	AlzYaPal	Geese Spawning
+1abb92fbb4a60bb44a08eebde9818e49e04993be	2026-11-14T18:58:45Z	AlzYaPal	Geese Stuff
+1ccccdab88be02ab812e64db55afc4a4ee71afe2	2026-11-14T18:42:39Z	Kevin	Not finished
+070539f82d967d0b34c436b329b62e32fc77e2d4	2026-11-14T18:37:15Z	Ahmet Ege Baykoz	Add three-wave flow and hidden event setup to GameScreen
+83bfc5e4e1b7f37e3e2e0da34d36a6780b62ea8c	2026-11-14T17:09:38Z	Ahmet Ege Baykoz	Clarify GameScreen constructor and timer documentation
+929ba694a8c12e34fafeda368469e1ef874e3596	2026-11-14T17:08:05Z	AlzYaPal	Hidden Event Trigger (Incomplete)
+61878046385d4b9e9ed950f676db9e0f4e2163d0	2026-11-14T17:04:04Z	Ahmet Ege Baykoz	Document EndScreen constructor and rendering lifecycle
+0e84e29cd50c8a1909150aa3b1f0dba238180064	2026-11-14T16:50:34Z	Leo942371	Geese update
+2970a9c872a21d0bbd06aefa0f9f2f0831f7356d	2026-11-14T16:46:23Z	Ahmet Ege Baykoz	Implement end screen and restart controls
+fcdab90f22328f5ae4f3b1ab6d43b9763c490c33	2026-11-14T16:08:00Z	Leo942371	Geese update
+427fe6fc9ca7a353b442ad11eae18b55bc1f2bbc	2026-11-14T15:48:02Z	Ahmet Ege Baykoz	Implement GameScreen pause, timer, HUD and inventory integration
+ecc66ab139aeeea066d73e97375f54d206fa53ee	2026-11-14T15:22:14Z	AlzYaPal	Core start
+af84b8e091f6fa9f040c5a138ccf0d8e6f6d8c63	2026-11-14T12:32:04Z	Kevin	player movement, input processing, use items
+1a3849f7b8a45162ec53e7cd700dfbfdb925fc16	2026-11-14T12:23:54Z	Kevin	Player movement, use items, input processing
+1baf2c31643bbcd1cb1077e9d2faca5075be70b8	2026-11-14T11:45:02Z	Leo942371	Hi
+4c5cf9d72746eb50b621dff806151bc510d6029a	2026-11-14T11:28:33Z	AlzYaPal	Game Timer
+d89090d4f0fc8f835a459efd91955ab8d81ef448	2026-11-14T10:43:56Z	AlzYaPal	Game Core Skeleton
+3da30ecd533c19f01a872a58553436191e083ddb	2026-11-12T22:46:51Z	AlzYaPal	Risk1 added
+de00631b7ff66964b7be1a3327520bfd1aeee210	2026-11-12T21:26:05Z	AlzYaPal	Comments and HEGooseSpeed timer bug fix
+7c113842f7fa85e74c08758c2abfd3ef30928930	2026-11-12T19:57:11Z	AlzYaPal	Hidden Event Trigger Methods and Parent Class
+296007a182aa8d5dd9a535f93f33e640fa1ed232	2026-11-12T18:57:16Z	8ange	Add warning sounds to HUD (honk, eat, event, win, lose, wave)
+e0d0d3460e981114b424f7a77f40d188b5a2999b	2026-11-12T13:58:22Z	AlzYaPal	Goose Speed Event
+6528bd2eb95ca8cd4e65edcee20b50d81562d251	2026-11-12T13:26:53Z	Ahmet Ege Baykoz	Add item refills and inventory stacking
+9567a46d0bf33c7933552014a1bace33b002dacc	2026-11-11T21:17:39Z	8ange	Add TODO for temporary HUD values and make test arrays final
+13dd8306d3de3e2e58899f86be7b161d43a8193a	2026-11-11T21:00:47Z	8ange	Connect HUD to real data: items used counter and goose feed level
+3b8f210a34617075547f454c525098904ca5d2c7	2026-11-11T19:58:26Z	8ange	Add HUD class with timer, counters and feed bars
+5c4f8d4c949d882cd54a6070483a1c05a2ad080a	2026-11-11T15:50:54Z	AlzYaPal	Plan1.pdf
+d1aa12aef7c0f6accbe5d822cf682892f8ed4812	2026-11-11T15:46:24Z	AlzYaPal	Plan1.pdf
+64e781b26738a8716daccc78d683037fb69855d8	2026-11-11T12:51:31Z	Leo942371	Geese update (correct update)
+b1e8471dc566fbadfab4a3fb745b281fa8090e8c	2026-11-11T12:09:11Z	Leo942371	Geese update
+1dd9181113ced8d65ca39be400b25bd979d6e582	2026-11-11T11:41:16Z	Leo942371	Geese rework
+6f8742a56c2b99c3829a738842998b45426f0e5d	2026-11-10T12:56:42Z	Ahmet Ege Baykoz	Add inventory and feeding tests with JUnit setup
+867241b2ac785117cc28b7b20542d111fda300d4	2026-11-10T12:40:25Z	Ahmet Ege Baykoz	Add feeding items, inventory and input handling
+03ec66fddd168d428fe2b8eb68f7cd18b378ae97	2026-11-09T23:58:56Z	Ahmet Ege Baykoz	Restart main from the team's own work
+aeb511525ecd9a3c5c801137874fdb79348ad869	2026-11-09T22:43:09Z	Ahmet Ege Baykoz	Record the Windows play test by a team member
+59b784342af10cfad912186552385dba2c71086b	2026-11-09T22:37:57Z	Ahmet Ege Baykoz	Fix the findings of the second check: messages, licences, test notes, documents
+56498d88bb1784640d05b8c5972a73ebdefd7afd	2026-11-09T21:57:06Z	Ahmet Ege Baykoz	Fix the event message covering the timer; record the platform test
+27325edb7f437411a35ff99e6e17c1193c91d3ea	2026-11-09T20:56:08Z	Ahmet Ege Baykoz	Fix the review findings in the documents, licences and website
+a11a14da21a9f1a142fb924784525df059b8e935	2026-11-09T20:46:11Z	Ahmet Ege Baykoz	Fix the review findings in the code: wall collisions, bread limit, extensibility
+75b8b981b7cf58f12456b074dddfe75a1a423304	2026-11-09T20:17:33Z	Ahmet Ege Baykoz	Revert PR #45, which merged an old goose skeleton by mistake
+68cd1c81084a939b1530f2b2dea0818ca4796855	2026-11-09T19:44:52Z	Ahmet Ege Baykoz	Add a play-test plan and results table for first-time players
+ff7a70d35fcf3e3cc9ff57e6e7f64c37ef89b7dc	2026-11-09T17:52:00Z	Ahmet Ege Baykoz	Add Campus East signs, hidden-event props and in-game tips
+67460300a78cfb7eb0488112c31910941d1d0984	2026-11-09T17:20:18Z	Ahmet Ege Baykoz	Add Plan1: method, tools, team organisation and the plan with its versions
+8e666e537e83c40f25fe5cd9a3d0e2ca6aace54e	2026-11-09T17:16:38Z	Ahmet Ege Baykoz	Risk1: record that R10 happened (documents deleted in PR #33, restored in PR #34)
+7f65fd4fe56215029df3d09611a087956c6deb78	2026-11-09T17:10:28Z	Ahmet Ege Baykoz	Add Risk1: the risk management process and the reviewed risk register
+7068b79013cd17be0be12c4d694053a3b9d3c082	2026-11-09T16:12:44Z	Ahmet Ege Baykoz	Publish Arch1.pdf and link it and the final diagrams from the website
+04f8d9eb105c103d5e78f3db30c147bee57c48e8	2026-11-09T16:12:22Z	Ahmet Ege Baykoz	Draw the real goose package in the Arch1 diagrams and update the text
+f01266a2e2977a37aebe0ffd3eee9ac71575c89e	2026-11-09T15:08:34Z	Ahmet Ege Baykoz	Add the Arch1 report and the final (v3) architecture diagrams
+4e5d9e708d1ff420523c1b8ecb5857d3e048d96f	2026-11-09T16:06:55Z	Ahmet Ege Baykoz	Add the geese: waves, hunger, warnings and snatches, and finish the game
+ec8104de6ca60909749d93866b7d32246af343f5	2026-11-09T15:32:00Z	Ahmet Ege Baykoz	Add an Assessment 1 submission checklist
+55e866485cb3f66c77573488e986380b72e9fba6	2026-11-09T15:31:26Z	Ahmet Ege Baykoz	Add Javadoc to the event, map and collision classes; remove the unused UI skin
+e1de75e9b71b0d3bf75bb23162f0f338334f235b	2026-11-09T14:47:03Z	Ahmet Ege Baykoz	Stop buildings vanishing near the edge of the screen
+b132204602480e7f90dbb74d7dd7eb2194cb59ef	2026-11-09T14:44:39Z	AlzYaPal	Update to main and Refactor
+18c69659cd9890641257416eb5379fa555b22f0f	2026-11-09T14:37:43Z	Ahmet Ege Baykoz	Add the game screen: player, timer, pause, HUD, results and hidden events
+30c36edf992556a93219e2a9c7fa6e2000135453	2026-10-30T22:05:47Z	Aybike Pembecicek	Clean up unused tileset assets
+aad51a20cf1efb54fec0292529d386d4b91a5746	2026-10-30T17:25:24Z	Ahmet Ege Baykoz	Credit the map tile packs and note their licences
+78ec1c30d90a0e112838aafaa6c44d6dd1641c51	2026-10-30T15:39:06Z	Aybike Pembecicek	Add map and tileset assets
+80c2f13f24970f47c988b82de253195b219cdf2d	2026-10-30T15:16:03Z	Aybike Pembecicek	Implementation of map management and collision detection
+a5d477fd7bfd2f9eb3fe05e9bd3e0967715d3334	2026-10-28T17:34:12Z	Ahmet Ege Baykoz	Update the generated asset list with the item icons
+827135f7224066a2421007939f4ccfdd0dacb0d0	2026-10-28T17:33:01Z	Ahmet Ege Baykoz	Website: link Req1 and the architecture versions, add a download section, publish the PDFs from docs
+1fe2db18b016617ce45688b75e99ef9e41b37446	2026-10-28T17:33:01Z	Ahmet Ege Baykoz	Add an Impl1 part b draft: libraries, licences and features not yet implemented
+b75fb5d0b41ca418754a5e865aa88ebaa0975118	2026-10-28T17:33:01Z	Ahmet Ege Baykoz	Add item icons (oats, bread, energy drink) and an asset credits list
+e44de76f1355eefe6779b2332d4e8d0ea99beaeb	2026-10-28T17:30:41Z	Ahmet Ege Baykoz	Add the Items and Inventory subsystem architecture: class and sequence diagrams, CRC cards, evolution and traceability; add an Arch1 outline
+3ed906a8b9b9a7cff7f7bdb4386069ed9fcce35a	2026-10-28T12:29:17Z	Leo942371	geese skeleton
+8e4caf404176117e9ae3a82d3680a9c27ce750ec	2026-10-28T12:19:34Z	Ahmet Ege Baykoz	Restore the documents that were deleted by accident in PR #33 (url1.txt, meeting notes, templates, assessment README)
+d089f5430239635c2a6f4618fa365b1ece251842	2026-10-28T12:01:51Z	Leo942371	Updated feature/geese branch
+1a977a1d2171b478726bf72c818550527e36357e	2026-10-28T11:37:57Z	Ahmet Ege Baykoz	Add architecture diagrams: v1 draft and a corrected v2 with its source
+40f2c8d5da2f943ee99ccb34038732cefd51d1db	2026-10-28T11:23:12Z	Ahmet Ege Baykoz	Move the item and inventory classes into the item package and update the README layout
+65c45ab1e3108fc6fc4f57e08820cb87c81f6929	2026-10-27T17:40:12Z	Ahmet Ege Baykoz	Req1: final version with cover page (replaces the proposal and the part a drafts)
+3c92a156c5d2e428b4755120c7e92ab4da5aa6bf	2026-10-27T17:15:32Z	AlzYaPal	Added Requirements PDF
+5b9ebb3157ef7f2d4c0e65ebeab4180b3228eb0e	2026-10-27T16:59:57Z	AlzYaPal	Activation and Goose Speed Timer
+fcdc50bb894bc443ddf59f7a7254aeff8c262e73	2026-10-27T16:32:04Z	Ahmet Ege Baykoz	Bread feeds geese in an area, items find geese through GooseLocator, addUses
+b94546544bb990cceb1da1e7232248775492315b	2026-10-26T15:40:48Z	AlzYaPal	Hidden Events Skeleton
+28f4b2b1ec36bc7538d4189fd5a51ed633670246	2026-10-26T14:51:42Z	Ahmet Ege Baykoz	Add Inventory with number-key selection, use counter and slot text
+a63ccea838582ee2951b6391d910c9061aefa151	2026-10-26T14:47:20Z	Ahmet Ege Baykoz	Add Energy Drink speed boost item with a SpeedBoostTarget interface and tests
+5315f66b8bdad2bc2f43e151caef4be43b7d68da	2026-10-26T14:36:57Z	Ahmet Ege Baykoz	Remove .gitkeep from the package (it has real files now)
+86d1bf823c32eea62314d8d4c824a2202aa655bc	2026-10-26T14:33:25Z	Ahmet Ege Baykoz	Add JUnit and unit tests for the item classes
+2550c29b38311fbccd45b2857549dcce36974d9e	2026-10-26T14:31:28Z	Ahmet Ege Baykoz	Add Item base class, OatsItem and BreadPicnicItem
+845ce03f2cd1326973b74183dc6d3dc06bdbb603	2026-10-21T11:11:39+01:00	Ahmet Ege Baykoz	Req1 part a: client confirmed hidden events can have hints
+dc687c00e9b5ec27253cd464a4747845780c2a1e	2026-10-19T14:44:32+01:00	Ahmet Ege Baykoz	Req1 part a: use hyphen IDs (UR-/SR-) to match part b
+41808283105dfc4d7f18f7fab6b32b0d09b51b2f	2026-10-19T14:18:30+01:00	Ahmet Ege Baykoz	Req1 part a: fix Word font size to 11pt
+9481f59b9ee1b12346b073c08c99727d9bea739a	2026-10-19T14:18:05+01:00	Ahmet Ege Baykoz	Req1 part a: all text 11pt, single spacing (formatting rules)
+79792ca4ddf24ed132ad09d6bf5b7bcb7ee961da	2026-10-19T14:10:29+01:00	Ahmet Ege Baykoz	Req1 part a: add Word and PDF versions of the draft
+644cca95a28d3df027757f3904c4d8783f75e684	2026-10-19T14:09:53+01:00	Ahmet Ege Baykoz	Req1 part a: use UR/SR IDs and MoSCoW priorities to match part b
+798c291d905702096a7ee2aa9283ea11caabd23c	2026-10-19T01:27:02+01:00	Ahmet Ege Baykoz	Add Req1 part a draft (introduction)
+10ab11ef7fd4a9e0f39cc4ceceee046ecd85219b	2026-10-19T00:57:32+01:00	Ahmet Ege Baykoz	Add empty templates for Req1, Risk1 and Plan1 tables
+f8275a70bb60fc2a04bade895d3da948db133474	2026-10-19T00:53:03+01:00	Ahmet Ege Baykoz	Update the game concept after the client meeting
+edc3d2db237b27ca02555804e41c861ff86e83e4	2026-10-19T00:39:41+01:00	Ahmet Ege Baykoz	Add the website URL to url1.txt
+827f2f70e5eb3954ee0590f9e352a06693555507	2026-10-19T00:39:33+01:00	Ahmet Ege Baykoz	Publish the website folder to GitHub Pages
+9030694a4832545e0a3c3082bcaa6b1535738aa8	2026-10-18T23:53:28+01:00	Ahmet Ege Baykoz	Add first version of the team website
+6529f19b3c6da97d9a95e48fe4f41799d733ff31	2026-10-07T12:34:11+01:00	Ahmet Ege Baykoz	Update README for the LibGDX project layout and protected main
+697d49006f3e3c4104ffcfb095a660f9a5d600cb	2026-10-07T11:52:42+01:00	Ahmet Ege Baykoz	Fix project setup: package name, gradlew permission, missing libgdx.png
+f5abba171879d65c1f9113fc9669cb29361e398d	2026-10-06T19:18:02+01:00	AlzYaPal	LibGDX Skeleton
+24b3faea130caa19153169ed274264f0e3401235	2026-10-05T15:04:30+01:00	Ahmet Ege Baykoz	Use real repository URL in README clone instructions
+43bace98adf431bdb9a660874cb8445a4af715c6	2026-10-05T14:53:53+01:00	Ahmet Ege Baykoz	Initial project structure for Goose Patrol (Assessment 1)
