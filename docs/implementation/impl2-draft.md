@@ -53,4 +53,4 @@ SHA-256:
 2457ab5fdb2761614e17e67b3bb6bcee0e67658fe92cb0422a689bd17984210f
 
 Archive integrity and local website download checks passed.
-The candidate is not yet the final published release.
+v1.7.2 is published as a preview release; final acceptance remains outstanding.

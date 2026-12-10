@@ -163,6 +163,6 @@ Repository issue snapshot, 10 December 2026:
 These figures cover repository issues and are not
 directly equivalent to the earlier milestone-only snapshot.
 
-The v1.7.2 candidate is packaged and documented.
+The v1.7.2 preview is published, documented and deployed.
 Remaining work concerns independent evaluation,
 licensing, team review and final delivery.

@@ -36,13 +36,13 @@ The requirements traceability matrix records requirement identifiers, implementa
 | PR #63 | 641 |
 | v1.7.1 tutorial checkpoint | 672 |
 | Campus expansion checkpoint | 696 |
-| Latest campus regression | 723 |
+| v1.7.1 campus regression | 723 |
 
 The v1.7.0 baseline passed 641 tests; the latest v1.7.1 candidate passed 723 tests, with zero failures, errors or skips. Website packaging has six passing automated tests.
 
 The coverage-focused PR #52 increased line coverage to 88.42%. Subsequent production changes expanded the measured codebase.
 
-| Coverage measure | Latest recorded result |
+| Coverage measure | v1.7.0 historical result |
 |---|---:|
 | Instructions | 90.56% |
 | Branches | 77.44% |
@@ -145,7 +145,7 @@ The helper and assertions were updated for the intended
 new sequence. A same-frame selection/use restriction defect
 was also corrected.
 
-The latest candidate passed 723 tests, with 91.27% line and 77.12%
+The v1.7.1 candidate passed 723 tests, with 91.27% line and 77.12%
 branch coverage. New tests verify shared feeding selection,
 tutorial inputs, resupply, spawn safety and composure warnings.
 

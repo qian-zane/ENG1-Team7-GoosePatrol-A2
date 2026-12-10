@@ -186,8 +186,8 @@ rules. The tutorial now demonstrates seven skills.
 
 The candidate subsequently expanded the campus from 50 x 40 to 64 x 48 tiles, introduced a secret garden and replaced global hidden-event effects with spatial interactions. The larger map provides exploration space while retaining the five-minute round and existing wave sizes. Temporary garden inventory and one-time rewards limit interference with the main round.
 
-The latest candidate passed 723 local automated tests, with 91.27% line and 77.12% branch coverage. Independent retesting remains pending. See [development evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/commit/23d5c62) and [regression evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/857ee81/docs/testing/evidence/2026-12-10-campus-regression/summary.json).
-Independent retesting and candidate CI remain pending.
+The v1.7.1 candidate passed 723 local automated tests, with 91.27% line and 77.12% branch coverage. Independent retesting remains pending. See [development evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/commit/23d5c62) and [regression evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/857ee81/docs/testing/evidence/2026-12-10-campus-regression/summary.json).
+Independent retesting remains pending.
 
 [Implementation](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/commit/69f0e9e65411bc2ee573be65771fafb6258e555d) |
 [Verification evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/857ee81/docs/testing/evidence/2026-12-10-campus-regression).

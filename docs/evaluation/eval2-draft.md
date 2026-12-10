@@ -4,7 +4,7 @@ Project: Goose Patrol
 
 Team: Team 7 (Nuketown)
 
-Evaluation baseline: v1.7.0; verify against each participant record.
+Current evaluation executable: v1.7.2; retain the actual version used by each participant.
 
 Status: Independent evaluation outstanding.
 
@@ -56,7 +56,7 @@ Easy-mode outcomes and evidence-based recommendations.
 The observed win rate must identify its denominator and
 distinguish first-attempt success from success within two attempts.
 
-Developer playtesting and the 641 passing automated tests
+Developer playtesting and the 732 passing automated tests
 are development evidence, not independent usability results.
 
 ## Data protection and evidence
@@ -80,7 +80,7 @@ verification.
 
 ## Candidate version control
 
-v1.7.2 is a separate development candidate. Existing participant
+v1.7.2 is a published preview release. Existing participant
 results must retain their original tested version. Future
 evaluation should record the exact candidate commit and JAR
 checksum. Developer playtesting is not independent evaluation.
