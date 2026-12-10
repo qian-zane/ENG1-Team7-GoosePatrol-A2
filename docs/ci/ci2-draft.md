@@ -1,74 +1,50 @@
-# Continuous integration report
+# Assessment 2 Continuous Integration Report
 
-## 6a. Approach and rationale
+## 6a. Pipelines, inputs, outputs and triggers
 
-GitHub Actions integrates verification with the existing GitHub
-repository and Gradle build. The Gradle wrapper and Temurin Java
-17 standardise the build environment. JUnit supports regression
-testing, while JaCoCo identifies untested code paths.
+| Pipeline | Inputs and triggers | Outputs and purpose |
+|---|---|---|
+| Build and Test | Repository source, Gradle configuration and relevant pushes or pull requests. | Automated test results, executable build and release checks; detect regressions before integration. |
+| Platform verification | Java source and build changes submitted through pull requests. | Windows, macOS and Linux build/test outcomes; detect platform-dependent failures. |
+| Website build | Website sources, reports, test evidence and executable. Runs on configured main and pull-request events. | Assembled website and validation results; detect missing resources and invalid links. |
+| Website deployment | Successful website build on main. | GitHub Pages publication; prevent unreviewed feature branches from replacing the live site. |
 
-| Workflow | Purpose |
-|---|---|
-| Build and Test | Regression tests, coverage and executable |
-| Platform Verification | Ubuntu, Windows and macOS verification |
-| Website | Packaging tests, website assembly and deployment |
+GitHub Actions was selected because it integrates with the
+repository, pull requests and existing GitHub Pages hosting.
 
-Verification runs before integration. Publication is restricted
-to main, preventing unmerged changes from being deployed.
-Manual-only integration would provide less repeatable evidence;
-single-platform verification would provide weaker portability
-evidence.
+Gradle provides a repeatable Java build. JUnit and JaCoCo
+produce test and coverage evidence. Python website tests
+verify resource handling and generated links.
 
-## 6b. Implementation and results
+## 6b. Actual implementation and verification
 
-The pipeline configures Java and Gradle, runs automated tests,
-generates coverage and packages the executable. Test reports
-and build artifacts provide auditable evidence.
+The implemented workflows are maintained as YAML files in
+the repository. The build and test workflow executes Gradle
+verification and release checks. Platform verification uses
+separate operating-system jobs.
 
-The website workflow additionally runs Python packaging tests
-and publishes the integrated website through GitHub Pages.
+The website workflow runs Python regression tests, builds
+the Java project, generates coverage and assembles the
+website before publishing from main.
 
-| Verification | Recorded result |
-|---|---|
-| v1.7.2 regression | 732 passed; zero failures, errors or skips |
-| Line coverage | 90.82% |
-| Branch coverage | 76.58% |
-| Website regression | 6 passed |
-| Platform verification | Ubuntu, Windows and macOS passed |
-| Release publication | v1.7.2 preview |
-| Website deployment | Successful |
-| Download integrity | Website and release JARs byte-identical |
+For v1.7.2, PR73 introduced a release-artifact verification
+step. The deployment downloads the approved versioned JAR,
+checks its SHA256 and uses it instead of distributing a
+separately compiled binary.
 
-The regression suite increased from 411 tests to 732 during
-A2 development. Earlier versioned checkpoints are retained
-in the repository rather than overwritten.
+The website build fails if the expected artifact cannot be
+verified. Subsequent deployment confirmed identical website
+and release downloads.
 
-## Artifact consistency
+[Workflow implementations](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/main/.github/workflows)
 
-The initial website deployment rebuilt the game independently
-from the release artifact. Although both executables reported
-version 1.7.2, their SHA-256 hashes and compiled class contents
-differed.
+[Build and Test YAML](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/main/.github/workflows/ci.yml)
 
-PR #73 corrected this by downloading the verified release JAR
-and checking its SHA-256 before website assembly. The deployed
-download was subsequently verified against the release checksum.
+[Website deployment YAML](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/main/.github/workflows/deploy-website.yml)
 
-## Evidence
+[Successful deployment run](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/48638171478)
 
-- [Workflow definitions](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/main/.github/workflows)
-- [Regression expansion PR #52](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pull/52)
-- [v1.7.2 integration PR #71](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pull/71)
-- [Artifact consistency PR #73](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pull/73)
-- [Successful deployment](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/48638171478)
-- [Published website](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/)
+[Artifact consistency correction](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pull/73)
 
-## Limitations
-
-Automated platform verification does not establish complete
-interactive graphical compatibility. Coverage does not prove
-defect absence. Independent evaluation, licensing clearance
-and team acceptance remain separate activities.
-
-A Node.js deprecation warning was recorded during deployment
-but did not prevent successful completion.
+Automated platform checks do not establish complete
+interactive compatibility or independent user acceptance.
