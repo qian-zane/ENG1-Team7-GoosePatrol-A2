@@ -1,0 +1,10 @@
+{
+  "version": {
+    "version": "1.7.2",
+    "jar": "GoosePatrol-1.7.2.jar"
+  },
+  "gallery_count": 9,
+  "live_jar_sha256": "c79dde16c267421e5a211a29ebb08318247f6030688935fe214de52242c571ea",
+  "release_jar_sha256": "2457ab5fdb2761614e17e67b3bb6bcee0e67658fe92cb0422a689bd17984210f",
+  "byte_identical": false
+}

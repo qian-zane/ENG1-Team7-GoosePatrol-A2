@@ -1,0 +1,20 @@
+test_a2_reports_become_real_links_without_javascript (test_build_site.WebsiteBuildTest) ... ok
+test_clean_rebuild_removes_deleted_documents_and_evidence (test_build_site.WebsiteBuildTest) ... ok
+test_gallery_manifests_preserve_names_but_exclude_hidden_files (test_build_site.WebsiteBuildTest) ... ok
+test_generated_evidence_and_manual_notes_are_accessible (test_build_site.WebsiteBuildTest) ... wrote /var/folders/xr/w17t8pds4m9chbgjgrxp6jfw0000gn/T/tmpqn9y364x/_site/testing/manual cases.html
+wrote /var/folders/xr/w17t8pds4m9chbgjgrxp6jfw0000gn/T/tmpqn9y364x/_site/testing/other.html
+ok
+test_missing_game_fails_before_removing_existing_site (test_build_site.WebsiteBuildTest) ... ok
+test_missing_reports_stay_pending_and_existing_links_work (test_build_site.WebsiteBuildTest) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.500s
+
+OK
+Website assembled in /var/folders/xr/w17t8pds4m9chbgjgrxp6jfw0000gn/T/tmpi7eioax8/_site
+Website assembled in /var/folders/xr/w17t8pds4m9chbgjgrxp6jfw0000gn/T/tmpkgw6adm8/_site
+Website assembled in /var/folders/xr/w17t8pds4m9chbgjgrxp6jfw0000gn/T/tmpkgw6adm8/_site
+Website assembled in /var/folders/xr/w17t8pds4m9chbgjgrxp6jfw0000gn/T/tmp5cwqh2oz/_site
+Website assembled in /var/folders/xr/w17t8pds4m9chbgjgrxp6jfw0000gn/T/tmpqn9y364x/_site
+Website assembled in /var/folders/xr/w17t8pds4m9chbgjgrxp6jfw0000gn/T/tmpcum2uow7/_site
+Website assembled in /var/folders/xr/w17t8pds4m9chbgjgrxp6jfw0000gn/T/tmpj79sjwkl/_site

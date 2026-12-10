@@ -1,0 +1,27 @@
+docs/evidence/v1.7.2/documentation/requirements-check.log:11:UR_ACCESS, UR_AVATAR, UR_BOUNDS, UR_CONTROLS, UR_COUNTERS, UR_DIFFICULTY, UR_EVENTS, UR_FEED, UR_GEESE, UR_GROUP, UR_INVENTORY, UR_MAINTENANCE, UR_MAP, UR_MAP_ITEMS, UR_MUSIC, UR_NONVIOLENT, UR_NO_DATA, UR_NO_EXPERIENCE, UR_PAUSE, UR_PLAYABLE, UR_RESTART, UR_RESULT, UR_SCORE, UR_STATS, UR_THEME, UR_TIMER, UR_TOKENS, UR_WAVES, UR_WIN_CONDITION
+docs/evidence/v1.7.2/documentation/requirements-check.log:23:UR_ACCESS, UR_AVATAR, UR_BOUNDS, UR_CONTROLS, UR_COUNTERS, UR_DIFFICULTY, UR_EVENTS, UR_FEED, UR_GEESE, UR_GROUP, UR_INVENTORY, UR_MAINTENANCE, UR_MAP, UR_MAP_ITEMS, UR_MUSIC, UR_NONVIOLENT, UR_NO_DATA, UR_NO_EXPERIENCE, UR_PAUSE, UR_PLAYABLE, UR_RESTART, UR_RESULT, UR_SCORE, UR_STATS, UR_THEME, UR_TIMER, UR_TOKENS, UR_WAVES, UR_WIN_CONDITION
+docs/evidence/v1.7.2/final-review/requirements-check.log:11:UR_ACCESS, UR_AVATAR, UR_BOUNDS, UR_CONTROLS, UR_COUNTERS, UR_DIFFICULTY, UR_EVENTS, UR_FEED, UR_GEESE, UR_GROUP, UR_INVENTORY, UR_MAINTENANCE, UR_MAP, UR_MAP_ITEMS, UR_MUSIC, UR_NONVIOLENT, UR_NO_DATA, UR_NO_EXPERIENCE, UR_PAUSE, UR_PLAYABLE, UR_RESTART, UR_RESULT, UR_SCORE, UR_STATS, UR_THEME, UR_TIMER, UR_TOKENS, UR_WAVES, UR_WIN_CONDITION
+docs/evidence/v1.7.2/final-review/requirements-check.log:23:UR_ACCESS, UR_AVATAR, UR_BOUNDS, UR_CONTROLS, UR_COUNTERS, UR_DIFFICULTY, UR_EVENTS, UR_FEED, UR_GEESE, UR_GROUP, UR_INVENTORY, UR_MAINTENANCE, UR_MAP, UR_MAP_ITEMS, UR_MUSIC, UR_NONVIOLENT, UR_NO_DATA, UR_NO_EXPERIENCE, UR_PAUSE, UR_PLAYABLE, UR_RESTART, UR_RESULT, UR_SCORE, UR_STATS, UR_THEME, UR_TIMER, UR_TOKENS, UR_WAVES, UR_WIN_CONDITION
+docs/evidence/v1.7.2/report-review/requirements-check.log:11:UR_ACCESS, UR_AVATAR, UR_BOUNDS, UR_CONTROLS, UR_COUNTERS, UR_DIFFICULTY, UR_EVENTS, UR_FEED, UR_GEESE, UR_GROUP, UR_INVENTORY, UR_MAINTENANCE, UR_MAP, UR_MAP_ITEMS, UR_MUSIC, UR_NONVIOLENT, UR_NO_DATA, UR_NO_EXPERIENCE, UR_PAUSE, UR_PLAYABLE, UR_RESTART, UR_RESULT, UR_SCORE, UR_STATS, UR_THEME, UR_TIMER, UR_TOKENS, UR_WAVES, UR_WIN_CONDITION
+docs/evidence/v1.7.2/report-review/requirements-check.log:23:UR_ACCESS, UR_AVATAR, UR_BOUNDS, UR_CONTROLS, UR_COUNTERS, UR_DIFFICULTY, UR_EVENTS, UR_FEED, UR_GEESE, UR_GROUP, UR_INVENTORY, UR_MAINTENANCE, UR_MAP, UR_MAP_ITEMS, UR_MUSIC, UR_NONVIOLENT, UR_NO_DATA, UR_NO_EXPERIENCE, UR_PAUSE, UR_PLAYABLE, UR_RESTART, UR_RESULT, UR_SCORE, UR_STATS, UR_THEME, UR_TIMER, UR_TOKENS, UR_WAVES, UR_WIN_CONDITION
+docs/evidence/v1.7.2/traceability-review/requirements-check.log:23:UR_ACCESS, UR_AVATAR, UR_BOUNDS, UR_CONTROLS, UR_COUNTERS, UR_DIFFICULTY, UR_EVENTS, UR_FEED, UR_GEESE, UR_GROUP, UR_INVENTORY, UR_MAINTENANCE, UR_MAP, UR_MAP_ITEMS, UR_MUSIC, UR_NONVIOLENT, UR_NO_DATA, UR_NO_EXPERIENCE, UR_PAUSE, UR_PLAYABLE, UR_RESTART, UR_RESULT, UR_SCORE, UR_STATS, UR_THEME, UR_TIMER, UR_TOKENS, UR_WAVES, UR_WIN_CONDITION
+docs/evidence/v1.7.2/traceability-review/user-requirement-review.md:36:| UR_TOKENS | FR_TOKENS | TC036 |
+docs/implementation/impl2-draft.md:16:- FR_TOKENS: optional token-based purchasing is not implemented.
+docs/requirements/acceptance-criteria.md:68:| FR_TOKENS | If implemented, valid token purchases unlock items and deduct tokens correctly | Automated testing |
+docs/requirements/acceptance-criteria.md:119:| UR_TOKENS | FR_TOKENS | TC036 |
+docs/requirements/req2-draft.md:60:| UR_TOKENS | Optionally receive tokens for purchasing items. | Could | No | Review |
+docs/requirements/req2-draft.md:91:| FR_TOKENS | Optionally provide tokens that unlock items. | Could | No | Review |
+docs/requirements/requirement-links.csv:26:FR_TOKENS,UR_TOKENS
+docs/requirements/requirements-register.csv:29:UR_TOKENS,Could,No,Review
+docs/requirements/requirements-register.csv:55:FR_TOKENS,Could,No,Review
+docs/requirements/requirements-statements.csv:29:UR_TOKENS,Optionally receive tokens for purchasing items.,Could,No,Review
+docs/requirements/requirements-statements.csv:55:FR_TOKENS,Optionally provide tokens that unlock items.,Could,No,Review
+docs/requirements/requirements-traceability-summary.csv:27:FR_TOKENS,UR_TOKENS,TC036,Direct,See detailed traceability and acceptance records
+docs/requirements/requirements-traceability-summary.csv:75:UR_TOKENS,FR_TOKENS,TC036,Indirect,See detailed traceability and acceptance records
+docs/requirements/specification-audit.md:40:| UR_TOKENS | Could | No | Review |
+docs/requirements/specification-audit.md:66:| FR_TOKENS | Could | No | Review |
+docs/requirements/specification-audit.md:120:| FR_TOKENS | UR_TOKENS |
+docs/requirements/specification-audit.md:185:| FR_TOKENS | Item purchase tokens | Missing | Not implemented | TC036 | Pending scope review | Not implemented |  |
+docs/requirements/specification-audit.md:267:| FR_TOKENS | If implemented, valid token purchases unlock items and deduct tokens correctly | Automated testing |
+docs/requirements/traceability.csv:37:FR_TOKENS,Item purchase tokens,Missing,Not implemented,TC036,Pending scope review,Not implemented,
+docs/requirements/user-requirement-traceability.csv:29:UR_TOKENS,Optionally receive tokens for purchasing items.,FR_TOKENS,TC036,Indirect,Requires acceptance review

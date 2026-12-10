@@ -2,7 +2,7 @@
 
 ## Scope and baseline
 
-This specification extends the inherited Team N requirements
+This specification extends the inherited Team 2 requirements
 while preserving existing identifiers and reported A1 status.
 
 The register contains 76 requirements: 29 user requirements,
@@ -124,11 +124,11 @@ All 29 user requirements are linked to system requirements.
 All 47 system requirements have acceptance criteria and
 planned test mappings.
 
-The published evaluation baseline is v1.7.0. The v1.7.1 development candidate is maintained separately pending acceptance. Automated verification,
+The current published evaluation baseline is v1.7.2. Earlier v1.7.0 and v1.7.1 baselines are retained for historical comparison. Automated verification,
 developer-reported checks and independent acceptance are
 recorded separately.
 
-The v1.7.0 baseline passed 641 tests; the latest v1.7.1 candidate passed 723 local tests. Independent candidate evaluation remains pending.
+Historical baselines recorded 641 tests for v1.7.0 and 723 for v1.7.1. The current v1.7.2 baseline passed 732 tests. Independent evaluation remains pending.
 Independent usability, learnability and win-rate evaluation
 remain outstanding.
 
@@ -138,7 +138,7 @@ licensing and graphical platform acceptance remain open.
 
 ## Additional usability refinements
 
-The v1.7 candidate introduces an optional interactive tutorial,
+The published v1.7.2 preview includes an optional interactive tutorial,
 difficulty-specific wave counts, tactical resupply, improved
 obstacle navigation, grouped inventory and expanded radar feedback.
 
@@ -154,9 +154,9 @@ of QR_NEWBIE or QR_WINNABLE.
 - [Test traceability](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/main/docs/requirements/traceability.csv)
 - [Customer decisions](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/main/docs/requirements/client-decisions.md)
 
-## v1.7.2 candidate refinement
+## v1.7.2 weather acceptance criteria
 
-The latest development candidate is v1.7.2. Ambient weather
+The current published preview release is v1.7.2. Ambient weather
 must not activate during the first 30 seconds of active gameplay.
 At most one storm cloud should be rendered at a time.
 Weather should pause with gameplay and remain within map bounds.

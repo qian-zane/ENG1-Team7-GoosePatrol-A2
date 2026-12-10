@@ -1,0 +1,19 @@
+Test ID,Requirement,Procedure,Expected result,Actual result,Status
+AT01,FR_AVATAR,Start a new round,Student avatar is visible,,NOT RUN
+AT02,FR_START_INVENTORY,Inspect initial inventory,Five required starting item types are available,,NOT RUN
+AT03,FR_START_PAUSED,Start a new game and wait,Gameplay countdown does not advance before resume,,NOT RUN
+AT04,FR_COUNTERS,Collect and use an item,Displayed counters reflect actual state,,NOT RUN
+AT05,FR_ENEMY,Approach normal and charging geese,Behaviour and warnings match documented rules,,NOT RUN
+AT06,FR_WAVE_COMPLETE,Feed all geese in the current wave,Next wave starts only after current wave completion,,NOT RUN
+AT07,FR_LEADERBOARD,Finish a round and restart application,Valid top-five entries persist for the selected difficulty,,NOT RUN
+AT08,FR_REPLAY,Restart after a completed round,New round starts with reset gameplay state,,NOT RUN
+AT09,FR_MUSIC,Check audio and mute controls,Audio behaves as documented,,NOT RUN
+AT10,QR_OBJECTIVES,Inspect tutorial and gameplay HUD,Objectives and progress are understandable,,NOT RUN
+AT11,QR_THEMATIC,Explore campus,University campus theme is identifiable,,NOT RUN
+AT12,QR_PLATFORM,Launch published JAR on Windows,Game launches and is playable,,NOT RUN
+AT13,QR_PLATFORM,Launch published JAR on Linux,Game launches and is playable,,NOT RUN
+AT14,QR_PLATFORM,Launch published JAR on macOS,Game launches and is playable,,NOT RUN
+AT15,FR_EVENT_HINT,Encounter hidden events,Event feedback matches documented behaviour,,NOT RUN
+AT16,FR_TIMER,Observe timer during play and pause,Timer behaviour matches accepted requirements,,NOT RUN
+AT17,FR_SCORE,Complete round and inspect results,Displayed score follows documented scoring rules,,NOT RUN
+AT18,QR_NO_DATA,Inspect leaderboard and storage behaviour,Only documented local data is retained,,NOT RUN

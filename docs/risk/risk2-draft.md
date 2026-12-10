@@ -17,12 +17,12 @@ not measured probabilities.
 | Risk | Evidence | Remaining exposure |
 |---|---|---|
 | R1 Requirements | CD01, CD07 and CD08 confirmed | Eight client questions remain pending |
-| R2 Schedule | v1.7 development candidate verified | M1 overdue; evaluation and reports outstanding |
+| R2 Schedule | v1.7.2 preview released and verified | M1 overdue; evaluation and reports outstanding |
 | R4 Integration | Five relevant CI checks passed in PR56 and PR59 | Future integration failures |
-| R5 Defects | 641 baseline; 723 candidate tests passed | Real-map behaviour and usability |
+| R5 Defects | 732 v1.7.2 tests passed | Real-map behaviour and usability |
 | R8 Documentation | Nine PDF previews generated | Final consistency and visual review |
 | R14 Licensing | Provenance and dependency review in PR60 | Redistribution obligations unresolved |
-| R17 Testability | Candidate: 91.27% line; 77.12% branch | Graphical behaviour and untested paths |
+| R17 Testability | v1.7.2: 90.82% line; 76.58% branch | Graphical behaviour and untested paths |
 | R18 Recruitment | Evaluation materials prepared | Approval, recruitment and results |
 | R19 Privacy and ethics | Local leaderboard storage clarified | Research consent and data handling |
 | R20 Deployment | Published executable checksum verified | Future publication errors |

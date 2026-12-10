@@ -1,0 +1,16 @@
+{
+  "version": "1.7.2",
+  "automated_tests_passed": 732,
+  "website_tests_passed": 6,
+  "line_coverage_percent": 90.82,
+  "branch_coverage_percent": 76.58,
+  "release": "published preview",
+  "website": "deployed",
+  "artifact_consistency": "PASS",
+  "deployment_run": "48638171478",
+  "gameplay_screenshots": 9,
+  "licensing": "pending",
+  "independent_evaluation": "pending",
+  "team_acceptance": "pending",
+  "final_submission": "pending"
+}

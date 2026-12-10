@@ -73,6 +73,40 @@ def build_site(root, jar):
     (screenshot_destination / "files.json").write_text(
         json.dumps(screenshots), encoding="utf-8")
 
+    # Curated A2 verification evidence.
+    verification = output / "testing" / "verification"
+    verification.mkdir(parents=True, exist_ok=True)
+    evidence_files = {
+        "docs/requirements/traceability.csv": "requirements.csv",
+        "docs/requirements/user-requirement-traceability.csv": "user-requirements.csv",
+        "docs/evidence/v1.7.2/source-review/executed-test-inventory.csv": "executed-tests.csv",
+        "docs/evidence/v1.7.2/requirements-review/system-requirement-review.csv": "requirement-review.csv",
+        "docs/evidence/v1.7.2/requirements-review/candidate-test-mappings.csv": "candidate-mappings.csv",
+        "docs/evidence/v1.7.2/requirements-review/manual-acceptance-checklist.csv": "manual-acceptance.csv",
+    }
+    for source_name, public_name in evidence_files.items():
+        source = root / source_name
+        if source.is_file():
+            shutil.copy2(source, verification / public_name)
+            available["verification-" + public_name] = (
+                "testing/verification/" + public_name,
+                "Download CSV"
+            )
+
+    # Publish explicitly labelled review previews.
+    preview_destination = output / "docs" / "review"
+    preview_destination.mkdir(parents=True, exist_ok=True)
+
+    for report in REPORTS:
+        name = report.replace(".pdf", "-preview.pdf")
+        source = root / "docs" / "report-previews" / name
+        if source.is_file():
+            shutil.copy2(source, preview_destination / name)
+            available["review-" + report] = (
+                "docs/review/" + name,
+                "Review PDF"
+            )
+
     # Preserve the existing download URL even if the Gradle project version changes.
     shutil.copy2(jar, output / jar.name)
     if jar.name != "GoosePatrol-1.0.0.jar":

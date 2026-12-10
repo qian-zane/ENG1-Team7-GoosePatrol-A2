@@ -1,86 +1,62 @@
 # Assessment 2 User Evaluation
 
-Project: Goose Patrol
+## 5a. Evaluation method and justification
 
-Team: Team 7 (Nuketown)
+The evaluation investigates learnability, accessibility, gameplay
+clarity and difficulty, particularly QR_NEWBIE, QR_WINNABLE
+and QR_ACCESS_CUES. Automated tests cannot establish these
+human interaction outcomes.
 
-Evaluation baseline: v1.7.0; verify against each participant record.
+The planned sample is seven adult students from other ENG1
+teams, with one participant recruited by each group member.
+Recruitment and testing require confirmation of the module's
+ethics procedures and informed consent.
 
-Status: Independent evaluation outstanding.
+Participants use the published v1.7.2 executable, or another
+explicitly recorded revision. Sessions last up to 30 minutes.
+Task observation and think-aloud feedback identify interaction
+problems; a questionnaire captures perceived usability.
 
-## Evaluation objectives
+Tasks cover starting a round, understanding objectives, selecting
+and using items, collecting supplies, interpreting stamina and
+composure, pausing, completing a round and using a fictional
+leaderboard nickname.
 
-The evaluation investigates learnability, gameplay clarity,
-difficulty, accessibility and interaction problems that
-automated regression tests cannot establish.
+Record completion, assistance, errors, observations and participant
+severity ratings. Record Easy-mode first-attempt outcomes and
+success within two attempts separately.
 
-Particular attention is given to QR_NEWBIE, QR_WINNABLE,
-QR_ACCESS_CUES and the clarity of non-contact composure pressure.
+Standardised tasks support comparison between participants.
+Observation identifies problems that questionnaires alone may miss.
+The small student sample limits generalisability.
 
-## Method and participants
+Use participant codes. Keep identifiable records and consent
+forms in restricted University storage.
 
-The planned sample consists of seven adult students from
-other ENG1 teams. Participation is voluntary and requires
-informed consent before the session.
-
-Evaluation authorisation must be confirmed before recruitment
-and participant testing proceed.
-
-Each session uses predefined gameplay tasks, observation,
-think-aloud feedback and a post-session questionnaire.
-Sessions are limited to 30 minutes.
-
-## Evaluation tasks
-
-| Area | Observation |
-|---|---|
-| Starting a round | Difficulty selection and initial pause |
-| Understanding objectives | Recognition of the timer, waves and remaining geese |
-| Item interaction | Selection, targeting, feeding and collection |
-| Player feedback | Interpretation of stamina, composure and warnings |
-| Pause and resume | Ability to interrupt and continue gameplay |
-| Round completion | Understanding victory, defeat, score and achievements |
-| Leaderboard | Optional submission using a fictional nickname |
-
-Record completion, assistance, difficulties and participant
-severity ratings using the agreed evaluation protocol.
-
-## Results and analysis
-
-Participant records require consolidation and ethics verification before final aggregate results are reported.
-
-The final analysis will report actual participant numbers,
-task completion, observed usability problems, severity ratings,
-Easy-mode outcomes and evidence-based recommendations.
-
-The observed win rate must identify its denominator and
-distinguish first-attempt success from success within two attempts.
-
-Developer playtesting and the 641 passing automated tests
-are development evidence, not independent usability results.
-
-## Data protection and evidence
-
-Use participant codes and fictional leaderboard nicknames.
-Keep consent records and raw evaluation data in restricted
-University storage, separately from published project evidence.
-
-Only appropriately anonymised findings may be published.
-
-- [Evaluation baseline](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/main/docs/evaluation/evaluation-baseline-v1.6.0.md)
 - [Evaluation protocol](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/main/docs/evaluation/protocol.md)
+- [Current evaluation baseline](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/main/docs/evaluation/evaluation-baseline-v1.7.2.md)
 
-## Limitations
+## 5b. Observed usability problems and severity
 
-The planned sample is small and consists of students.
-Results cannot establish usability for every potential player.
-Record the actual executable version and testing environment
-for each session. Any subsequent changes require separate
-verification.
+Independent participant results have not yet been consolidated
+and verified. The following table records the current evidence
+status rather than invented findings.
 
-## Candidate version control
+| Evidence | Current status |
+|---|---|
+| Verified participant records | Pending |
+| Task completion results | Pending |
+| Participant-rated usability problems | Pending |
+| Easy-mode first-attempt win rate | Not established |
+| Success within two attempts | Not established |
 
-v1.7.2 is a separate development candidate. Existing participant
-results must retain their original tested version. Future
-evaluation should record the exact candidate commit and JAR
-checksum. Developer playtesting is not independent evaluation.
+The final results table must identify actual observed problems,
+participant severity ratings and proposed improvements.
+
+Developer playtesting informed tutorial and weather refinements.
+These observations are development evidence, not independent
+participant findings. The 732 passing automated tests are also
+not a substitute for user evaluation.
+
+The final report must retain the actual version tested by each
+participant and distinguish observed results from later changes.

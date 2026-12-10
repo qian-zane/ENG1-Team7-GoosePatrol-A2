@@ -1,0 +1,212 @@
+===== Adventure =====
+core/src/test/java/uk/ac/york/eng1/goosepatrol/hidden_event/AdventureEventTest.java
+===== Weather =====
+core/src/test/java/uk/ac/york/eng1/goosepatrol/hidden_event/PersistentWeatherTest.java
+===== Pause =====
+===== Leaderboard =====
+core/src/test/java/uk/ac/york/eng1/goosepatrol/leaderboard/DifficultyLeaderboardsTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/leaderboard/LeaderboardStorageTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/leaderboard/LeaderboardTest.java
+===== Goose =====
+core/src/test/java/uk/ac/york/eng1/goosepatrol/CollisionManagerTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/HUDCoverageTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/MapDimensionTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/MapManagerRegressionTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/SpawnPositionFinderTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/WorldBoundsTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/achievement/AchievementManagerTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/achievement/DuckAchievementTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/audio/AudioLifecycleTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/audio/AudioSettingsBoundaryTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/audio/AudioSettingsTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/core/DifficultyTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/core/DifficultyWaveTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/core/GameScreenIntegrationTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/core/GameTimerBoundaryTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/core/GameTimerTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/core/MenuInteractionTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/core/RoundOutcomeTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/core/RoundPlayTimeTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/core/ScreenLifecycleTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/core/SecretGardenChallengeTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/core/SupplyStationTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/core/TimerAdjustmentTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/core/TutorialProgressTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/effects/EffectManagerTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/effects/FeedingZoneTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/effects/GooseBoostTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/geese/BossGooseTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/geese/GooseLifecycleTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/geese/GooseNavigationRegressionTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/geese/WaveGenerationTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/hidden_event/AdventureEventTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/hidden_event/EventInventoryIntegrationTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/hidden_event/HiddenEventBoundaryTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/hidden_event/LegacyEventCoverageTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/hidden_event/PersistentWeatherTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/item/AreaItemTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/item/FeedingTargetsTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/item/GameplayBalanceTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/item/InventoryGroupingTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/item/InventorySelectionTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/item/InventoryTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/item/ItemExtensionTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/item/QualityIntegrationTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/item/SpecialItemTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/item/StartingInventoryTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/item/TargetedFoodCoverageTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/leaderboard/DifficultyLeaderboardsTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/leaderboard/LeaderboardStorageTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/leaderboard/LeaderboardTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/mechanics/ComposureRecoveryTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/mechanics/GooseChargeTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/mechanics/GoosePressureTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/mechanics/InputCoverageTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/mechanics/MovementDirectionTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/mechanics/ObstacleSteeringTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/mechanics/PlayerAnimationTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/mechanics/PlayerMovementBoostTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/mechanics/PlayerRenderingTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/mechanics/PlayerVitalsTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/mechanics/PressureBalanceTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/mechanics/PressureRangeTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/mechanics/SafeMovementTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/pickup/CollectibleManagerTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/score/RoundBoundaryTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/score/RoundPlayTimeResultTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/score/RoundResultTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/score/ScoreCalculatorTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/ui/DisplayBoundaryTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/ui/EventFeedbackTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/ui/GameplayFeedbackTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/ui/ResourceCoverageTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/ui/StatusPanelTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/ui/TacticalOverlayRegressionTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/ui/TacticalOverlayTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/ui/UiScaleCoverageTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/ui/UiScaleTest.java
+===== Wave =====
+core/src/test/java/uk/ac/york/eng1/goosepatrol/core/DifficultyWaveTest.java
+core/src/test/java/uk/ac/york/eng1/goosepatrol/geese/WaveGenerationTest.java
+===== TEST RESULTS =====
+docs/evidence/v1.7.2/packaging/summary.json
+===== CI WORKFLOWS =====
+ci.yml
+deploy-website.yml
+platform-verification.yml
+===== WEBSITE ARTIFACT HANDLING =====
+# Publishes the website/ folder to GitHub Pages:
+# https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/
+# Runs when the website, a deliverable or the game changes on main, or by hand from the Actions tab.
+# The PDFs are copied from docs/ and the game JAR is built from the code at build time,
+# so the site always offers the latest version and nothing is stored twice.
+name: Deploy website
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "website/**"
+      - "docs/**"
+      - "tools/**"
+      - "core/**"
+      - "build.gradle"
+      - "settings.gradle"
+      - "gradle.properties"
+      - "gradle/**"
+      - "gradlew"
+      - "gradlew.bat"
+      - "lwjgl3/**"
+      - "assets/**"
+      - ".github/workflows/deploy-website.yml"
+      - ".github/workflows/ci.yml"
+  pull_request:
+    branches: [main, feature/expanded-items]
+    paths:
+      - "website/**"
+      - "docs/**"
+      - "tools/**"
+      - ".github/workflows/deploy-website.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.x"
+      - uses: gradle/actions/setup-gradle@v5
+      - name: Check website packaging
+        run: python3 -m unittest discover -s tools/tests -v
+      - name: Run the unit tests and build the game JAR
+        # A failing test stops the deploy, so the website never offers a broken build.
+        run: ./gradlew --no-daemon test lwjgl3:jar
+      - name: Generate coverage when configured
+        # setup/ci adds this task; keep website work independent until it is merged.
+        run: |
+          ./gradlew --no-daemon :core:tasks --all > "$RUNNER_TEMP/core-tasks.txt"
+          if grep -q '^jacocoTestReport ' "$RUNNER_TEMP/core-tasks.txt"; then
+            ./gradlew --no-daemon :core:jacocoTestReport
+          fi
+      - name: Put the website and the deliverables together
+        run: |
+          python3 tools/build_site.py
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+      - id: deployment
+        uses: actions/deploy-pages@v4
+===== EVALUATION FILES =====
+docs/evaluation/eval2-draft.md
+docs/evaluation/evaluation-baseline-v1.6.0.md
+docs/evaluation/evaluation-baseline-v1.7.2.md
+docs/evaluation/evaluation-baseline-v2.md
+docs/evaluation/participants.csv
+docs/evaluation/protocol.md
+docs/evaluation/questionnaire.md
+docs/evaluation/rating-guide.md
+docs/evaluation/round-results.csv
+docs/evaluation/task-results.csv
+docs/evaluation/usability-problems.csv
+===== REPORT PAGE CHECK =====
+"""Report preview body-page counts."""
+
+from pathlib import Path
+from pypdf import PdfReader
+
+root = Path("docs/report-previews")
+
+for p in sorted(root.glob("*.pdf")):
+    total = len(PdfReader(p).pages)
+
+    print(
+        f"{p.name:26}"
+        f"Total: {total:2}  "
+        f"Excluding cover: {total-1:2}"
+    )
