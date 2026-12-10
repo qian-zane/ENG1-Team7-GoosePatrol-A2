@@ -191,3 +191,14 @@ Coverage changes reflect both additional tests and
 changes to the measured production code.
 
 Independent usability acceptance remains outstanding.
+
+
+## Published artifact verification
+
+Following PR #73, the deployed website executable was verified
+as byte-identical to the v1.7.2 release executable using SHA-256.
+Both website packaging checks and the deployment workflow passed.
+This establishes download integrity, not independent usability
+or complete interactive platform compatibility.
+
+[Deployment evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/48638171478).
