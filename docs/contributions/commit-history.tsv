@@ -1,0 +1,231 @@
+3a55cc3	2026-12-10	Qian Cao	docs: consolidate assessment reports and final delivery readiness
+c531552	2026-12-10	Qian Cao	docs: integrate verified report previews and reconcile release baselines
+402642a	2026-12-10	Qian Cao	docs: align implementation testing and CI reports with assessment criteria
+01d45ef	2026-12-10	Qian Cao	docs: restructure Change2 and provide conditional verification links
+bb8333e	2026-12-10	Qian Cao	docs: refine requirement test mappings and manual acceptance plan
+1017696	2026-12-10	Qian Cao	docs: audit requirement test mappings and result boundary protection
+dfa6b80	2026-12-10	Qian Cao	docs: preserve detailed A2 source and executed test evidence
+813198f	2026-12-10	Qian Cao	docs: annotate A2 source changes and preserve inheritance traceability
+b2077cb	2026-12-10	Qian Cao	docs: reconcile report versions and prepare final review checklist
+3f4afbd	2026-12-10	Qian Cao	docs: reconcile CI2 and Test2 with published v1.7.2 evidence
+0fa8397	2026-12-10	Qian Cao	evidence: verify identical live and release artifacts
+af31d4b	2026-12-10	Qian Cao	Merge branch 'main' into docs/a2-final-delivery-review
+cc86bda	2026-12-10	Qian Cao	Merge pull request #73 from qian-zane/fix/v172-release-download
+4431bf8	2026-12-10	Qian Cao	Use verified release artifact for v1.7.2 website downloads
+037835c	2026-12-10	Qian Cao	fix: pin website release artifact and consolidate acceptance evidence
+07ed499	2026-12-10	Qian Cao	test: compare deployed artifacts and inventory acceptance evidence
+7b21e5b	2026-12-10	Qian Cao	docs: prepare final A2 acceptance and evaluation review
+92407e6	2026-12-10	Qian Cao	Merge pull request #71 from qian-zane/feature/dynamic-rain-clouds
+b4cc34c	2026-12-10	Qian Cao	docs: integrate gameplay gallery and refine report pagination
+a7e9fae	2026-12-10	Qian Cao	evidence: preserve actual v1.7.2 gameplay screenshots
+c143a31	2026-12-10	Qian Cao	docs: capture v1.7.2 gameplay evidence and improve report pagination
+99392a6	2026-12-10	Qian Cao	docs: synchronise rendered architecture and user requirement mappings
+9a14b8b	2026-12-10	Qian Cao	docs: reconcile v1.7.2 verification and delivery records
+24a5b56	2026-12-10	Qian Cao	docs: generate and audit v1.7.2 report previews
+3151fd8	2026-12-10	Qian Cao	docs: synchronise weather architecture traceability and coverage
+c32d8eb	2026-12-10	Qian Cao	docs(evidence): archive v1.7.2 package and website verification
+42c0e5a	2026-12-10	Qian Cao	chore: synchronise v1.7.2 packaging website and A2 reports
+da29865	2026-12-10	Qian Cao	docs(evidence): record v1.7.2 weather validation
+91b35bd	2026-12-10	Qian Cao	feat(weather): add intermittent campus storm cloud
+f2b2a02	2026-12-10	Qian Cao	Archive correctly versioned candidate package evidence
+6166f66	2026-12-10	Qian Cao	Set candidate version 1.7.1 and include verified asset attribution
+be46722	2026-12-10	Qian Cao	Record campus candidate executable and developer acceptance evidence
+0a7a296	2026-12-10	Qian Cao	Synchronise campus architecture traceability reports and verification evidence
+857ee81	2026-12-10	Qian Cao	Archive 723-test regression evidence and contribution records
+ab10455	2026-12-10	Qian Cao	Strengthen campus and secret garden integration regression coverage
+2d7809b	2026-12-10	Qian Cao	Archive campus expansion regression evidence and development history
+23d5c62	2026-12-10	Qian Cao	Expand campus and introduce interactive hidden events and secret garden challenge
+9937ff6	2026-12-09	Qian Cao	Refresh full and compact architecture diagrams for v1.7.1
+4e383e4	2026-12-09	Qian Cao	Refresh full and compact architecture diagrams for v1.7.1
+106ee4f	2026-12-09	Qian Cao	Synchronise architecture reports and contribution evidence for v1.7.1
+7a9fab9	2026-12-09	Qian Cao	Archive v1.7.1 regression evidence and development history
+69f0e9e	2026-12-09	Qian Cao	Refine feeding previews and seven-stage tutorial with regression coverage
+1dc0b1b	2026-12-09	Qian Cao	Improve composure warnings inventory guidance and aiming feedback
+1a0557d	2026-12-09	Qian Cao	Refine tutorial arrows keycaps and radar layout
+243a314	2026-12-09	Qian Cao	Add directional tutorial guidance and live control highlights
+374193e	2026-12-09	Qian Cao	Teach resupply at the standard campus supply location
+f4653bd	2026-12-09	Qian Cao	Expand tutorial into six interactive training stages
+85f93e1	2026-12-09	Qian Cao	Improve tutorial visibility and onboarding after user evaluation
+204fee5	2026-12-09	Qian Cao	Merge pull request #69 from qian-zane/fix/goose-rain-side-lanes
+2a0a947	2026-12-09	Qian Cao	Restrict decorative goose rain to side margins
+4178e49	2026-12-08	Qian Cao	Merge pull request #68 from qian-zane/fix/website-goose-rain-layout
+b3ad2f6	2026-12-08	Qian Cao	Prevent goose rain from breaking generated document layouts
+be709ca	2026-12-08	Qian Cao	Merge pull request #67 from qian-zane/fix/changelog-rendered-links
+c855f8a	2026-12-08	Qian Cao	Correct rendered changelog evidence URLs
+65a2e47	2026-12-08	Qian Cao	Merge pull request #66 from qian-zane/fix/changelog-evidence-links
+2a6c74d	2026-12-08	Qian Cao	Fix changelog evidence links for public website
+f7732da	2026-12-08	Qian Cao	Merge pull request #62 from qian-zane/feature/website-goose-rain
+8ef2b79	2026-12-08	Qian Cao	Merge remote-tracking branch 'origin/main' into feature/website-goose-rain
+f755282	2026-12-08	Qian Cao	Merge pull request #65 from qian-zane/docs/changelog-milestone-dates
+951366e	2026-12-08	Qian Cao	Add historical development milestone dates
+bf3085a	2026-12-08	Qian Cao	Merge pull request #64 from qian-zane/docs/v1.7-final-delivery
+8083810	2026-12-08	Qian Cao	Improve report pagination and align candidate verification evidence
+dcda766	2026-12-08	Qian Cao	Record final candidate coverage and persistence in reports
+187dde1	2026-12-08	Qian Cao	Archive v1.7.0 candidate verification evidence
+2f2f103	2026-12-08	Qian Cao	Prepare v1.7.0 candidate and verify leaderboard persistence
+af78460	2026-12-08	Qian Cao	Synchronise A2 reports, architecture and gameplay guidance
+5b4f611	2026-12-08	Qian Cao	Merge remote-tracking branch 'origin/docs/final-report-consolidation' into docs/v1.7-final-delivery
+ea45b81	2026-12-08	Qian Cao	Finalise gameplay controls and developer acceptance evidence
+7d06693	2026-12-08	Qian Cao	Record successful cross-platform CI verification
+7e3cbcc	2026-12-08	Qian Cao	Complete regression testing with over 90 percent line coverage
+23263ba	2026-12-08	Qian Cao	Verify tactical radar and targeting feedback
+ca1864d	2026-12-08	Qian Cao	Add targeted navigation and rendering regression tests
+7b3e25b	2026-12-08	Qian Cao	Improve goose navigation, player animation and tactical radar
+91b861c	2026-12-08	Qian Cao	Add interactive tutorial, inventory grouping and tactical resupply
+3455b74	2026-12-08	Qian Cao	Improve round statistics and difficulty-aware help
+622bdcb	2026-12-08	Qian Cao	Add difficulty-specific wave schedules and regression tests
+52c8249	2026-12-08	Qian Cao	Enhance website with interactive pixel goose rain
+4161dee	2026-12-08	Qian Cao	docs: consolidate A2 reports and evidence for team review
+052c373	2026-12-08	Qian Cao	Merge pull request #60 from qian-zane/docs/licensing-provenance
+8e85a06	2026-12-08	Qian Cao	docs: verify asset provenance and dependency licence metadata
+d237545	2026-12-08	Qian Cao	Merge pull request #59 from qian-zane/maintenance/ci-traceability
+aff825b	2026-12-08	Qian Cao	maintenance: update CI and reconcile A2 traceability
+c5b5d9f	2026-12-08	Qian Cao	Merge pull request #58 from qian-zane/website/remove-mini-game
+0e4ce0c	2026-12-08	Qian Cao	website: remove standalone feeding demonstration
+b314c4b	2026-12-08	Qian Cao	Merge pull request #57 from qian-zane/release/v1.6.0
+cec9b1c	2026-12-08	Qian Cao	release: prepare v1.6.0 with complete development history
+7c76392	2026-12-08	Qian Cao	Merge pull request #56 from qian-zane/feature/gameplay-balance
+cde7461	2026-12-08	Qian Cao	feat: refine gameplay balance and usability feedback
+0917ee8	2026-12-08	Qian Cao	feat: balance starting inventory and feeding ranges by difficulty
+db84468	2026-12-08	Qian Cao	Merge pull request #55 from qian-zane/feature/persistent-leaderboards
+7ef9836	2026-12-08	Qian Cao	feat: persist difficulty leaderboards across sessions
+9a85be7	2026-12-08	Qian Cao	Merge pull request #54 from qian-zane/fix/menu-wasd-navigation
+f59de1f	2026-12-08	Qian Cao	fix: support WASD navigation in main menu
+569c394	2026-12-08	Qian Cao	Merge pull request #53 from qian-zane/docs/latest-verification-sync
+e58c129	2026-12-08	Qian Cao	docs: synchronise A2 drafts with latest verified baseline
+48b084d	2026-12-08	Qian Cao	Merge pull request #52 from qian-zane/quality/coverage-improvements
+6413690	2026-12-08	Qian Cao	test: expand gameplay and menu integration coverage to 88 percent
+6545faa	2026-12-08	Qian Cao	test: verify resources and legacy events with 85 percent line coverage
+0611482	2026-12-08	Qian Cao	test: verify score submission and achieve 83 percent line coverage
+301174e	2026-12-08	Qian Cao	test: verify core gameplay lifecycle and round outcomes
+fd0a0ad	2026-12-08	Qian Cao	test: verify gameplay feedback and record 60 percent coverage
+a4aad22	2026-12-08	Qian Cao	test: verify menu interactions and screen navigation
+53d2cc6	2026-12-07	Qian Cao	test: expand UI audio and screen lifecycle coverage
+278a056	2026-12-07	Qian Cao	test: consolidate release verification and requirement evidence
+a9ad9e2	2026-12-07	Qian Cao	test: improve movement input and UI scaling coverage
+0f12b7b	2026-12-07	Qian Cao	Merge pull request #51 from qian-zane/quality/a2-final-improvements
+dece4b7	2026-12-07	Qian Cao	refactor: improve item extensibility and integration verification
+2294372	2026-12-07	Qian Cao	test: strengthen regression coverage and release verification
+8dbf334	2026-12-07	Qian Cao	Merge pull request #50 from qian-zane/docs/evaluation-baseline-v2
+604d49d	2026-12-07	Qian Cao	Merge remote-tracking branch 'origin/main' into docs/evaluation-baseline-v2
+799e64b	2026-12-07	Qian Cao	Merge pull request #49 from qian-zane/docs/asset-licensing
+ea7b9ef	2026-12-07	Qian Cao	Merge main into licensing review and reconcile implementation evidence
+9f38b8f	2026-12-07	Qian Cao	docs: consolidate A2 reports and evaluation baseline
+442c5b6	2026-12-07	Qian Cao	Merge pull request #48 from qian-zane/feature/boss-goose
+c942f55	2026-12-07	Qian Cao	docs: record boss development and verification evidence
+1ebaab6	2026-12-07	Qian Cao	feat: add boss geese, feeding indicators and stacked pressure
+16a202d	2026-12-07	jtj534-cyber	Update asset licensing review and Impl2.
+f997ba9	2026-12-07	Qian Cao	Merge pull request #47 from qian-zane/feature/round-playtime
+aaa90a1	2026-12-07	Qian Cao	Add active round playtime to end screen
+1d97d81	2026-12-07	Qian Cao	Merge pull request #46 from qian-zane/fix/depleted-item-tooltip
+2a3a615	2026-12-07	Qian Cao	Fix misleading tooltip for depleted inventory items
+5a1a802	2026-12-07	Qian Cao	Merge pull request #43 from qian-zane/fix/frozen-peas-radius
+906232f	2026-12-07	jtj534-cyber	Fix GameScreen Frozen Peas call 2.
+3099384	2026-12-07	jtj534-cyber	Fix Frozen Peas radius and add regression tests
+b78efec	2026-12-04	Qian Cao	Merge pull request #42 from qian-zane/feature/website-sage-interactive
+abf0a36	2026-12-04	Qian Cao	Polish website with sage theme and interactive goose challenge
+89216c0	2026-12-04	Qian Cao	Merge pull request #41 from qian-zane/docs/final-organisation
+5cf52c5	2026-12-04	Qian Cao	Clarify repository structure and assessment navigation
+4acf043	2026-12-04	Qian Cao	Improve report typography and link assessment evidence
+0c79d3d	2026-12-04	Qian Cao	Refine report limits and consolidate release verification
+f143a49	2026-12-04	Qian Cao	Strengthen A2 design rationale and assessment traceability
+c955f1a	2026-12-04	Qian Cao	Align assessment reports with evaluation version and CI evidence
+4ff3cf9	2026-12-04	Qian Cao	Consolidate evaluation verification and assessment evidence
+3238b72	2026-12-04	Qian Cao	Organise assessment documentation and index historical evidence
+34d3d3a	2026-12-04	Qian Cao	Merge pull request #39 from qian-zane/feature/expanded-items
+2a5ac25	2026-12-04	Qian Cao	Merge pull request #40 from qian-zane/fix/nonviolent-gameplay
+c0741b5	2026-12-04	Qian Cao	Align architecture diagrams with nonviolent gameplay
+1977e97	2026-12-04	Qian Cao	Improve licensing evidence and preserve inherited deliverable links
+f57634b	2026-12-04	Qian Cao	Consolidate inherited requirements and document outstanding acceptance decisions
+ad1997c	2026-12-04	Qian Cao	Improve report generation and requirements completeness checks
+1eb0fa7	2026-12-04	Qian Cao	Record item extensibility regression results
+68f761c	2026-12-04	Qian Cao	Add reproducible class-level coverage analysis
+38369e7	2026-12-04	Qian Cao	Verify polymorphic item extension and document remaining design limitations
+3be9ef0	2026-12-04	Qian Cao	Audit inherited quality requirements and specification completeness
+c47ff2a	2026-12-04	Qian Cao	Align evaluation protocol with composure mechanics and acceptance criteria
+6829502	2026-12-04	Qian Cao	Enable integration checks for stacked development pull requests
+a23d2f2	2026-12-04	Qian Cao	Index latest corrective development verification
+883137b	2026-12-04	Qian Cao	Record post-correction automated verification
+590d3a2	2026-12-04	Qian Cao	Document requirements-driven corrective design and update architecture evidence
+f18db5b	2026-12-04	Qian Cao	Align pressure mechanics terminology and preserve regression evidence
+cdd9064	2026-12-04	Qian Cao	Refine nonviolent gameplay feedback and improve keyboard accessibility
+a4ef530	2026-12-04	Qian Cao	Identify inherited non-violence constraint and corrective design
+9e0212a	2026-12-04	Qian Cao	Link integrated regression evidence to requirement traceability
+e68ff8d	2026-12-04	Qian Cao	Reconcile assessment reports with verified implementation evidence
+c905867	2026-12-04	Qian Cao	Consolidate verified results and establish report generation tooling
+c45b284	2026-12-04	Qian Cao	Define consistent usability evaluation rating criteria
+d4474cd	2026-12-04	Qian Cao	Add report-ready architecture diagrams and clean-build evidence
+537e5bc	2026-12-04	Qian Cao	Consolidate architecture and integrated verification evidence
+50e366c	2026-12-04	Qian Cao	Extend radar and hidden event boundary verification
+76b0712	2026-12-04	Qian Cao	Add repeatable development release readiness checks
+91a4a20	2026-12-04	Qian Cao	Document cross-platform verification strategy
+5289f93	2026-12-04	Qian Cao	Add Java 17 cross-platform build verification
+d36f2d7	2026-12-04	Qian Cao	Clarify asset provenance and outstanding licence obligations
+7d99ba1	2026-12-04	Qian Cao	Record integrated issue acceptance status
+e811732	2026-12-04	Qian Cao	Prepare updated requirements specification
+8396f37	2026-12-04	Qian Cao	Prepare updated architecture report and rendered design views
+84ff4d8	2026-12-04	Qian Cao	Complete implementation draft and synchronise assessment evidence
+0743b29	2026-12-04	Qian Cao	Complete implementation draft and synchronise verification documentation
+2140bee	2026-12-04	Qian Cao	Extend architecture class view and record test suite evidence
+fa91ef0	2026-12-04	Qian Cao	Record 361 passing automated tests
+1086f7b	2026-12-04	Qian Cao	Add assessment submission readiness checklist
+8dbec2e	2026-12-04	Qian Cao	Prepare task-based user evaluation and evidence templates
+49bfdde	2026-12-04	Qian Cao	Extend inherited risk register for Assessment 2
+c3b792c	2026-12-04	Qian Cao	Synchronise assessment report drafts with integrated implementation
+9f6fe57	2026-12-04	Qian Cao	Update architecture diagrams and report publication triggers
+ca36dc5	2026-12-04	Qian Cao	Review asset licensing and update integrated architecture and project schedule
+2234691	2026-12-04	Qian Cao	Record integrated gameplay manual regression results
+f3bff3d	2026-12-04	Qian Cao	Update A2 traceability contributions asset register and test evidence publishing
+c98eb5a	2026-12-04	Qian Cao	Integrate tested round outcome logic into gameplay
+83be41b	2026-12-04	Qian Cao	Normalise simultaneous movement inputs and test directional boundaries
+24e9c03	2026-12-04	Qian Cao	Extract round outcome decisions and verify terminal state precedence
+2917614	2026-12-04	Qian Cao	Verify map dimensions wave generation and timer boundaries
+1b01134	2026-12-04	Qian Cao	Improve goose lifecycle and wave consistency with integration tests
+b101be2	2026-12-04	Qian Cao	Record verified 294-test clean build
+3a97f89	2026-12-04	Qian Cao	Expand timer movement and audio boundary tests
+bf0cb82	2026-12-04	Qian Cao	Fix leaderboard input and result screen layout
+910a41e	2026-12-04	Qian Cao	Add tactical radar and directional charge warnings
+762cb23	2026-12-04	Qian Cao	Improve audio accessibility, pause menu and combat balance
+bceb277	2026-12-04	Qian Cao	Implement difficulty selection, main menu and pause navigation
+3dda6f9	2026-12-04	Qian Cao	Record cumulative gameplay development history
+45b08d0	2026-12-04	Qian Cao	Extend hidden events, leaderboard and duck achievements
+3bfdf57	2026-12-04	Qian Cao	Update cumulative development evidence
+02da7ab	2026-12-04	Qian Cao	Improve movement collision, sprint stamina and attack direction
+0e32a50	2026-12-04	Qian Cao	Automate cumulative A2 development history
+70cae2a	2026-12-04	Qian Cao	Add gameplay screenshot capture and evidence documentation
+36e1116	2026-12-04	Qian Cao	Document gameplay and UI design iterations
+bdd7698	2026-12-04	Qian Cao	Implement expanded items, goose attacks, player vitals and responsive HUD
+c9d7305	2026-12-04	Qian Cao	Implement expanded inventory and temporary gameplay effects
+c0c4297	2026-12-04	Qian Cao	Merge pull request #38 from qian-zane/feature/inventory-selection
+3e6cbc3	2026-12-04	Qian Cao	Extend inventory selection and add regression tests
+9b04d60	2026-12-04	Qian Cao	Merge pull request #37 from qian-zane/docs/architecture2-development
+7e86aa5	2026-12-04	Qian Cao	Document A2 architecture evolution and implemented interfaces
+d7f3241	2026-12-04	Qian Cao	Merge pull request #36 from qian-zane/feature/map-boundaries-spawn
+70501e9	2026-12-04	Qian Cao	Implement dynamic map boundaries and safe spawn infrastructure
+ee4358c	2026-12-04	Qian Cao	Merge pull request #35 from qian-zane/docs/a2-testing-contribution-evidence
+9fe9833	2026-12-04	Qian Cao	Record manual acceptance testing and A2 contribution evidence
+71832ea	2026-12-04	Qian Cao	Merge pull request #34 from qian-zane/docs/a2-traceability-handover
+a6c7541	2026-12-04	Qian Cao	Link verified requirements to test evidence and document leaderboard handover
+83efd38	2026-12-04	Qian Cao	Merge pull request #33 from qian-zane/docs/a2-report-drafts
+776ad1e	2026-12-04	Qian Cao	Draft A2 planning CI and change reports with test evidence
+3b0c61a	2026-12-04	Qian Cao	Merge pull request #32 from qian-zane/test/scoring-achievement-boundaries
+a0ca635	2026-12-04	Qian Cao	Merge remote-tracking branch 'origin/main' into test/scoring-achievement-boundaries
+105eb8a	2026-12-04	Qian Cao	Merge pull request #31 from qian-zane/docs/a2-progress-evidence
+d8cfb43	2026-12-04	Qian Cao	Expand scoring achievement and leaderboard boundary tests
+23d1b22	2026-12-04	Qian Cao	Record A2 integration baseline and December progress review
+7c66362	2026-12-02	Qian Cao	Merge pull request #30 from qian-zane/feature/scoring-achievements
+063aa06	2026-12-02	Qian Cao	Merge branch 'main' into feature/scoring-achievements
+f025854	2026-12-02	Qian Cao	Merge pull request #4 from qian-zane/docs/architecture-a2
+d793cb0	2026-12-02	Qian Cao	Merge branch 'main' into docs/architecture-a2
+daad982	2026-12-02	Qian Cao	Merge pull request #3 from qian-zane/docs/requirements-a2
+8043403	2026-12-01	Qian Cao	Integrate round scoring and achievements into gameplay
+c5d0d07	2026-12-01	Qian Cao	Implement top-five leaderboard with validation and unit tests
+d0c24c9	2026-12-01	Qian Cao	Implement scoring and achievement systems with unit tests
+0c1ee0b	2026-12-01	Qian Cao	Document proposed module integration contracts
+329468c	2026-12-01	Qian Cao	Define proposed A2 architecture and module responsibilities
+58b7c1a	2026-12-01	Qian Cao	Establish A2 requirements register and traceability
+89d9494	2026-12-01	Qian Cao	Merge pull request #2 from qian-zane/feature/a2-website
+4f73853	2026-12-01	Qian Cao	Merge branch 'main' into feature/a2-website
+7ba3e09	2026-12-01	Qian Cao	Merge pull request #1 from qian-zane/setup/ci
+a0945b2	2026-11-30	Qian Cao	Extend inherited website for Team 7 Assessment 2
+3ce1189	2026-11-30	Qian Cao	Add A2 continuous integration and JaCoCo coverage
