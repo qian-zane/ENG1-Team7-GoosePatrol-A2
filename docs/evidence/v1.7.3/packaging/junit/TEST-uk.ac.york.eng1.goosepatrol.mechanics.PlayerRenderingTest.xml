@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="uk.ac.york.eng1.goosepatrol.mechanics.PlayerRenderingTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-14T12:12:29.426Z" hostname="nas-10-240-126-116.york.ac.uk" time="0.122">
+  <properties/>
+  <testcase name="visualScaleDoesNotChangeCollisionBounds()" classname="uk.ac.york.eng1.goosepatrol.mechanics.PlayerRenderingTest" time="0.12"/>
+  <testcase name="singleFrameTextureFallsBackSafely()" classname="uk.ac.york.eng1.goosepatrol.mechanics.PlayerRenderingTest" time="0.001"/>
+  <testcase name="walkingSelectsSecondFrameAndFlipsLeft()" classname="uk.ac.york.eng1.goosepatrol.mechanics.PlayerRenderingTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
