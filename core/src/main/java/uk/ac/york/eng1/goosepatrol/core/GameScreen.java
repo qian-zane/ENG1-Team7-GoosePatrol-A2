@@ -1486,7 +1486,7 @@ public class GameScreen implements Screen {
         var collision = mapManager.getCollisionManager();
 
         // Keep the expanded-campus station away from the HUD-covered edge.
-        if (!tutorialMode && world.getWidth() >= 2048f) {
+        if (world.getWidth() >= 2048f) {
             for (int radius=0;radius<=256;radius+=32) {
                 for (int i=0;i<16;i++) {
                     double angle=i*Math.PI/8;
@@ -1623,7 +1623,7 @@ public class GameScreen implements Screen {
 
         var font = game.getFont(16);
         font.setColor(Color.GOLD);
-        font.draw(batch, "SUPPLIES", x-25,y+65,
+        font.draw(batch, "SUPPLIES", x-25,y-12,
                 98f, com.badlogic.gdx.utils.Align.center,false);
         font.setColor(Color.WHITE);
 
