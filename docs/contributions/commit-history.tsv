@@ -1,3 +1,29 @@
+513c013	2026-12-15	Qian Cao	Consolidate final delivery planning and acceptance dependencies
+a8a4319	2026-12-15	Qian Cao	Align presentation narration with candidate verification
+229339b	2026-12-15	Qian Cao	Consolidate licensing evidence and final report verification
+9280351	2026-12-15	Qian Cao	Integrate FreeType and OpenAL third-party distribution notices
+f950de7	2026-12-15	Qian Cao	Record exact FreeType licensing provenance
+d90d78b	2026-12-15	Qian Cao	Archive upstream OpenAL Soft licence for LWJGL 3.4.3
+d980554	2026-12-15	Qian Cao	Fix candidate manual evidence resource placeholder
+854519f	2026-12-15	Qian Cao	Integrate candidate manual evidence and combined requirement traceability
+aed7686	2026-12-15	Qian Cao	Improve architecture report readability with focused diagram views
+aaf9d5c	2026-12-15	Qian Cao	Expand evaluation methodology and report observed gameplay outcomes
+12f05b4	2026-12-15	Qian Cao	Record successful v1.7.4 developer manual acceptance
+003af82	2026-12-15	Qian Cao	Align presentation with candidate verification and record delivery status
+2ccc399	2026-12-15	Qian Cao	Publish candidate verification resources and document residual licensing risks
+c7fdcee	2026-12-15	Qian Cao	Verify candidate requirement mappings against actual JUnit results
+02b8cda	2026-12-15	Qian Cao	Synchronise candidate regression and requirement evidence
+2059bb6	2026-12-15	Qian Cao	Establish v1.7.4 candidate with verified regression evidence
+4c53561	2026-12-15	Qian Cao	Repair historical website navigation
+a1f025b	2026-12-15	Qian Cao	Refine report pagination and remove redundant text
+4b74884	2026-12-15	Qian Cao	Consolidate A2 reports and align verification and licensing evidence
+9e33c61	2026-12-15	Qian Cao	Record remaining asset provenance and archive dependency sources
+5864efe	2026-12-15	Qian Cao	Correct bundled default font attribution
+eb9d96c	2026-12-15	Qian Cao	Replace legacy branding and flap audio and correct screenshot orientation
+55bdf94	2026-12-15	Qian Cao	Update asset register with verified inherited provenance
+c7c2237	2026-12-15	Qian Cao	Verify inherited asset provenance and dependency licence headers
+3444599	2026-12-15	Qian Cao	Archive v1.7.3 release verification and finalise review packaging
+857dc3c	2026-12-15	Qian Cao	Update individual contribution evidence for final review
 1ee4fa1	2026-12-15	Qian Cao	Prepare six-slide assessment presentation and speaker notes
 5b8770a	2026-12-15	Qian Cao	Include six verified gameplay screenshots in repository
 0ee6b32	2026-12-15	Qian Cao	Publish verified v1.7.3 gameplay gallery
