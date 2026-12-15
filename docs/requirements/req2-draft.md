@@ -124,13 +124,12 @@ All 29 user requirements are linked to system requirements.
 All 47 system requirements have acceptance criteria and
 planned test mappings.
 
-The current published evaluation baseline is v1.7.2. Earlier v1.7.0 and v1.7.1 baselines are retained for historical comparison. Automated verification,
+The current published delivery-review baseline is v1.7.3. Earlier v1.7.0, v1.7.1 and v1.7.2 baselines are retained for historical comparison. Automated verification,
 developer-reported checks and independent acceptance are
 recorded separately.
 
-Historical baselines recorded 641 tests for v1.7.0 and 723 for v1.7.1. The current v1.7.2 baseline passed 732 tests. Independent evaluation remains pending.
-Independent usability, learnability and win-rate evaluation
-remain outstanding.
+Historical baselines recorded 641 tests for v1.7.0 and 723 for v1.7.1. Both v1.7.2 and v1.7.3 passed 732 tests. Five independent questionnaires are recorded; final acceptance remains incomplete.
+Initial usability results are available. QR_NEWBIE and QR_WINNABLE remain unverified because attempt-level data and exact participant revisions are incomplete.
 
 Optional token purchasing is not implemented. Strict
 single-class item extensibility, complete documentation,
@@ -138,7 +137,7 @@ licensing and graphical platform acceptance remain open.
 
 ## Additional usability refinements
 
-The published v1.7.2 preview includes an optional interactive tutorial,
+The published v1.7.3 preview includes an optional interactive tutorial,
 difficulty-specific wave counts, tactical resupply, improved
 obstacle navigation, grouped inventory and expanded radar feedback.
 
@@ -156,7 +155,7 @@ of QR_NEWBIE or QR_WINNABLE.
 
 ## v1.7.2 weather acceptance criteria
 
-The current published preview release is v1.7.2. Ambient weather
+Introduced in v1.7.2 and retained in v1.7.3, ambient weather
 must not activate during the first 30 seconds of active gameplay.
 At most one storm cloud should be rendered at a time.
 Weather should pause with gameplay and remain within map bounds.
@@ -165,3 +164,14 @@ retains its local puddle slowdown.
 
 These are candidate design refinements, not newly confirmed
 client requirements. Independent acceptance remains pending.
+
+## Final requirement acceptance
+
+Implementation status and verification status are distinct.
+A requirement is not accepted solely because a related class
+or candidate test has been identified. Acceptance requires
+evidence that the expected behaviour has been demonstrated.
+
+Mandatory functionality takes priority over optional additions.
+Incomplete or partially verified requirements remain explicitly
+identified until supported by appropriate evidence.

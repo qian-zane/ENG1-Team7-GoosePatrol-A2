@@ -17,13 +17,13 @@ not measured probabilities.
 | Risk | Evidence | Remaining exposure |
 |---|---|---|
 | R1 Requirements | CD01, CD07 and CD08 confirmed | Eight client questions remain pending |
-| R2 Schedule | v1.7.2 preview released and verified | M1 overdue; evaluation and reports outstanding |
+| R2 Schedule | v1.7.3 released and verified | M1 overdue; evaluation and reports outstanding |
 | R4 Integration | Five relevant CI checks passed in PR56 and PR59 | Future integration failures |
-| R5 Defects | 732 v1.7.2 tests passed | Real-map behaviour and usability |
+| R5 Defects | 732 v1.7.3 tests passed | Real-map behaviour and usability |
 | R8 Documentation | Nine PDF previews generated | Final consistency and visual review |
 | R14 Licensing | Provenance and dependency review in PR60 | Redistribution obligations unresolved |
-| R17 Testability | v1.7.2: 90.82% line; 76.58% branch | Graphical behaviour and untested paths |
-| R18 Recruitment | Evaluation materials prepared | Approval, recruitment and results |
+| R17 Testability | v1.7.3: 90.96% line; 76.75% branch | Graphical behaviour and untested paths |
+| R18 Recruitment | Five questionnaires recorded | Eligibility, remaining sessions and retesting |
 | R19 Privacy and ethics | Local leaderboard storage clarified | Research consent and data handling |
 | R20 Deployment | Published executable checksum verified | Future publication errors |
 | R21 Balance | Resupply added; developer completed Hard mode | Independent difficulty calibration |
@@ -70,8 +70,31 @@ The weather-related risk R25 is recorded in the risk
 register. The single-cloud design mitigates the observed
 visual obstruction but requires independent acceptance.
 
-Latest local verification: 732 passing tests,
+Historical v1.7.2 verification: 732 passing tests,
 90.82% line coverage and
 76.58% branch coverage.
 
 Licensing, evaluation and team approval remain open.
+
+## Final runtime risk review
+
+Crashes, sustained memory growth, resource leaks and
+functional regressions remain relevant release risks.
+Automated regression results provide partial mitigation
+evidence but cannot replace interactive runtime verification.
+
+The runtime stability checklist records expected behaviour,
+execution status, revision, environment and actual evidence.
+Risks must not be closed solely because a test has been planned.
+Residual exposure and unresolved licensing obligations remain
+subject to final team review.
+
+
+## v1.7.3 mitigation checkpoint
+
+The supply placement correction addresses recorded visual
+obstruction concerns. All 732 automated regression tests
+passed, with 90.96% line coverage and 76.75%
+branch coverage. Independent retesting and sustained runtime
+verification remain outstanding. No risk is closed solely
+because the regression suite passed.

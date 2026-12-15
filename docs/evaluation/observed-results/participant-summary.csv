@@ -1,0 +1,8 @@
+Participant,Date,Recorded version,Consent,Previous experience,Difficulty,Attempt,Outcome,Questionnaire
+P01,2026-12-09,1.7,Yes,No,Normal,2,Win,Complete
+P02,2026-12-09,1.7,Yes,No,Easy,1,Win,Complete
+P03,2026-12-09,1.7,Yes,No,Easy,3,Win,Complete
+P04,2026-12-09,1.7,Yes,No,Easy,1,Win,Complete
+P05,2026-12-14,1.7,Yes,No,Normal,2,Loss,Complete
+P06,,,Unconfirmed,,Easy,1,Win,Missing
+P07,,,Unconfirmed,,Easy,1,,Missing

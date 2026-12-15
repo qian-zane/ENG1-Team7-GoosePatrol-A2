@@ -5,7 +5,7 @@ Submission deadline: 11 January 2027, 12:00 UK time.
 ## Verified development baseline
 
 - [x] Preserve inherited A1 baseline and development history.
-- [x] Publish versioned v1.7.2 preview executable.
+- [x] Publish and deploy versioned v1.7.3 review executable.
 - [x] Record 732 passing automated tests.
 - [x] Record automated platform verification.
 - [x] Verify release and website executable checksums.
@@ -21,7 +21,7 @@ Submission deadline: 11 January 2027, 12:00 UK time.
 - [ ] Complete requirement-level acceptance checks.
 - [ ] Confirm evaluation ethics and approved consent materials.
 - [ ] Complete required independent participant sessions.
-- [ ] Record actual usability findings and participant severity.
+- [ ] Complete usability findings and severity records; five questionnaires available.
 - [ ] Resolve outstanding asset and dependency obligations.
 - [ ] Verify individual contributions and AI-use declarations.
 - [ ] Inspect final report layout and subsection page limits.

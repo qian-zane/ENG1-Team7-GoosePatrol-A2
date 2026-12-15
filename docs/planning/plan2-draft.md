@@ -40,7 +40,7 @@ Historical milestone snapshot: 8 December 2026.
 | M5 Final Deliverables | 8 Jan | 0 | 6 |
 | Total | | 10 | 15 |
 
-Official submission deadline: 11 January 2027.
+Official submission deadline: 11 January 2027, 12:00 UK time.
 
 M1 has exceeded its internal target. Requirements approval
 and architecture review remain open under issues #5 and #7.
@@ -62,9 +62,9 @@ during the practical sessions of 7-11 December.
 |---|---|---|
 | Integrated build review | 4-6 Dec | Candidate available |
 | Ethics and evaluation preparation | 4-6 Dec | Materials prepared; authorisation to confirm |
-| Initial user evaluation | 7-11 Dec | Results outstanding |
-| Evidence-driven improvements | 12-20 Dec | Planned |
-| Final integration and regression | 27 Dec | Planned |
+| Initial user evaluation | 7-11 Dec | Five questionnaires recorded |
+| Evidence-driven improvements | 12-20 Dec | Supply correction released 14 Dec |
+| Final integration and regression | 27 Dec | v1.7.3 verified; acceptance ongoing |
 | Final reports and website | 8 Jan | Draft consolidation underway |
 | Official submission | 11 Jan | Outstanding |
 
@@ -86,7 +86,7 @@ criteria are satisfied and supporting evidence is available.
 
 ## 6. Current development baseline
 
-The current published evaluation baseline is v1.7.2. Earlier v1.7.0 and v1.7.1 baselines are retained for historical comparison.
+The current published delivery-review baseline is v1.7.3. Earlier v1.7.0, v1.7.1 and v1.7.2 baselines are retained for historical comparison.
 
 PR55 introduced persistent local leaderboards following
 customer clarification. PR56 refined gameplay balance
@@ -97,7 +97,7 @@ PR58 simplified website navigation. PR59 updated CI
 configuration and traceability. PR60 reviewed asset
 provenance and dependency licence metadata.
 
-Historical baselines recorded 641 tests for v1.7.0 and 723 for v1.7.1. The current v1.7.2 baseline passed 732 tests. Independent evaluation remains pending.
+Historical baselines recorded 641 tests for v1.7.0 and 723 for v1.7.1. Both v1.7.2 and v1.7.3 passed 732 tests. Five independent questionnaires are recorded; final acceptance remains incomplete.
 Automated verification passed on Windows, macOS and Linux.
 Independent graphical and usability acceptance remain
 separate activities.
@@ -165,3 +165,25 @@ directly equivalent to the earlier milestone-only snapshot.
 The v1.7.2 preview is published, documented and deployed.
 Remaining work concerns independent evaluation,
 licensing, team review and final delivery.
+
+## Final acceptance and delivery planning
+
+Remaining work prioritises mandatory functionality,
+regression verification, runtime stability, independent
+evaluation, licensing and deliverable consistency.
+
+Significant corrections require an identified owner, review,
+verification evidence and an updated issue status.
+The team should agree an internal completion date before
+the holiday where practical, retaining contingency time
+before the formal submission deadline.
+
+Final ownership and completion dates require team confirmation.
+
+
+## 14 December 2026 release checkpoint
+
+PR74 merged and v1.7.3 was deployed. All 732 automated tests
+passed. Five questionnaires are available, with two participant
+records incomplete. Final acceptance, licensing, runtime checks
+and team approval remain outstanding.

@@ -1,62 +1,25 @@
-# Assessment 2 User Evaluation
+# Eval2: User Evaluation
 
-## 5a. Evaluation method and justification
+## 5a. Evaluation method and rationale
 
-The evaluation investigates learnability, accessibility, gameplay
-clarity and difficulty, particularly QR_NEWBIE, QR_WINNABLE
-and QR_ACCESS_CUES. Automated tests cannot establish these
-human interaction outcomes.
+A formative usability evaluation combines observed gameplay with a post-session questionnaire. The evaluation examines onboarding, controls, inventory, status information, warnings, difficulty and enjoyment. Observation identifies practical difficulties, while questionnaire ratings capture participants' own perceptions.
 
-The planned sample is seven adult students from other ENG1
-teams, with one participant recruited by each group member.
-Recruitment and testing require confirmation of the module's
-ethics procedures and informed consent.
+Five participants have recorded consent and completed questionnaires. All reported no previous experience of Goose Patrol. Four sessions took place on 9 December and one on 14 December 2026. The recorded game version is 1.7; the precise patch revision requires confirmation. Two distinct evaluators are recorded. Recruitment eligibility and individual group-member participation require final verification.
 
-Participants use the published v1.7.2 executable, or another
-explicitly recorded revision. Sessions last up to 30 minutes.
-Task observation and think-aloud feedback identify interaction
-problems; a questionnaire captures perceived usability.
+Participant identifiers are anonymised. Raw records remain private. Task-level completion, assistance and timing data are incomplete and are not treated as measured outcomes.
 
-Tasks cover starting a round, understanding objectives, selecting
-and using items, collecting supplies, interpreting stamina and
-composure, pausing, completing a round and using a fictional
-leaderboard nickname.
+## 5b. Findings and participant-rated severity
 
-Record completion, assistance, errors, observations and participant
-severity ratings. Record Easy-mode first-attempt outcomes and
-success within two attempts separately.
+All five respondents considered difficulty appropriate. Mean enjoyment was 4.6/5. Understanding objectives and goose warnings each scored 4.4/5. Learning controls scored 3.4/5, and understanding item and hidden-event effects scored 3.0/5.
 
-Standardised tasks support comparison between participants.
-Observation identifies problems that questionnaires alone may miss.
-The small student sample limits generalisability.
+| Participant | Reported problem | Maximum severity |
+|---|---|---|
+| P01 | Health indication unclear | 1 |
+| P02 | Supply obstruction and cooldown concern | 2 |
+| P03 | Problem indicated without description | 0 |
+| P04 | Minimap obscures supply station | 3 |
+| P05 | No usability problem reported | 0 |
 
-Use participant codes. Keep identifiable records and consent
-forms in restricted University storage.
+Severity is the participant's maximum questionnaire rating, not an independently assigned rating for each issue. Observer notes additionally identify onboarding and item-reading difficulties.
 
-- [Evaluation protocol](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/main/docs/evaluation/protocol.md)
-- [Current evaluation baseline](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/main/docs/evaluation/evaluation-baseline-v1.7.2.md)
-
-## 5b. Observed usability problems and severity
-
-Independent participant results have not yet been consolidated
-and verified. The following table records the current evidence
-status rather than invented findings.
-
-| Evidence | Current status |
-|---|---|
-| Verified participant records | Pending |
-| Task completion results | Pending |
-| Participant-rated usability problems | Pending |
-| Easy-mode first-attempt win rate | Not established |
-| Success within two attempts | Not established |
-
-The final results table must identify actual observed problems,
-participant severity ratings and proposed improvements.
-
-Developer playtesting informed tutorial and weather refinements.
-These observations are development evidence, not independent
-participant findings. The 732 passing automated tests are also
-not a substitute for user evaluation.
-
-The final report must retain the actual version tested by each
-participant and distinguish observed results from later changes.
+Supply placement was corrected in v1.7.3 (commit 0f0dac7, PR74). Developer visual verification and automated regression testing passed; independent user retesting remains outstanding. Two further participant records remain incomplete.

@@ -17,7 +17,7 @@ Presentation duration: five minutes
 - Interactive tutorial, tactical radar and resupply.
 - Secret garden challenge and intermittent weather.
 
-Demonstrate the actual v1.7.2 executable.
+Demonstrate the actual v1.7.3 executable.
 
 ## Slide 3 — Architecture and design decisions (50 seconds)
 
@@ -32,8 +32,8 @@ Explain the rationale and trade-offs rather than listing classes.
 ## Slide 4 — Testing and continuous integration (50 seconds)
 
 - 732 passing automated tests.
-- 90.82% line coverage.
-- 76.58% branch coverage.
+- 90.96% line coverage.
+- 76.75% branch coverage.
 - Java 17 automated verification on three operating systems.
 - GitHub Actions and verified release deployment.
 
@@ -41,12 +41,12 @@ Distinguish automated verification from interactive acceptance.
 
 ## Slide 5 — Evaluation and improvements (60 seconds)
 
-Insert verified participant findings before presenting.
-
-- Actual participant count.
-- Observed usability problems and participant severity.
-- Easy-mode outcomes.
-- Improvements supported by evaluation evidence.
+- Five completed questionnaires; two participant records incomplete.
+- Mean enjoyment: 4.6/5.
+- Learning controls: 3.4/5.
+- Understanding item and event effects: 3.0/5.
+- P02 and P04 reported supply obstruction.
+- v1.7.3 corrects placement; independent retesting pending.
 
 Do not present developer playtesting as independent evaluation.
 

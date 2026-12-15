@@ -198,13 +198,19 @@ targeting, inventory presentation and navigation. These
 observations are distinguished from independent user evaluation.
 
 The v1.7.0 and v1.7.1 baselines preserve earlier iterations.
-The published v1.7.2 preview provides a versioned executable
-for further evaluation.
+The v1.7.2 release preserves the weather refinement. The v1.7.3 release corrects supply visibility following recorded usability concerns.
 
 A controlled evaluation baseline is preferable to unrestricted
 feature development because results from different revisions
-may not be directly comparable. Subsequent corrections should
-identify the affected revision and relevant regression tests.
+may not be directly comparable. Subsequent corrections should identify the affected revision,
+expected behaviour, regression tests and observed results.
+Changes should be monitored for functional regressions,
+resource-management problems and unintended effects.
+Unnecessary redesign is avoided during final acceptance.
+
+Participants P02 and P04 reported supply obstruction. Commit 0f0dac7 unified expanded-campus placement logic and moved the label below the crate. The original progress interaction was retained. Developer visual verification and 732 regression tests passed. Independent retesting remains pending.
+
+[Correction and release integration](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pull/74)
 
 Planned issue ownership and actual contributions are recorded
 separately. Final team review and individual evaluation
@@ -231,13 +237,11 @@ takeover-specific and delivery risks.
 | Privacy | Local nickname and score storage instead of online accounts. |
 | Cross-platform defects | Automated Windows, macOS and Linux checks; interactive verification remains incomplete. |
 | Asset licensing | Asset register and attribution records; redistribution permissions remain unresolved. |
-| Evaluation recruitment | Structured protocol and anonymous participant identifiers; independent results remain outstanding. |
+| Evaluation recruitment | Structured protocol and anonymous participant identifiers; five questionnaires recorded; remaining sessions and retesting outstanding. |
 | Visual obstruction | Reduced weather footprint and frequency following developer testing. |
 | Delivery inconsistency | Versioned executable, checksum verification and controlled website deployment. |
 
-The v1.7.2 regression suite passed 732 tests without failures,
-errors or skipped tests. Recorded line coverage is 90.82%
-and branch coverage is 76.58%. These measurements support
+The v1.7.3 regression suite passed 732 tests without failures, errors or skipped tests. Recorded line coverage is 90.96% and branch coverage is 76.75%. These measurements support
 confidence in tested behaviour but do not establish complete
 requirement satisfaction.
 

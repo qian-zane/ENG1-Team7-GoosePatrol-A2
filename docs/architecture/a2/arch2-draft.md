@@ -92,7 +92,7 @@ tutorial restrictions apply to the newly selected item.
 
 TutorialProgress tracks seven training stages, including
 both cyclic selection directions, collection and resupply.
-GameScreen remains the principal integration point.
+GameScreen remains the principal integration point. In v1.7.3, tutorial and normal gameplay share the expanded-campus supply placement logic. The existing SupplyStation progress and cooldown interfaces are retained.
 
 ## 4. Behavioural architecture
 
@@ -144,3 +144,14 @@ mutual exclusion with CampusEventZones.
 CampusEventZones retains the original spatial hazard and
 puddle slowdown responsibilities. Weather is disabled in training.
 The design introduces no external asset dependency.
+
+## Maintainability and runtime stability
+
+The final architecture review prioritises consistency with
+the implemented system, component responsibilities and
+resource ownership. Further redesign is justified only where
+it addresses a demonstrated defect or maintenance problem.
+
+Resource disposal, repeated screen transitions and sustained
+runtime behaviour require verification. Architecture diagrams
+alone do not establish the absence of memory leaks.

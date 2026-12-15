@@ -25,28 +25,26 @@ visual clarity, audio, keyboard interaction and perceived
 gameplay balance. Automated checks cannot fully substitute
 for these observations.
 
-Independent user evaluation is reported separately in Eval2.
+Five completed user questionnaires are reported separately in Eval2.
 
 ## 4b. Test execution, results and interpretation
 
 ### Recorded regression results
 
-| Metric | v1.7.2 result |
+| Metric | v1.7.3 result |
 |---|---|
 | Automated tests executed | 732 |
 | Passed | 732 |
 | Failures | 0 |
 | Errors | 0 |
 | Skipped | 0 |
-| Instruction coverage | 90.67% |
-| Branch coverage | 76.58% |
-| Line coverage | 90.82% |
+| Instruction coverage | 90.85% |
+| Branch coverage | 76.75% |
+| Line coverage | 90.96% |
 | Method coverage | 92.86% |
 | Class coverage | 96.33% |
 
-These coverage measurements belong to the recorded v1.7.2
-packaging baseline. A subsequent source-annotation regression
-run also passed all 732 tests.
+These measurements belong to the v1.7.3 packaging baseline. Historical v1.7.2 results remain archived separately.
 
 Historical test counts are retained separately: the v1.7.0
 candidate recorded 641 tests, v1.7.1 recorded 723, and the
@@ -70,7 +68,18 @@ method names and execution outcomes.
 ### Correctness and completeness
 
 No failures were recorded in the final 732-test regression
-run. This does not establish the absence of defects.
+run. Passing tests are a release baseline, not proof of
+complete functionality.
+
+On 9 December, 645 tests initially produced two failures.
+GameplayFeedbackTest expected an outdated inventory tooltip,
+while TacticalOverlayRegressionTest expected the previous
+out-of-range warning. The intended interface changes added
+item quantities and replaced "Too far" with "Move closer".
+The corresponding assertions were updated without removing
+tests. All 645 tests subsequently passed.
+
+[Regression correction evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/commit/1dc0b1b)
 
 Branch coverage remains lower than line coverage, indicating
 that some alternative execution paths remain untested.
@@ -95,7 +104,15 @@ Candidate mappings identify potentially relevant test
 methods. These mappings require inspection of the assertions
 before they can establish requirement-level verification.
 
-The manual acceptance checklist contains 18 planned cases.
+The manual acceptance checklist contains 18 planned cases. The runtime stability checklist adds 14 planned checks; these are not recorded as executed.
+Candidate mappings must be checked against expected behaviour,
+assertions and observed results before requirements are accepted.
+
+Additional runtime checks cover complete rounds, repeated
+restarts, screen transitions, memory trends, frame rate and
+resource disposal. These checks assess stability rather than
+unnecessary performance optimisation.
+
 Unexecuted cases remain marked NOT RUN.
 
 ### Platform and delivery verification
@@ -122,8 +139,20 @@ manual test descriptions and requirement-level records.
 
 [Requirement verification evidence](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/index.html#verification-evidence)
 
-[Recorded v1.7.2 evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/main/docs/evidence/v1.7.2)
+[Historical v1.7.2 evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/main/docs/evidence/v1.7.2)
 
-Independent evaluation, semantic review of candidate test
+Completion of independent evaluation, semantic review of candidate test
 mappings and outstanding manual acceptance must be completed
 before claiming full requirement satisfaction.
+
+
+### Current release verification
+
+The v1.7.3 supply placement correction retained the original
+resupply interaction. Developer visual verification and all
+732 automated regression tests passed. Independent retesting
+remains outstanding.
+
+[Current packaging evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/main/docs/evidence/v1.7.3/packaging)
+
+[Release integration and platform checks](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pull/74)
