@@ -179,3 +179,7 @@ before claiming full requirement satisfaction.
 [Current packaging evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/main/docs/evidence/v1.7.3/packaging)
 
 [Release integration and platform checks](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pull/74)
+
+### v1.7.4 candidate regression
+
+Candidate v1.7.4 (2059bb6): 732 tests passed, with no failures, errors or skips. Instruction coverage 91.46%, line coverage 91.53%, branch coverage 76.82%. The increase partly reflects removal of unused legacy code. Published v1.7.3 platform and runtime evidence remains historical; candidate-specific graphical acceptance is outstanding.
