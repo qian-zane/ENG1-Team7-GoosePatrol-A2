@@ -25,19 +25,25 @@ not compromise existing functionality.
 
 | Resource | Suitability and licence position |
 |---|---|
-| libGDX and LWJGL | Cross-platform Java game development; dependency notices retained. |
-| JUnit and JaCoCo | EPL-licensed testing tools; repeatable automated testing and coverage measurement. |
-| Tiled | Retained map-editing workflow and tile-map compatibility. |
-| Ranitaya city assets | Campus expansion; CC BY 4.0 attribution recorded. |
-| Cozy World Kit | Inherited visual consistency; standalone redistribution permission requires clarification. |
-| VCR OSD Mono | Consistent pixel-art typography; redistribution permission requires confirmation. |
-| Inherited sprites and audio | Preserve visual and audio continuity; individual provenance remains under review. |
+| libGDX 1.14.2 | Apache 2.0; Java rendering, input, audio and map support. |
+| LWJGL 3.4.3 | BSD 3-Clause; configured desktop backend version constraint. |
+| Native dependencies | GLFW, FreeType, OpenAL, jemalloc and stb; notices retained, redistribution obligations under review. |
+| JUnit 5.10.3; JaCoCo 0.8.13 | EPL 2.0; regression tests and coverage measurement. |
+| Mockito 5.14.2 | MIT; isolates dependencies during testing. |
+| Tiled; Construo 2.2.2 | Map editing and desktop packaging tools; tool and distributed-resource obligations distinguished. |
+| Ranitaya city assets | CC BY 4.0; attribution recorded. |
+| Mini Nature Tileset | Inherited scenery; local redistribution terms reviewed. |
+| Cozy World Kit; VCR OSD Mono | Visual consistency; redistribution permission unresolved. |
+| Inherited sprites and audio | Individual provenance remains under review. |
 
 The asset register records individual resources, origins,
 licence evidence and outstanding obligations. Dependency
 notices do not alone establish complete licence compliance.
 
-FR_TOKENS, optional token-based purchasing, is not implemented.
+FR_TOKENS and its associated UR_TOKENS are not implemented.
+QR_EXTENSIBLE is partially satisfied: item extensions may
+require catalogue registration. Complete QR_DOCUMENTATION
+and QR_LICENSING compliance is not established.
 The supply station provides an alternative resource-management
 mechanism without introducing a purchasing economy.
 

@@ -32,6 +32,19 @@ rather than inferred from planned issue ownership.
 
 ## 2b(i). Requirements changes
 
+**Original sections:** Req1 Part a (PDF p.2);
+Part b, user requirements (p.3), functional requirements
+(p.4) and quality requirements (p.5).
+
+Req1 specified two starting items, two hidden events,
+a five-minute timer and no leaderboard. Scoring, replay,
+difficulty selection and collectible items were recorded
+as unimplemented A1 requirements. A2 extends these areas
+while retaining the original identifiers and non-violence
+constraint. UR_NO_DATA and QR_NO_DATA require particular
+review because local persistent rankings change the
+original storage restriction.
+
 ### Document comparison
 
 [Original Req1](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/docs/Req1.pdf)
@@ -94,6 +107,18 @@ do not establish complete acceptance. Independent usability,
 licensing and remaining manual verification are outstanding.
 
 ## 2b(ii). Architecture changes
+
+**Original sections:** Arch1 Sections 1-2, Figures 1-2
+(PDF pp.2-4); Section 3, Figure 3 (p.4);
+Section 4, Figure 4 (p.5); Sections 5-7 (pp.5-7).
+
+Arch1 identified collectible and scoring systems as future
+extensions. A2 implements these responsibilities and extends
+the original component, activity, class and traceability
+models. The original Feedable abstraction is retained
+where applicable. Composure replaces physical injury,
+consistent with the non-violent design evolution already
+documented in Arch1 Section 7.
 
 ### Document comparison
 
@@ -172,6 +197,18 @@ of inherited code.
 
 ## 2b(iii). Method selection and planning changes
 
+**Original sections:** Plan1 Method selection and
+Development and collaboration tools (PDF p.2);
+Alternative tools and Team Organisation (p.3);
+Project Overview and Planning Approach (p.4);
+Evolution of the Project Schedule (p.5).
+
+A1 reported inconsistent independent PR review, declining
+issue-tracking consistency and late integration. A2 retains
+iterative planning but adds automated verification,
+versioned delivery checkpoints and explicit evidence
+of integration and acceptance.
+
 ### Document comparison
 
 [Original Plan1](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/docs/Plan1.pdf)
@@ -217,6 +254,16 @@ separately. Final team review and individual evaluation
 responsibilities remain outstanding.
 
 ## 2b(iv). Risk assessment and mitigation changes
+
+**Original sections:** Risk1 Risk Management Process
+(PDF p.1) and original risk register (pp.2-4).
+
+The revised register retains inherited integration,
+software-defect, testing, documentation, data-loss,
+dependency, submission and legal risks. A2 adds
+takeover-specific regression, persistent-data privacy,
+evaluation and release-consistency considerations.
+Residual risks remain open where evidence is incomplete.
 
 ### Document comparison
 
