@@ -16,7 +16,8 @@ jar = root / "lwjgl3/build/libs/GoosePatrol-1.7.3.jar"
 assert jar.is_file()
 assert hashlib.sha256(jar.read_bytes()).hexdigest() == expected
 
-destination = Path.home() / "Desktop" / "GoosePatrol-A2-REVIEW.zip"
+destination = root / "build/submission-review/GoosePatrol-A2-REVIEW.zip"
+destination.parent.mkdir(parents=True, exist_ok=True)
 
 reports = ["Change2", "Impl2", "Test2", "Eval2", "CI2"]
 
