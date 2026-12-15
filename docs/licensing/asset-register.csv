@@ -71,3 +71,6 @@ lwjgl3/src/main/resources/goose-patrol128.png,.png,A2 generated icon derived fro
 lwjgl3/src/main/resources/goose-patrol64.png,.png,A2 generated icon derived from inherited goose sprite,eb9d96c; tools/asset-generation/generate_app_icons.py,Generation recorded; underlying sprite review outstanding
 lwjgl3/src/main/resources/goose-patrol32.png,.png,A2 generated icon derived from inherited goose sprite,eb9d96c; tools/asset-generation/generate_app_icons.py,Generation recorded; underlying sprite review outstanding
 lwjgl3/src/main/resources/goose-patrol16.png,.png,A2 generated icon derived from inherited goose sprite,eb9d96c; tools/asset-generation/generate_app_icons.py,Generation recorded; underlying sprite review outstanding
+assets/licenses/FreeType-FTL.txt,.txt,FreeType 2.13.3 official licence,Upstream revision 42608f77f20749dd6ddc9e0536788eaad70ea4b5,Exact licence archived; final packaging pending
+assets/licenses/OpenAL-Soft-LGPL.txt,.txt,LWJGL 3.4.3 upstream OpenAL Soft licence,Official upstream licence; whitespace normalised,Licence archived; corresponding source obligations pending
+assets/licenses/THIRD-PARTY-NOTICES.txt,.txt,A2 third-party attribution and source notices,"FreeType, OpenAL, JLayer and JOrbis",Notices prepared; final packaging pending

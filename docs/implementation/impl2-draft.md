@@ -27,7 +27,7 @@ not compromise existing functionality.
 |---|---|
 | libGDX 1.14.2 | Apache 2.0; Java rendering, input, audio and map support. |
 | LWJGL 3.4.3 | BSD 3-Clause; configured desktop backend version constraint. |
-| Native dependencies | GLFW, FreeType, OpenAL, jemalloc and stb; notices retained, redistribution obligations under review. |
+| Native dependencies | GLFW, jemalloc and stb notices retained. FreeType 2.13.3: FTL; OpenAL Soft: LGPL. Exact FreeType source revision and upstream licences archived. |
 | JUnit 5.10.3; JaCoCo 0.8.13 | EPL 2.0; regression tests and coverage measurement. |
 | Mockito 5.14.2 | MIT; isolates dependencies during testing. |
 | Tiled; Construo 2.2.2 | Map editing and desktop packaging tools; tool and distributed-resource obligations distinguished. |
@@ -37,7 +37,7 @@ not compromise existing functionality.
 | Sprites and audio | Three inherited sprites and six sounds have verified generation provenance. A2 flap audio and icons have recorded generators; revised goose sprite origin remains unresolved. |
 
 The asset register records individual resources, origins,
-licence evidence and outstanding obligations. Dependency notices and archived JLayer, JOrbis and jnigen-loader sources support review but do not establish complete redistribution compliance.
+licence evidence and outstanding obligations. FreeType and OpenAL notices are prepared for final packaging. JLayer, JOrbis and jnigen-loader sources are archived. LGPL source correspondence and replacement obligations remain under review.
 
 FR_TOKENS and its associated UR_TOKENS are not implemented.
 QR_EXTENSIBLE is partially satisfied: item extensions may

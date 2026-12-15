@@ -16,11 +16,13 @@ Python tests verify website packaging.
 
 ## 6b. Actual implementation and verification
 
-Platform Verification uses a three-OS matrix with Temurin
-Java 17 and fail-fast disabled. Unix jobs execute
-`./gradlew --no-daemon test lwjgl3:jar`; Windows uses
-the equivalent Gradle wrapper batch command.
-Test reports and JARs are uploaded as workflow artifacts.
+Build and Test runs on Ubuntu with Temurin Java 17.
+It executes `./gradlew --no-daemon test :core:jacocoTestReport`,
+then `./gradlew --no-daemon lwjgl3:jar` and
+`python3 tools/check_release.py`.
+JUnit reports, JaCoCo coverage and the executable are
+uploaded as workflow artifacts. Platform Verification
+provides additional Windows, macOS and Ubuntu checks.
 
 Website Build executes Python packaging tests, Gradle tests,
 JAR assembly and JaCoCo reporting when configured.
