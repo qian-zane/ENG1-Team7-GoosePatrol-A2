@@ -33,7 +33,7 @@ not compromise existing functionality.
 | Tiled; Construo 2.2.2 | Map editing and desktop packaging tools; tool and distributed-resource obligations distinguished. |
 | Ranitaya city assets | CC BY 4.0; attribution recorded. |
 | Mini Nature Tileset | Inherited scenery; local redistribution terms reviewed. |
-| Cozy World Kit; VCR OSD Mono | Visual consistency; redistribution permission unresolved. |
+| Cozy World Kit; VCR OSD Mono | Cozy World permits game use but restricts standalone redistribution; AI-generated artwork disclosed. Font redistribution unresolved. |
 | Inherited sprites and audio | Individual provenance remains under review. |
 
 The asset register records individual resources, origins,
