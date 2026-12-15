@@ -1,0 +1,34 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", nodesep=0.1, ranksep=0.1];
+node [shape=box, margin="0.05,0.03", style="rounded,filled", fillcolor="#eef3f8", color="#64748b", fontname="Helvetica", fontsize=18];
+edge [color="#64748b", fontname="Helvetica", fontsize=18, arrowsize=0.65];
+"A" [label="Active gameplay"];
+"B" [label="Enter secret garden?"];
+"C" [label="Optional arena with shared timer"];
+"D" [label="Return or claim reward"];
+"E" [label="Time expired?"];
+"J" [label="Score and achievements"];
+"F" [label="Movement, events and item use"];
+"G" [label="Weather, waves and supply"];
+"H" [label="Round finished?"];
+"P" [label="Paused round"];
+"K" [label="Results and optional local ranking"];
+"R" [label="Initialise paused round"];
+"M" [label="Main menu"];
+"A" -> "B" [];
+"B" -> "C" [label="Yes"];
+"C" -> "D" [];
+"D" -> "E" [];
+"E" -> "A" [label="No"];
+"E" -> "J" [label="Yes"];
+"B" -> "F" [label="No"];
+"F" -> "G" [];
+"G" -> "H" [];
+"H" -> "A" [label="No"];
+"H" -> "J" [label="Yes"];
+"A" -> "P" [label="Pause"];
+"P" -> "A" [label="Resume"];
+"J" -> "K" [];
+"K" -> "R" [label="Replay"];
+"K" -> "M" [label="Menu"];
+}

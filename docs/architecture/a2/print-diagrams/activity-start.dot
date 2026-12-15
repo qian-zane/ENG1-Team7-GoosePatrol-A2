@@ -1,0 +1,22 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", nodesep=0.1, ranksep=0.1];
+node [shape=box, margin="0.05,0.03", style="rounded,filled", fillcolor="#eef3f8", color="#64748b", fontname="Helvetica", fontsize=18];
+edge [color="#64748b", fontname="Helvetica", fontsize=18, arrowsize=0.65];
+"A" [label="Launch"];
+"B" [label="Main menu"];
+"C" [label="Tutorial?"];
+"D" [label="Movement and controls"];
+"H" [label="Feeding, sprinting and resupply"];
+"E" [label="Select difficulty"];
+"F" [label="Initialise paused round"];
+"G" [label="Start active gameplay"];
+"A" -> "B" [];
+"B" -> "C" [];
+"C" -> "D" [label="Yes"];
+"D" -> "H" [];
+"H" -> "E" [];
+"C" -> "E" [label="Skip"];
+"D" -> "E" [label="ESC"];
+"E" -> "F" [];
+"F" -> "G" [];
+}

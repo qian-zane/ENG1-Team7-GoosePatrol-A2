@@ -1,0 +1,19 @@
+
+digraph G {
+graph [rankdir=TB, nodesep=0.15, ranksep=0.3];
+node [shape=box, style="rounded,filled", fillcolor="#eef3f8", fontname="Helvetica", fontsize=12];
+edge [color="#64748b", arrowsize=0.7];
+GM [label="Game management\nCoreMain / GameScreen\nTutorialProgress / GardenArena"];
+PC [label="Player control\nKeyboardInput / ItemInput\nPlayer / PlayerVitals"];
+GW [label="Game world\nMapManager / Geese\nSpawnPositionFinder"];
+GL [label="Gameplay logic\nInventory / FeedingTargets\nEvents / Weather / Effects\nSupply / Garden challenge"];
+UF [label="User feedback\nHUD / InventoryView\nTacticalOverlay / EventFeedback"];
+RS [label="Round results\nScoreCalculator / Achievements\nDifficultyLeaderboards"];
+DB [label="Local preferences"];
+GM -> {PC GW GL UF RS};
+PC -> GL;
+GL -> GW;
+RS -> DB;
+{rank=same; PC UF}
+{rank=same; GL RS}
+}

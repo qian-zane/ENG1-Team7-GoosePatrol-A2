@@ -262,6 +262,14 @@ def add_diagrams(story):
         "sequence-scoring", "sequence-ranking"
     ]:
         path = diagrams / f"{name}.png"
+        print_pdf = diagrams.parent / "print-diagrams" / f"{name}.pdf"
+        if print_pdf.is_file():
+            import fitz
+            with fitz.open(print_pdf) as pdf:
+                page = pdf[0]
+                pix = page.get_pixmap(matrix=fitz.Matrix(3, 3))
+                path = print_pdf.with_suffix(".png")
+                pix.save(str(path))
 
         if not path.exists():
             continue

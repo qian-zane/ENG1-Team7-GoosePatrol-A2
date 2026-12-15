@@ -1,0 +1,33 @@
+digraph G {
+graph [rankdir=LR, bgcolor="white", nodesep=0.1, ranksep=0.1];
+node [shape=box, margin="0.05,0.03", style="rounded,filled", fillcolor="#eef3f8", color="#64748b", fontname="Helvetica", fontsize=18];
+edge [color="#64748b", fontname="Helvetica", fontsize=18, arrowsize=0.65];
+"GameScreen" [label="GameScreen"];
+"SupplyStation" [label="SupplyStation"];
+"MapManager" [label="MapManager"];
+"GooseWaveManager" [label="GooseWaveManager"];
+"CollisionManager" [label="CollisionManager"];
+"SpawnPositionFinder" [label="SpawnPositionFinder"];
+"Geese" [label="Geese"];
+"Feedable" [label="Feedable"];
+"GardenArena" [label="GardenArena"];
+"SecretGardenChallenge" [label="SecretGardenChallenge"];
+"CampusEventZones" [label="CampusEventZones"];
+"PersistentWeather" [label="PersistentWeather"];
+"GameTimer" [label="GameTimer"];
+"Inventory" [label="Inventory"];
+"GameScreen" -> "SupplyStation" [dir=back,arrowtail=diamond];
+"GameScreen" -> "MapManager" [dir=back,arrowtail=diamond];
+"GameScreen" -> "GooseWaveManager" [dir=back,arrowtail=diamond];
+"MapManager" -> "CollisionManager" [dir=back,arrowtail=diamond];
+"MapManager" -> "SpawnPositionFinder" [style=dashed];
+"GooseWaveManager" -> "Geese" [dir=back,arrowtail=odiamond];
+"Feedable" -> "Geese" [dir=back,arrowtail=empty];
+"GameScreen" -> "GardenArena" [dir=back,arrowtail=diamond];
+"GameScreen" -> "SecretGardenChallenge" [dir=back,arrowtail=diamond];
+"GameScreen" -> "CampusEventZones" [dir=back,arrowtail=diamond];
+"GameScreen" -> "PersistentWeather" [dir=back,arrowtail=diamond];
+"GardenArena" -> "SecretGardenChallenge" [];
+"GardenArena" -> "GameTimer" [];
+"GardenArena" -> "Inventory" [];
+}
