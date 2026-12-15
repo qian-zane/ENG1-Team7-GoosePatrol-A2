@@ -12,6 +12,18 @@ Submission deadline: 11 January 2027, 12:00 UK time.
 - [x] Generate nine assessment report previews.
 - [x] Preserve developer screenshots and verification evidence.
 
+## Candidate v1.7.4 preparation
+
+- [x] Record 732 passing candidate regression tests.
+- [x] Record eight developer manual checks.
+- [x] Reconcile 76 requirement identifiers.
+- [x] Reconcile all 75 registered assets.
+- [x] Archive upstream FreeType and OpenAL licences.
+- [x] Verify candidate website evidence links.
+- [x] Prepare six presentation slides and speaker notes.
+- [ ] Verify final rebuilt executable and bundled notices.
+- [ ] Confirm independent acceptance and distribution rights.
+
 ## Remaining acceptance activities
 
 - [ ] Confirm outstanding customer decisions.

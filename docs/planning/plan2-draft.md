@@ -63,9 +63,9 @@ during the practical sessions of 7-11 December.
 | Integrated build review | 4-6 Dec | Candidate available |
 | Ethics and evaluation preparation | 4-6 Dec | Materials prepared; authorisation to confirm |
 | Initial user evaluation | 7-11 Dec | Four questionnaires by 9 Dec; fifth on 14 Dec |
-| Evidence-driven improvements | 12-20 Dec | Supply correction released 14 Dec |
-| Final integration and regression | 27 Dec | v1.7.3 verified; acceptance ongoing |
-| Final reports and website | 8 Jan | Draft consolidation underway |
+| Evidence-driven improvements | 12-20 Dec | Supply correction released; candidate refinements verified |
+| Final integration and regression | 27 Dec | v1.7.4 candidate verified locally |
+| Final reports and website | 8 Jan | Nine report previews consolidated |
 | Official submission | 11 Jan | Outstanding |
 
 These internal targets remain subject to team coordination,
@@ -184,6 +184,19 @@ Final ownership and completion dates require team confirmation.
 ## 14 December 2026 release checkpoint
 
 PR74 merged and v1.7.3 was deployed. All 732 automated tests
-passed. Five questionnaires are available, with two participant
-records incomplete. Final acceptance, licensing, runtime checks
+passed. Five questionnaires are available, with two further completed evaluations required. Final acceptance, licensing, runtime checks
 and team approval remain outstanding.
+
+## 15 December 2026 — Candidate delivery checkpoint
+
+Candidate v1.7.4 passed 732 automated tests and eight
+developer manual checks, with 91.53% line coverage and
+76.82% branch coverage. Nine report previews, six
+presentation slides and 75 registered assets are available.
+Website packaging passed all six regression tests.
+
+The published v1.7.3 baseline remains available.
+Remaining dependencies include two independent participant
+evaluations, licensing clearance, interactive platform
+acceptance and final team approval. These are not treated
+as completed merely because development has progressed.
