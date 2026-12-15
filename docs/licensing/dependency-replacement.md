@@ -25,3 +25,23 @@ remain outstanding under issue 22.
 
 FreeType 2.13.3 licence and source revision are archived
 under upstream/. Applicable third-party rights are retained.
+
+## Verified Java classpath replacement mechanism
+
+Verified on 15 December 2026 using Java 21.0.13.
+
+- JLayer 1.0.1-gdx: MP3Decoder loaded from external JAR.
+- JOrbis 0.0.17: Info loaded from external JAR.
+- Both class-loading checks passed.
+- LWJGL OpenAL replacement property confirmed by javap.
+
+Example macOS launch command:
+
+    java -XstartOnFirstThread -cp "jlayer.jar:jorbis.jar:GoosePatrol-1.7.4.jar" uk.ac.york.eng1.goosepatrol.lwjgl3.Lwjgl3Launcher
+
+External dependency JARs take precedence over bundled classes.
+On Windows, use semicolons instead of colons and omit
+-XstartOnFirstThread.
+
+Class loading is verified; modified-library gameplay and
+native OpenAL replacement remain untested.
