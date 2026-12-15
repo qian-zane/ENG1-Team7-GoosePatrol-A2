@@ -22,7 +22,7 @@ Submission deadline: 11 January 2027, 12:00 UK time.
 - [x] Verify candidate website evidence links.
 - [x] Prepare six presentation slides and speaker notes.
 - [x] Verify rebuilt candidate checksum, archive integrity and bundled notices.
-- [ ] Repeat interactive acceptance against the rebuilt candidate.
+- [x] Developer quick interactive acceptance against the rebuilt candidate, 15 December 2026.
 - [ ] Confirm independent acceptance and distribution rights.
 
 ## Remaining acceptance activities
