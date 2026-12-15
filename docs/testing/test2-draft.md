@@ -105,8 +105,7 @@ methods. These mappings require inspection of the assertions
 before they can establish requirement-level verification.
 
 The manual acceptance checklist contains 18 planned cases. The runtime stability checklist adds 14 planned checks; short-duration macOS runtime measurements are recorded separately; full acceptance remains incomplete.
-Candidate mappings must be checked against expected behaviour,
-assertions and observed results before requirements are accepted.
+Candidate mappings require assertion-level review before acceptance.
 
 Additional runtime checks cover complete rounds, repeated
 restarts, screen transitions, memory trends, frame rate and
@@ -139,9 +138,7 @@ conditions. Integration tests exercise pause/resume, wave
 progression, victory, timeout and composure depletion.
 Persistence tests cover leaderboard restoration.
 
-Line coverage of 90.96% and branch coverage of 76.75%
-indicate substantial execution of production code, but do
-not demonstrate that every outcome or requirement is correct.
+Coverage measures execution, not requirement satisfaction.
 Graphical presentation, audio suitability, sustained runtime,
 licensing and independent usability require additional evidence.
 
@@ -179,7 +176,7 @@ mappings and outstanding manual acceptance must be completed
 before claiming full requirement satisfaction.
 
 
-### Current release verification
+### Published release verification
 
 The v1.7.3 supply placement correction retained the original
 resupply interaction. Developer visual verification and all

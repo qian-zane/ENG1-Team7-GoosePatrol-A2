@@ -4,9 +4,9 @@
 
 | Pipeline | Inputs and triggers | Outputs and rationale |
 |---|---|---|
-| Build and Test | Repository source, Gradle configuration and configured push/PR events. | Test reports, coverage and executable JAR; detects regressions and packaging failures. |
+| Build and Test | Repository source and Gradle configuration; main pushes, PRs targeting main or feature/expanded-items, manual dispatch. | JUnit results, JaCoCo coverage and executable JAR; check_release.py verifies packaging. |
 | Platform Verification | Relevant code, asset and build changes in PRs targeting configured integration branches; manual dispatch. | Windows, macOS and Ubuntu build/test evidence; detects platform-dependent failures. |
-| Website Build | Relevant main pushes, website/document/tool changes in configured PRs, or manual dispatch. | Validated website, reports and executable; detects packaging and resource errors. |
+| Website Build | Path-filtered main pushes and website/docs/tools PR changes; manual dispatch. | Validated website, reports and executable; detects packaging and resource errors. |
 | Website Deployment | Successful website build on main, excluding PR events. | GitHub Pages publication; prevents unreviewed branches replacing the live site. |
 
 GitHub Actions integrates verification with pull requests and
@@ -29,7 +29,7 @@ main branch and event type before publishing.
 
 PR73 corrected a distribution inconsistency by downloading
 the approved release JAR and checking its SHA256 before
-website assembly. The same mechanism verifies v1.7.3.
+website assembly. The v1.7.3 release tag and expected SHA256 are explicitly pinned.
 A checksum mismatch prevents publication.
 
 PR74 merged on 14 December 2026 after all five relevant

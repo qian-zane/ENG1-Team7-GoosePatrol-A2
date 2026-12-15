@@ -131,7 +131,7 @@ recorded separately.
 The v1.7.3 regression baseline passed 732 tests. Detailed historical results are retained in Test2.
 Initial usability results are available. QR_NEWBIE and QR_WINNABLE remain unverified because attempt-level data and exact participant revisions are incomplete.
 
-Optional token purchasing is not implemented. Strict
+FR_TOKENS and UR_TOKENS are not implemented. FR_ACHIEVEMENTS and the proposed inventory and event extensions remain design decisions unless separately confirmed by the customer. Strict
 single-class item extensibility, complete documentation,
 licensing and graphical platform acceptance remain open.
 

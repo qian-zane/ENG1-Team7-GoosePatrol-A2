@@ -47,6 +47,8 @@ original storage restriction.
 
 ### Document comparison
 
+Updated sections: Scope and baseline; Customer clarification; Detailed requirements; Traceability and acceptance; Additional usability refinements.
+
 [Original Req1](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/docs/Req1.pdf)
 
 [Updated requirements specification](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/main/docs/requirements/req2-draft.md)
@@ -121,6 +123,8 @@ consistent with the non-violent design evolution already
 documented in Arch1 Section 7.
 
 ### Document comparison
+
+Updated sections: Architectural responsibilities; Significant design decisions; Behavioural architecture; Architectural evaluation.
 
 [Original Arch1](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/docs/Arch1.pdf)
 
@@ -211,6 +215,8 @@ of integration and acceptance.
 
 ### Document comparison
 
+Updated sections: 1-7, covering development approach, responsibilities, schedule, change control and outstanding work.
+
 [Original Plan1](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/docs/Plan1.pdf)
 
 [Updated Plan2](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/main/docs/planning/plan2-draft.md)
@@ -266,6 +272,8 @@ evaluation and release-consistency considerations.
 Residual risks remain open where evidence is incomplete.
 
 ### Document comparison
+
+Updated sections: Risk identification and assessment; Mitigation effectiveness; Remaining priorities; Ownership and review.
 
 [Original Risk1](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/docs/Risk1.pdf)
 

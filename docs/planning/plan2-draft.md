@@ -49,7 +49,7 @@ Core implementation progressed ahead of the original
 schedule, with an integrated candidate available on
 4 December and subsequent improvements through 8 December.
 
-The issue closure rate is 40%. This measures tracked task
+The issue closure rate in the 8 December snapshot was 40%. This measures tracked task
 closure, not the percentage of software functionality
 implemented or assessment marks achieved.
 
@@ -62,7 +62,7 @@ during the practical sessions of 7-11 December.
 |---|---|---|
 | Integrated build review | 4-6 Dec | Candidate available |
 | Ethics and evaluation preparation | 4-6 Dec | Materials prepared; authorisation to confirm |
-| Initial user evaluation | 7-11 Dec | Five questionnaires recorded |
+| Initial user evaluation | 7-11 Dec | Four questionnaires by 9 Dec; fifth on 14 Dec |
 | Evidence-driven improvements | 12-20 Dec | Supply correction released 14 Dec |
 | Final integration and regression | 27 Dec | v1.7.3 verified; acceptance ongoing |
 | Final reports and website | 8 Jan | Draft consolidation underway |

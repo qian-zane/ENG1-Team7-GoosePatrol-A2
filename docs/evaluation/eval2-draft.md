@@ -18,8 +18,8 @@ All five respondents considered difficulty appropriate. Mean enjoyment was 4.6/5
 | P02 | Supply obstruction and cooldown concern | 2 |
 | P03 | Problem indicated without description | 0 |
 | P04 | Minimap obscures supply station | 3 |
-| P05 | No usability problem reported | 0 |
+| P05 | Simpler control instructions suggested | 0 |
 
-Severity is the participant's maximum questionnaire rating, not an independently assigned rating for each issue. Observer notes additionally identify onboarding and item-reading difficulties.
+Severity is the participant's maximum questionnaire rating (0: no problem; 1: cosmetic; 2: minor; 3: major; 4: critical), not a separate rating for each issue. P03's description and rating are inconsistent. Observer notes additionally identify onboarding and item-reading difficulties.
 
 Supply placement was corrected in v1.7.3 (commit 0f0dac7, PR74). Developer visual verification and automated regression testing passed; independent user retesting remains outstanding. Two further participant records remain incomplete.

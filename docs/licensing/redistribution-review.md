@@ -21,7 +21,8 @@ redistribution without attribution.
 ## Outstanding actions
 
 - Clarify Cozy World raw-source distribution permission.
-- Confirm inherited sprite and audio provenance.
+- Confirm revised goose sprite origin; three other sprites and six inherited sounds have verified generation provenance.
+- Review replacement flap audio and generated icons recorded in eb9d96c.
 - Confirm VCR OSD Mono redistribution terms.
 - Review native dependency notices and source obligations.
 - Retain the existing Ranitaya CC BY 4.0 attribution.

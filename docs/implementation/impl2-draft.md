@@ -34,11 +34,10 @@ not compromise existing functionality.
 | Ranitaya city assets | CC BY 4.0; attribution recorded. |
 | Mini Nature Tileset | Inherited scenery; local redistribution terms reviewed. |
 | Cozy World Kit; VCR OSD Mono | Cozy World permits game use but restricts standalone redistribution; AI-generated artwork disclosed. Font redistribution unresolved. |
-| Inherited sprites and audio | Individual provenance remains under review. |
+| Sprites and audio | Three inherited sprites and six sounds have verified generation provenance. A2 flap audio and icons have recorded generators; revised goose sprite origin remains unresolved. |
 
 The asset register records individual resources, origins,
-licence evidence and outstanding obligations. Dependency
-notices do not alone establish complete licence compliance.
+licence evidence and outstanding obligations. Dependency notices and archived JLayer, JOrbis and jnigen-loader sources support review but do not establish complete redistribution compliance.
 
 FR_TOKENS and its associated UR_TOKENS are not implemented.
 QR_EXTENSIBLE is partially satisfied: item extensions may
