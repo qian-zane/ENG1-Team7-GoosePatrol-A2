@@ -61,3 +61,13 @@ Our principal engineering achievement is extending an inherited system while pre
 There are still limitations. Independent usability acceptance, outstanding licensing obligations and sustained runtime verification require further work. Optional token purchasing was not implemented.
 
 The project website provides access to the executable and supporting evidence. Our final priority is to complete the remaining acceptance activities and ensure that the submitted documents accurately represent the delivered system.
+
+## Candidate update for rehearsal
+
+The published v1.7.3 baseline achieved 90.96% line
+coverage and 76.75% branch coverage. Candidate v1.7.4
+retains 732 passing tests and achieves 91.53% line
+and 76.82% branch coverage. Some improvement reflects
+removal of unused legacy code. Published platform
+verification must not be attributed to the candidate
+until its own checks complete.
