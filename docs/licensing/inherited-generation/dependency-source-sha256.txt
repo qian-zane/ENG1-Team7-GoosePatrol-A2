@@ -1,0 +1,3 @@
+1643dd368b9c160276caf8d1f6a8c0aae43ca5bf49b53348a2a01623641708e5  jorbis-0.0.17-sources.jar
+373d47632af7c1cfb16563c3d69774b155e10a73d036f6eca99bd979ecb12329  jlayer-1.0.1-gdx-sources.jar
+81245d09d996335a2a1cf66c2c055b8dea776fc6bb3af87da5c2af61300e5fd9  gdx-jnigen-loader-2.5.2-sources.jar
