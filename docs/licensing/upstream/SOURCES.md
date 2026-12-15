@@ -4,7 +4,7 @@ Retrieved on 15 December 2026.
 
 ## FreeType
 
-Used by libGDX 1.14.2 through its native FreeType extension.
+FreeType 2.13.3, used by libGDX 1.14.2 through its native FreeType extension.
 
 Exact upstream submodule revision:
 42608f77f20749dd6ddc9e0536788eaad70ea4b5
