@@ -164,6 +164,20 @@ def build_site(root, jar):
                 "View evidence"
             )
 
+    # Publish candidate evidence separately from released versions.
+    candidate_source = root / "docs/testing/verification-v1.7.4"
+    candidate_output = output / "testing/verification-v1.7.4"
+    for filename in ("test-summary.json", "SHA256SUMS.txt",
+                     "exact-test-mappings.csv"):
+        source = candidate_source / filename
+        if source.is_file():
+            candidate_output.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(source, candidate_output / filename)
+            available["candidate-evidence-" + filename] = (
+                "testing/verification-v1.7.4/" + filename,
+                "View evidence"
+            )
+
     def resource_link(match):
         key = match.group(1)
         if key not in available:

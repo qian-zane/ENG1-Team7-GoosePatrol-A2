@@ -9,7 +9,7 @@ documented in Change2, Req2 and Arch2.
 The published v1.7.3 preview includes difficulty-specific
 waves, expanded inventory, spatial hidden events, scoring,
 achievements, persistent rankings, an interactive tutorial,
-obstacle-aware navigation and intermittent weather. The v1.7.3 correction improves supply visibility while preserving the original resupply interaction.
+obstacle-aware navigation and intermittent weather. The v1.7.3 correction improves supply visibility while preserving the original resupply interaction. Candidate v1.7.4 corrects screenshot orientation, replaces legacy branding and flap audio, and removes unused template code.
 
 New and modified production source files are identified
 through A2 annotations and contextual Git differences.
