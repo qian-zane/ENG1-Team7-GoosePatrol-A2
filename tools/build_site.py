@@ -155,6 +155,15 @@ def build_site(root, jar):
     if (root / ".github/workflows/ci.yml").is_file():
         available["ci-workflow"] = (f"{REPOSITORY}/actions/workflows/ci.yml", "Build and Test workflow")
 
+    # Register release evidence after public files have been copied.
+    release_dir = output / "testing/verification-v1.7.3"
+    for release_path in sorted(release_dir.glob("*")):
+        if release_path.is_file():
+            available["release-evidence-" + release_path.name] = (
+                "testing/verification-v1.7.3/" + release_path.name,
+                "View evidence"
+            )
+
     def resource_link(match):
         key = match.group(1)
         if key not in available:
