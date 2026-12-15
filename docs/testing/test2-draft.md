@@ -176,13 +176,6 @@ mappings and outstanding manual acceptance must be completed
 before claiming full requirement satisfaction.
 
 
-### Published release verification
-
-The v1.7.3 supply placement correction retained the original
-resupply interaction. Developer visual verification and all
-732 automated regression tests passed. Independent retesting
-remains outstanding.
-
 [Current packaging evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/main/docs/evidence/v1.7.3/packaging)
 
 [Release integration and platform checks](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pull/74)

@@ -281,9 +281,6 @@ Updated sections: Risk identification and assessment; Mitigation effectiveness; 
 
 [Detailed risk register](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/main/docs/risk/risk-register.csv)
 
-The inherited risk assessment was extended to address
-takeover-specific and delivery risks.
-
 | Risk | Mitigation and residual exposure |
 |---|---|
 | Inherited-code regression | Incremental extension and automated regression tests; uncovered paths remain. |
@@ -309,6 +306,3 @@ downloads.
 [Delivery consistency correction](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pull/73)
 
 [Licensing review](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/issues/22)
-
-Residual licensing, evaluation and acceptance risks must
-remain open until supported by actual evidence.
