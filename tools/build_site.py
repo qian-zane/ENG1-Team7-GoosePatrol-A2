@@ -176,6 +176,21 @@ def build_site(root, jar):
     content = content.replace("{{GAME_VERSION}}", version)
     content = content.replace("{{GAME_JAR}}", jar.name)
     index.write_text(RESOURCE.sub(resource_link, content), encoding="utf-8")
+    # Preserve links when historical Markdown pages are flattened.
+    history_index = output / "testing/history-README.html"
+    if history_index.is_file():
+        page_content = history_index.read_text()
+        for source in (root / "docs/testing/history").glob("*.md"):
+            target = "history-" + source.stem + ".html"
+            if (output / "testing" / target).is_file():
+                page_content = page_content.replace(
+                    'href="' + source.stem + '.html"',
+                    'href="' + target + '"')
+        page_content = page_content.replace(
+            'href="../latest-verification.html"',
+            'href="latest-verification.html"')
+        history_index.write_text(page_content)
+
     # Publish the curated version history without private evaluation data.
     changelog = root / "CHANGELOG.md"
     if changelog.is_file():
@@ -184,6 +199,16 @@ def build_site(root, jar):
              str(changelog), str(output / "changelog.html")],
             check=True)
         page = output / "changelog.html"
+        # Preserve changelog source links
+        page_content = page.read_text()
+        page_content = page_content.replace(
+            'href="../index.html"', 'href="index.html"')
+        page_content = page_content.replace(
+            'href="docs/evidence/v1.7.2/development-record.html"',
+            'href="' + REPOSITORY +
+            '/blob/main/docs/evidence/v1.7.2/development-record.md"')
+        page.write_text(page_content)
+
         content = page.read_text(encoding="utf-8")
         for path in (
             "docs/planning/development-history/a2-commit-history",
