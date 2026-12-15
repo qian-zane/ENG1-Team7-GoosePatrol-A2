@@ -21,7 +21,8 @@ Submission deadline: 11 January 2027, 12:00 UK time.
 - [x] Archive upstream FreeType and OpenAL licences.
 - [x] Verify candidate website evidence links.
 - [x] Prepare six presentation slides and speaker notes.
-- [ ] Verify final rebuilt executable and bundled notices.
+- [x] Verify rebuilt candidate checksum, archive integrity and bundled notices.
+- [ ] Repeat interactive acceptance against the rebuilt candidate.
 - [ ] Confirm independent acceptance and distribution rights.
 
 ## Remaining acceptance activities

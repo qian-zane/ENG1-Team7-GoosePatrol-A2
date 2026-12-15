@@ -1,3 +1,9 @@
+f19825d	2026-12-15	Qian Cao	Integrate licensing evidence and synchronise presentation notes
+3a4e9a9	2026-12-15	Qian Cao	Document verified external dependency loading
+8766a13	2026-12-15	Qian Cao	Record team artwork authorship and upstream permission evidence
+f7ba7f6	2026-12-15	Qian Cao	Synchronise generated asset manifest
+801b98b	2026-12-15	Qian Cao	Record rebuilt candidate checksum and bundled licence verification
+9fd30f1	2026-12-15	Qian Cao	Refresh individual contribution evidence
 513c013	2026-12-15	Qian Cao	Consolidate final delivery planning and acceptance dependencies
 a8a4319	2026-12-15	Qian Cao	Align presentation narration with candidate verification
 229339b	2026-12-15	Qian Cao	Consolidate licensing evidence and final report verification
@@ -117,10 +123,6 @@ ca1864d	2026-12-08	Qian Cao	Add targeted navigation and rendering regression tes
 7b3e25b	2026-12-08	Qian Cao	Improve goose navigation, player animation and tactical radar
 91b861c	2026-12-08	Qian Cao	Add interactive tutorial, inventory grouping and tactical resupply
 3455b74	2026-12-08	Qian Cao	Improve round statistics and difficulty-aware help
-9454dcf	2026-12-08	Qian Cao	On feature/v1.7-gameplay-expansion: Archived shop and coin prototype before usability improvements
-e46cb9f	2026-12-08	Qian Cao	index on feature/v1.7-gameplay-expansion: 2ecf140 Introduce tested round wallet and bounded supply purchases
-c9c243a	2026-12-08	Qian Cao	untracked files on feature/v1.7-gameplay-expansion: 2ecf140 Introduce tested round wallet and bounded supply purchases
-2ecf140	2026-12-08	Qian Cao	Introduce tested round wallet and bounded supply purchases
 622bdcb	2026-12-08	Qian Cao	Add difficulty-specific wave schedules and regression tests
 52c8249	2026-12-08	Qian Cao	Enhance website with interactive pixel goose rain
 4161dee	2026-12-08	Qian Cao	docs: consolidate A2 reports and evidence for team review
@@ -263,7 +265,6 @@ d8cfb43	2026-12-04	Qian Cao	Expand scoring achievement and leaderboard boundary 
 23d1b22	2026-12-04	Qian Cao	Record A2 integration baseline and December progress review
 7c66362	2026-12-02	Qian Cao	Merge pull request #30 from qian-zane/feature/scoring-achievements
 063aa06	2026-12-02	Qian Cao	Merge branch 'main' into feature/scoring-achievements
-88e141c	2026-12-02	Qian Cao	Merge remote-tracking branch 'origin/main' into feature/scoring-achievements
 f025854	2026-12-02	Qian Cao	Merge pull request #4 from qian-zane/docs/architecture-a2
 d793cb0	2026-12-02	Qian Cao	Merge branch 'main' into docs/architecture-a2
 daad982	2026-12-02	Qian Cao	Merge pull request #3 from qian-zane/docs/requirements-a2

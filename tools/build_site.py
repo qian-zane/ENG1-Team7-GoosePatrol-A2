@@ -168,7 +168,11 @@ def build_site(root, jar):
     candidate_source = root / "docs/testing/verification-v1.7.4"
     candidate_output = output / "testing/verification-v1.7.4"
     for filename in ("test-summary.json", "SHA256SUMS.txt",
-                     "exact-test-mappings.csv", "manual-results.csv"):
+                     "exact-test-mappings.csv", "manual-results.csv",
+                     "licensing-rebuild-summary.json",
+                     "licensing-rebuild-SHA256SUMS.txt",
+                     "author-confirmations.md",
+                     "dependency-replacement.md"):
         source = candidate_source / filename
         if source.is_file():
             candidate_output.mkdir(parents=True, exist_ok=True)
