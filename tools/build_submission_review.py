@@ -8,10 +8,10 @@ import zipfile
 root = Path.cwd()
 
 expected = (
-    "2457ab5fdb2761614e17e67b3bb6bcee0e67658fe92cb0422a689bd17984210f"
+    "a842f34f4b95607743dc0193316280dd31473b1bb537ef5183172f93a5a9170d"
 )
 
-jar = root / "lwjgl3/build/libs/GoosePatrol-1.7.2.jar"
+jar = root / "lwjgl3/build/libs/GoosePatrol-1.7.3.jar"
 
 assert jar.is_file()
 assert hashlib.sha256(jar.read_bytes()).hexdigest() == expected

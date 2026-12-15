@@ -5,7 +5,7 @@
 | Pipeline | Inputs and triggers | Outputs and rationale |
 |---|---|---|
 | Build and Test | Repository source, Gradle configuration and configured push/PR events. | Test reports, coverage and executable JAR; detects regressions and packaging failures. |
-| Platform Verification | Relevant code, asset and build changes in PRs targeting main or feature/expanded-items; manual dispatch. | Windows, macOS and Ubuntu build/test evidence; detects platform-dependent failures. |
+| Platform Verification | Relevant code, asset and build changes in PRs targeting configured integration branches; manual dispatch. | Windows, macOS and Ubuntu build/test evidence; detects platform-dependent failures. |
 | Website Build | Relevant main pushes, website/document/tool changes in configured PRs, or manual dispatch. | Validated website, reports and executable; detects packaging and resource errors. |
 | Website Deployment | Successful website build on main, excluding PR events. | GitHub Pages publication; prevents unreviewed branches replacing the live site. |
 

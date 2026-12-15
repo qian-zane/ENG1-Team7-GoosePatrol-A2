@@ -104,7 +104,7 @@ Candidate mappings identify potentially relevant test
 methods. These mappings require inspection of the assertions
 before they can establish requirement-level verification.
 
-The manual acceptance checklist contains 18 planned cases. The runtime stability checklist adds 14 planned checks; these are not recorded as executed.
+The manual acceptance checklist contains 18 planned cases. The runtime stability checklist adds 14 planned checks; short-duration macOS runtime measurements are recorded separately; full acceptance remains incomplete.
 Candidate mappings must be checked against expected behaviour,
 assertions and observed results before requirements are accepted.
 
@@ -113,7 +113,7 @@ restarts, screen transitions, memory trends, frame rate and
 resource disposal. These checks assess stability rather than
 unnecessary performance optimisation.
 
-Unexecuted cases remain marked NOT RUN.
+Unexecuted cases remain marked NOT RUN; recorded observations do not automatically establish acceptance.
 
 ### Platform and delivery verification
 
@@ -144,23 +144,6 @@ indicate substantial execution of production code, but do
 not demonstrate that every outcome or requirement is correct.
 Graphical presentation, audio suitability, sustained runtime,
 licensing and independent usability require additional evidence.
-
-### Historical regression and corrective action
-
-An earlier 645-test regression run reported two failures:
-the inventory tooltip expected "Oats" rather than "Oats x20",
-and the range warning expected "Too far" rather than
-"Move closer". These failures exposed outdated test
-expectations following feedback changes.
-
-The assertions were updated in commit 1dc0b1b to reflect
-the revised interface. The subsequent 645-test run passed.
-This was test maintenance following an interface change,
-not evidence of a repaired gameplay algorithm.
-
-The current v1.7.3 baseline passes all 732 tests.
-Independent acceptance and remaining manual checks are
-reported separately rather than assumed from regression results.
 
 ### Short-duration runtime verification
 

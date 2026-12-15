@@ -128,7 +128,7 @@ The current published delivery-review baseline is v1.7.3. Earlier v1.7.0, v1.7.1
 developer-reported checks and independent acceptance are
 recorded separately.
 
-Historical baselines recorded 641 tests for v1.7.0 and 723 for v1.7.1. Both v1.7.2 and v1.7.3 passed 732 tests. Five independent questionnaires are recorded; final acceptance remains incomplete.
+The v1.7.3 regression baseline passed 732 tests. Detailed historical results are retained in Test2.
 Initial usability results are available. QR_NEWBIE and QR_WINNABLE remain unverified because attempt-level data and exact participant revisions are incomplete.
 
 Optional token purchasing is not implemented. Strict
