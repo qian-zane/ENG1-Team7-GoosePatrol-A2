@@ -162,6 +162,20 @@ The current v1.7.3 baseline passes all 732 tests.
 Independent acceptance and remaining manual checks are
 reported separately rather than assumed from regression results.
 
+### Short-duration runtime verification
+
+On 15 December, the verified v1.7.3 JAR ran for
+317 seconds on macOS arm64 with Java 21 and exited
+normally. Sampled heap usage peaked at 146.1 MiB,
+with repeated garbage collection. Process RSS peaked
+at 441.1 MiB and subsequently stabilised.
+
+This provides preliminary stability evidence.
+Thirty-minute endurance, FPS measurement and Java 17
+interactive verification remain outstanding.
+
+[Runtime evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/main/docs/evidence/v1.7.3/runtime)
+
 ## 4c. Test evidence and supporting resources
 
 The website provides detailed automated results, coverage,
