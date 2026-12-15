@@ -126,6 +126,42 @@ The website and release initially contained separately built
 JAR files. Deployment was corrected in PR73 to use the verified
 release artifact. The resulting downloads are byte-identical.
 
+### Completeness and correctness of verification
+
+The v1.7.3 requirement review identifies 44 executed
+test-method mappings across 22 system requirements.
+Each mapped method is present in the recorded JUnit results
+and passed. These mappings supplement existing test evidence;
+they do not establish complete requirement acceptance.
+
+Boundary tests cover invalid inputs, map limits and scoring
+conditions. Integration tests exercise pause/resume, wave
+progression, victory, timeout and composure depletion.
+Persistence tests cover leaderboard restoration.
+
+Line coverage of 90.96% and branch coverage of 76.75%
+indicate substantial execution of production code, but do
+not demonstrate that every outcome or requirement is correct.
+Graphical presentation, audio suitability, sustained runtime,
+licensing and independent usability require additional evidence.
+
+### Historical regression and corrective action
+
+An earlier 645-test regression run reported two failures:
+the inventory tooltip expected "Oats" rather than "Oats x20",
+and the range warning expected "Too far" rather than
+"Move closer". These failures exposed outdated test
+expectations following feedback changes.
+
+The assertions were updated in commit 1dc0b1b to reflect
+the revised interface. The subsequent 645-test run passed.
+This was test maintenance following an interface change,
+not evidence of a repaired gameplay algorithm.
+
+The current v1.7.3 baseline passes all 732 tests.
+Independent acceptance and remaining manual checks are
+reported separately rather than assumed from regression results.
+
 ## 4c. Test evidence and supporting resources
 
 The website provides detailed automated results, coverage,
