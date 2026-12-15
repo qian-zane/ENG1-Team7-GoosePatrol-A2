@@ -1,0 +1,9 @@
+ID,Check,Version,Result,Tester,Date,Evidence type
+MR01,Startup and displayed version,1.7.4,PASS,Qian Cao,2026-12-15,Developer-reported observation
+MR02,Original font and visual rendering,1.7.4,PASS,Qian Cao,2026-12-15,Developer-reported observation
+MR03,Window and Dock icons,1.7.4,PASS,Qian Cao,2026-12-15,Developer-reported observation
+MR04,Replacement flap audio,1.7.4,PASS,Qian Cao,2026-12-15,Developer-reported observation
+MR05,Supply station position and label,1.7.4,PASS,Qian Cao,2026-12-15,Developer-reported observation
+MR06,"Movement, feeding, pause and resume",1.7.4,PASS,Qian Cao,2026-12-15,Developer-reported observation
+MR07,Round results and leaderboard,1.7.4,PASS,Qian Cao,2026-12-15,Developer-reported observation
+MR08,F12 screenshot orientation,1.7.4,PASS,Qian Cao,2026-12-15,Developer-reported observation

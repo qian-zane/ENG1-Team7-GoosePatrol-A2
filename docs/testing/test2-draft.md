@@ -183,3 +183,15 @@ before claiming full requirement satisfaction.
 ### v1.7.4 candidate regression
 
 Candidate v1.7.4 (2059bb6): 732 tests passed, with no failures, errors or skips. Instruction coverage 91.46%, line coverage 91.53%, branch coverage 76.82%. The increase partly reflects removal of unused legacy code. Published v1.7.3 platform and runtime evidence remains historical; candidate-specific graphical acceptance is outstanding.
+
+
+Eight targeted developer checks passed on 15 December
+2026 using the checksum-verified v1.7.4 candidate:
+startup, font rendering, application icons, flap audio,
+supply visibility, movement and pause/resume, round
+results and ranking, and screenshot orientation.
+These are developer-reported observations; independent
+user acceptance and interactive Windows/Linux testing
+remain outstanding.
+
+[Candidate manual results](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/testing/verification-v1.7.4/manual-results.csv).

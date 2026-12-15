@@ -52,3 +52,26 @@ for name in [
 
 if duplicates:
     raise SystemExit(1)
+
+
+# Combined user and system traceability audit
+from pathlib import Path
+import re
+
+_audit_root = Path(__file__).resolve().parents[1] / "docs/requirements"
+def _audit_ids(name):
+    return set(re.findall(
+        r"\b(?:UR|FR|QR)_[A-Z0-9_]+\b",
+        (_audit_root / name).read_text()
+    ))
+
+_registered = _audit_ids("requirements-statements.csv")
+_mapped = (_audit_ids("traceability.csv") |
+           _audit_ids("user-requirement-traceability.csv"))
+print("\nCombined requirement traceability:",
+      len(_registered & _mapped), "/", len(_registered))
+print("Unmapped identifiers:", sorted(_registered - _mapped))
+print("Unknown identifiers:", sorted(_mapped - _registered))
+print("Traceability is not proof of acceptance.")
+if _registered != _mapped:
+    raise SystemExit(1)
