@@ -1,3 +1,21 @@
+1ee4fa1	2026-12-15	Qian Cao	Prepare six-slide assessment presentation and speaker notes
+5b8770a	2026-12-15	Qian Cao	Include six verified gameplay screenshots in repository
+0ee6b32	2026-12-15	Qian Cao	Publish verified v1.7.3 gameplay gallery
+1e6ca78	2026-12-15	Qian Cao	Synchronise submission tooling and reports with verified v1.7.3 baseline
+a8b1bf5	2026-12-15	Qian Cao	Publish verified release evidence and conditional website navigation
+9e42707	2026-12-15	Qian Cao	Clarify asset redistribution restrictions and AI provenance
+5b1d6cc	2026-12-15	Qian Cao	Strengthen A1 comparison and document dependency versions and limitations
+54365eb	2026-12-15	Qian Cao	Record measured macOS runtime stability and memory observations
+3161512	2026-12-15	Qian Cao	Strengthen test completeness analysis and historical regression evidence
+498bf44	2026-12-15	Qian Cao	Improve report layout and requirement-level automated test traceability
+d42bf22	2026-12-15	Qian Cao	Synchronise A2 reports with verified v1.7.3 release and evaluation evidence
+477db86	2026-12-14	Qian Cao	Merge remote-tracking branch 'origin/main' into docs/a2-final-delivery-review
+de60550	2026-12-14	Qian Cao	Merge pull request #74 from qian-zane/release/v1.7.3
+17fb86c	2026-12-14	Qian Cao	Prepare v1.7.3 with verified regression results
+fafc47f	2026-12-14	Qian Cao	Fix tutorial supply location and preserve resupply progress visibility
+c1a0b0c	2026-12-14	Qian Cao	Prepare v1.7.3 with verified regression results
+0f0dac7	2026-12-14	Qian Cao	Fix tutorial supply location and preserve resupply progress visibility
+4fe25fd	2026-12-10	Qian Cao	docs: prepare presentation contribution evidence and review submission packaging
 3a55cc3	2026-12-10	Qian Cao	docs: consolidate assessment reports and final delivery readiness
 c531552	2026-12-10	Qian Cao	docs: integrate verified report previews and reconcile release baselines
 402642a	2026-12-10	Qian Cao	docs: align implementation testing and CI reports with assessment criteria
@@ -73,6 +91,10 @@ ca1864d	2026-12-08	Qian Cao	Add targeted navigation and rendering regression tes
 7b3e25b	2026-12-08	Qian Cao	Improve goose navigation, player animation and tactical radar
 91b861c	2026-12-08	Qian Cao	Add interactive tutorial, inventory grouping and tactical resupply
 3455b74	2026-12-08	Qian Cao	Improve round statistics and difficulty-aware help
+9454dcf	2026-12-08	Qian Cao	On feature/v1.7-gameplay-expansion: Archived shop and coin prototype before usability improvements
+e46cb9f	2026-12-08	Qian Cao	index on feature/v1.7-gameplay-expansion: 2ecf140 Introduce tested round wallet and bounded supply purchases
+c9c243a	2026-12-08	Qian Cao	untracked files on feature/v1.7-gameplay-expansion: 2ecf140 Introduce tested round wallet and bounded supply purchases
+2ecf140	2026-12-08	Qian Cao	Introduce tested round wallet and bounded supply purchases
 622bdcb	2026-12-08	Qian Cao	Add difficulty-specific wave schedules and regression tests
 52c8249	2026-12-08	Qian Cao	Enhance website with interactive pixel goose rain
 4161dee	2026-12-08	Qian Cao	docs: consolidate A2 reports and evidence for team review
@@ -215,6 +237,7 @@ d8cfb43	2026-12-04	Qian Cao	Expand scoring achievement and leaderboard boundary 
 23d1b22	2026-12-04	Qian Cao	Record A2 integration baseline and December progress review
 7c66362	2026-12-02	Qian Cao	Merge pull request #30 from qian-zane/feature/scoring-achievements
 063aa06	2026-12-02	Qian Cao	Merge branch 'main' into feature/scoring-achievements
+88e141c	2026-12-02	Qian Cao	Merge remote-tracking branch 'origin/main' into feature/scoring-achievements
 f025854	2026-12-02	Qian Cao	Merge pull request #4 from qian-zane/docs/architecture-a2
 d793cb0	2026-12-02	Qian Cao	Merge branch 'main' into docs/architecture-a2
 daad982	2026-12-02	Qian Cao	Merge pull request #3 from qian-zane/docs/requirements-a2
@@ -229,3 +252,217 @@ d0c24c9	2026-12-01	Qian Cao	Implement scoring and achievement systems with unit 
 7ba3e09	2026-12-01	Qian Cao	Merge pull request #1 from qian-zane/setup/ci
 a0945b2	2026-11-30	Qian Cao	Extend inherited website for Team 7 Assessment 2
 3ce1189	2026-11-30	Qian Cao	Add A2 continuous integration and JaCoCo coverage
+47c8333	2026-11-15	Ahmet Ege Baykoz	Merge pull request #96 from E26180/website/final
+ac6ffbe	2026-11-15	Ahmet Ege Baykoz	Add the team's diagram versions and Gantt snapshot to the website
+fd1b7bf	2026-11-10	Ahmet Ege Baykoz	Show the team's own diagrams and plan snapshots on the website
+c67cf03	2026-11-15	AlzYaPal	Merge pull request #95 from E26180/feature/hidden-event
+217ab1e	2026-11-15	AlzYaPal	Arch1 and Impl1
+2ccaa9a	2026-11-15	AlzYaPal	Merge pull request #94 from E26180/feature/hidden-event
+1689fb0	2026-11-15	AlzYaPal	3 feed per goose
+80113c3	2026-11-15	Ahmet Ege Baykoz	Merge pull request #93 from E26180/fix/speed-event-reset
+9b33752	2026-11-15	Ahmet Ege Baykoz	Stop speed event resetting geese every frame
+5f1d49e	2026-11-15	Ahmet Ege Baykoz	Merge pull request #92 from E26180/feature/end-screen
+134d5c6	2026-11-15	Ahmet Ege Baykoz	Merge branch 'main' of https://github.com/E26180/ENG1-GoosePatrol-TeamN
+4020d81	2026-11-15	Ahmet Ege Baykoz	Add pause instructions and correct hidden event positions and triggers
+c487e7d	2026-11-15	AlzYaPal	Merge pull request #91 from E26180/feature/hidden-event
+a8e88d0	2026-11-15	AlzYaPal	Merge pull request #90 from E26180/feature/hidden-event
+8769004	2026-11-15	AlzYaPal	Removed Plan1.docx
+cb4e91c	2026-11-15	AlzYaPal	Goose Speed event update
+56ea903	2026-11-15	AlzYaPal	Tripled activation radius
+055b980	2026-11-15	Ahmet Ege Baykoz	Merge pull request #89 from E26180/feature/end-screen
+60f6508	2026-11-15	Ahmet Ege Baykoz	Merge branch 'main' of https://github.com/E26180/ENG1-GoosePatrol-TeamN
+b38c24c	2026-11-15	Ahmet Ege Baykoz	Last small touches
+412ca50	2026-11-15	AlzYaPal	Merge pull request #88 from E26180/feature/hidden-event
+70d240a	2026-11-15	AlzYaPal	Merge branch 'main' into feature/hidden-event
+bdf3d49	2026-11-15	AlzYaPal	Merge pull request #87 from E26180/feature/end-screen
+43cbeac	2026-11-15	Ahmet Ege Baykoz	Merge branch 'main' of https://github.com/E26180/ENG1-GoosePatrol-TeamN
+4f9e576	2026-11-15	AlzYaPal	Quick changes
+5aa7d15	2026-11-15	Ahmet Ege Baykoz	feat add finishing touches.
+1db2205	2026-11-15	AlzYaPal	Merge pull request #86 from E26180/feature/hidden-event
+ccf6d08	2026-11-15	AlzYaPal	More Events
+78b1072	2026-11-15	Ahmet Ege Baykoz	Merge pull request #85 from E26180/feature/end-screen
+7a1be90	2026-11-15	Ahmet Ege Baykoz	Revert PR #84 to restore compatible player implementation
+dea65b4	2026-11-15	Kevin Yu	Merge pull request #84 from E26180/feature/mechanics
+ca86b9c	2026-11-15	Kevin	Merge branch 'main' of https://github.com/E26180/ENG1-GoosePatrol-TeamN into feature/mechanics
+7dc8aaf	2026-11-15	Kevin	Player batch - please test the actual bounds of the polygon region for the player
+87b9e91	2026-11-15	AlzYaPal	Merge pull request #83 from E26180/feature/end-screen
+8daf97f	2026-11-15	Ahmet Ege Baykoz	Integrate player movement, map collisions and follow camera
+51962ba	2026-11-15	AlzYaPal	Merge pull request #82 from E26180/feature/geese
+ae4f415	2026-11-15	Leo942371	Merge branch 'main' of https://github.com/E26180/ENG1-GoosePatrol-TeamN into feature/geese # Please enter a commit message to explain why this merge is necessary, # especially if it merges an updated upstream into a topic branch. # # Lines starting with '#' will be ignored, and an empty message aborts # the commit.
+a833a3f	2026-11-15	Leo942371	Merge branch 'main' of https://github.com/E26180/ENG1-GoosePatrol-TeamN into feature/geese hi
+7818c3c	2026-11-15	AlzYaPal	Merge pull request #81 from E26180/feature/end-screen
+bc52299	2026-11-15	Leo942371	Merge branch 'main' of https://github.com/E26180/ENG1-GoosePatrol-TeamN into feature/geese hi
+532d398	2026-11-15	Ahmet Ege Baykoz	Fix player movement, keyboard input and collision layer lookup
+daf5446	2026-11-15	Leo942371	Merge pull request #80 from E26180/feature/hidden-event
+1d9ea3c	2026-11-15	AlzYaPal	Merge Fuckup Avoidance
+4a290fb	2026-11-15	Leo942371	Resolve conflicts
+8976425	2026-11-15	Leo942371	Geese update (silly)
+d7cdc79	2026-11-15	AlzYaPal	Merge pull request #78 from E26180/feature/hidden-event
+004c830	2026-11-15	AlzYaPal	SFx for Geese and Hidden Events
+90df565	2026-11-14	Ahmet Ege Baykoz	Merge pull request #77 from E26180/feature/end-screen
+2ab34d2	2026-11-14	Ahmet Ege Baykoz	Match goose spawn height to the map bounds
+09c1f3b	2026-11-14	Ahmet Ege Baykoz	Merge pull request #76 from E26180/feature/end-screen
+47e5626	2026-11-14	Ahmet Ege Baykoz	Adjust goose spawn coordinates for the larger map
+9d48cd2	2026-11-14	AlzYaPal	Merge pull request #75 from E26180/feature/hidden-event
+c230e0f	2026-11-14	AlzYaPal	Geese Spawning
+9877603	2026-11-14	AlzYaPal	Merge pull request #74 from E26180/feature/hidden-event
+c991859	2026-11-14	AlzYaPal	Merge pull request #73 from E26180/feature/mechanics
+1abb92f	2026-11-14	AlzYaPal	Geese Stuff
+adcf9fe	2026-11-14	Kevin	Merge branch 'main' of https://github.com/E26180/ENG1-GoosePatrol-TeamN into feature/mechanics
+1ccccda	2026-11-14	Kevin	Not finished
+a7fed4a	2026-11-14	Ahmet Ege Baykoz	Merge pull request #72 from E26180/docs/game-screen-javadoc
+070539f	2026-11-14	Ahmet Ege Baykoz	Add three-wave flow and hidden event setup to GameScreen
+b993605	2026-11-14	AlzYaPal	Merge pull request #71 from E26180/feature/hidden-event
+77ade8b	2026-11-14	AlzYaPal	Merge branch 'main' of https://github.com/E26180/ENG1-GoosePatrol-TeamN into feature/hidden-event
+84c2566	2026-11-14	Ahmet Ege Baykoz	Merge pull request #70 from E26180/docs/game-screen-javadoc
+83bfc5e	2026-11-14	Ahmet Ege Baykoz	Clarify GameScreen constructor and timer documentation
+929ba69	2026-11-14	AlzYaPal	Hidden Event Trigger (Incomplete)
+987b3c9	2026-11-14	Ahmet Ege Baykoz	Merge pull request #69 from E26180/docs/end-screen-javadoc
+6187804	2026-11-14	Ahmet Ege Baykoz	Document EndScreen constructor and rendering lifecycle
+4586c95	2026-11-14	Leo942371	Merge pull request #68 from E26180/feature/geese
+0e84e29	2026-11-14	Leo942371	Geese update
+2222511	2026-11-14	Ahmet Ege Baykoz	Merge pull request #67 from E26180/feature/end-screen
+2970a9c	2026-11-14	Ahmet Ege Baykoz	Implement end screen and restart controls
+bff99a1	2026-11-14	AlzYaPal	Merge pull request #66 from E26180/feature/geese
+fcdab90	2026-11-14	Leo942371	Geese update
+f839856	2026-11-14	Ahmet Ege Baykoz	Merge pull request #65 from E26180/feature/gamescreen-integration-427fe6f
+427fe6f	2026-11-14	Ahmet Ege Baykoz	Implement GameScreen pause, timer, HUD and inventory integration
+0993ec5	2026-11-14	Leo942371	Merge pull request #64 from E26180/feature/hidden-event
+ecc66ab	2026-11-14	AlzYaPal	Core start
+0a8f6f1	2026-11-14	Leo942371	Merge branch 'main' of https://github.com/E26180/ENG1-GoosePatrol-TeamN into feature/geese Merge Numero Dos
+b60b92b	2026-11-14	Kevin Yu	Merge pull request #63 from E26180/feature/mechanics
+af84b8e	2026-11-14	Kevin	player movement, input processing, use items
+1a3849f	2026-11-14	Kevin	Player movement, use items, input processing
+9a629fc	2026-11-14	Leo942371	Merge branch 'main' of https://github.com/E26180/ENG1-GoosePatrol-TeamN into feature/geese Merge
+1baf2c3	2026-11-14	Leo942371	Hi
+c774655	2026-11-14	Leo942371	Merge pull request #62 from E26180/feature/hidden-event
+4c5cf9d	2026-11-14	AlzYaPal	Game Timer
+d89090d	2026-11-14	AlzYaPal	Game Core Skeleton
+5b057b7	2026-11-12	AlzYaPal	Merge pull request #61 from E26180/feature/hidden-event
+69e5176	2026-11-12	AlzYaPal	Merge remote-tracking branch 'origin' into feature/hidden-event Merge with main for HUD update
+3da30ec	2026-11-12	AlzYaPal	Risk1 added
+21c45c3	2026-11-12	AlzYaPal	Merge pull request #60 from E26180/feature/hidden-event
+f28d6ab	2026-11-12	AlzYaPal	Merge pull request #58 from E26180/feature/hud-display
+de00631	2026-11-12	AlzYaPal	Comments and HEGooseSpeed timer bug fix
+7c11384	2026-11-12	AlzYaPal	Hidden Event Trigger Methods and Parent Class
+296007a	2026-11-12	8ange	Add warning sounds to HUD (honk, eat, event, win, lose, wave)
+bc54158	2026-11-12	AlzYaPal	Merge pull request #59 from E26180/item
+4db6e36	2026-11-12	AlzYaPal	Merge branch 'main' of https://github.com/E26180/ENG1-GoosePatrol-TeamN into feature/hidden-event Merging changes
+e0d0d34	2026-11-12	AlzYaPal	Goose Speed Event
+6528bd2	2026-11-12	Ahmet Ege Baykoz	Add item refills and inventory stacking
+9d23abd	2026-11-12	AlzYaPal	Merge branch 'main' into feature/hidden-event Merging HUD into hidden event branch
+9567a46	2026-11-11	8ange	Add TODO for temporary HUD values and make test arrays final
+13dd830	2026-11-11	8ange	Connect HUD to real data: items used counter and goose feed level
+3b8f210	2026-11-11	8ange	Add HUD class with timer, counters and feed bars
+7af79f2	2026-11-11	Ahmet Ege Baykoz	Merge pull request #57 from E26180/feature/hidden-event
+5c4f8d4	2026-11-11	AlzYaPal	Plan1.pdf
+d1aa12a	2026-11-11	AlzYaPal	Plan1.pdf
+3922be0	2026-11-11	AlzYaPal	Merge pull request #56 from E26180/feature/geese
+64e781b	2026-11-11	Leo942371	Geese update (correct update)
+feb0b1a	2026-11-11	AlzYaPal	Merge pull request #55 from E26180/feature/geese
+b1e8471	2026-11-11	Leo942371	Geese update
+60c8d40	2026-11-11	Leo942371	Merge branch 'main' of https://github.com/E26180/ENG1-GoosePatrol-TeamN into feature/geese Merge main
+28d8705	2026-11-11	AlzYaPal	Merge pull request #54 from E26180/item
+1dd9181	2026-11-11	Leo942371	Geese rework
+6f8742a	2026-11-10	Ahmet Ege Baykoz	Add inventory and feeding tests with JUnit setup
+867241b	2026-11-10	Ahmet Ege Baykoz	Add feeding items, inventory and input handling
+08a6880	2026-11-09	Ahmet Ege Baykoz	Merge pull request #53 from E26180/chore/restart-from-team-work
+03ec66f	2026-11-09	Ahmet Ege Baykoz	Restart main from the team's own work
+4b12a66	2026-11-09	Ahmet Ege Baykoz	Merge pull request #52 from E26180/fix/second-review
+aeb5115	2026-11-09	Ahmet Ege Baykoz	Record the Windows play test by a team member
+59b7843	2026-11-09	Ahmet Ege Baykoz	Fix the findings of the second check: messages, licences, test notes, documents
+ec65270	2026-11-09	Ahmet Ege Baykoz	Merge pull request #51 from E26180/fix/platform-test
+56498d8	2026-11-09	Ahmet Ege Baykoz	Fix the event message covering the timer; record the platform test
+0c6bace	2026-11-09	Ahmet Ege Baykoz	Merge pull request #50 from E26180/fix/review-findings
+27325ed	2026-11-09	Ahmet Ege Baykoz	Fix the review findings in the documents, licences and website
+a11a14d	2026-11-09	Ahmet Ege Baykoz	Fix the review findings in the code: wall collisions, bread limit, extensibility
+f8edf07	2026-11-09	Ahmet Ege Baykoz	Merge pull request #47 from E26180/feature/york-theme-tutorial
+98e972d	2026-11-09	Ahmet Ege Baykoz	Merge pull request #46 from E26180/docs/arch1-final
+09b93d5	2026-11-09	Ahmet Ege Baykoz	Merge pull request #49 from E26180/feature/geese-game
+6b03802	2026-11-09	Ahmet Ege Baykoz	Merge pull request #48 from E26180/fix/revert-pr-45
+75b8b98	2026-11-09	Ahmet Ege Baykoz	Revert PR #45, which merged an old goose skeleton by mistake
+e5f8581	2026-11-09	Ahmet Ege Baykoz	Merge pull request #45 from E26180/feature/geese
+1e6268b	2026-11-09	Ahmet Ege Baykoz	Merge pull request #44 from E26180/chore/javadoc-assets
+68cd1c8	2026-11-09	Ahmet Ege Baykoz	Add a play-test plan and results table for first-time players
+ff7a70d	2026-11-09	Ahmet Ege Baykoz	Add Campus East signs, hidden-event props and in-game tips
+6746030	2026-11-09	Ahmet Ege Baykoz	Add Plan1: method, tools, team organisation and the plan with its versions
+8e666e5	2026-11-09	Ahmet Ege Baykoz	Risk1: record that R10 happened (documents deleted in PR #33, restored in PR #34)
+7f65fd4	2026-11-09	Ahmet Ege Baykoz	Add Risk1: the risk management process and the reviewed risk register
+7068b79	2026-11-09	Ahmet Ege Baykoz	Publish Arch1.pdf and link it and the final diagrams from the website
+04f8d9e	2026-11-09	Ahmet Ege Baykoz	Draw the real goose package in the Arch1 diagrams and update the text
+f01266a	2026-11-09	Ahmet Ege Baykoz	Add the Arch1 report and the final (v3) architecture diagrams
+4e5d9e7	2026-11-09	Ahmet Ege Baykoz	Add the geese: waves, hunger, warnings and snatches, and finish the game
+ec8104d	2026-11-09	Ahmet Ege Baykoz	Add an Assessment 1 submission checklist
+55e8664	2026-11-09	Ahmet Ege Baykoz	Add Javadoc to the event, map and collision classes; remove the unused UI skin
+37cb634	2026-11-09	AlzYaPal	Merge pull request #43 from E26180/feature/hidden-event
+7f26d2f	2026-11-09	Ahmet Ege Baykoz	Merge pull request #42 from E26180/fix/map-buildings-vanishing
+e1de75e	2026-11-09	Ahmet Ege Baykoz	Stop buildings vanishing near the edge of the screen
+b132204	2026-11-09	AlzYaPal	Update to main and Refactor
+a42e7a9	2026-11-09	Ahmet Ege Baykoz	Merge pull request #41 from E26180/feature/game-screen
+18c6965	2026-11-09	Ahmet Ege Baykoz	Add the game screen: player, timer, pause, HUD, results and hidden events
+7cdd8bb	2026-10-30	Aybike Pembecicek	Merge pull request #40 from E26180/map-implementation
+30c36ed	2026-10-30	Aybike Pembecicek	Clean up unused tileset assets
+fa266b6	2026-10-30	Ahmet Ege Baykoz	Merge pull request #39 from E26180/docs/map-asset-credits
+aad51a2	2026-10-30	Ahmet Ege Baykoz	Credit the map tile packs and note their licences
+78ec1c3	2026-10-30	Aybike Pembecicek	Add map and tileset assets
+bb088e0	2026-10-30	Aybike Pembecicek	Merge pull request #38 from E26180/map-implementation
+80c2f13	2026-10-30	Aybike Pembecicek	Implementation of map management and collision detection
+0e331e8	2026-10-28	Ahmet Ege Baykoz	Merge pull request #37 from E26180/chore/asset-list
+a5d477f	2026-10-28	Ahmet Ege Baykoz	Update the generated asset list with the item icons
+3058bc1	2026-10-28	Ahmet Ege Baykoz	Merge pull request #36 from E26180/docs/impl1b-website-sprites
+827135f	2026-10-28	Ahmet Ege Baykoz	Website: link Req1 and the architecture versions, add a download section, publish the PDFs from docs
+1fe2db1	2026-10-28	Ahmet Ege Baykoz	Add an Impl1 part b draft: libraries, licences and features not yet implemented
+b75fb5d	2026-10-28	Ahmet Ege Baykoz	Add item icons (oats, bread, energy drink) and an asset credits list
+ff09321	2026-10-28	Ahmet Ege Baykoz	Merge pull request #35 from E26180/docs/items-architecture
+e44de76	2026-10-28	Ahmet Ege Baykoz	Add the Items and Inventory subsystem architecture: class and sequence diagrams, CRC cards, evolution and traceability; add an Arch1 outline
+3ed906a	2026-10-28	Leo942371	geese skeleton
+ad1e29d	2026-10-28	Ahmet Ege Baykoz	Merge pull request #34 from E26180/fix/restore-deleted-docs
+8e4caf4	2026-10-28	Ahmet Ege Baykoz	Restore the documents that were deleted by accident in PR #33 (url1.txt, meeting notes, templates, assessment README)
+d4b3f34	2026-10-28	Leo942371	Merge pull request #33 from E26180/feature/geese
+d089f54	2026-10-28	Leo942371	Updated feature/geese branch
+af193f3	2026-10-28	Ahmet Ege Baykoz	Merge pull request #32 from E26180/docs/architecture-v2
+1a977a1	2026-10-28	Ahmet Ege Baykoz	Add architecture diagrams: v1 draft and a corrected v2 with its source
+a747967	2026-10-28	Ahmet Ege Baykoz	Merge pull request #31 from E26180/refactor/item-package
+40f2c8d	2026-10-28	Ahmet Ege Baykoz	Move the item and inventory classes into the item package and update the README layout
+a92722a	2026-10-27	Ahmet Ege Baykoz	Merge pull request #30 from E26180/docs/req1-final
+65c45ab	2026-10-27	Ahmet Ege Baykoz	Req1: final version with cover page (replaces the proposal and the part a drafts)
+9a08a30	2026-10-27	Ahmet Ege Baykoz	Merge pull request #29 from E26180/feature/hidden-events
+e575d8c	2026-10-27	AlzYaPal	Merge remote-tracking branch 'refs/remotes/origin/main' into feature/hidden-events Updating my branch to match main as of 17:30 on 27/10/2026
+3c92a15	2026-10-27	AlzYaPal	Added Requirements PDF
+5b9ebb3	2026-10-27	AlzYaPal	Activation and Goose Speed Timer
+eed89cb	2026-10-27	Ahmet Ege Baykoz	Merge pull request #28 from E26180/feature/bread-and-targets
+fcdc50b	2026-10-27	Ahmet Ege Baykoz	Bread feeds geese in an area, items find geese through GooseLocator, addUses
+039177a	2026-10-26	AlzYaPal	Merge pull request #27 from E26180/feature/hidden-events
+b945465	2026-10-26	AlzYaPal	Hidden Events Skeleton
+9a7e0ee	2026-10-26	Ahmet Ege Baykoz	Merge pull request #26 from E26180/feature/inventory
+28f4b2b	2026-10-26	Ahmet Ege Baykoz	Add Inventory with number-key selection, use counter and slot text
+87d0732	2026-10-26	Ahmet Ege Baykoz	Merge pull request #25 from E26180/feature/energy-drink
+a63ccea	2026-10-26	Ahmet Ege Baykoz	Add Energy Drink speed boost item with a SpeedBoostTarget interface and tests
+4a2a36a	2026-10-26	Ahmet Ege Baykoz	Merge pull request #24 from E26180/feature/items
+5315f66	2026-10-26	Ahmet Ege Baykoz	Remove .gitkeep from the package (it has real files now)
+86d1bf8	2026-10-26	Ahmet Ege Baykoz	Add JUnit and unit tests for the item classes
+2550c29	2026-10-26	Ahmet Ege Baykoz	Add Item base class, OatsItem and BreadPicnicItem
+7bf9161	2026-10-21	Ahmet Ege Baykoz	Merge pull request #23 from E26180/docs/req1-part-a-client-reply
+845ce03	2026-10-21	Ahmet Ege Baykoz	Req1 part a: client confirmed hidden events can have hints
+b785116	2026-10-19	Ahmet Ege Baykoz	Merge pull request #22 from E26180/docs/req1-part-a-draft
+dc687c0	2026-10-19	Ahmet Ege Baykoz	Req1 part a: use hyphen IDs (UR-/SR-) to match part b
+4180828	2026-10-19	Ahmet Ege Baykoz	Req1 part a: fix Word font size to 11pt
+9481f59	2026-10-19	Ahmet Ege Baykoz	Req1 part a: all text 11pt, single spacing (formatting rules)
+79792ca	2026-10-19	Ahmet Ege Baykoz	Req1 part a: add Word and PDF versions of the draft
+644cca9	2026-10-19	Ahmet Ege Baykoz	Req1 part a: use UR/SR IDs and MoSCoW priorities to match part b
+798c291	2026-10-19	Ahmet Ege Baykoz	Add Req1 part a draft (introduction)
+165ab0f	2026-10-19	Ahmet Ege Baykoz	Merge pull request #21 from E26180/feature/doc-templates
+10ab11e	2026-10-19	Ahmet Ege Baykoz	Add empty templates for Req1, Risk1 and Plan1 tables
+fa29e03	2026-10-19	Ahmet Ege Baykoz	Merge pull request #20 from E26180/feature/update-game-concept
+f8275a7	2026-10-19	Ahmet Ege Baykoz	Update the game concept after the client meeting
+19c5161	2026-10-19	Ahmet Ege Baykoz	Merge pull request #19 from E26180/feature/team-website
+edc3d2d	2026-10-19	Ahmet Ege Baykoz	Add the website URL to url1.txt
+827f2f7	2026-10-19	Ahmet Ege Baykoz	Publish the website folder to GitHub Pages
+9030694	2026-10-18	Ahmet Ege Baykoz	Add first version of the team website
+9b4a7b1	2026-10-07	Ahmet Ege Baykoz	Merge pull request #10 from E26180/feature/update-readme
+6529f19	2026-10-07	Ahmet Ege Baykoz	Update README for the LibGDX project layout and protected main
+55bca9b	2026-10-07	Ahmet Ege Baykoz	Merge pull request #1 from E26180/feature/fix-project-setup
+697d490	2026-10-07	Ahmet Ege Baykoz	Fix project setup: package name, gradlew permission, missing libgdx.png
+f5abba1	2026-10-06	AlzYaPal	LibGDX Skeleton
+24b3fae	2026-10-05	Ahmet Ege Baykoz	Use real repository URL in README clone instructions
+43bace9	2026-10-05	Ahmet Ege Baykoz	Initial project structure for Goose Patrol (Assessment 1)

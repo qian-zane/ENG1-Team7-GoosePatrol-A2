@@ -1,3 +1,333 @@
+1ee4fa1 2026-12-15 Prepare six-slide assessment presentation and speaker notes
+
+ docs/presentation/GoosePatrol-A2-Presentation.pptx | Bin 0 -> 1093206 bytes
+ docs/presentation/speaker-notes.md                 |  63 +++++++++++++++++++++
+ 2 files changed, 63 insertions(+)
+5b8770a 2026-12-15 Include six verified gameplay screenshots in repository
+
+ .../v1.7.3/visual-review/screenshots/01-main-menu.png  | Bin 0 -> 20560 bytes
+ .../visual-review/screenshots/02-tutorial-movement.png | Bin 0 -> 198107 bytes
+ .../visual-review/screenshots/03-tutorial-resupply.png | Bin 0 -> 219779 bytes
+ .../visual-review/screenshots/04-secret-garden.png     | Bin 0 -> 271008 bytes
+ .../visual-review/screenshots/05-campus-event.png      | Bin 0 -> 231835 bytes
+ .../screenshots/06-victory-leaderboard.png             | Bin 0 -> 33686 bytes
+ 6 files changed, 0 insertions(+), 0 deletions(-)
+0ee6b32 2026-12-15 Publish verified v1.7.3 gameplay gallery
+
+ docs/evidence/v1.7.3/visual-review/README.md       | 16 +++++++
+ .../v1.7.3/visual-review/screenshot-manifest.json  | 50 ++++++++++++++++++++++
+ tools/build_site.py                                |  4 +-
+ website/index.html                                 |  4 +-
+ 4 files changed, 70 insertions(+), 4 deletions(-)
+1e6ca78 2026-12-15 Synchronise submission tooling and reports with verified v1.7.3 baseline
+
+ docs/ci/ci2-draft.md                     |   2 +-
+ docs/report-previews/Arch2-preview.pdf   | Bin 666260 -> 666260 bytes
+ docs/report-previews/CI2-preview.pdf     | Bin 6036 -> 6023 bytes
+ docs/report-previews/Change2-preview.pdf | Bin 20304 -> 20304 bytes
+ docs/report-previews/Eval2-preview.pdf   | Bin 4334 -> 4334 bytes
+ docs/report-previews/Impl2-preview.pdf   | Bin 6101 -> 6101 bytes
+ docs/report-previews/Plan2-preview.pdf   | Bin 10751 -> 10751 bytes
+ docs/report-previews/Req2-preview.pdf    | Bin 17150 -> 17107 bytes
+ docs/report-previews/Risk2-preview.pdf   | Bin 15055 -> 15055 bytes
+ docs/report-previews/Test2-preview.pdf   | Bin 11937 -> 11557 bytes
+ docs/requirements/req2-draft.md          |   2 +-
+ docs/testing/test2-draft.md              |  21 ++-------------------
+ tools/build_submission_review.py         |   4 ++--
+ 13 files changed, 6 insertions(+), 23 deletions(-)
+a8b1bf5 2026-12-15 Publish verified release evidence and conditional website navigation
+
+ .../verification-v1.7.3/exact-test-mappings.csv    | 45 ++++++++++++++++++++++
+ docs/testing/verification-v1.7.3/live-sha256.txt   |  1 +
+ docs/testing/verification-v1.7.3/live-version.json |  1 +
+ .../verification-v1.7.3/macos-runtime-review.html  | 37 ++++++++++++++++++
+ .../verification-v1.7.3/macos-runtime-review.md    | 36 +++++++++++++++++
+ .../verification-v1.7.3/macos-runtime-samples.csv  | 33 ++++++++++++++++
+ .../verification-v1.7.3/platform-checks.txt        |  6 +++
+ .../verification-v1.7.3/release-baseline.html      | 23 +++++++++++
+ .../verification-v1.7.3/release-baseline.md        | 22 +++++++++++
+ .../runtime-stability-checklist.csv                | 15 ++++++++
+ tools/build_site.py                                |  9 +++++
+ website/index.html                                 | 20 ++++++++++
+ 12 files changed, 248 insertions(+)
+9e42707 2026-12-15 Clarify asset redistribution restrictions and AI provenance
+
+ docs/implementation/impl2-draft.md       |   2 +-
+ docs/licensing/asset-register.csv        |  52 +++++++++++++++----------------
+ docs/licensing/redistribution-review.md  |  30 ++++++++++++++++++
+ docs/report-previews/Arch2-preview.pdf   | Bin 666260 -> 666260 bytes
+ docs/report-previews/CI2-preview.pdf     | Bin 6036 -> 6036 bytes
+ docs/report-previews/Change2-preview.pdf | Bin 20304 -> 20304 bytes
+ docs/report-previews/Eval2-preview.pdf   | Bin 4334 -> 4334 bytes
+ docs/report-previews/Impl2-preview.pdf   | Bin 6049 -> 6101 bytes
+ docs/report-previews/Plan2-preview.pdf   | Bin 10751 -> 10751 bytes
+ docs/report-previews/Req2-preview.pdf    | Bin 17150 -> 17150 bytes
+ docs/report-previews/Risk2-preview.pdf   | Bin 15055 -> 15055 bytes
+ docs/report-previews/Test2-preview.pdf   | Bin 11937 -> 11937 bytes
+ 12 files changed, 57 insertions(+), 27 deletions(-)
+5b1d6cc 2026-12-15 Strengthen A1 comparison and document dependency versions and limitations
+
+ docs/changes/change2-draft.md            |  47 +++++++++++++++++++++++++++++++
+ docs/implementation/impl2-draft.md       |  22 +++++++++------
+ docs/report-previews/Arch2-preview.pdf   | Bin 666260 -> 666260 bytes
+ docs/report-previews/CI2-preview.pdf     | Bin 6036 -> 6036 bytes
+ docs/report-previews/Change2-preview.pdf | Bin 19132 -> 20304 bytes
+ docs/report-previews/Eval2-preview.pdf   | Bin 4334 -> 4334 bytes
+ docs/report-previews/Impl2-preview.pdf   | Bin 5755 -> 6049 bytes
+ docs/report-previews/Plan2-preview.pdf   | Bin 10751 -> 10751 bytes
+ docs/report-previews/Req2-preview.pdf    | Bin 17150 -> 17150 bytes
+ docs/report-previews/Risk2-preview.pdf   | Bin 15055 -> 15055 bytes
+ docs/report-previews/Test2-preview.pdf   | Bin 11937 -> 11937 bytes
+ 11 files changed, 61 insertions(+), 8 deletions(-)
+54365eb 2026-12-15 Record measured macOS runtime stability and memory observations
+
+ docs/assessment2/runtime-stability-checklist.csv   |   6 ++--
+ .../v1.7.3/runtime/macos-runtime-review.md         |  36 +++++++++++++++++++++
+ .../v1.7.3/runtime/macos-runtime-samples.csv       |  33 +++++++++++++++++++
+ docs/report-previews/Test2-preview.pdf             | Bin 11314 -> 11937 bytes
+ docs/testing/test2-draft.md                        |  14 ++++++++
+ 5 files changed, 86 insertions(+), 3 deletions(-)
+3161512 2026-12-15 Strengthen test completeness analysis and historical regression evidence
+
+ docs/report-previews/Test2-preview.pdf             | Bin 9659 -> 11314 bytes
+ .../automated/v1.7.3-exact-test-mappings.csv       |  45 +++++++++++++++++++++
+ docs/testing/test2-draft.md                        |  36 +++++++++++++++++
+ 3 files changed, 81 insertions(+)
+498bf44 2026-12-15 Improve report layout and requirement-level automated test traceability
+
+ docs/ci/ci2-draft.md                               | 108 ++++++++-------------
+ .../requirements-review/exact-test-mappings.csv    |  45 +++++++++
+ docs/report-previews/Arch2-preview.pdf             | Bin 666302 -> 666260 bytes
+ docs/report-previews/CI2-preview.pdf               | Bin 8052 -> 6036 bytes
+ docs/report-previews/Change2-preview.pdf           | Bin 18869 -> 19132 bytes
+ docs/report-previews/Eval2-preview.pdf             | Bin 4340 -> 4334 bytes
+ docs/report-previews/Impl2-preview.pdf             | Bin 5757 -> 5755 bytes
+ docs/report-previews/Plan2-preview.pdf             | Bin 11000 -> 10751 bytes
+ docs/report-previews/Req2-preview.pdf              | Bin 18107 -> 17150 bytes
+ docs/report-previews/Risk2-preview.pdf             | Bin 15066 -> 15055 bytes
+ docs/report-previews/Test2-preview.pdf             | Bin 9683 -> 9659 bytes
+ docs/requirements/traceability.csv                 |  44 ++++-----
+ tools/build_reports.py                             |  10 +-
+ 13 files changed, 111 insertions(+), 96 deletions(-)
+d42bf22 2026-12-15 Synchronise A2 reports with verified v1.7.3 release and evaluation evidence
+
+ docs/architecture/a2/arch2-draft.md                |  13 +++-
+ docs/assessment2/final-delivery-checklist.md       |   4 +-
+ docs/assessment2/runtime-stability-checklist.csv   |  15 +++++
+ docs/assessment2/teacher-qa-2026-12-14.md          |  31 +++++++++
+ docs/assessment2/team-review-actions.md            |  30 +++++++++
+ docs/changes/change2-draft.md                      |  20 +++---
+ docs/ci/ci2-draft.md                               |  34 +++++++++-
+ docs/evaluation/eval2-draft.md                     |  69 +++++----------------
+ .../observed-results/participant-summary.csv       |   8 +++
+ .../observed-results/problem-summary.csv           |  12 ++++
+ .../observed-results/questionnaire-summary.csv     |   9 +++
+ docs/implementation/impl2-draft.md                 |  15 +++--
+ docs/planning/plan2-draft.md                       |  34 ++++++++--
+ docs/presentation/presentation-draft.md            |  18 +++---
+ docs/report-previews/Arch2-preview.pdf             | Bin 665868 -> 666302 bytes
+ docs/report-previews/CI2-preview.pdf               | Bin 5792 -> 8052 bytes
+ docs/report-previews/Change2-preview.pdf           | Bin 18489 -> 18869 bytes
+ docs/report-previews/Eval2-preview.pdf             | Bin 5213 -> 4340 bytes
+ docs/report-previews/Impl2-preview.pdf             | Bin 5516 -> 5757 bytes
+ docs/report-previews/Plan2-preview.pdf             | Bin 10284 -> 11000 bytes
+ docs/report-previews/Req2-preview.pdf              | Bin 17723 -> 18107 bytes
+ docs/report-previews/Risk2-preview.pdf             | Bin 14556 -> 15066 bytes
+ docs/report-previews/Test2-preview.pdf             | Bin 8186 -> 9683 bytes
+ docs/requirements/req2-draft.md                    |  22 +++++--
+ docs/risk/risk2-draft.md                           |  33 ++++++++--
+ docs/testing/test2-draft.md                        |  53 ++++++++++++----
+ 26 files changed, 310 insertions(+), 110 deletions(-)
+477db86 2026-12-14 Merge remote-tracking branch 'origin/main' into docs/a2-final-delivery-review
+de60550 2026-12-14 Merge pull request #74 from qian-zane/release/v1.7.3
+17fb86c 2026-12-14 Prepare v1.7.3 with verified regression results
+
+ .github/workflows/deploy-website.yml               | 12 ++--
+ docs/evidence/v1.7.3/packaging/SHA256SUMS.txt      |  1 +
+ docs/evidence/v1.7.3/packaging/jacoco.xml          |  1 +
+ ....york.eng1.goosepatrol.CollisionManagerTest.xml | 17 ++++++
+ ...uk.ac.york.eng1.goosepatrol.HUDCoverageTest.xml | 12 ++++
+ ...k.ac.york.eng1.goosepatrol.MapDimensionTest.xml | 12 ++++
+ ...k.eng1.goosepatrol.MapManagerRegressionTest.xml |  8 +++
+ ...rk.eng1.goosepatrol.SpawnPositionFinderTest.xml | 34 +++++++++++
+ ...uk.ac.york.eng1.goosepatrol.WorldBoundsTest.xml | 18 ++++++
+ ...sepatrol.achievement.AchievementManagerTest.xml | 13 +++++
+ ...goosepatrol.achievement.DuckAchievementTest.xml | 11 ++++
+ ...k.eng1.goosepatrol.audio.AudioLifecycleTest.xml | 14 +++++
+ ...goosepatrol.audio.AudioSettingsBoundaryTest.xml | 11 ++++
+ ...rk.eng1.goosepatrol.audio.AudioSettingsTest.xml | 14 +++++
+ ...c.york.eng1.goosepatrol.core.DifficultyTest.xml | 13 +++++
+ ...rk.eng1.goosepatrol.core.DifficultyWaveTest.xml | 11 ++++
+ ....goosepatrol.core.GameScreenIntegrationTest.xml | 68 ++++++++++++++++++++++
+ ...eng1.goosepatrol.core.GameTimerBoundaryTest.xml | 12 ++++
+ ...ac.york.eng1.goosepatrol.core.GameTimerTest.xml | 18 ++++++
+ ...k.eng1.goosepatrol.core.MenuInteractionTest.xml | 27 +++++++++
+ ...york.eng1.goosepatrol.core.RoundOutcomeTest.xml | 19 ++++++
+ ...ork.eng1.goosepatrol.core.RoundPlayTimeTest.xml | 10 ++++
+ ...k.eng1.goosepatrol.core.ScreenLifecycleTest.xml | 22 +++++++
+ ....goosepatrol.core.SecretGardenChallengeTest.xml | 18 ++++++
+ ...ork.eng1.goosepatrol.core.SupplyStationTest.xml | 15 +++++
+ ...k.eng1.goosepatrol.core.TimerAdjustmentTest.xml | 12 ++++
+ ....eng1.goosepatrol.core.TutorialProgressTest.xml | 16 +++++
+ ....eng1.goosepatrol.effects.EffectManagerTest.xml | 28 +++++++++
+ ...rk.eng1.goosepatrol.effects.FeedingZoneTest.xml | 19 ++++++
+ ...ork.eng1.goosepatrol.effects.GooseBoostTest.xml | 12 ++++
+ ...c.york.eng1.goosepatrol.geese.BossGooseTest.xml |  8 +++
+ ...k.eng1.goosepatrol.geese.GooseLifecycleTest.xml | 18 ++++++
+ ...epatrol.geese.GooseNavigationRegressionTest.xml | 22 +++++++
+ ...k.eng1.goosepatrol.geese.WaveGenerationTest.xml | 28 +++++++++
+ ...goosepatrol.hidden_event.AdventureEventTest.xml | 18 ++++++
+ ....hidden_event.EventInventoryIntegrationTest.xml | 15 +++++
+ ...patrol.hidden_event.HiddenEventBoundaryTest.xml | 12 ++++
+ ...patrol.hidden_event.LegacyEventCoverageTest.xml |  9 +++
+ ...sepatrol.hidden_event.PersistentWeatherTest.xml | 15 +++++
+ ....ac.york.eng1.goosepatrol.item.AreaItemTest.xml | 16 +++++
+ ...rk.eng1.goosepatrol.item.FeedingTargetsTest.xml | 21 +++++++
+ ...k.eng1.goosepatrol.item.GameplayBalanceTest.xml | 11 ++++
+ ...eng1.goosepatrol.item.InventoryGroupingTest.xml | 10 ++++
+ ...ng1.goosepatrol.item.InventorySelectionTest.xml | 15 +++++
+ ...ac.york.eng1.goosepatrol.item.InventoryTest.xml | 13 +++++
+ ...ork.eng1.goosepatrol.item.ItemExtensionTest.xml | 10 ++++
+ ...ng1.goosepatrol.item.QualityIntegrationTest.xml | 12 ++++
+ ....york.eng1.goosepatrol.item.SpecialItemTest.xml | 20 +++++++
+ ...eng1.goosepatrol.item.StartingInventoryTest.xml | 15 +++++
+ ...1.goosepatrol.item.TargetedFoodCoverageTest.xml |  7 +++
+ ...trol.leaderboard.DifficultyLeaderboardsTest.xml | 12 ++++
+ ...sepatrol.leaderboard.LeaderboardStorageTest.xml | 15 +++++
+ ...ng1.goosepatrol.leaderboard.LeaderboardTest.xml | 14 +++++
+ ...goosepatrol.mechanics.ComposureRecoveryTest.xml | 11 ++++
+ ....eng1.goosepatrol.mechanics.GooseChargeTest.xml | 20 +++++++
+ ...ng1.goosepatrol.mechanics.GoosePressureTest.xml | 18 ++++++
+ ...ng1.goosepatrol.mechanics.InputCoverageTest.xml | 31 ++++++++++
+ ...goosepatrol.mechanics.MovementDirectionTest.xml | 24 ++++++++
+ ....goosepatrol.mechanics.ObstacleSteeringTest.xml | 10 ++++
+ ...1.goosepatrol.mechanics.PlayerAnimationTest.xml | 12 ++++
+ ...osepatrol.mechanics.PlayerMovementBoostTest.xml | 11 ++++
+ ...1.goosepatrol.mechanics.PlayerRenderingTest.xml |  9 +++
+ ...eng1.goosepatrol.mechanics.PlayerVitalsTest.xml | 19 ++++++
+ ...1.goosepatrol.mechanics.PressureBalanceTest.xml | 14 +++++
+ ...ng1.goosepatrol.mechanics.PressureRangeTest.xml | 16 +++++
+ ...eng1.goosepatrol.mechanics.SafeMovementTest.xml | 14 +++++
+ ...1.goosepatrol.pickup.CollectibleManagerTest.xml | 26 +++++++++
+ ...rk.eng1.goosepatrol.score.RoundBoundaryTest.xml | 18 ++++++
+ ...1.goosepatrol.score.RoundPlayTimeResultTest.xml |  8 +++
+ ...york.eng1.goosepatrol.score.RoundResultTest.xml |  9 +++
+ ....eng1.goosepatrol.score.ScoreCalculatorTest.xml | 13 +++++
+ ...ork.eng1.goosepatrol.ui.DisplayBoundaryTest.xml | 16 +++++
+ ....york.eng1.goosepatrol.ui.EventFeedbackTest.xml | 17 ++++++
+ ...rk.eng1.goosepatrol.ui.GameplayFeedbackTest.xml | 20 +++++++
+ ...rk.eng1.goosepatrol.ui.ResourceCoverageTest.xml | 10 ++++
+ ...ac.york.eng1.goosepatrol.ui.StatusPanelTest.xml | 15 +++++
+ ...oosepatrol.ui.TacticalOverlayRegressionTest.xml | 21 +++++++
+ ...ork.eng1.goosepatrol.ui.TacticalOverlayTest.xml | 16 +++++
+ ...ork.eng1.goosepatrol.ui.UiScaleCoverageTest.xml | 13 +++++
+ ...-uk.ac.york.eng1.goosepatrol.ui.UiScaleTest.xml | 14 +++++
+ docs/evidence/v1.7.3/packaging/test-summary.json   |  6 ++
+ gradle.properties                                  |  2 +-
+ 82 files changed, 1260 insertions(+), 7 deletions(-)
+fafc47f 2026-12-14 Fix tutorial supply location and preserve resupply progress visibility
+
+ core/src/main/java/uk/ac/york/eng1/goosepatrol/core/GameScreen.java | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+c1a0b0c 2026-12-14 Prepare v1.7.3 with verified regression results
+
+ .github/workflows/deploy-website.yml               | 12 ++--
+ docs/evidence/v1.7.3/packaging/SHA256SUMS.txt      |  1 +
+ docs/evidence/v1.7.3/packaging/jacoco.xml          |  1 +
+ ....york.eng1.goosepatrol.CollisionManagerTest.xml | 17 ++++++
+ ...uk.ac.york.eng1.goosepatrol.HUDCoverageTest.xml | 12 ++++
+ ...k.ac.york.eng1.goosepatrol.MapDimensionTest.xml | 12 ++++
+ ...k.eng1.goosepatrol.MapManagerRegressionTest.xml |  8 +++
+ ...rk.eng1.goosepatrol.SpawnPositionFinderTest.xml | 34 +++++++++++
+ ...uk.ac.york.eng1.goosepatrol.WorldBoundsTest.xml | 18 ++++++
+ ...sepatrol.achievement.AchievementManagerTest.xml | 13 +++++
+ ...goosepatrol.achievement.DuckAchievementTest.xml | 11 ++++
+ ...k.eng1.goosepatrol.audio.AudioLifecycleTest.xml | 14 +++++
+ ...goosepatrol.audio.AudioSettingsBoundaryTest.xml | 11 ++++
+ ...rk.eng1.goosepatrol.audio.AudioSettingsTest.xml | 14 +++++
+ ...c.york.eng1.goosepatrol.core.DifficultyTest.xml | 13 +++++
+ ...rk.eng1.goosepatrol.core.DifficultyWaveTest.xml | 11 ++++
+ ....goosepatrol.core.GameScreenIntegrationTest.xml | 68 ++++++++++++++++++++++
+ ...eng1.goosepatrol.core.GameTimerBoundaryTest.xml | 12 ++++
+ ...ac.york.eng1.goosepatrol.core.GameTimerTest.xml | 18 ++++++
+ ...k.eng1.goosepatrol.core.MenuInteractionTest.xml | 27 +++++++++
+ ...york.eng1.goosepatrol.core.RoundOutcomeTest.xml | 19 ++++++
+ ...ork.eng1.goosepatrol.core.RoundPlayTimeTest.xml | 10 ++++
+ ...k.eng1.goosepatrol.core.ScreenLifecycleTest.xml | 22 +++++++
+ ....goosepatrol.core.SecretGardenChallengeTest.xml | 18 ++++++
+ ...ork.eng1.goosepatrol.core.SupplyStationTest.xml | 15 +++++
+ ...k.eng1.goosepatrol.core.TimerAdjustmentTest.xml | 12 ++++
+ ....eng1.goosepatrol.core.TutorialProgressTest.xml | 16 +++++
+ ....eng1.goosepatrol.effects.EffectManagerTest.xml | 28 +++++++++
+ ...rk.eng1.goosepatrol.effects.FeedingZoneTest.xml | 19 ++++++
+ ...ork.eng1.goosepatrol.effects.GooseBoostTest.xml | 12 ++++
+ ...c.york.eng1.goosepatrol.geese.BossGooseTest.xml |  8 +++
+ ...k.eng1.goosepatrol.geese.GooseLifecycleTest.xml | 18 ++++++
+ ...epatrol.geese.GooseNavigationRegressionTest.xml | 22 +++++++
+ ...k.eng1.goosepatrol.geese.WaveGenerationTest.xml | 28 +++++++++
+ ...goosepatrol.hidden_event.AdventureEventTest.xml | 18 ++++++
+ ....hidden_event.EventInventoryIntegrationTest.xml | 15 +++++
+ ...patrol.hidden_event.HiddenEventBoundaryTest.xml | 12 ++++
+ ...patrol.hidden_event.LegacyEventCoverageTest.xml |  9 +++
+ ...sepatrol.hidden_event.PersistentWeatherTest.xml | 15 +++++
+ ....ac.york.eng1.goosepatrol.item.AreaItemTest.xml | 16 +++++
+ ...rk.eng1.goosepatrol.item.FeedingTargetsTest.xml | 21 +++++++
+ ...k.eng1.goosepatrol.item.GameplayBalanceTest.xml | 11 ++++
+ ...eng1.goosepatrol.item.InventoryGroupingTest.xml | 10 ++++
+ ...ng1.goosepatrol.item.InventorySelectionTest.xml | 15 +++++
+ ...ac.york.eng1.goosepatrol.item.InventoryTest.xml | 13 +++++
+ ...ork.eng1.goosepatrol.item.ItemExtensionTest.xml | 10 ++++
+ ...ng1.goosepatrol.item.QualityIntegrationTest.xml | 12 ++++
+ ....york.eng1.goosepatrol.item.SpecialItemTest.xml | 20 +++++++
+ ...eng1.goosepatrol.item.StartingInventoryTest.xml | 15 +++++
+ ...1.goosepatrol.item.TargetedFoodCoverageTest.xml |  7 +++
+ ...trol.leaderboard.DifficultyLeaderboardsTest.xml | 12 ++++
+ ...sepatrol.leaderboard.LeaderboardStorageTest.xml | 15 +++++
+ ...ng1.goosepatrol.leaderboard.LeaderboardTest.xml | 14 +++++
+ ...goosepatrol.mechanics.ComposureRecoveryTest.xml | 11 ++++
+ ....eng1.goosepatrol.mechanics.GooseChargeTest.xml | 20 +++++++
+ ...ng1.goosepatrol.mechanics.GoosePressureTest.xml | 18 ++++++
+ ...ng1.goosepatrol.mechanics.InputCoverageTest.xml | 31 ++++++++++
+ ...goosepatrol.mechanics.MovementDirectionTest.xml | 24 ++++++++
+ ....goosepatrol.mechanics.ObstacleSteeringTest.xml | 10 ++++
+ ...1.goosepatrol.mechanics.PlayerAnimationTest.xml | 12 ++++
+ ...osepatrol.mechanics.PlayerMovementBoostTest.xml | 11 ++++
+ ...1.goosepatrol.mechanics.PlayerRenderingTest.xml |  9 +++
+ ...eng1.goosepatrol.mechanics.PlayerVitalsTest.xml | 19 ++++++
+ ...1.goosepatrol.mechanics.PressureBalanceTest.xml | 14 +++++
+ ...ng1.goosepatrol.mechanics.PressureRangeTest.xml | 16 +++++
+ ...eng1.goosepatrol.mechanics.SafeMovementTest.xml | 14 +++++
+ ...1.goosepatrol.pickup.CollectibleManagerTest.xml | 26 +++++++++
+ ...rk.eng1.goosepatrol.score.RoundBoundaryTest.xml | 18 ++++++
+ ...1.goosepatrol.score.RoundPlayTimeResultTest.xml |  8 +++
+ ...york.eng1.goosepatrol.score.RoundResultTest.xml |  9 +++
+ ....eng1.goosepatrol.score.ScoreCalculatorTest.xml | 13 +++++
+ ...ork.eng1.goosepatrol.ui.DisplayBoundaryTest.xml | 16 +++++
+ ....york.eng1.goosepatrol.ui.EventFeedbackTest.xml | 17 ++++++
+ ...rk.eng1.goosepatrol.ui.GameplayFeedbackTest.xml | 20 +++++++
+ ...rk.eng1.goosepatrol.ui.ResourceCoverageTest.xml | 10 ++++
+ ...ac.york.eng1.goosepatrol.ui.StatusPanelTest.xml | 15 +++++
+ ...oosepatrol.ui.TacticalOverlayRegressionTest.xml | 21 +++++++
+ ...ork.eng1.goosepatrol.ui.TacticalOverlayTest.xml | 16 +++++
+ ...ork.eng1.goosepatrol.ui.UiScaleCoverageTest.xml | 13 +++++
+ ...-uk.ac.york.eng1.goosepatrol.ui.UiScaleTest.xml | 14 +++++
+ docs/evidence/v1.7.3/packaging/test-summary.json   |  6 ++
+ gradle.properties                                  |  2 +-
+ 82 files changed, 1260 insertions(+), 7 deletions(-)
+0f0dac7 2026-12-14 Fix tutorial supply location and preserve resupply progress visibility
+
+ core/src/main/java/uk/ac/york/eng1/goosepatrol/core/GameScreen.java | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+4fe25fd 2026-12-10 docs: prepare presentation contribution evidence and review submission packaging
+
+ docs/contributions/README.md              |   15 +
+ docs/contributions/ai-assistance-draft.md |   19 +
+ docs/contributions/commit-history.tsv     |  231 +++
+ docs/contributions/commit-summary.txt     |    2 +
+ docs/contributions/qian-cao-evidence.txt  | 2332 +++++++++++++++++++++++++++++
+ docs/presentation/presentation-draft.md   |   62 +
+ tools/build_submission_review.py          |   84 ++
+ 7 files changed, 2745 insertions(+)
 3a55cc3 2026-12-10 docs: consolidate assessment reports and final delivery readiness
 
  docs/architecture/a2/arch2-draft.md                |  13 +--
@@ -1170,6 +1500,19 @@ ca1864d 2026-12-08 Add targeted navigation and rendering regression tests
  .../york/eng1/goosepatrol/core/MainMenuScreen.java |  2 +-
  .../uk/ac/york/eng1/goosepatrol/ui/PauseMenu.java  |  2 +-
  3 files changed, 21 insertions(+), 5 deletions(-)
+9454dcf 2026-12-08 On feature/v1.7-gameplay-expansion: Archived shop and coin prototype before usability improvements
+e46cb9f 2026-12-08 index on feature/v1.7-gameplay-expansion: 2ecf140 Introduce tested round wallet and bounded supply purchases
+c9c243a 2026-12-08 untracked files on feature/v1.7-gameplay-expansion: 2ecf140 Introduce tested round wallet and bounded supply purchases
+
+ assets/textures/shop/campus-shop.png               | Bin 0 -> 1304 bytes
+ .../york/eng1/goosepatrol/economy/CoinDrops.java   |  35 +++++++++++++++++++
+ .../eng1/goosepatrol/economy/CoinDropsTest.java    |  38 +++++++++++++++++++++
+ 3 files changed, 73 insertions(+)
+2ecf140 2026-12-08 Introduce tested round wallet and bounded supply purchases
+
+ .../york/eng1/goosepatrol/economy/RoundWallet.java | 60 ++++++++++++++++++++
+ .../eng1/goosepatrol/economy/RoundWalletTest.java  | 65 ++++++++++++++++++++++
+ 2 files changed, 125 insertions(+)
 622bdcb 2026-12-08 Add difficulty-specific wave schedules and regression tests
 
  .../ac/york/eng1/goosepatrol/core/Difficulty.java  | 17 ++++++++
@@ -2262,6 +2605,7 @@ d8cfb43 2026-12-04 Expand scoring achievement and leaderboard boundary tests
  2 files changed, 101 insertions(+)
 7c66362 2026-12-02 Merge pull request #30 from qian-zane/feature/scoring-achievements
 063aa06 2026-12-02 Merge branch 'main' into feature/scoring-achievements
+88e141c 2026-12-02 Merge remote-tracking branch 'origin/main' into feature/scoring-achievements
 f025854 2026-12-02 Merge pull request #4 from qian-zane/docs/architecture-a2
 d793cb0 2026-12-02 Merge branch 'main' into docs/architecture-a2
 daad982 2026-12-02 Merge pull request #3 from qian-zane/docs/requirements-a2
