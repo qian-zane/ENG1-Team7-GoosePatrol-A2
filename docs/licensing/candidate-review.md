@@ -12,7 +12,7 @@ Candidate regression baseline: 2059bb6.
 | Native dependencies | Existing notices | Verify version-specific notices and redistribution terms |
 
 The new flap audio has recorded procedural generation
-provenance. Listening review is a separate quality check.
+provenance. Developer listening review passed on 2026-12-15.
 
 No blanket redistribution clearance is claimed.
 Issue 22 remains open.

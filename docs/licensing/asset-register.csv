@@ -3,7 +3,7 @@ assets/assets.txt,.txt,Project asset manifest,Repository history,"Manifest, not 
 assets/audio/background.wav,.wav,A2 project-generated audio,tools/generate_background_music.py,Generation provenance recorded
 assets/audio/eat.wav,.wav,Inherited A1 synthesised audio; A2 amplitude adjustment,4e5d9e7; 762cb23; recovered generator; PCM comparison,Generation and amplitude modification verified
 assets/audio/event.wav,.wav,Inherited A1 synthesised audio; A2 amplitude adjustment,4e5d9e7; 762cb23; recovered generator; PCM comparison,Generation and amplitude modification verified
-assets/audio/flap.wav,.wav,A2 procedurally synthesised replacement,eb9d96c; tools/asset-generation/generate_flap.py,Generation provenance recorded; listening review outstanding
+assets/audio/flap.wav,.wav,A2 procedurally synthesised replacement,eb9d96c; tools/asset-generation/generate_flap.py,Generation provenance recorded; developer listening review passed 2026-12-15
 assets/audio/honk.wav,.wav,Inherited A1 synthesised audio; A2 amplitude adjustment,4e5d9e7; 762cb23; recovered generator; PCM comparison,Generation and amplitude modification verified
 assets/audio/lose.wav,.wav,Inherited A1 synthesised audio; A2 amplitude adjustment,4e5d9e7; 762cb23; recovered generator; PCM comparison,Generation and amplitude modification verified
 assets/audio/wave.wav,.wav,Inherited A1 synthesised audio; A2 amplitude adjustment,4e5d9e7; 762cb23; recovered generator; PCM comparison,Generation and amplitude modification verified

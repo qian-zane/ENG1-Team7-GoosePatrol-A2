@@ -10,6 +10,8 @@
 - Historical website navigation repaired.
 - Candidate verification resources linked and checked.
 
+- Eight targeted macOS developer manual checks passed.
+
 ## Outstanding
 
 - Candidate-specific remote CI completion.
