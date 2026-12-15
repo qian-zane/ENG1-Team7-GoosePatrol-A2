@@ -1,0 +1,10 @@
+flowchart TD
+    A([Launch]) --> B[Main menu]
+    B --> C{Tutorial?}
+    C -->|Yes| D[Movement and controls]
+    D --> H[Feeding, sprinting and resupply]
+    H --> E[Select difficulty]
+    C -->|Skip| E
+    D -->|ESC| E
+    E --> F[Initialise paused round]
+    F --> G([Start active gameplay])

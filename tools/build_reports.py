@@ -256,15 +256,17 @@ def add_diagrams(story):
     diagrams = ROOT / "docs/architecture/a2/rendered"
 
     for name in [
-        "component-overview", "class-overview",
-        "activity-overview", "scoring-sequence"
+        "component-overview", "class-core",
+        "class-world", "class-items-results",
+        "activity-start", "activity-round",
+        "sequence-scoring", "sequence-ranking"
     ]:
         path = diagrams / f"{name}.png"
 
         if not path.exists():
             continue
 
-        story.append(Spacer(1, 10))
+        story.append(PageBreak())
 
         story.append(Paragraph(
             name.replace("-", " ").title(),

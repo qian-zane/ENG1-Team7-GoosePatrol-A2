@@ -1,0 +1,20 @@
+classDiagram
+    direction TB
+    CoreMain --> DifficultyLeaderboards
+    GameScreen *-- Inventory
+    GameScreen ..> FeedingTargets
+    GameScreen --> RoundResult
+    Feedable <|.. Geese
+    Inventory o-- Item
+    ItemInput --> Inventory
+    Item <|-- Oats
+    Item <|-- Bread
+    Item <|-- GoldenCorn
+    Oats ..> FeedingTargets
+    Bread ..> FeedingTargets
+    GoldenCorn ..> FeedingTargets
+    FeedingTargets ..> Feedable
+    DifficultyLeaderboards --> LeaderboardStorage
+    RoundResult ..> ScoreCalculator
+    RoundResult ..> AchievementManager
+    GardenArena --> Inventory
