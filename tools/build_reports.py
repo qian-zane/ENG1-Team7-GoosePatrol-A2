@@ -48,7 +48,7 @@ styles.add(ParagraphStyle(
     fontName="Helvetica",
     fontSize=11,
     leading=12.5,
-    spaceAfter=3
+    spaceAfter=2
 ))
 
 styles.add(ParagraphStyle(
@@ -63,7 +63,7 @@ styles.add(ParagraphStyle(
     fontName="Helvetica-Bold",
     fontSize=13,
     leading=15,
-    spaceBefore=7,
+    spaceBefore=5,
     spaceAfter=4,
     keepWithNext=True
 ))
@@ -206,12 +206,12 @@ def render_markdown(source):
                     ("VALIGN", (0,0), (-1,-1), "TOP"),
                     ("GRID", (0,0), (-1,-1), 0.3,
                      colors.HexColor("#c4cbd2")),
-                    ("TOPPADDING", (0,0), (-1,-1), 2),
-                    ("BOTTOMPADDING", (0,0), (-1,-1), 2),
+                    ("TOPPADDING", (0,0), (-1,-1), 1.5),
+                    ("BOTTOMPADDING", (0,0), (-1,-1), 1.5),
                 ]))
 
                 story.append(table)
-                story.append(Spacer(1, 6))
+                story.append(Spacer(1, 4))
 
             continue
 
