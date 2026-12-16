@@ -110,3 +110,47 @@ Binary-to-source correspondence has not been independently
 reproduced. The previous failed native build attempts
 remain recorded. Complete LGPL compliance and successful
 modified-library gameplay are not asserted.
+
+## Recipient replacement instructions
+
+The release-specific OpenAL source is available at:
+
+https://github.com/LWJGL-CI/openal-soft/tree/LWJGL-3.4.3
+
+Commit:
+b874cc37a1ea0c094e7d369d892d37d2cda29239
+
+The archived CI configuration documents the compiler,
+platform dependencies and CMake build options.
+
+Recipients may extract the archived source, modify it
+under its applicable licence and build a compatible
+shared library using the relevant platform configuration.
+
+The AWS upload steps are not required for local builds.
+
+Use an absolute path to the replacement native library.
+
+macOS:
+
+    java -XstartOnFirstThread -Dorg.lwjgl.openal.libname=/absolute/path/libopenal.dylib -jar GoosePatrol-1.7.4.jar
+
+Linux:
+
+    java -Dorg.lwjgl.openal.libname=/absolute/path/libopenal.so -jar GoosePatrol-1.7.4.jar
+
+Windows:
+
+    java "-Dorg.lwjgl.openal.libname=C:/path/OpenAL.dll" -jar GoosePatrol-1.7.4.jar
+
+The replacement library must match the operating system,
+processor architecture and required OpenAL interface.
+
+External native loading was previously demonstrated
+on macOS using the original extracted library.
+The Linux and Windows commands are documented procedures,
+not independently executed replacement tests.
+
+Independent modified-library builds remain unverified.
+Full licence compliance is not asserted solely on the
+basis of source availability or these instructions.

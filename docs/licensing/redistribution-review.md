@@ -24,8 +24,18 @@ redistribution without attribution.
 - Revised goose sprite team authorship confirmed; inherited generation provenance recorded.
 - Replacement flap generation, developer listening review and derived icon provenance recorded.
 - Confirm VCR OSD Mono redistribution terms.
-- Native notices bundled and upstream sources recorded; exact correspondence and remaining distribution obligations require review.
+- Native notices bundled; release-specific LWJGL OpenAL source, build configuration and replacement instructions archived. Binary correspondence and remaining distribution obligations require final review.
 - Retain the existing Ranitaya CC BY 4.0 attribution.
 
 QR_LICENSING is not marked as fully satisfied.
 No unresolved permission is represented as granted.
+
+## Inherited asset review
+
+The contributor reports that the previous team reviewed
+the inherited font and map assets. Existing assets are
+retained. This report does not independently establish
+permission to redistribute their original source files.
+
+Original A1 licence evidence should be retained and
+referenced wherever available.
