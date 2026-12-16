@@ -31,13 +31,15 @@ Submission deadline: 11 January 2027, 12:00 UK time.
 - [x] Audit nine report previews and local website references.
 - [x] Identify OpenAL Soft 1.25.2 and archive upstream source.
 
+- [x] Record AT01-AT18 developer-reported acceptance: 18/18 passed on 16 December 2026.
+
 ## Remaining acceptance activities
 
 - [ ] Confirm outstanding customer decisions.
 - [ ] Review requirements and architecture with the team.
 - [ ] Confirm risk owners and residual ratings.
-- [ ] Verify graphical runtime on Windows, macOS and Linux.
-- [ ] Complete requirement-level acceptance checks.
+- [ ] Corroborate developer-reported graphical runtime on Windows, macOS and Linux with platform-specific evidence.
+- [ ] Reconcile the 18 passed developer checks with remaining requirement-level acceptance criteria.
 - [ ] Confirm evaluation ethics and approved consent materials.
 - [ ] Complete required independent participant sessions.
 - [ ] Complete usability findings and severity records; five questionnaires available.
