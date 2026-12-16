@@ -17,17 +17,17 @@ not measured probabilities.
 | Risk | Evidence | Remaining exposure |
 |---|---|---|
 | R1 Requirements | CD01, CD07 and CD08 confirmed | Eight client questions remain pending |
-| R2 Schedule | v1.7.3 released and verified | M1 overdue; evaluation and reports outstanding |
+| R2 Schedule | v1.7.3 released and verified | Final evaluation, approval and submission outstanding |
 | R4 Integration | Five relevant CI checks passed for PR74 | Future integration failures |
-| R5 Defects | 732 v1.7.4 tests and eight developer checks passed | Independent gameplay acceptance |
+| R5 Defects | 732 Java 17 tests and 18 planned developer checks passed | Independent gameplay acceptance |
 | R8 Documentation | Nine PDF previews generated | Final consistency and visual review |
-| R14 Licensing | Asset provenance, three source archives, exact FreeType revision and OpenAL licence recorded | Font, Cozy World, revised goose sprite and LGPL obligations unresolved |
-| R17 Testability | v1.7.4: 91.53% line; 76.82% branch | Graphical behaviour and untested paths |
+| R14 Licensing | Asset provenance, three source archives, exact FreeType revision and OpenAL licence recorded | Font, Cozy World and LGPL obligations unresolved; goose authorship team-confirmed |
+| R17 Testability | v1.7.4: 91.57% line; 76.93% branch | Graphical behaviour and untested paths |
 | R18 Recruitment | Five valid questionnaires recorded | Two further participants and independent retesting |
 | R19 Privacy and ethics | Local leaderboard storage clarified | Research consent and data handling |
 | R20 Deployment | Published executable checksum verified | Future publication errors |
 | R21 Balance | Resupply added; developer completed Hard mode | Independent difficulty calibration |
-| R24 Compatibility | Three-platform automated checks passed | Interactive runtime verification |
+| R24 Compatibility | Three-platform automated checks passed | Independent graphical runtime corroboration |
 
 ## Remaining priorities
 

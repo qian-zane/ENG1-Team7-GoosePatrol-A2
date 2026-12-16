@@ -128,12 +128,12 @@ The current published delivery-review baseline is v1.7.3. Earlier v1.7.0, v1.7.1
 developer-reported checks and independent acceptance are
 recorded separately.
 
-The v1.7.3 regression baseline passed 732 tests. Detailed historical results are retained in Test2.
+The v1.7.4 Java 17 candidate passed 732 tests with no failures, errors or skips. Line coverage was 91.57% and branch coverage 76.93%. All 18 planned manual checks were developer-reported as passed, directly supporting 16 system requirements. This does not establish full acceptance of all 76 requirements.
 Initial usability results are available. QR_NEWBIE and QR_WINNABLE remain unverified because attempt-level data and exact participant revisions are incomplete.
 
 FR_TOKENS and UR_TOKENS are not implemented. FR_ACHIEVEMENTS and the proposed inventory and event extensions remain design decisions unless separately confirmed by the customer. Strict
 single-class item extensibility, complete documentation,
-licensing and graphical platform acceptance remain open.
+licensing and independent graphical platform corroboration remain open.
 
 ## Additional usability refinements
 
@@ -175,3 +175,11 @@ evidence that the expected behaviour has been demonstrated.
 Mandatory functionality takes priority over optional additions.
 Incomplete or partially verified requirements remain explicitly
 identified until supported by appropriate evidence.
+
+## Candidate acceptance evidence
+
+The 47-row system requirement acceptance register links
+the inherited verification record to the 18 developer-reported
+manual checks. Historical results are preserved. Partial
+criteria, customer-dependent decisions and independent
+acceptance remain explicitly distinguished.

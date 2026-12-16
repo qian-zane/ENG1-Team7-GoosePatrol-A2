@@ -2,7 +2,7 @@
 
 Contributor: Qian Cao
 Team: Team 7 (Nuketown)
-Last updated: 9 December 2026
+Last updated: 16 December 2026
 
 ## Contributions to date
 
@@ -755,3 +755,41 @@ with ChatGPT assistance.
 - Initial evidence commit: `da29865`
 - Initial verification: 732 passing core tests.
 - [Development record](../evidence/v1.7.2/development-record.md)
+
+## 11-16 December 2026: Final delivery preparation
+
+Contributor: Qian Cao (qian-zane).
+
+- Maintained release packaging and website artifact integrity.
+- Integrated the supply station usability correction.
+- Improved screenshot orientation, application branding and audio.
+- Consolidated architecture diagrams and nine report previews.
+- Maintained requirement traceability and asset provenance.
+- Archived Java 17 regression and cross-platform CI evidence.
+- Recorded 18 developer-reported manual acceptance checks.
+- Consolidated assessed reports and candidate website evidence.
+- Maintained historical development and contribution records.
+
+### Selected evidence
+
+| Commit | Contribution |
+|---|---|
+| 0f0dac7 | Supply station correction |
+| eb9d96c | Screenshot, branding and audio improvements |
+| 66d432a | Print architecture diagrams |
+| 787f5f6 | Classified contribution and CI evidence |
+| 84759af | OpenAL upstream source archive |
+| bdacb72 | Java 17 verification evidence |
+| cef0945 | Manual acceptance record |
+| 1b72659 | Candidate evidence and website integration |
+| a3d4c38 | Assessed report consistency |
+
+The integrated candidate recorded 732 passing tests,
+91.57% line coverage and 76.93% branch coverage.
+These are project-level results, not a claim that every
+test or every line of code was authored by this contributor.
+
+AI assistance supported implementation, debugging,
+test generation, documentation and engineering scripts.
+Independent acceptance, team approval and unresolved
+licensing obligations are not claimed as completed.
