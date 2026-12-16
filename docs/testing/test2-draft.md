@@ -195,3 +195,13 @@ user acceptance and interactive Windows/Linux testing
 remain outstanding.
 
 [Candidate manual results](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/testing/verification-v1.7.4/manual-results.csv).
+
+### Final candidate verification update
+
+On 16 December 2026, Java 17 regression evidence recorded
+732 tests with no failures, errors or skips, 91.57% line
+coverage and 76.93% branch coverage. All 18 planned manual
+checks were subsequently reported as passed by the developer,
+including Windows, Linux and macOS graphical execution.
+Independent corroboration and remaining requirement-specific
+criteria are outstanding.

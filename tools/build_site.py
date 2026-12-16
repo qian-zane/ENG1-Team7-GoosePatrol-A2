@@ -169,6 +169,14 @@ def build_site(root, jar):
     candidate_output = output / "testing/verification-v1.7.4"
     for filename in ("test-summary.json", "SHA256SUMS.txt",
                      "exact-test-mappings.csv", "manual-results.csv",
+        "final-manual-acceptance.csv",
+        "final-manual-acceptance-summary.json",
+        "final-manual-acceptance-review.md",
+        "java17-regression-summary.json",
+        "java17-platform-ci.json",
+        "java17-build-ci.json",
+        "java17-website-ci.json",
+
                      "licensing-rebuild-summary.json",
                      "licensing-rebuild-SHA256SUMS.txt",
                      "author-confirmations.md",

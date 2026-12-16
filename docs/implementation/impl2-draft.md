@@ -56,3 +56,9 @@ additional verification before final acceptance.
 [Asset and dependency register](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/main/docs/licensing/asset-register.csv)
 
 [Outstanding licensing review](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/issues/22)
+
+OpenAL Soft 1.25.2 upstream source is archived. External
+native-path initialization passed; independent compilation
+failed on the current Apple SDK. Exact build correspondence
+and outstanding font and tileset redistribution rights
+remain unresolved.
