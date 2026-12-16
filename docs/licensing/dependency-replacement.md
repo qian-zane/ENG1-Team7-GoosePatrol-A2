@@ -45,3 +45,27 @@ On Windows, use semicolons instead of colons and omit
 
 Class loading is verified; modified-library gameplay and
 native OpenAL replacement remain untested.
+
+## OpenAL Soft native verification
+
+Verified on 16 December 2026 using Temurin Java
+17.0.21 on macOS ARM64.
+
+- LWJGL dependency version: 3.4.3.
+- Native OpenAL Soft version: 1.25.2.
+- Runtime version: 1.1 ALSOFT 1.25.2.
+- Bundled library initialization: PASS.
+- Explicit external library path initialization: PASS.
+- Extracted ARM64 native library SHA256:
+  a900a80458fa8a856c685eb7bdfbb2a5af359abfd3b902e21ff887c1eae1af32
+
+Upstream source archive:
+https://github.com/kcat/openal-soft/archive/refs/tags/1.25.2.tar.gz
+
+The upstream release source and its checksum are retained
+under upstream/. Exact correspondence to LWJGL build
+patches and configurations remains to be established.
+
+The external-path test used the original native binary.
+A separately rebuilt or modified library has not yet
+been verified. Full LGPL compliance is not asserted.
