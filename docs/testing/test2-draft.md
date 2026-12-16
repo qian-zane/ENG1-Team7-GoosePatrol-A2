@@ -163,6 +163,8 @@ logs and remaining requirement-level criteria are outstanding.
 
 ### Requirement-level acceptance interpretation
 
+The reconciled Java 17 evidence contains 78 exact passing test-method mappings across 36 of 47 system requirements. Remaining requirements rely on other verification methods or retain explicit acceptance gaps. These mappings do not establish full requirement acceptance. [Reconciled acceptance matrix](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/2c346cb55accfab022e01e441206ab895401f02b/docs/evidence/v1.7.4/final-acceptance/system-requirement-acceptance.csv).
+
 The 76 mapped requirements establish traceability, not
 universal acceptance. The 18 developer-reported manual
 cases directly address 16 of the 47 system requirements.
