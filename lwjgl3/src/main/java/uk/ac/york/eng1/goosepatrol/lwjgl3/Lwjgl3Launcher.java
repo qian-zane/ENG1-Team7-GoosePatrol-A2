@@ -1,3 +1,4 @@
+// A2: Desktop launcher updated with project-specific branding.
 package uk.ac.york.eng1.goosepatrol.lwjgl3;
 
 import com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application;
