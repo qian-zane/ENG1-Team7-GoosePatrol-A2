@@ -50,8 +50,8 @@ The accompanying risk register preserves all 25 identifiers,
 inherited ratings, current provisional ratings, mitigation
 actions and residual evidence.
 
-- [Risk register](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/main/docs/risk/risk-register.csv)
-- [Licensing review](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/main/docs/licensing)
+- [Risk register](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/b08e878c358aec12bd7a79ed6ab08be1ecc0c10e/docs/risk/risk-register.csv)
+- [Licensing review](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/b08e878c358aec12bd7a79ed6ab08be1ecc0c10e/docs/licensing)
 - [Project issues](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/issues)
 
 ## Weather-related usability risk

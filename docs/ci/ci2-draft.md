@@ -46,7 +46,7 @@ Windows and Intel macOS checks passed for commit 48f8a3d.
 The subsequent Java 17 review also recorded successful platform, build and website checks. Automated checks do not replace independent graphical acceptance.
 
 **Implementation evidence:**
-[Workflow source](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/main/.github/workflows);
+[Workflow source](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/b08e878c358aec12bd7a79ed6ab08be1ecc0c10e/.github/workflows);
 [PR73 correction](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pull/73);
 [PR74 platform results](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/49283956180);
 [Latest archived CI evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/bdacb72/docs/evidence/v1.7.4/java17-final-review).

@@ -134,7 +134,7 @@ package verification.
 - [Project issues](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/issues)
 - [Project milestones](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/milestones)
 - [Pull request history](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pulls?q=is%3Apr+is%3Aclosed)
-- [Development records](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/main/docs/planning/development-history)
+- [Development records](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/b08e878c358aec12bd7a79ed6ab08be1ecc0c10e/docs/planning/development-history)
 
 ## 9. Delivery dependencies
 

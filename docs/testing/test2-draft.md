@@ -150,7 +150,7 @@ This provides preliminary stability evidence.
 Thirty-minute endurance, FPS measurement and Java 17
 interactive verification remain outstanding.
 
-[Runtime evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/main/docs/evidence/v1.7.3/runtime)
+[Runtime evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/b08e878c358aec12bd7a79ed6ab08be1ecc0c10e/docs/evidence/v1.7.3/runtime)
 
 ### Final candidate acceptance
 
@@ -183,12 +183,12 @@ manual test descriptions and requirement-level records.
 
 [Requirement verification evidence](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/index.html#verification-evidence)
 
-[Historical v1.7.2 evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/main/docs/evidence/v1.7.2)
+[Historical v1.7.2 evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/b08e878c358aec12bd7a79ed6ab08be1ecc0c10e/docs/evidence/v1.7.2)
 
 Independent evaluation, assertion-level review and remaining acceptance criteria are required before claiming full requirement satisfaction.
 
 
-[Current packaging evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/main/docs/evidence/v1.7.3/packaging)
+[Published v1.7.3 packaging evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/b08e878c358aec12bd7a79ed6ab08be1ecc0c10e/docs/evidence/v1.7.3/packaging)
 
 [Release integration and platform checks](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pull/74)
 

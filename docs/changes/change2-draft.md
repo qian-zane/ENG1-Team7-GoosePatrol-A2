@@ -28,7 +28,7 @@ rather than inferred from planned issue ownership.
 
 [Inherited baseline](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/a1-baseline)
 
-[Development history](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/main/docs/planning/development-history)
+[Development history](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/b08e878c358aec12bd7a79ed6ab08be1ecc0c10e/docs/planning/development-history)
 
 ## 2b(i). Requirements changes
 
@@ -51,11 +51,11 @@ Updated sections: Scope and baseline; Customer clarification; Detailed requireme
 
 [Original Req1](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/docs/Req1.pdf)
 
-[Updated requirements specification](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/main/docs/requirements/req2-draft.md)
+[Updated requirements specification](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/b08e878c358aec12bd7a79ed6ab08be1ecc0c10e/docs/requirements/req2-draft.md)
 
-[Acceptance criteria](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/main/docs/requirements/acceptance-criteria.md)
+[Acceptance criteria](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/b08e878c358aec12bd7a79ed6ab08be1ecc0c10e/docs/requirements/acceptance-criteria.md)
 
-[Requirements traceability](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/main/docs/requirements/traceability.csv)
+[Requirements traceability](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/b08e878c358aec12bd7a79ed6ab08be1ecc0c10e/docs/requirements/traceability.csv)
 
 The updated specification retains inherited identifiers and
 distinguishes 29 user, 28 functional and 19 quality requirements.
@@ -127,11 +127,11 @@ Updated sections: Architectural responsibilities; Significant design decisions; 
 
 [Original Arch1](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/docs/Arch1.pdf)
 
-[Updated architecture](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/main/docs/architecture/a2/arch2-draft.md)
+[Updated architecture](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/b08e878c358aec12bd7a79ed6ab08be1ecc0c10e/docs/architecture/a2/arch2-draft.md)
 
-[Design decisions](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/main/docs/architecture/a2/design-decisions.md)
+[Design decisions](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/b08e878c358aec12bd7a79ed6ab08be1ecc0c10e/docs/architecture/a2/design-decisions.md)
 
-[Module interfaces](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/main/docs/architecture/a2/module-interfaces.md)
+[Module interfaces](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/b08e878c358aec12bd7a79ed6ab08be1ecc0c10e/docs/architecture/a2/module-interfaces.md)
 
 The Java/libGDX stack and principal inherited infrastructure
 were retained. New responsibilities were extracted into
@@ -188,15 +188,16 @@ the inherited rain event's gameplay effects.
 
 ### Source inheritance
 
-The recorded source review identifies 62 new, 23 modified
-and six unchanged production Java files relative to A1.
-Explicit A2 annotations were added to 29 files.
+The latest source index records 62 new, 24 modified
+and one removed Java file relative to A1. The initial
+29 annotated files were supplemented by two further
+comment-only annotations.
 
 The contextual source diff supplements these annotations.
 File-level classification does not imply individual authorship
 of inherited code.
 
-[Source annotation review](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/commit/813198f)
+[Source annotation review](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/b08e878c358aec12bd7a79ed6ab08be1ecc0c10e/docs/implementation/a2-source-index.csv)
 
 ## 2b(iii). Method selection and planning changes
 
@@ -218,7 +219,7 @@ Updated sections: 1-7, covering development approach, responsibilities, schedule
 
 [Original Plan1](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/docs/Plan1.pdf)
 
-[Updated Plan2](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/main/docs/planning/plan2-draft.md)
+[Updated Plan2](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/b08e878c358aec12bd7a79ed6ab08be1ecc0c10e/docs/planning/plan2-draft.md)
 
 [Issues](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/issues)
 
@@ -276,9 +277,9 @@ Updated sections: Risk identification and assessment; Mitigation effectiveness; 
 
 [Original Risk1](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/docs/Risk1.pdf)
 
-[Updated Risk2](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/main/docs/risk/risk2-draft.md)
+[Updated Risk2](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/b08e878c358aec12bd7a79ed6ab08be1ecc0c10e/docs/risk/risk2-draft.md)
 
-[Detailed risk register](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/main/docs/risk/risk-register.csv)
+[Detailed risk register](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/b08e878c358aec12bd7a79ed6ab08be1ecc0c10e/docs/risk/risk-register.csv)
 
 | Risk | Mitigation and residual exposure |
 |---|---|

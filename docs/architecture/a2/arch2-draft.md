@@ -139,9 +139,9 @@ does not constitute complete source-level diagram validation.
 
 ## 6. Supporting evidence
 
-- [Design decisions](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/main/docs/architecture/a2/design-decisions.md)
-- [Module interfaces](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/main/docs/architecture/a2/module-interfaces.md)
-- [Architecture traceability](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/main/docs/architecture/a2/architecture-traceability.csv)
+- [Design decisions](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/b08e878c358aec12bd7a79ed6ab08be1ecc0c10e/docs/architecture/a2/design-decisions.md)
+- [Module interfaces](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/b08e878c358aec12bd7a79ed6ab08be1ecc0c10e/docs/architecture/a2/module-interfaces.md)
+- [Architecture traceability](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/b08e878c358aec12bd7a79ed6ab08be1ecc0c10e/docs/architecture/a2/architecture-traceability.csv)
 - [Persistent leaderboard PR55](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pull/55)
 - [Gameplay balance PR56](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pull/56)
 
