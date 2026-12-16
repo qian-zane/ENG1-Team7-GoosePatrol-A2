@@ -3,7 +3,7 @@
 Team 7 (Nuketown)
 Presentation duration: five minutes
 
-## Slide 1 — Project and inherited baseline (30 seconds)
+## Slide 1 — Project and inherited baseline (20 seconds)
 
 - Continued development of Team 2's Goose Patrol.
 - Preserved the inherited game structure and non-violent theme.
@@ -19,7 +19,7 @@ Presentation duration: five minutes
 
 Demonstrate the actual v1.7.3 executable.
 
-## Slide 3 — Architecture and design decisions (50 seconds)
+## Slide 3 — Architecture and design decisions (45 seconds)
 
 - Separate scoring and achievement calculations from rendering.
 - Centralise world boundaries and spawn validation.
@@ -29,17 +29,17 @@ Demonstrate the actual v1.7.3 executable.
 
 Explain the rationale and trade-offs rather than listing classes.
 
-## Slide 4 — Testing and continuous integration (50 seconds)
+## Slide 4 — Testing and continuous integration (45 seconds)
 
 - 732 passing automated tests.
-- 90.96% line coverage.
-- 76.75% branch coverage.
+- 91.57% candidate line coverage.
+- 76.93% candidate branch coverage.
 - Java 17 automated verification on three operating systems.
 - GitHub Actions and verified release deployment.
 
 Distinguish automated verification from interactive acceptance.
 
-## Slide 5 — Evaluation and improvements (60 seconds)
+## Slide 5 — Evaluation and improvements (45 seconds)
 
 - Five completed questionnaires; two participant records incomplete.
 - Mean enjoyment: 4.6/5.
@@ -50,13 +50,13 @@ Distinguish automated verification from interactive acceptance.
 
 Do not present developer playtesting as independent evaluation.
 
-## Slide 6 — Conclusion (50 seconds)
+## Slide 6 — Conclusion (35 seconds)
 
 - Demonstrate final results and leaderboard.
 - Explain remaining limitations honestly.
 - Identify the most important engineering improvements.
 - Show the website and executable download.
 
-Total planned duration: 300 seconds.
+Total planned sections: 250 seconds; contingency: 50 seconds.
 
 Speaker allocation and rehearsal require team confirmation.

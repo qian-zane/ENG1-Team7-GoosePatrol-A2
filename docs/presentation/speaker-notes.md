@@ -1,63 +1,78 @@
 # Goose Patrol — Presentation speaker notes
 
-## Slide 1
+Team 7 (Nuketown)
 
-25 seconds
+Planned speaking and demonstration sections: 250 seconds.
+Additional contingency: 50 seconds.
 
-We are Team 7, Nuketown. Our task was to extend the Goose Patrol game inherited from Team 2. Rather than replacing the original implementation, we retained its working foundations and developed additional gameplay, usability and software quality improvements. Our approach focused on preserving the non-violent campus theme while producing a more complete, testable and maintainable game.
+## Section 1 — Product introduction
 
-## Slide 2
+20 seconds
 
-50 seconds
+Imagine crossing a university campus where the biggest challenge is not your next lecture, but a hungry flock of geese.
 
-The expanded campus provides more space for exploration and tactical decisions. Players encounter different waves of geese depending on their chosen difficulty. Collectible items, spatial events and the supply station provide additional ways to manage resources.
+We are Team 7, Nuketown. Goose Patrol turns a familiar campus into a playful, non-violent challenge built around exploration, resource management and tactical decisions.
 
-We also introduced an interactive tutorial, improved radar feedback and an optional secret garden challenge. Scoring and achievements provide feedback on performance, while local leaderboards allow players to compare results across sessions.
+## Section 2 — Gameplay experience
 
-These features extend the inherited requirements without changing the central objective of feeding geese. The screenshots show the actual version 1.7.3 executable. The additional mechanics are intended to support the original gameplay rather than replace it.
+60 seconds
 
-## Slide 3
+Players explore an expanded campus, collect supplies and feed increasingly challenging waves of geese.
 
-45 seconds
+Different difficulty settings offer different challenges. The interactive tutorial introduces the controls, while the radar and targeting feedback help players make decisions under pressure.
 
-We retained the existing Java and libGDX architecture, but extracted responsibilities where doing so improved testability. Scoring, achievements and round outcomes are separated from rendering. World boundaries and spawn validation are centralised, while feeding previews share targeting logic with actual item execution.
+Hidden events, intermittent weather and the secret garden introduce variety beyond the main objective.
 
-Leaderboard ranking is separated from local persistence. We also replaced injury-oriented mechanics with composure pressure to preserve the non-violent design.
+Scores, achievements and persistent local rankings encourage players to return and improve their performance.
 
-GameScreen remains a substantial integration component. Further decomposition could improve maintainability, but extensive late refactoring would introduce regression risk. Our priority was targeted improvement rather than unnecessary architectural replacement.
+These mechanics create a richer experience while preserving the original feeding-based gameplay.
 
-## Slide 4
-
-50 seconds
-
-The latest candidate, version 1.7.4, passed all 732 automated tests, achieving 91.57 percent line coverage and 76.93 percent branch coverage. Eight targeted developer manual checks also passed.
-
-An earlier regression run exposed two outdated interface assertions. We updated the expected tooltip and warning text following intentional interface changes, rather than deleting the failing tests.
-
-The published version 1.7.3 passed automated platform checks on Windows, macOS and Ubuntu using Java 17. The deployment pipeline also checks that the website distributes the approved release executable.
-
-Coverage and passing tests provide useful evidence, but they do not establish complete requirement acceptance or guarantee the absence of runtime defects.
-
-## Slide 5
-
-55 seconds
-
-Our formative evaluation combines observed gameplay with participant questionnaires. Five completed questionnaires are currently recorded. All five respondents were new to Goose Patrol and considered the difficulty appropriate.
-
-Mean enjoyment was 4.6 out of five, but learning controls scored 3.4 and understanding item and event effects scored 3.0. These results suggest that onboarding and feedback remain important areas for improvement.
-
-Two participants reported that interface elements obstructed the supply station. Version 1.7.3 therefore revised its placement and label while retaining the original resupply interaction.
-
-The screenshot shows the revised tutorial placement. Developer visual checks and automated regression tests support the correction, but independent retesting is still required. Two further completed participant evaluations are required. Exact evaluation patch versions were not recorded.
-
-## Slide 6
+## Section 3 — Architecture and extensibility
 
 45 seconds
 
-The project now has an expanded playable game, a versioned executable, automated verification and supporting engineering documentation. The website distributes the same verified executable as the release.
+Our engineering approach was to extend the inherited system rather than rewrite it.
 
-Our principal engineering achievement is extending an inherited system while preserving its working foundations and making important gameplay logic easier to test.
+Scoring and achievements are separated from rendering, targeting logic is shared between previews and item execution, and leaderboard storage is separated from ranking.
 
-There are still limitations. Independent usability acceptance, outstanding licensing obligations and sustained runtime verification require further work. The optional token economy was not implemented.
+These decisions make important behaviours easier to test and support future extensions, such as additional items and events.
 
-The project website provides access to the executable and supporting evidence. Our final priority is to complete the remaining acceptance activities and ensure that the submitted documents accurately represent the delivered system.
+We also replaced injury-oriented mechanics with composure pressure, preserving the non-violent theme without removing challenge. Some catalogue registration is still required when adding items.
+
+## Section 4 — Engineering quality
+
+45 seconds
+
+Our version 1.7.4 candidate passed all 732 automated tests, with 91.57 percent line coverage and 76.93 percent branch coverage.
+
+Java 17 automated checks passed on Windows, Intel macOS and Ubuntu. Eighteen manual acceptance cases were also reported as passed by a developer.
+
+When interface changes caused two earlier tests to fail, we reviewed and corrected the obsolete assertions rather than removing the tests.
+
+These results support confidence in the software, although complete requirement acceptance and independent runtime verification remain separate activities.
+
+## Section 5 — User feedback
+
+45 seconds
+
+We used observed gameplay and questionnaires to understand the player experience.
+
+Five completed questionnaires currently give an average enjoyment rating of 4.6 out of five. Controls and item effects received lower ratings.
+
+Two participants reported that interface elements obstructed the supply station. We responded by revising its placement and moving the label.
+
+Developer verification supports this correction, but independent retesting remains outstanding. Further participant evaluation is planned before submission.
+
+## Section 6 — Product value and conclusion
+
+35 seconds
+
+Goose Patrol offers an accessible campus-themed experience with opportunities for exploration, mastery and repeat play.
+
+Its modular gameplay systems provide a foundation for future content, while automated verification and controlled releases support continued development.
+
+The published executable and supporting evidence are available through our project website.
+
+Remaining acceptance and licensing limitations are documented. Our aim is a game that is enjoyable to play and practical to maintain.
+
+Thank you.
