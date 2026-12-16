@@ -39,12 +39,14 @@ automated checks passed. The published website JAR matches
 the v1.7.3 release artifact byte for byte. PR deployment
 was correctly skipped.
 
-An earlier PR72 macOS job was cancelled before test execution.
-This was not an observed test failure. Automated platform
-verification does not replace interactive runtime acceptance.
+PR72 macOS ARM64 jobs were cancelled before runner allocation.
+GitHub reported capacity constraints; no tests executed.
+Switching to macos-15-intel resolved the issue: Ubuntu,
+Windows and Intel macOS checks passed for commit 48f8a3d.
+Automated checks do not replace graphical runtime acceptance.
 
 **Implementation evidence:**
 [Workflow source](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/main/.github/workflows);
 [PR73 correction](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pull/73);
 [PR74 platform results](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/49283956180);
-[PR74 integration](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pull/74).
+[PR72 final platform results](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/49684369558).

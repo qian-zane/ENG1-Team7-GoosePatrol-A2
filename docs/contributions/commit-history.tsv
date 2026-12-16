@@ -1,495 +1,501 @@
-f19825d	2026-12-15	Qian Cao	Integrate licensing evidence and synchronise presentation notes
-3a4e9a9	2026-12-15	Qian Cao	Document verified external dependency loading
-8766a13	2026-12-15	Qian Cao	Record team artwork authorship and upstream permission evidence
-f7ba7f6	2026-12-15	Qian Cao	Synchronise generated asset manifest
-801b98b	2026-12-15	Qian Cao	Record rebuilt candidate checksum and bundled licence verification
-9fd30f1	2026-12-15	Qian Cao	Refresh individual contribution evidence
-513c013	2026-12-15	Qian Cao	Consolidate final delivery planning and acceptance dependencies
-a8a4319	2026-12-15	Qian Cao	Align presentation narration with candidate verification
-229339b	2026-12-15	Qian Cao	Consolidate licensing evidence and final report verification
-9280351	2026-12-15	Qian Cao	Integrate FreeType and OpenAL third-party distribution notices
-f950de7	2026-12-15	Qian Cao	Record exact FreeType licensing provenance
-d90d78b	2026-12-15	Qian Cao	Archive upstream OpenAL Soft licence for LWJGL 3.4.3
-d980554	2026-12-15	Qian Cao	Fix candidate manual evidence resource placeholder
-854519f	2026-12-15	Qian Cao	Integrate candidate manual evidence and combined requirement traceability
-aed7686	2026-12-15	Qian Cao	Improve architecture report readability with focused diagram views
-aaf9d5c	2026-12-15	Qian Cao	Expand evaluation methodology and report observed gameplay outcomes
-12f05b4	2026-12-15	Qian Cao	Record successful v1.7.4 developer manual acceptance
-003af82	2026-12-15	Qian Cao	Align presentation with candidate verification and record delivery status
-2ccc399	2026-12-15	Qian Cao	Publish candidate verification resources and document residual licensing risks
-c7fdcee	2026-12-15	Qian Cao	Verify candidate requirement mappings against actual JUnit results
-02b8cda	2026-12-15	Qian Cao	Synchronise candidate regression and requirement evidence
-2059bb6	2026-12-15	Qian Cao	Establish v1.7.4 candidate with verified regression evidence
-4c53561	2026-12-15	Qian Cao	Repair historical website navigation
-a1f025b	2026-12-15	Qian Cao	Refine report pagination and remove redundant text
-4b74884	2026-12-15	Qian Cao	Consolidate A2 reports and align verification and licensing evidence
-9e33c61	2026-12-15	Qian Cao	Record remaining asset provenance and archive dependency sources
-5864efe	2026-12-15	Qian Cao	Correct bundled default font attribution
-eb9d96c	2026-12-15	Qian Cao	Replace legacy branding and flap audio and correct screenshot orientation
-55bdf94	2026-12-15	Qian Cao	Update asset register with verified inherited provenance
-c7c2237	2026-12-15	Qian Cao	Verify inherited asset provenance and dependency licence headers
-3444599	2026-12-15	Qian Cao	Archive v1.7.3 release verification and finalise review packaging
-857dc3c	2026-12-15	Qian Cao	Update individual contribution evidence for final review
-1ee4fa1	2026-12-15	Qian Cao	Prepare six-slide assessment presentation and speaker notes
-5b8770a	2026-12-15	Qian Cao	Include six verified gameplay screenshots in repository
-0ee6b32	2026-12-15	Qian Cao	Publish verified v1.7.3 gameplay gallery
-1e6ca78	2026-12-15	Qian Cao	Synchronise submission tooling and reports with verified v1.7.3 baseline
-a8b1bf5	2026-12-15	Qian Cao	Publish verified release evidence and conditional website navigation
-9e42707	2026-12-15	Qian Cao	Clarify asset redistribution restrictions and AI provenance
-5b1d6cc	2026-12-15	Qian Cao	Strengthen A1 comparison and document dependency versions and limitations
-54365eb	2026-12-15	Qian Cao	Record measured macOS runtime stability and memory observations
-3161512	2026-12-15	Qian Cao	Strengthen test completeness analysis and historical regression evidence
-498bf44	2026-12-15	Qian Cao	Improve report layout and requirement-level automated test traceability
-d42bf22	2026-12-15	Qian Cao	Synchronise A2 reports with verified v1.7.3 release and evaluation evidence
-477db86	2026-12-14	Qian Cao	Merge remote-tracking branch 'origin/main' into docs/a2-final-delivery-review
-de60550	2026-12-14	Qian Cao	Merge pull request #74 from qian-zane/release/v1.7.3
-17fb86c	2026-12-14	Qian Cao	Prepare v1.7.3 with verified regression results
-fafc47f	2026-12-14	Qian Cao	Fix tutorial supply location and preserve resupply progress visibility
-c1a0b0c	2026-12-14	Qian Cao	Prepare v1.7.3 with verified regression results
-0f0dac7	2026-12-14	Qian Cao	Fix tutorial supply location and preserve resupply progress visibility
-4fe25fd	2026-12-10	Qian Cao	docs: prepare presentation contribution evidence and review submission packaging
-3a55cc3	2026-12-10	Qian Cao	docs: consolidate assessment reports and final delivery readiness
-c531552	2026-12-10	Qian Cao	docs: integrate verified report previews and reconcile release baselines
-402642a	2026-12-10	Qian Cao	docs: align implementation testing and CI reports with assessment criteria
-01d45ef	2026-12-10	Qian Cao	docs: restructure Change2 and provide conditional verification links
-bb8333e	2026-12-10	Qian Cao	docs: refine requirement test mappings and manual acceptance plan
-1017696	2026-12-10	Qian Cao	docs: audit requirement test mappings and result boundary protection
-dfa6b80	2026-12-10	Qian Cao	docs: preserve detailed A2 source and executed test evidence
-813198f	2026-12-10	Qian Cao	docs: annotate A2 source changes and preserve inheritance traceability
-b2077cb	2026-12-10	Qian Cao	docs: reconcile report versions and prepare final review checklist
-3f4afbd	2026-12-10	Qian Cao	docs: reconcile CI2 and Test2 with published v1.7.2 evidence
-0fa8397	2026-12-10	Qian Cao	evidence: verify identical live and release artifacts
-af31d4b	2026-12-10	Qian Cao	Merge branch 'main' into docs/a2-final-delivery-review
-cc86bda	2026-12-10	Qian Cao	Merge pull request #73 from qian-zane/fix/v172-release-download
-4431bf8	2026-12-10	Qian Cao	Use verified release artifact for v1.7.2 website downloads
-037835c	2026-12-10	Qian Cao	fix: pin website release artifact and consolidate acceptance evidence
-07ed499	2026-12-10	Qian Cao	test: compare deployed artifacts and inventory acceptance evidence
-7b21e5b	2026-12-10	Qian Cao	docs: prepare final A2 acceptance and evaluation review
-92407e6	2026-12-10	Qian Cao	Merge pull request #71 from qian-zane/feature/dynamic-rain-clouds
-b4cc34c	2026-12-10	Qian Cao	docs: integrate gameplay gallery and refine report pagination
-a7e9fae	2026-12-10	Qian Cao	evidence: preserve actual v1.7.2 gameplay screenshots
-c143a31	2026-12-10	Qian Cao	docs: capture v1.7.2 gameplay evidence and improve report pagination
-99392a6	2026-12-10	Qian Cao	docs: synchronise rendered architecture and user requirement mappings
-9a14b8b	2026-12-10	Qian Cao	docs: reconcile v1.7.2 verification and delivery records
-24a5b56	2026-12-10	Qian Cao	docs: generate and audit v1.7.2 report previews
-3151fd8	2026-12-10	Qian Cao	docs: synchronise weather architecture traceability and coverage
-c32d8eb	2026-12-10	Qian Cao	docs(evidence): archive v1.7.2 package and website verification
-42c0e5a	2026-12-10	Qian Cao	chore: synchronise v1.7.2 packaging website and A2 reports
-da29865	2026-12-10	Qian Cao	docs(evidence): record v1.7.2 weather validation
-91b35bd	2026-12-10	Qian Cao	feat(weather): add intermittent campus storm cloud
-f2b2a02	2026-12-10	Qian Cao	Archive correctly versioned candidate package evidence
-6166f66	2026-12-10	Qian Cao	Set candidate version 1.7.1 and include verified asset attribution
-be46722	2026-12-10	Qian Cao	Record campus candidate executable and developer acceptance evidence
-0a7a296	2026-12-10	Qian Cao	Synchronise campus architecture traceability reports and verification evidence
-857ee81	2026-12-10	Qian Cao	Archive 723-test regression evidence and contribution records
-ab10455	2026-12-10	Qian Cao	Strengthen campus and secret garden integration regression coverage
-2d7809b	2026-12-10	Qian Cao	Archive campus expansion regression evidence and development history
-23d5c62	2026-12-10	Qian Cao	Expand campus and introduce interactive hidden events and secret garden challenge
-9937ff6	2026-12-09	Qian Cao	Refresh full and compact architecture diagrams for v1.7.1
-4e383e4	2026-12-09	Qian Cao	Refresh full and compact architecture diagrams for v1.7.1
-106ee4f	2026-12-09	Qian Cao	Synchronise architecture reports and contribution evidence for v1.7.1
-7a9fab9	2026-12-09	Qian Cao	Archive v1.7.1 regression evidence and development history
-69f0e9e	2026-12-09	Qian Cao	Refine feeding previews and seven-stage tutorial with regression coverage
-1dc0b1b	2026-12-09	Qian Cao	Improve composure warnings inventory guidance and aiming feedback
-1a0557d	2026-12-09	Qian Cao	Refine tutorial arrows keycaps and radar layout
-243a314	2026-12-09	Qian Cao	Add directional tutorial guidance and live control highlights
-374193e	2026-12-09	Qian Cao	Teach resupply at the standard campus supply location
-f4653bd	2026-12-09	Qian Cao	Expand tutorial into six interactive training stages
-85f93e1	2026-12-09	Qian Cao	Improve tutorial visibility and onboarding after user evaluation
-204fee5	2026-12-09	Qian Cao	Merge pull request #69 from qian-zane/fix/goose-rain-side-lanes
-2a0a947	2026-12-09	Qian Cao	Restrict decorative goose rain to side margins
-4178e49	2026-12-08	Qian Cao	Merge pull request #68 from qian-zane/fix/website-goose-rain-layout
-b3ad2f6	2026-12-08	Qian Cao	Prevent goose rain from breaking generated document layouts
-be709ca	2026-12-08	Qian Cao	Merge pull request #67 from qian-zane/fix/changelog-rendered-links
-c855f8a	2026-12-08	Qian Cao	Correct rendered changelog evidence URLs
-65a2e47	2026-12-08	Qian Cao	Merge pull request #66 from qian-zane/fix/changelog-evidence-links
-2a6c74d	2026-12-08	Qian Cao	Fix changelog evidence links for public website
-f7732da	2026-12-08	Qian Cao	Merge pull request #62 from qian-zane/feature/website-goose-rain
-8ef2b79	2026-12-08	Qian Cao	Merge remote-tracking branch 'origin/main' into feature/website-goose-rain
-f755282	2026-12-08	Qian Cao	Merge pull request #65 from qian-zane/docs/changelog-milestone-dates
-951366e	2026-12-08	Qian Cao	Add historical development milestone dates
-bf3085a	2026-12-08	Qian Cao	Merge pull request #64 from qian-zane/docs/v1.7-final-delivery
-8083810	2026-12-08	Qian Cao	Improve report pagination and align candidate verification evidence
-dcda766	2026-12-08	Qian Cao	Record final candidate coverage and persistence in reports
-187dde1	2026-12-08	Qian Cao	Archive v1.7.0 candidate verification evidence
-2f2f103	2026-12-08	Qian Cao	Prepare v1.7.0 candidate and verify leaderboard persistence
-af78460	2026-12-08	Qian Cao	Synchronise A2 reports, architecture and gameplay guidance
-5b4f611	2026-12-08	Qian Cao	Merge remote-tracking branch 'origin/docs/final-report-consolidation' into docs/v1.7-final-delivery
-ea45b81	2026-12-08	Qian Cao	Finalise gameplay controls and developer acceptance evidence
-7d06693	2026-12-08	Qian Cao	Record successful cross-platform CI verification
-7e3cbcc	2026-12-08	Qian Cao	Complete regression testing with over 90 percent line coverage
-23263ba	2026-12-08	Qian Cao	Verify tactical radar and targeting feedback
-ca1864d	2026-12-08	Qian Cao	Add targeted navigation and rendering regression tests
-7b3e25b	2026-12-08	Qian Cao	Improve goose navigation, player animation and tactical radar
-91b861c	2026-12-08	Qian Cao	Add interactive tutorial, inventory grouping and tactical resupply
-3455b74	2026-12-08	Qian Cao	Improve round statistics and difficulty-aware help
-622bdcb	2026-12-08	Qian Cao	Add difficulty-specific wave schedules and regression tests
-52c8249	2026-12-08	Qian Cao	Enhance website with interactive pixel goose rain
-4161dee	2026-12-08	Qian Cao	docs: consolidate A2 reports and evidence for team review
-052c373	2026-12-08	Qian Cao	Merge pull request #60 from qian-zane/docs/licensing-provenance
-8e85a06	2026-12-08	Qian Cao	docs: verify asset provenance and dependency licence metadata
-d237545	2026-12-08	Qian Cao	Merge pull request #59 from qian-zane/maintenance/ci-traceability
-aff825b	2026-12-08	Qian Cao	maintenance: update CI and reconcile A2 traceability
-c5b5d9f	2026-12-08	Qian Cao	Merge pull request #58 from qian-zane/website/remove-mini-game
-0e4ce0c	2026-12-08	Qian Cao	website: remove standalone feeding demonstration
-b314c4b	2026-12-08	Qian Cao	Merge pull request #57 from qian-zane/release/v1.6.0
-cec9b1c	2026-12-08	Qian Cao	release: prepare v1.6.0 with complete development history
-7c76392	2026-12-08	Qian Cao	Merge pull request #56 from qian-zane/feature/gameplay-balance
-cde7461	2026-12-08	Qian Cao	feat: refine gameplay balance and usability feedback
-0917ee8	2026-12-08	Qian Cao	feat: balance starting inventory and feeding ranges by difficulty
-db84468	2026-12-08	Qian Cao	Merge pull request #55 from qian-zane/feature/persistent-leaderboards
-7ef9836	2026-12-08	Qian Cao	feat: persist difficulty leaderboards across sessions
-9a85be7	2026-12-08	Qian Cao	Merge pull request #54 from qian-zane/fix/menu-wasd-navigation
-f59de1f	2026-12-08	Qian Cao	fix: support WASD navigation in main menu
-569c394	2026-12-08	Qian Cao	Merge pull request #53 from qian-zane/docs/latest-verification-sync
-e58c129	2026-12-08	Qian Cao	docs: synchronise A2 drafts with latest verified baseline
-48b084d	2026-12-08	Qian Cao	Merge pull request #52 from qian-zane/quality/coverage-improvements
-6413690	2026-12-08	Qian Cao	test: expand gameplay and menu integration coverage to 88 percent
-6545faa	2026-12-08	Qian Cao	test: verify resources and legacy events with 85 percent line coverage
-0611482	2026-12-08	Qian Cao	test: verify score submission and achieve 83 percent line coverage
-301174e	2026-12-08	Qian Cao	test: verify core gameplay lifecycle and round outcomes
-fd0a0ad	2026-12-08	Qian Cao	test: verify gameplay feedback and record 60 percent coverage
-a4aad22	2026-12-08	Qian Cao	test: verify menu interactions and screen navigation
-53d2cc6	2026-12-07	Qian Cao	test: expand UI audio and screen lifecycle coverage
-278a056	2026-12-07	Qian Cao	test: consolidate release verification and requirement evidence
-a9ad9e2	2026-12-07	Qian Cao	test: improve movement input and UI scaling coverage
-0f12b7b	2026-12-07	Qian Cao	Merge pull request #51 from qian-zane/quality/a2-final-improvements
-dece4b7	2026-12-07	Qian Cao	refactor: improve item extensibility and integration verification
-2294372	2026-12-07	Qian Cao	test: strengthen regression coverage and release verification
-8dbf334	2026-12-07	Qian Cao	Merge pull request #50 from qian-zane/docs/evaluation-baseline-v2
-604d49d	2026-12-07	Qian Cao	Merge remote-tracking branch 'origin/main' into docs/evaluation-baseline-v2
-799e64b	2026-12-07	Qian Cao	Merge pull request #49 from qian-zane/docs/asset-licensing
-ea7b9ef	2026-12-07	Qian Cao	Merge main into licensing review and reconcile implementation evidence
-9f38b8f	2026-12-07	Qian Cao	docs: consolidate A2 reports and evaluation baseline
-442c5b6	2026-12-07	Qian Cao	Merge pull request #48 from qian-zane/feature/boss-goose
-c942f55	2026-12-07	Qian Cao	docs: record boss development and verification evidence
-1ebaab6	2026-12-07	Qian Cao	feat: add boss geese, feeding indicators and stacked pressure
-16a202d	2026-12-07	jtj534-cyber	Update asset licensing review and Impl2.
-f997ba9	2026-12-07	Qian Cao	Merge pull request #47 from qian-zane/feature/round-playtime
-aaa90a1	2026-12-07	Qian Cao	Add active round playtime to end screen
-1d97d81	2026-12-07	Qian Cao	Merge pull request #46 from qian-zane/fix/depleted-item-tooltip
-2a3a615	2026-12-07	Qian Cao	Fix misleading tooltip for depleted inventory items
-5a1a802	2026-12-07	Qian Cao	Merge pull request #43 from qian-zane/fix/frozen-peas-radius
-906232f	2026-12-07	jtj534-cyber	Fix GameScreen Frozen Peas call 2.
-3099384	2026-12-07	jtj534-cyber	Fix Frozen Peas radius and add regression tests
-b78efec	2026-12-04	Qian Cao	Merge pull request #42 from qian-zane/feature/website-sage-interactive
-abf0a36	2026-12-04	Qian Cao	Polish website with sage theme and interactive goose challenge
-89216c0	2026-12-04	Qian Cao	Merge pull request #41 from qian-zane/docs/final-organisation
-5cf52c5	2026-12-04	Qian Cao	Clarify repository structure and assessment navigation
-4acf043	2026-12-04	Qian Cao	Improve report typography and link assessment evidence
-0c79d3d	2026-12-04	Qian Cao	Refine report limits and consolidate release verification
-f143a49	2026-12-04	Qian Cao	Strengthen A2 design rationale and assessment traceability
-c955f1a	2026-12-04	Qian Cao	Align assessment reports with evaluation version and CI evidence
-4ff3cf9	2026-12-04	Qian Cao	Consolidate evaluation verification and assessment evidence
-3238b72	2026-12-04	Qian Cao	Organise assessment documentation and index historical evidence
-34d3d3a	2026-12-04	Qian Cao	Merge pull request #39 from qian-zane/feature/expanded-items
-2a5ac25	2026-12-04	Qian Cao	Merge pull request #40 from qian-zane/fix/nonviolent-gameplay
-c0741b5	2026-12-04	Qian Cao	Align architecture diagrams with nonviolent gameplay
-1977e97	2026-12-04	Qian Cao	Improve licensing evidence and preserve inherited deliverable links
-f57634b	2026-12-04	Qian Cao	Consolidate inherited requirements and document outstanding acceptance decisions
-ad1997c	2026-12-04	Qian Cao	Improve report generation and requirements completeness checks
-1eb0fa7	2026-12-04	Qian Cao	Record item extensibility regression results
-68f761c	2026-12-04	Qian Cao	Add reproducible class-level coverage analysis
-38369e7	2026-12-04	Qian Cao	Verify polymorphic item extension and document remaining design limitations
-3be9ef0	2026-12-04	Qian Cao	Audit inherited quality requirements and specification completeness
-c47ff2a	2026-12-04	Qian Cao	Align evaluation protocol with composure mechanics and acceptance criteria
-6829502	2026-12-04	Qian Cao	Enable integration checks for stacked development pull requests
-a23d2f2	2026-12-04	Qian Cao	Index latest corrective development verification
-883137b	2026-12-04	Qian Cao	Record post-correction automated verification
-590d3a2	2026-12-04	Qian Cao	Document requirements-driven corrective design and update architecture evidence
-f18db5b	2026-12-04	Qian Cao	Align pressure mechanics terminology and preserve regression evidence
-cdd9064	2026-12-04	Qian Cao	Refine nonviolent gameplay feedback and improve keyboard accessibility
-a4ef530	2026-12-04	Qian Cao	Identify inherited non-violence constraint and corrective design
-9e0212a	2026-12-04	Qian Cao	Link integrated regression evidence to requirement traceability
-e68ff8d	2026-12-04	Qian Cao	Reconcile assessment reports with verified implementation evidence
-c905867	2026-12-04	Qian Cao	Consolidate verified results and establish report generation tooling
-c45b284	2026-12-04	Qian Cao	Define consistent usability evaluation rating criteria
-d4474cd	2026-12-04	Qian Cao	Add report-ready architecture diagrams and clean-build evidence
-537e5bc	2026-12-04	Qian Cao	Consolidate architecture and integrated verification evidence
-50e366c	2026-12-04	Qian Cao	Extend radar and hidden event boundary verification
-76b0712	2026-12-04	Qian Cao	Add repeatable development release readiness checks
-91a4a20	2026-12-04	Qian Cao	Document cross-platform verification strategy
-5289f93	2026-12-04	Qian Cao	Add Java 17 cross-platform build verification
-d36f2d7	2026-12-04	Qian Cao	Clarify asset provenance and outstanding licence obligations
-7d99ba1	2026-12-04	Qian Cao	Record integrated issue acceptance status
-e811732	2026-12-04	Qian Cao	Prepare updated requirements specification
-8396f37	2026-12-04	Qian Cao	Prepare updated architecture report and rendered design views
-84ff4d8	2026-12-04	Qian Cao	Complete implementation draft and synchronise assessment evidence
-0743b29	2026-12-04	Qian Cao	Complete implementation draft and synchronise verification documentation
-2140bee	2026-12-04	Qian Cao	Extend architecture class view and record test suite evidence
-fa91ef0	2026-12-04	Qian Cao	Record 361 passing automated tests
-1086f7b	2026-12-04	Qian Cao	Add assessment submission readiness checklist
-8dbec2e	2026-12-04	Qian Cao	Prepare task-based user evaluation and evidence templates
-49bfdde	2026-12-04	Qian Cao	Extend inherited risk register for Assessment 2
-c3b792c	2026-12-04	Qian Cao	Synchronise assessment report drafts with integrated implementation
-9f6fe57	2026-12-04	Qian Cao	Update architecture diagrams and report publication triggers
-ca36dc5	2026-12-04	Qian Cao	Review asset licensing and update integrated architecture and project schedule
-2234691	2026-12-04	Qian Cao	Record integrated gameplay manual regression results
-f3bff3d	2026-12-04	Qian Cao	Update A2 traceability contributions asset register and test evidence publishing
-c98eb5a	2026-12-04	Qian Cao	Integrate tested round outcome logic into gameplay
-83be41b	2026-12-04	Qian Cao	Normalise simultaneous movement inputs and test directional boundaries
-24e9c03	2026-12-04	Qian Cao	Extract round outcome decisions and verify terminal state precedence
-2917614	2026-12-04	Qian Cao	Verify map dimensions wave generation and timer boundaries
-1b01134	2026-12-04	Qian Cao	Improve goose lifecycle and wave consistency with integration tests
-b101be2	2026-12-04	Qian Cao	Record verified 294-test clean build
-3a97f89	2026-12-04	Qian Cao	Expand timer movement and audio boundary tests
-bf0cb82	2026-12-04	Qian Cao	Fix leaderboard input and result screen layout
-910a41e	2026-12-04	Qian Cao	Add tactical radar and directional charge warnings
-762cb23	2026-12-04	Qian Cao	Improve audio accessibility, pause menu and combat balance
-bceb277	2026-12-04	Qian Cao	Implement difficulty selection, main menu and pause navigation
-3dda6f9	2026-12-04	Qian Cao	Record cumulative gameplay development history
-45b08d0	2026-12-04	Qian Cao	Extend hidden events, leaderboard and duck achievements
-3bfdf57	2026-12-04	Qian Cao	Update cumulative development evidence
-02da7ab	2026-12-04	Qian Cao	Improve movement collision, sprint stamina and attack direction
-0e32a50	2026-12-04	Qian Cao	Automate cumulative A2 development history
-70cae2a	2026-12-04	Qian Cao	Add gameplay screenshot capture and evidence documentation
-36e1116	2026-12-04	Qian Cao	Document gameplay and UI design iterations
-bdd7698	2026-12-04	Qian Cao	Implement expanded items, goose attacks, player vitals and responsive HUD
-c9d7305	2026-12-04	Qian Cao	Implement expanded inventory and temporary gameplay effects
-c0c4297	2026-12-04	Qian Cao	Merge pull request #38 from qian-zane/feature/inventory-selection
-3e6cbc3	2026-12-04	Qian Cao	Extend inventory selection and add regression tests
-9b04d60	2026-12-04	Qian Cao	Merge pull request #37 from qian-zane/docs/architecture2-development
-7e86aa5	2026-12-04	Qian Cao	Document A2 architecture evolution and implemented interfaces
-d7f3241	2026-12-04	Qian Cao	Merge pull request #36 from qian-zane/feature/map-boundaries-spawn
-70501e9	2026-12-04	Qian Cao	Implement dynamic map boundaries and safe spawn infrastructure
-ee4358c	2026-12-04	Qian Cao	Merge pull request #35 from qian-zane/docs/a2-testing-contribution-evidence
-9fe9833	2026-12-04	Qian Cao	Record manual acceptance testing and A2 contribution evidence
-71832ea	2026-12-04	Qian Cao	Merge pull request #34 from qian-zane/docs/a2-traceability-handover
-a6c7541	2026-12-04	Qian Cao	Link verified requirements to test evidence and document leaderboard handover
-83efd38	2026-12-04	Qian Cao	Merge pull request #33 from qian-zane/docs/a2-report-drafts
-776ad1e	2026-12-04	Qian Cao	Draft A2 planning CI and change reports with test evidence
-3b0c61a	2026-12-04	Qian Cao	Merge pull request #32 from qian-zane/test/scoring-achievement-boundaries
-a0ca635	2026-12-04	Qian Cao	Merge remote-tracking branch 'origin/main' into test/scoring-achievement-boundaries
-105eb8a	2026-12-04	Qian Cao	Merge pull request #31 from qian-zane/docs/a2-progress-evidence
-d8cfb43	2026-12-04	Qian Cao	Expand scoring achievement and leaderboard boundary tests
-23d1b22	2026-12-04	Qian Cao	Record A2 integration baseline and December progress review
-7c66362	2026-12-02	Qian Cao	Merge pull request #30 from qian-zane/feature/scoring-achievements
-063aa06	2026-12-02	Qian Cao	Merge branch 'main' into feature/scoring-achievements
-f025854	2026-12-02	Qian Cao	Merge pull request #4 from qian-zane/docs/architecture-a2
-d793cb0	2026-12-02	Qian Cao	Merge branch 'main' into docs/architecture-a2
-daad982	2026-12-02	Qian Cao	Merge pull request #3 from qian-zane/docs/requirements-a2
-8043403	2026-12-01	Qian Cao	Integrate round scoring and achievements into gameplay
-c5d0d07	2026-12-01	Qian Cao	Implement top-five leaderboard with validation and unit tests
-d0c24c9	2026-12-01	Qian Cao	Implement scoring and achievement systems with unit tests
-0c1ee0b	2026-12-01	Qian Cao	Document proposed module integration contracts
-329468c	2026-12-01	Qian Cao	Define proposed A2 architecture and module responsibilities
-58b7c1a	2026-12-01	Qian Cao	Establish A2 requirements register and traceability
-89d9494	2026-12-01	Qian Cao	Merge pull request #2 from qian-zane/feature/a2-website
-4f73853	2026-12-01	Qian Cao	Merge branch 'main' into feature/a2-website
-7ba3e09	2026-12-01	Qian Cao	Merge pull request #1 from qian-zane/setup/ci
-a0945b2	2026-11-30	Qian Cao	Extend inherited website for Team 7 Assessment 2
-3ce1189	2026-11-30	Qian Cao	Add A2 continuous integration and JaCoCo coverage
-47c8333	2026-11-15	Ahmet Ege Baykoz	Merge pull request #96 from E26180/website/final
-ac6ffbe	2026-11-15	Ahmet Ege Baykoz	Add the team's diagram versions and Gantt snapshot to the website
-fd1b7bf	2026-11-10	Ahmet Ege Baykoz	Show the team's own diagrams and plan snapshots on the website
-c67cf03	2026-11-15	AlzYaPal	Merge pull request #95 from E26180/feature/hidden-event
-217ab1e	2026-11-15	AlzYaPal	Arch1 and Impl1
-2ccaa9a	2026-11-15	AlzYaPal	Merge pull request #94 from E26180/feature/hidden-event
-1689fb0	2026-11-15	AlzYaPal	3 feed per goose
-80113c3	2026-11-15	Ahmet Ege Baykoz	Merge pull request #93 from E26180/fix/speed-event-reset
-9b33752	2026-11-15	Ahmet Ege Baykoz	Stop speed event resetting geese every frame
-5f1d49e	2026-11-15	Ahmet Ege Baykoz	Merge pull request #92 from E26180/feature/end-screen
-134d5c6	2026-11-15	Ahmet Ege Baykoz	Merge branch 'main' of https://github.com/E26180/ENG1-GoosePatrol-TeamN
-4020d81	2026-11-15	Ahmet Ege Baykoz	Add pause instructions and correct hidden event positions and triggers
-c487e7d	2026-11-15	AlzYaPal	Merge pull request #91 from E26180/feature/hidden-event
-a8e88d0	2026-11-15	AlzYaPal	Merge pull request #90 from E26180/feature/hidden-event
-8769004	2026-11-15	AlzYaPal	Removed Plan1.docx
-cb4e91c	2026-11-15	AlzYaPal	Goose Speed event update
-56ea903	2026-11-15	AlzYaPal	Tripled activation radius
-055b980	2026-11-15	Ahmet Ege Baykoz	Merge pull request #89 from E26180/feature/end-screen
-60f6508	2026-11-15	Ahmet Ege Baykoz	Merge branch 'main' of https://github.com/E26180/ENG1-GoosePatrol-TeamN
-b38c24c	2026-11-15	Ahmet Ege Baykoz	Last small touches
-412ca50	2026-11-15	AlzYaPal	Merge pull request #88 from E26180/feature/hidden-event
-70d240a	2026-11-15	AlzYaPal	Merge branch 'main' into feature/hidden-event
-bdf3d49	2026-11-15	AlzYaPal	Merge pull request #87 from E26180/feature/end-screen
-43cbeac	2026-11-15	Ahmet Ege Baykoz	Merge branch 'main' of https://github.com/E26180/ENG1-GoosePatrol-TeamN
-4f9e576	2026-11-15	AlzYaPal	Quick changes
-5aa7d15	2026-11-15	Ahmet Ege Baykoz	feat add finishing touches.
-1db2205	2026-11-15	AlzYaPal	Merge pull request #86 from E26180/feature/hidden-event
-ccf6d08	2026-11-15	AlzYaPal	More Events
-78b1072	2026-11-15	Ahmet Ege Baykoz	Merge pull request #85 from E26180/feature/end-screen
-7a1be90	2026-11-15	Ahmet Ege Baykoz	Revert PR #84 to restore compatible player implementation
-dea65b4	2026-11-15	Kevin Yu	Merge pull request #84 from E26180/feature/mechanics
-ca86b9c	2026-11-15	Kevin	Merge branch 'main' of https://github.com/E26180/ENG1-GoosePatrol-TeamN into feature/mechanics
-7dc8aaf	2026-11-15	Kevin	Player batch - please test the actual bounds of the polygon region for the player
-87b9e91	2026-11-15	AlzYaPal	Merge pull request #83 from E26180/feature/end-screen
-8daf97f	2026-11-15	Ahmet Ege Baykoz	Integrate player movement, map collisions and follow camera
-51962ba	2026-11-15	AlzYaPal	Merge pull request #82 from E26180/feature/geese
-ae4f415	2026-11-15	Leo942371	Merge branch 'main' of https://github.com/E26180/ENG1-GoosePatrol-TeamN into feature/geese # Please enter a commit message to explain why this merge is necessary, # especially if it merges an updated upstream into a topic branch. # # Lines starting with '#' will be ignored, and an empty message aborts # the commit.
-a833a3f	2026-11-15	Leo942371	Merge branch 'main' of https://github.com/E26180/ENG1-GoosePatrol-TeamN into feature/geese hi
-7818c3c	2026-11-15	AlzYaPal	Merge pull request #81 from E26180/feature/end-screen
-bc52299	2026-11-15	Leo942371	Merge branch 'main' of https://github.com/E26180/ENG1-GoosePatrol-TeamN into feature/geese hi
-532d398	2026-11-15	Ahmet Ege Baykoz	Fix player movement, keyboard input and collision layer lookup
-daf5446	2026-11-15	Leo942371	Merge pull request #80 from E26180/feature/hidden-event
-1d9ea3c	2026-11-15	AlzYaPal	Merge Fuckup Avoidance
-4a290fb	2026-11-15	Leo942371	Resolve conflicts
-8976425	2026-11-15	Leo942371	Geese update (silly)
-d7cdc79	2026-11-15	AlzYaPal	Merge pull request #78 from E26180/feature/hidden-event
-004c830	2026-11-15	AlzYaPal	SFx for Geese and Hidden Events
-90df565	2026-11-14	Ahmet Ege Baykoz	Merge pull request #77 from E26180/feature/end-screen
-2ab34d2	2026-11-14	Ahmet Ege Baykoz	Match goose spawn height to the map bounds
-09c1f3b	2026-11-14	Ahmet Ege Baykoz	Merge pull request #76 from E26180/feature/end-screen
-47e5626	2026-11-14	Ahmet Ege Baykoz	Adjust goose spawn coordinates for the larger map
-9d48cd2	2026-11-14	AlzYaPal	Merge pull request #75 from E26180/feature/hidden-event
-c230e0f	2026-11-14	AlzYaPal	Geese Spawning
-9877603	2026-11-14	AlzYaPal	Merge pull request #74 from E26180/feature/hidden-event
-c991859	2026-11-14	AlzYaPal	Merge pull request #73 from E26180/feature/mechanics
-1abb92f	2026-11-14	AlzYaPal	Geese Stuff
-adcf9fe	2026-11-14	Kevin	Merge branch 'main' of https://github.com/E26180/ENG1-GoosePatrol-TeamN into feature/mechanics
-1ccccda	2026-11-14	Kevin	Not finished
-a7fed4a	2026-11-14	Ahmet Ege Baykoz	Merge pull request #72 from E26180/docs/game-screen-javadoc
-070539f	2026-11-14	Ahmet Ege Baykoz	Add three-wave flow and hidden event setup to GameScreen
-b993605	2026-11-14	AlzYaPal	Merge pull request #71 from E26180/feature/hidden-event
-77ade8b	2026-11-14	AlzYaPal	Merge branch 'main' of https://github.com/E26180/ENG1-GoosePatrol-TeamN into feature/hidden-event
-84c2566	2026-11-14	Ahmet Ege Baykoz	Merge pull request #70 from E26180/docs/game-screen-javadoc
-83bfc5e	2026-11-14	Ahmet Ege Baykoz	Clarify GameScreen constructor and timer documentation
-929ba69	2026-11-14	AlzYaPal	Hidden Event Trigger (Incomplete)
-987b3c9	2026-11-14	Ahmet Ege Baykoz	Merge pull request #69 from E26180/docs/end-screen-javadoc
-6187804	2026-11-14	Ahmet Ege Baykoz	Document EndScreen constructor and rendering lifecycle
-4586c95	2026-11-14	Leo942371	Merge pull request #68 from E26180/feature/geese
-0e84e29	2026-11-14	Leo942371	Geese update
-2222511	2026-11-14	Ahmet Ege Baykoz	Merge pull request #67 from E26180/feature/end-screen
-2970a9c	2026-11-14	Ahmet Ege Baykoz	Implement end screen and restart controls
-bff99a1	2026-11-14	AlzYaPal	Merge pull request #66 from E26180/feature/geese
-fcdab90	2026-11-14	Leo942371	Geese update
-f839856	2026-11-14	Ahmet Ege Baykoz	Merge pull request #65 from E26180/feature/gamescreen-integration-427fe6f
-427fe6f	2026-11-14	Ahmet Ege Baykoz	Implement GameScreen pause, timer, HUD and inventory integration
-0993ec5	2026-11-14	Leo942371	Merge pull request #64 from E26180/feature/hidden-event
-ecc66ab	2026-11-14	AlzYaPal	Core start
-0a8f6f1	2026-11-14	Leo942371	Merge branch 'main' of https://github.com/E26180/ENG1-GoosePatrol-TeamN into feature/geese Merge Numero Dos
-b60b92b	2026-11-14	Kevin Yu	Merge pull request #63 from E26180/feature/mechanics
-af84b8e	2026-11-14	Kevin	player movement, input processing, use items
-1a3849f	2026-11-14	Kevin	Player movement, use items, input processing
-9a629fc	2026-11-14	Leo942371	Merge branch 'main' of https://github.com/E26180/ENG1-GoosePatrol-TeamN into feature/geese Merge
-1baf2c3	2026-11-14	Leo942371	Hi
-c774655	2026-11-14	Leo942371	Merge pull request #62 from E26180/feature/hidden-event
-4c5cf9d	2026-11-14	AlzYaPal	Game Timer
-d89090d	2026-11-14	AlzYaPal	Game Core Skeleton
-5b057b7	2026-11-12	AlzYaPal	Merge pull request #61 from E26180/feature/hidden-event
-69e5176	2026-11-12	AlzYaPal	Merge remote-tracking branch 'origin' into feature/hidden-event Merge with main for HUD update
-3da30ec	2026-11-12	AlzYaPal	Risk1 added
-21c45c3	2026-11-12	AlzYaPal	Merge pull request #60 from E26180/feature/hidden-event
-f28d6ab	2026-11-12	AlzYaPal	Merge pull request #58 from E26180/feature/hud-display
-de00631	2026-11-12	AlzYaPal	Comments and HEGooseSpeed timer bug fix
-7c11384	2026-11-12	AlzYaPal	Hidden Event Trigger Methods and Parent Class
-296007a	2026-11-12	8ange	Add warning sounds to HUD (honk, eat, event, win, lose, wave)
-bc54158	2026-11-12	AlzYaPal	Merge pull request #59 from E26180/item
-4db6e36	2026-11-12	AlzYaPal	Merge branch 'main' of https://github.com/E26180/ENG1-GoosePatrol-TeamN into feature/hidden-event Merging changes
-e0d0d34	2026-11-12	AlzYaPal	Goose Speed Event
-6528bd2	2026-11-12	Ahmet Ege Baykoz	Add item refills and inventory stacking
-9d23abd	2026-11-12	AlzYaPal	Merge branch 'main' into feature/hidden-event Merging HUD into hidden event branch
-9567a46	2026-11-11	8ange	Add TODO for temporary HUD values and make test arrays final
-13dd830	2026-11-11	8ange	Connect HUD to real data: items used counter and goose feed level
-3b8f210	2026-11-11	8ange	Add HUD class with timer, counters and feed bars
-7af79f2	2026-11-11	Ahmet Ege Baykoz	Merge pull request #57 from E26180/feature/hidden-event
-5c4f8d4	2026-11-11	AlzYaPal	Plan1.pdf
-d1aa12a	2026-11-11	AlzYaPal	Plan1.pdf
-3922be0	2026-11-11	AlzYaPal	Merge pull request #56 from E26180/feature/geese
-64e781b	2026-11-11	Leo942371	Geese update (correct update)
-feb0b1a	2026-11-11	AlzYaPal	Merge pull request #55 from E26180/feature/geese
-b1e8471	2026-11-11	Leo942371	Geese update
-60c8d40	2026-11-11	Leo942371	Merge branch 'main' of https://github.com/E26180/ENG1-GoosePatrol-TeamN into feature/geese Merge main
-28d8705	2026-11-11	AlzYaPal	Merge pull request #54 from E26180/item
-1dd9181	2026-11-11	Leo942371	Geese rework
-6f8742a	2026-11-10	Ahmet Ege Baykoz	Add inventory and feeding tests with JUnit setup
-867241b	2026-11-10	Ahmet Ege Baykoz	Add feeding items, inventory and input handling
-08a6880	2026-11-09	Ahmet Ege Baykoz	Merge pull request #53 from E26180/chore/restart-from-team-work
-03ec66f	2026-11-09	Ahmet Ege Baykoz	Restart main from the team's own work
-4b12a66	2026-11-09	Ahmet Ege Baykoz	Merge pull request #52 from E26180/fix/second-review
-aeb5115	2026-11-09	Ahmet Ege Baykoz	Record the Windows play test by a team member
-59b7843	2026-11-09	Ahmet Ege Baykoz	Fix the findings of the second check: messages, licences, test notes, documents
-ec65270	2026-11-09	Ahmet Ege Baykoz	Merge pull request #51 from E26180/fix/platform-test
-56498d8	2026-11-09	Ahmet Ege Baykoz	Fix the event message covering the timer; record the platform test
-0c6bace	2026-11-09	Ahmet Ege Baykoz	Merge pull request #50 from E26180/fix/review-findings
-27325ed	2026-11-09	Ahmet Ege Baykoz	Fix the review findings in the documents, licences and website
-a11a14d	2026-11-09	Ahmet Ege Baykoz	Fix the review findings in the code: wall collisions, bread limit, extensibility
-f8edf07	2026-11-09	Ahmet Ege Baykoz	Merge pull request #47 from E26180/feature/york-theme-tutorial
-98e972d	2026-11-09	Ahmet Ege Baykoz	Merge pull request #46 from E26180/docs/arch1-final
-09b93d5	2026-11-09	Ahmet Ege Baykoz	Merge pull request #49 from E26180/feature/geese-game
-6b03802	2026-11-09	Ahmet Ege Baykoz	Merge pull request #48 from E26180/fix/revert-pr-45
-75b8b98	2026-11-09	Ahmet Ege Baykoz	Revert PR #45, which merged an old goose skeleton by mistake
-e5f8581	2026-11-09	Ahmet Ege Baykoz	Merge pull request #45 from E26180/feature/geese
-1e6268b	2026-11-09	Ahmet Ege Baykoz	Merge pull request #44 from E26180/chore/javadoc-assets
-68cd1c8	2026-11-09	Ahmet Ege Baykoz	Add a play-test plan and results table for first-time players
-ff7a70d	2026-11-09	Ahmet Ege Baykoz	Add Campus East signs, hidden-event props and in-game tips
-6746030	2026-11-09	Ahmet Ege Baykoz	Add Plan1: method, tools, team organisation and the plan with its versions
-8e666e5	2026-11-09	Ahmet Ege Baykoz	Risk1: record that R10 happened (documents deleted in PR #33, restored in PR #34)
-7f65fd4	2026-11-09	Ahmet Ege Baykoz	Add Risk1: the risk management process and the reviewed risk register
-7068b79	2026-11-09	Ahmet Ege Baykoz	Publish Arch1.pdf and link it and the final diagrams from the website
-04f8d9e	2026-11-09	Ahmet Ege Baykoz	Draw the real goose package in the Arch1 diagrams and update the text
-f01266a	2026-11-09	Ahmet Ege Baykoz	Add the Arch1 report and the final (v3) architecture diagrams
-4e5d9e7	2026-11-09	Ahmet Ege Baykoz	Add the geese: waves, hunger, warnings and snatches, and finish the game
-ec8104d	2026-11-09	Ahmet Ege Baykoz	Add an Assessment 1 submission checklist
-55e8664	2026-11-09	Ahmet Ege Baykoz	Add Javadoc to the event, map and collision classes; remove the unused UI skin
-37cb634	2026-11-09	AlzYaPal	Merge pull request #43 from E26180/feature/hidden-event
-7f26d2f	2026-11-09	Ahmet Ege Baykoz	Merge pull request #42 from E26180/fix/map-buildings-vanishing
-e1de75e	2026-11-09	Ahmet Ege Baykoz	Stop buildings vanishing near the edge of the screen
-b132204	2026-11-09	AlzYaPal	Update to main and Refactor
-a42e7a9	2026-11-09	Ahmet Ege Baykoz	Merge pull request #41 from E26180/feature/game-screen
-18c6965	2026-11-09	Ahmet Ege Baykoz	Add the game screen: player, timer, pause, HUD, results and hidden events
-7cdd8bb	2026-10-30	Aybike Pembecicek	Merge pull request #40 from E26180/map-implementation
-30c36ed	2026-10-30	Aybike Pembecicek	Clean up unused tileset assets
-fa266b6	2026-10-30	Ahmet Ege Baykoz	Merge pull request #39 from E26180/docs/map-asset-credits
-aad51a2	2026-10-30	Ahmet Ege Baykoz	Credit the map tile packs and note their licences
-78ec1c3	2026-10-30	Aybike Pembecicek	Add map and tileset assets
-bb088e0	2026-10-30	Aybike Pembecicek	Merge pull request #38 from E26180/map-implementation
-80c2f13	2026-10-30	Aybike Pembecicek	Implementation of map management and collision detection
-0e331e8	2026-10-28	Ahmet Ege Baykoz	Merge pull request #37 from E26180/chore/asset-list
-a5d477f	2026-10-28	Ahmet Ege Baykoz	Update the generated asset list with the item icons
-3058bc1	2026-10-28	Ahmet Ege Baykoz	Merge pull request #36 from E26180/docs/impl1b-website-sprites
-827135f	2026-10-28	Ahmet Ege Baykoz	Website: link Req1 and the architecture versions, add a download section, publish the PDFs from docs
-1fe2db1	2026-10-28	Ahmet Ege Baykoz	Add an Impl1 part b draft: libraries, licences and features not yet implemented
-b75fb5d	2026-10-28	Ahmet Ege Baykoz	Add item icons (oats, bread, energy drink) and an asset credits list
-ff09321	2026-10-28	Ahmet Ege Baykoz	Merge pull request #35 from E26180/docs/items-architecture
-e44de76	2026-10-28	Ahmet Ege Baykoz	Add the Items and Inventory subsystem architecture: class and sequence diagrams, CRC cards, evolution and traceability; add an Arch1 outline
-3ed906a	2026-10-28	Leo942371	geese skeleton
-ad1e29d	2026-10-28	Ahmet Ege Baykoz	Merge pull request #34 from E26180/fix/restore-deleted-docs
-8e4caf4	2026-10-28	Ahmet Ege Baykoz	Restore the documents that were deleted by accident in PR #33 (url1.txt, meeting notes, templates, assessment README)
-d4b3f34	2026-10-28	Leo942371	Merge pull request #33 from E26180/feature/geese
-d089f54	2026-10-28	Leo942371	Updated feature/geese branch
-af193f3	2026-10-28	Ahmet Ege Baykoz	Merge pull request #32 from E26180/docs/architecture-v2
-1a977a1	2026-10-28	Ahmet Ege Baykoz	Add architecture diagrams: v1 draft and a corrected v2 with its source
-a747967	2026-10-28	Ahmet Ege Baykoz	Merge pull request #31 from E26180/refactor/item-package
-40f2c8d	2026-10-28	Ahmet Ege Baykoz	Move the item and inventory classes into the item package and update the README layout
-a92722a	2026-10-27	Ahmet Ege Baykoz	Merge pull request #30 from E26180/docs/req1-final
-65c45ab	2026-10-27	Ahmet Ege Baykoz	Req1: final version with cover page (replaces the proposal and the part a drafts)
-9a08a30	2026-10-27	Ahmet Ege Baykoz	Merge pull request #29 from E26180/feature/hidden-events
-e575d8c	2026-10-27	AlzYaPal	Merge remote-tracking branch 'refs/remotes/origin/main' into feature/hidden-events Updating my branch to match main as of 17:30 on 27/10/2026
-3c92a15	2026-10-27	AlzYaPal	Added Requirements PDF
-5b9ebb3	2026-10-27	AlzYaPal	Activation and Goose Speed Timer
-eed89cb	2026-10-27	Ahmet Ege Baykoz	Merge pull request #28 from E26180/feature/bread-and-targets
-fcdc50b	2026-10-27	Ahmet Ege Baykoz	Bread feeds geese in an area, items find geese through GooseLocator, addUses
-039177a	2026-10-26	AlzYaPal	Merge pull request #27 from E26180/feature/hidden-events
-b945465	2026-10-26	AlzYaPal	Hidden Events Skeleton
-9a7e0ee	2026-10-26	Ahmet Ege Baykoz	Merge pull request #26 from E26180/feature/inventory
-28f4b2b	2026-10-26	Ahmet Ege Baykoz	Add Inventory with number-key selection, use counter and slot text
-87d0732	2026-10-26	Ahmet Ege Baykoz	Merge pull request #25 from E26180/feature/energy-drink
-a63ccea	2026-10-26	Ahmet Ege Baykoz	Add Energy Drink speed boost item with a SpeedBoostTarget interface and tests
-4a2a36a	2026-10-26	Ahmet Ege Baykoz	Merge pull request #24 from E26180/feature/items
-5315f66	2026-10-26	Ahmet Ege Baykoz	Remove .gitkeep from the package (it has real files now)
-86d1bf8	2026-10-26	Ahmet Ege Baykoz	Add JUnit and unit tests for the item classes
-2550c29	2026-10-26	Ahmet Ege Baykoz	Add Item base class, OatsItem and BreadPicnicItem
-7bf9161	2026-10-21	Ahmet Ege Baykoz	Merge pull request #23 from E26180/docs/req1-part-a-client-reply
-845ce03	2026-10-21	Ahmet Ege Baykoz	Req1 part a: client confirmed hidden events can have hints
-b785116	2026-10-19	Ahmet Ege Baykoz	Merge pull request #22 from E26180/docs/req1-part-a-draft
-dc687c0	2026-10-19	Ahmet Ege Baykoz	Req1 part a: use hyphen IDs (UR-/SR-) to match part b
-4180828	2026-10-19	Ahmet Ege Baykoz	Req1 part a: fix Word font size to 11pt
-9481f59	2026-10-19	Ahmet Ege Baykoz	Req1 part a: all text 11pt, single spacing (formatting rules)
-79792ca	2026-10-19	Ahmet Ege Baykoz	Req1 part a: add Word and PDF versions of the draft
-644cca9	2026-10-19	Ahmet Ege Baykoz	Req1 part a: use UR/SR IDs and MoSCoW priorities to match part b
-798c291	2026-10-19	Ahmet Ege Baykoz	Add Req1 part a draft (introduction)
-165ab0f	2026-10-19	Ahmet Ege Baykoz	Merge pull request #21 from E26180/feature/doc-templates
-10ab11e	2026-10-19	Ahmet Ege Baykoz	Add empty templates for Req1, Risk1 and Plan1 tables
-fa29e03	2026-10-19	Ahmet Ege Baykoz	Merge pull request #20 from E26180/feature/update-game-concept
-f8275a7	2026-10-19	Ahmet Ege Baykoz	Update the game concept after the client meeting
-19c5161	2026-10-19	Ahmet Ege Baykoz	Merge pull request #19 from E26180/feature/team-website
-edc3d2d	2026-10-19	Ahmet Ege Baykoz	Add the website URL to url1.txt
-827f2f7	2026-10-19	Ahmet Ege Baykoz	Publish the website folder to GitHub Pages
-9030694	2026-10-18	Ahmet Ege Baykoz	Add first version of the team website
-9b4a7b1	2026-10-07	Ahmet Ege Baykoz	Merge pull request #10 from E26180/feature/update-readme
-6529f19	2026-10-07	Ahmet Ege Baykoz	Update README for the LibGDX project layout and protected main
-55bca9b	2026-10-07	Ahmet Ege Baykoz	Merge pull request #1 from E26180/feature/fix-project-setup
-697d490	2026-10-07	Ahmet Ege Baykoz	Fix project setup: package name, gradlew permission, missing libgdx.png
-f5abba1	2026-10-06	AlzYaPal	LibGDX Skeleton
-24b3fae	2026-10-05	Ahmet Ege Baykoz	Use real repository URL in README clone instructions
-43bace9	2026-10-05	Ahmet Ege Baykoz	Initial project structure for Goose Patrol (Assessment 1)
+48f8a3d	2026-12-16T00:32:30Z	Qian Cao	Use Intel macOS runner to mitigate ARM64 capacity constraints
+fc0870a	2026-12-15T23:14:10Z	Qian Cao	Pin macOS verification runner to macOS 15
+5fe6fd5	2026-12-15T23:12:07Z	Qian Cao	Add alternative cinematic gameplay presentation
+c60e63c	2026-12-15T23:05:48Z	Qian Cao	Record rebuilt candidate developer acceptance
+66d432a	2026-12-15T22:50:10Z	Qian Cao	Improve architecture diagram readability and preserve print layouts
+4c964b1	2026-12-15T22:47:01Z	Qian Cao	Preserve contribution history and publish conditional evidence links
+f19825d	2026-12-15T22:45:07Z	Qian Cao	Integrate licensing evidence and synchronise presentation notes
+3a4e9a9	2026-12-15T22:42:39Z	Qian Cao	Document verified external dependency loading
+8766a13	2026-12-15T22:40:39Z	Qian Cao	Record team artwork authorship and upstream permission evidence
+f7ba7f6	2026-12-15T22:33:05Z	Qian Cao	Synchronise generated asset manifest
+801b98b	2026-12-15T22:32:20Z	Qian Cao	Record rebuilt candidate checksum and bundled licence verification
+9fd30f1	2026-12-15T22:30:12Z	Qian Cao	Refresh individual contribution evidence
+513c013	2026-12-15T22:30:12Z	Qian Cao	Consolidate final delivery planning and acceptance dependencies
+a8a4319	2026-12-15T22:28:38Z	Qian Cao	Align presentation narration with candidate verification
+229339b	2026-12-15T22:27:18Z	Qian Cao	Consolidate licensing evidence and final report verification
+9280351	2026-12-15T22:25:27Z	Qian Cao	Integrate FreeType and OpenAL third-party distribution notices
+f950de7	2026-12-15T22:24:48Z	Qian Cao	Record exact FreeType licensing provenance
+d90d78b	2026-12-15T22:23:57Z	Qian Cao	Archive upstream OpenAL Soft licence for LWJGL 3.4.3
+d980554	2026-12-15T22:21:09Z	Qian Cao	Fix candidate manual evidence resource placeholder
+854519f	2026-12-15T22:19:12Z	Qian Cao	Integrate candidate manual evidence and combined requirement traceability
+aed7686	2026-12-15T21:54:55Z	Qian Cao	Improve architecture report readability with focused diagram views
+aaf9d5c	2026-12-15T21:46:31Z	Qian Cao	Expand evaluation methodology and report observed gameplay outcomes
+12f05b4	2026-12-15T21:41:41Z	Qian Cao	Record successful v1.7.4 developer manual acceptance
+003af82	2026-12-15T21:36:24Z	Qian Cao	Align presentation with candidate verification and record delivery status
+2ccc399	2026-12-15T21:35:38Z	Qian Cao	Publish candidate verification resources and document residual licensing risks
+c7fdcee	2026-12-15T21:34:50Z	Qian Cao	Verify candidate requirement mappings against actual JUnit results
+02b8cda	2026-12-15T21:34:24Z	Qian Cao	Synchronise candidate regression and requirement evidence
+2059bb6	2026-12-15T21:33:53Z	Qian Cao	Establish v1.7.4 candidate with verified regression evidence
+4c53561	2026-12-15T21:32:34Z	Qian Cao	Repair historical website navigation
+a1f025b	2026-12-15T21:31:09Z	Qian Cao	Refine report pagination and remove redundant text
+4b74884	2026-12-15T21:29:34Z	Qian Cao	Consolidate A2 reports and align verification and licensing evidence
+9e33c61	2026-12-15T21:27:51Z	Qian Cao	Record remaining asset provenance and archive dependency sources
+5864efe	2026-12-15T21:26:28Z	Qian Cao	Correct bundled default font attribution
+eb9d96c	2026-12-15T21:23:53Z	Qian Cao	Replace legacy branding and flap audio and correct screenshot orientation
+55bdf94	2026-12-15T21:20:26Z	Qian Cao	Update asset register with verified inherited provenance
+c7c2237	2026-12-15T21:20:10Z	Qian Cao	Verify inherited asset provenance and dependency licence headers
+3444599	2026-12-15T20:49:00Z	Qian Cao	Archive v1.7.3 release verification and finalise review packaging
+857dc3c	2026-12-15T20:46:35Z	Qian Cao	Update individual contribution evidence for final review
+1ee4fa1	2026-12-15T20:45:34Z	Qian Cao	Prepare six-slide assessment presentation and speaker notes
+5b8770a	2026-12-15T20:44:02Z	Qian Cao	Include six verified gameplay screenshots in repository
+0ee6b32	2026-12-15T20:43:42Z	Qian Cao	Publish verified v1.7.3 gameplay gallery
+1e6ca78	2026-12-15T20:35:45Z	Qian Cao	Synchronise submission tooling and reports with verified v1.7.3 baseline
+a8b1bf5	2026-12-15T20:34:05Z	Qian Cao	Publish verified release evidence and conditional website navigation
+9e42707	2026-12-15T20:29:47Z	Qian Cao	Clarify asset redistribution restrictions and AI provenance
+5b1d6cc	2026-12-15T20:28:49Z	Qian Cao	Strengthen A1 comparison and document dependency versions and limitations
+54365eb	2026-12-15T20:23:55Z	Qian Cao	Record measured macOS runtime stability and memory observations
+3161512	2026-12-15T20:15:58Z	Qian Cao	Strengthen test completeness analysis and historical regression evidence
+498bf44	2026-12-15T20:15:25Z	Qian Cao	Improve report layout and requirement-level automated test traceability
+d42bf22	2026-12-15T20:13:01Z	Qian Cao	Synchronise A2 reports with verified v1.7.3 release and evaluation evidence
+477db86	2026-12-14T12:39:04Z	Qian Cao	Merge remote-tracking branch 'origin/main' into docs/a2-final-delivery-review
+de60550	2026-12-14T12:26:51Z	Qian Cao	Merge pull request #74 from qian-zane/release/v1.7.3
+17fb86c	2026-12-14T12:13:45Z	Qian Cao	Prepare v1.7.3 with verified regression results
+fafc47f	2026-12-14T12:10:42Z	Qian Cao	Fix tutorial supply location and preserve resupply progress visibility
+c1a0b0c	2026-12-14T12:13:45Z	Qian Cao	Prepare v1.7.3 with verified regression results
+0f0dac7	2026-12-14T12:10:42Z	Qian Cao	Fix tutorial supply location and preserve resupply progress visibility
+4fe25fd	2026-12-10T20:42:31Z	Qian Cao	docs: prepare presentation contribution evidence and review submission packaging
+3a55cc3	2026-12-10T20:41:31Z	Qian Cao	docs: consolidate assessment reports and final delivery readiness
+c531552	2026-12-10T20:40:09Z	Qian Cao	docs: integrate verified report previews and reconcile release baselines
+402642a	2026-12-10T20:39:02Z	Qian Cao	docs: align implementation testing and CI reports with assessment criteria
+01d45ef	2026-12-10T20:38:06Z	Qian Cao	docs: restructure Change2 and provide conditional verification links
+bb8333e	2026-12-10T20:36:23Z	Qian Cao	docs: refine requirement test mappings and manual acceptance plan
+1017696	2026-12-10T20:34:54Z	Qian Cao	docs: audit requirement test mappings and result boundary protection
+dfa6b80	2026-12-10T20:33:59Z	Qian Cao	docs: preserve detailed A2 source and executed test evidence
+813198f	2026-12-10T20:33:27Z	Qian Cao	docs: annotate A2 source changes and preserve inheritance traceability
+b2077cb	2026-12-10T20:26:56Z	Qian Cao	docs: reconcile report versions and prepare final review checklist
+3f4afbd	2026-12-10T20:24:14Z	Qian Cao	docs: reconcile CI2 and Test2 with published v1.7.2 evidence
+0fa8397	2026-12-10T20:19:02Z	Qian Cao	evidence: verify identical live and release artifacts
+af31d4b	2026-12-10T20:19:02Z	Qian Cao	Merge branch 'main' into docs/a2-final-delivery-review
+cc86bda	2026-12-10T20:17:17Z	Qian Cao	Merge pull request #73 from qian-zane/fix/v172-release-download
+4431bf8	2026-12-10T20:16:02Z	Qian Cao	Use verified release artifact for v1.7.2 website downloads
+037835c	2026-12-10T20:14:03Z	Qian Cao	fix: pin website release artifact and consolidate acceptance evidence
+07ed499	2026-12-10T20:13:16Z	Qian Cao	test: compare deployed artifacts and inventory acceptance evidence
+7b21e5b	2026-12-10T20:12:43Z	Qian Cao	docs: prepare final A2 acceptance and evaluation review
+92407e6	2026-12-10T03:55:25Z	Qian Cao	Merge pull request #71 from qian-zane/feature/dynamic-rain-clouds
+b4cc34c	2026-12-10T03:52:27Z	Qian Cao	docs: integrate gameplay gallery and refine report pagination
+a7e9fae	2026-12-10T03:51:19Z	Qian Cao	evidence: preserve actual v1.7.2 gameplay screenshots
+c143a31	2026-12-10T03:48:12Z	Qian Cao	docs: capture v1.7.2 gameplay evidence and improve report pagination
+99392a6	2026-12-10T03:47:11Z	Qian Cao	docs: synchronise rendered architecture and user requirement mappings
+9a14b8b	2026-12-10T03:46:20Z	Qian Cao	docs: reconcile v1.7.2 verification and delivery records
+24a5b56	2026-12-10T03:44:53Z	Qian Cao	docs: generate and audit v1.7.2 report previews
+3151fd8	2026-12-10T03:42:40Z	Qian Cao	docs: synchronise weather architecture traceability and coverage
+c32d8eb	2026-12-10T03:41:36Z	Qian Cao	docs(evidence): archive v1.7.2 package and website verification
+42c0e5a	2026-12-10T03:41:36Z	Qian Cao	chore: synchronise v1.7.2 packaging website and A2 reports
+da29865	2026-12-10T03:39:51Z	Qian Cao	docs(evidence): record v1.7.2 weather validation
+91b35bd	2026-12-10T03:39:51Z	Qian Cao	feat(weather): add intermittent campus storm cloud
+f2b2a02	2026-12-10T03:29:35Z	Qian Cao	Archive correctly versioned candidate package evidence
+6166f66	2026-12-10T03:29:31Z	Qian Cao	Set candidate version 1.7.1 and include verified asset attribution
+be46722	2026-12-10T03:27:34Z	Qian Cao	Record campus candidate executable and developer acceptance evidence
+0a7a296	2026-12-10T03:21:07Z	Qian Cao	Synchronise campus architecture traceability reports and verification evidence
+857ee81	2026-12-10T03:18:13Z	Qian Cao	Archive 723-test regression evidence and contribution records
+ab10455	2026-12-10T03:18:13Z	Qian Cao	Strengthen campus and secret garden integration regression coverage
+2d7809b	2026-12-10T02:54:17Z	Qian Cao	Archive campus expansion regression evidence and development history
+23d5c62	2026-12-10T02:54:17Z	Qian Cao	Expand campus and introduce interactive hidden events and secret garden challenge
+9937ff6	2026-12-09T23:55:02Z	Qian Cao	Refresh full and compact architecture diagrams for v1.7.1
+4e383e4	2026-12-09T23:54:34Z	Qian Cao	Refresh full and compact architecture diagrams for v1.7.1
+106ee4f	2026-12-09T23:52:44Z	Qian Cao	Synchronise architecture reports and contribution evidence for v1.7.1
+7a9fab9	2026-12-09T23:49:01Z	Qian Cao	Archive v1.7.1 regression evidence and development history
+69f0e9e	2026-12-09T23:49:01Z	Qian Cao	Refine feeding previews and seven-stage tutorial with regression coverage
+1dc0b1b	2026-12-09T23:22:50Z	Qian Cao	Improve composure warnings inventory guidance and aiming feedback
+1a0557d	2026-12-09T23:19:01Z	Qian Cao	Refine tutorial arrows keycaps and radar layout
+243a314	2026-12-09T23:15:42Z	Qian Cao	Add directional tutorial guidance and live control highlights
+374193e	2026-12-09T17:12:47Z	Qian Cao	Teach resupply at the standard campus supply location
+f4653bd	2026-12-09T17:10:53Z	Qian Cao	Expand tutorial into six interactive training stages
+85f93e1	2026-12-09T17:02:50Z	Qian Cao	Improve tutorial visibility and onboarding after user evaluation
+204fee5	2026-12-09T11:10:33Z	Qian Cao	Merge pull request #69 from qian-zane/fix/goose-rain-side-lanes
+2a0a947	2026-12-09T11:09:15Z	Qian Cao	Restrict decorative goose rain to side margins
+4178e49	2026-12-08T21:46:15Z	Qian Cao	Merge pull request #68 from qian-zane/fix/website-goose-rain-layout
+b3ad2f6	2026-12-08T21:44:58Z	Qian Cao	Prevent goose rain from breaking generated document layouts
+be709ca	2026-12-08T21:40:10Z	Qian Cao	Merge pull request #67 from qian-zane/fix/changelog-rendered-links
+c855f8a	2026-12-08T21:33:37Z	Qian Cao	Correct rendered changelog evidence URLs
+65a2e47	2026-12-08T21:27:46Z	Qian Cao	Merge pull request #66 from qian-zane/fix/changelog-evidence-links
+2a6c74d	2026-12-08T21:26:27Z	Qian Cao	Fix changelog evidence links for public website
+f7732da	2026-12-08T21:22:22Z	Qian Cao	Merge pull request #62 from qian-zane/feature/website-goose-rain
+8ef2b79	2026-12-08T21:21:01Z	Qian Cao	Merge remote-tracking branch 'origin/main' into feature/website-goose-rain
+f755282	2026-12-08T21:18:00Z	Qian Cao	Merge pull request #65 from qian-zane/docs/changelog-milestone-dates
+951366e	2026-12-08T21:16:28Z	Qian Cao	Add historical development milestone dates
+bf3085a	2026-12-08T21:11:16Z	Qian Cao	Merge pull request #64 from qian-zane/docs/v1.7-final-delivery
+8083810	2026-12-08T21:06:24Z	Qian Cao	Improve report pagination and align candidate verification evidence
+dcda766	2026-12-08T21:02:48Z	Qian Cao	Record final candidate coverage and persistence in reports
+187dde1	2026-12-08T21:02:09Z	Qian Cao	Archive v1.7.0 candidate verification evidence
+2f2f103	2026-12-08T21:01:43Z	Qian Cao	Prepare v1.7.0 candidate and verify leaderboard persistence
+af78460	2026-12-08T20:53:47Z	Qian Cao	Synchronise A2 reports, architecture and gameplay guidance
+5b4f611	2026-12-08T20:49:21Z	Qian Cao	Merge remote-tracking branch 'origin/docs/final-report-consolidation' into docs/v1.7-final-delivery
+ea45b81	2026-12-08T20:46:44Z	Qian Cao	Finalise gameplay controls and developer acceptance evidence
+7d06693	2026-12-08T20:36:04Z	Qian Cao	Record successful cross-platform CI verification
+7e3cbcc	2026-12-08T20:33:35Z	Qian Cao	Complete regression testing with over 90 percent line coverage
+23263ba	2026-12-08T20:32:15Z	Qian Cao	Verify tactical radar and targeting feedback
+ca1864d	2026-12-08T20:30:45Z	Qian Cao	Add targeted navigation and rendering regression tests
+7b3e25b	2026-12-08T20:27:42Z	Qian Cao	Improve goose navigation, player animation and tactical radar
+91b861c	2026-12-08T20:08:54Z	Qian Cao	Add interactive tutorial, inventory grouping and tactical resupply
+3455b74	2026-12-08T16:52:08Z	Qian Cao	Improve round statistics and difficulty-aware help
+622bdcb	2026-12-08T16:28:50Z	Qian Cao	Add difficulty-specific wave schedules and regression tests
+52c8249	2026-12-08T16:27:30Z	Qian Cao	Enhance website with interactive pixel goose rain
+4161dee	2026-12-08T12:37:16Z	Qian Cao	docs: consolidate A2 reports and evidence for team review
+052c373	2026-12-08T12:17:24Z	Qian Cao	Merge pull request #60 from qian-zane/docs/licensing-provenance
+8e85a06	2026-12-08T12:16:09Z	Qian Cao	docs: verify asset provenance and dependency licence metadata
+d237545	2026-12-08T12:11:19Z	Qian Cao	Merge pull request #59 from qian-zane/maintenance/ci-traceability
+aff825b	2026-12-08T12:09:33Z	Qian Cao	maintenance: update CI and reconcile A2 traceability
+c5b5d9f	2026-12-08T12:02:30Z	Qian Cao	Merge pull request #58 from qian-zane/website/remove-mini-game
+0e4ce0c	2026-12-08T12:01:14Z	Qian Cao	website: remove standalone feeding demonstration
+b314c4b	2026-12-08T11:54:34Z	Qian Cao	Merge pull request #57 from qian-zane/release/v1.6.0
+cec9b1c	2026-12-08T11:53:07Z	Qian Cao	release: prepare v1.6.0 with complete development history
+7c76392	2026-12-08T11:43:07Z	Qian Cao	Merge pull request #56 from qian-zane/feature/gameplay-balance
+cde7461	2026-12-08T11:41:43Z	Qian Cao	feat: refine gameplay balance and usability feedback
+0917ee8	2026-12-08T11:22:44Z	Qian Cao	feat: balance starting inventory and feeding ranges by difficulty
+db84468	2026-12-08T11:20:48Z	Qian Cao	Merge pull request #55 from qian-zane/feature/persistent-leaderboards
+7ef9836	2026-12-08T11:19:10Z	Qian Cao	feat: persist difficulty leaderboards across sessions
+9a85be7	2026-12-08T10:02:44Z	Qian Cao	Merge pull request #54 from qian-zane/fix/menu-wasd-navigation
+f59de1f	2026-12-08T09:56:24Z	Qian Cao	fix: support WASD navigation in main menu
+569c394	2026-12-08T00:27:22Z	Qian Cao	Merge pull request #53 from qian-zane/docs/latest-verification-sync
+e58c129	2026-12-08T00:25:02Z	Qian Cao	docs: synchronise A2 drafts with latest verified baseline
+48b084d	2026-12-08T00:23:55Z	Qian Cao	Merge pull request #52 from qian-zane/quality/coverage-improvements
+6413690	2026-12-08T00:19:25Z	Qian Cao	test: expand gameplay and menu integration coverage to 88 percent
+6545faa	2026-12-08T00:15:53Z	Qian Cao	test: verify resources and legacy events with 85 percent line coverage
+0611482	2026-12-08T00:13:35Z	Qian Cao	test: verify score submission and achieve 83 percent line coverage
+301174e	2026-12-08T00:11:06Z	Qian Cao	test: verify core gameplay lifecycle and round outcomes
+fd0a0ad	2026-12-08T00:08:52Z	Qian Cao	test: verify gameplay feedback and record 60 percent coverage
+a4aad22	2026-12-08T00:04:18Z	Qian Cao	test: verify menu interactions and screen navigation
+53d2cc6	2026-12-07T23:59:54Z	Qian Cao	test: expand UI audio and screen lifecycle coverage
+278a056	2026-12-07T23:55:51Z	Qian Cao	test: consolidate release verification and requirement evidence
+a9ad9e2	2026-12-07T23:53:16Z	Qian Cao	test: improve movement input and UI scaling coverage
+0f12b7b	2026-12-07T23:45:18Z	Qian Cao	Merge pull request #51 from qian-zane/quality/a2-final-improvements
+dece4b7	2026-12-07T23:43:19Z	Qian Cao	refactor: improve item extensibility and integration verification
+2294372	2026-12-07T23:42:08Z	Qian Cao	test: strengthen regression coverage and release verification
+8dbf334	2026-12-07T23:09:58Z	Qian Cao	Merge pull request #50 from qian-zane/docs/evaluation-baseline-v2
+604d49d	2026-12-07T23:08:56Z	Qian Cao	Merge remote-tracking branch 'origin/main' into docs/evaluation-baseline-v2
+799e64b	2026-12-07T23:08:07Z	Qian Cao	Merge pull request #49 from qian-zane/docs/asset-licensing
+ea7b9ef	2026-12-07T23:06:59Z	Qian Cao	Merge main into licensing review and reconcile implementation evidence
+9f38b8f	2026-12-07T23:05:15Z	Qian Cao	docs: consolidate A2 reports and evaluation baseline
+442c5b6	2026-12-07T23:03:24Z	Qian Cao	Merge pull request #48 from qian-zane/feature/boss-goose
+c942f55	2026-12-07T23:01:30Z	Qian Cao	docs: record boss development and verification evidence
+1ebaab6	2026-12-07T23:01:30Z	Qian Cao	feat: add boss geese, feeding indicators and stacked pressure
+16a202d	2026-12-07T23:01:27Z	jtj534-cyber	Update asset licensing review and Impl2.
+f997ba9	2026-12-07T22:47:56Z	Qian Cao	Merge pull request #47 from qian-zane/feature/round-playtime
+aaa90a1	2026-12-07T22:46:39Z	Qian Cao	Add active round playtime to end screen
+1d97d81	2026-12-07T12:00:22Z	Qian Cao	Merge pull request #46 from qian-zane/fix/depleted-item-tooltip
+2a3a615	2026-12-07T11:58:59Z	Qian Cao	Fix misleading tooltip for depleted inventory items
+5a1a802	2026-12-07T11:57:12Z	Qian Cao	Merge pull request #43 from qian-zane/fix/frozen-peas-radius
+906232f	2026-12-07T01:26:25Z	jtj534-cyber	Fix GameScreen Frozen Peas call 2.
+3099384	2026-12-07T01:13:34Z	jtj534-cyber	Fix Frozen Peas radius and add regression tests
+b78efec	2026-12-04T18:34:47Z	Qian Cao	Merge pull request #42 from qian-zane/feature/website-sage-interactive
+abf0a36	2026-12-04T18:33:38Z	Qian Cao	Polish website with sage theme and interactive goose challenge
+89216c0	2026-12-04T18:28:27Z	Qian Cao	Merge pull request #41 from qian-zane/docs/final-organisation
+5cf52c5	2026-12-04T18:27:06Z	Qian Cao	Clarify repository structure and assessment navigation
+4acf043	2026-12-04T18:24:40Z	Qian Cao	Improve report typography and link assessment evidence
+0c79d3d	2026-12-04T18:22:17Z	Qian Cao	Refine report limits and consolidate release verification
+f143a49	2026-12-04T18:18:59Z	Qian Cao	Strengthen A2 design rationale and assessment traceability
+c955f1a	2026-12-04T18:13:47Z	Qian Cao	Align assessment reports with evaluation version and CI evidence
+4ff3cf9	2026-12-04T18:12:05Z	Qian Cao	Consolidate evaluation verification and assessment evidence
+3238b72	2026-12-04T18:07:01Z	Qian Cao	Organise assessment documentation and index historical evidence
+34d3d3a	2026-12-04T18:02:11Z	Qian Cao	Merge pull request #39 from qian-zane/feature/expanded-items
+2a5ac25	2026-12-04T18:00:40Z	Qian Cao	Merge pull request #40 from qian-zane/fix/nonviolent-gameplay
+c0741b5	2026-12-04T17:51:52Z	Qian Cao	Align architecture diagrams with nonviolent gameplay
+1977e97	2026-12-04T17:48:29Z	Qian Cao	Improve licensing evidence and preserve inherited deliverable links
+f57634b	2026-12-04T17:38:42Z	Qian Cao	Consolidate inherited requirements and document outstanding acceptance decisions
+ad1997c	2026-12-04T17:35:10Z	Qian Cao	Improve report generation and requirements completeness checks
+1eb0fa7	2026-12-04T17:33:55Z	Qian Cao	Record item extensibility regression results
+68f761c	2026-12-04T17:33:42Z	Qian Cao	Add reproducible class-level coverage analysis
+38369e7	2026-12-04T17:33:38Z	Qian Cao	Verify polymorphic item extension and document remaining design limitations
+3be9ef0	2026-12-04T17:32:19Z	Qian Cao	Audit inherited quality requirements and specification completeness
+c47ff2a	2026-12-04T17:31:59Z	Qian Cao	Align evaluation protocol with composure mechanics and acceptance criteria
+6829502	2026-12-04T17:31:55Z	Qian Cao	Enable integration checks for stacked development pull requests
+a23d2f2	2026-12-04T17:29:51Z	Qian Cao	Index latest corrective development verification
+883137b	2026-12-04T17:26:27Z	Qian Cao	Record post-correction automated verification
+590d3a2	2026-12-04T17:26:20Z	Qian Cao	Document requirements-driven corrective design and update architecture evidence
+f18db5b	2026-12-04T17:25:10Z	Qian Cao	Align pressure mechanics terminology and preserve regression evidence
+cdd9064	2026-12-04T17:24:15Z	Qian Cao	Refine nonviolent gameplay feedback and improve keyboard accessibility
+a4ef530	2026-12-04T17:18:11Z	Qian Cao	Identify inherited non-violence constraint and corrective design
+9e0212a	2026-12-04T17:15:06Z	Qian Cao	Link integrated regression evidence to requirement traceability
+e68ff8d	2026-12-04T17:13:10Z	Qian Cao	Reconcile assessment reports with verified implementation evidence
+c905867	2026-12-04T16:36:32Z	Qian Cao	Consolidate verified results and establish report generation tooling
+c45b284	2026-12-04T16:34:21Z	Qian Cao	Define consistent usability evaluation rating criteria
+d4474cd	2026-12-04T16:32:33Z	Qian Cao	Add report-ready architecture diagrams and clean-build evidence
+537e5bc	2026-12-04T16:30:14Z	Qian Cao	Consolidate architecture and integrated verification evidence
+50e366c	2026-12-04T16:30:01Z	Qian Cao	Extend radar and hidden event boundary verification
+76b0712	2026-12-04T16:18:38Z	Qian Cao	Add repeatable development release readiness checks
+91a4a20	2026-12-04T16:18:34Z	Qian Cao	Document cross-platform verification strategy
+5289f93	2026-12-04T16:18:31Z	Qian Cao	Add Java 17 cross-platform build verification
+d36f2d7	2026-12-04T16:18:23Z	Qian Cao	Clarify asset provenance and outstanding licence obligations
+7d99ba1	2026-12-04T16:16:55Z	Qian Cao	Record integrated issue acceptance status
+e811732	2026-12-04T16:16:40Z	Qian Cao	Prepare updated requirements specification
+8396f37	2026-12-04T16:16:32Z	Qian Cao	Prepare updated architecture report and rendered design views
+84ff4d8	2026-12-04T16:15:48Z	Qian Cao	Complete implementation draft and synchronise assessment evidence
+0743b29	2026-12-04T16:10:33Z	Qian Cao	Complete implementation draft and synchronise verification documentation
+2140bee	2026-12-04T16:08:21Z	Qian Cao	Extend architecture class view and record test suite evidence
+fa91ef0	2026-12-04T16:08:04Z	Qian Cao	Record 361 passing automated tests
+1086f7b	2026-12-04T16:06:40Z	Qian Cao	Add assessment submission readiness checklist
+8dbec2e	2026-12-04T16:06:34Z	Qian Cao	Prepare task-based user evaluation and evidence templates
+49bfdde	2026-12-04T16:05:09Z	Qian Cao	Extend inherited risk register for Assessment 2
+c3b792c	2026-12-04T16:04:09Z	Qian Cao	Synchronise assessment report drafts with integrated implementation
+9f6fe57	2026-12-04T16:03:22Z	Qian Cao	Update architecture diagrams and report publication triggers
+ca36dc5	2026-12-04T16:01:39Z	Qian Cao	Review asset licensing and update integrated architecture and project schedule
+2234691	2026-12-04T16:00:15Z	Qian Cao	Record integrated gameplay manual regression results
+f3bff3d	2026-12-04T15:58:16Z	Qian Cao	Update A2 traceability contributions asset register and test evidence publishing
+c98eb5a	2026-12-04T15:57:08Z	Qian Cao	Integrate tested round outcome logic into gameplay
+83be41b	2026-12-04T15:52:57Z	Qian Cao	Normalise simultaneous movement inputs and test directional boundaries
+24e9c03	2026-12-04T15:48:09Z	Qian Cao	Extract round outcome decisions and verify terminal state precedence
+2917614	2026-12-04T15:46:38Z	Qian Cao	Verify map dimensions wave generation and timer boundaries
+1b01134	2026-12-04T15:38:57Z	Qian Cao	Improve goose lifecycle and wave consistency with integration tests
+b101be2	2026-12-04T15:37:51Z	Qian Cao	Record verified 294-test clean build
+3a97f89	2026-12-04T15:36:09Z	Qian Cao	Expand timer movement and audio boundary tests
+bf0cb82	2026-12-04T15:32:12Z	Qian Cao	Fix leaderboard input and result screen layout
+910a41e	2026-12-04T15:23:42Z	Qian Cao	Add tactical radar and directional charge warnings
+762cb23	2026-12-04T15:18:05Z	Qian Cao	Improve audio accessibility, pause menu and combat balance
+bceb277	2026-12-04T15:02:13Z	Qian Cao	Implement difficulty selection, main menu and pause navigation
+3dda6f9	2026-12-04T14:40:30Z	Qian Cao	Record cumulative gameplay development history
+45b08d0	2026-12-04T14:40:30Z	Qian Cao	Extend hidden events, leaderboard and duck achievements
+3bfdf57	2026-12-04T14:34:22Z	Qian Cao	Update cumulative development evidence
+02da7ab	2026-12-04T14:34:22Z	Qian Cao	Improve movement collision, sprint stamina and attack direction
+0e32a50	2026-12-04T14:31:44Z	Qian Cao	Automate cumulative A2 development history
+70cae2a	2026-12-04T14:29:34Z	Qian Cao	Add gameplay screenshot capture and evidence documentation
+36e1116	2026-12-04T14:24:22Z	Qian Cao	Document gameplay and UI design iterations
+bdd7698	2026-12-04T14:22:44Z	Qian Cao	Implement expanded items, goose attacks, player vitals and responsive HUD
+c9d7305	2026-12-04T13:44:40Z	Qian Cao	Implement expanded inventory and temporary gameplay effects
+c0c4297	2026-12-04T10:36:43Z	Qian Cao	Merge pull request #38 from qian-zane/feature/inventory-selection
+3e6cbc3	2026-12-04T10:32:54Z	Qian Cao	Extend inventory selection and add regression tests
+9b04d60	2026-12-04T10:31:09Z	Qian Cao	Merge pull request #37 from qian-zane/docs/architecture2-development
+7e86aa5	2026-12-04T10:28:56Z	Qian Cao	Document A2 architecture evolution and implemented interfaces
+d7f3241	2026-12-04T10:19:18Z	Qian Cao	Merge pull request #36 from qian-zane/feature/map-boundaries-spawn
+70501e9	2026-12-04T10:17:07Z	Qian Cao	Implement dynamic map boundaries and safe spawn infrastructure
+ee4358c	2026-12-04T10:10:01Z	Qian Cao	Merge pull request #35 from qian-zane/docs/a2-testing-contribution-evidence
+9fe9833	2026-12-04T10:04:38Z	Qian Cao	Record manual acceptance testing and A2 contribution evidence
+71832ea	2026-12-04T10:03:54Z	Qian Cao	Merge pull request #34 from qian-zane/docs/a2-traceability-handover
+a6c7541	2026-12-04T10:01:26Z	Qian Cao	Link verified requirements to test evidence and document leaderboard handover
+83efd38	2026-12-04T09:58:10Z	Qian Cao	Merge pull request #33 from qian-zane/docs/a2-report-drafts
+776ad1e	2026-12-04T09:49:01Z	Qian Cao	Draft A2 planning CI and change reports with test evidence
+3b0c61a	2026-12-04T09:48:35Z	Qian Cao	Merge pull request #32 from qian-zane/test/scoring-achievement-boundaries
+a0ca635	2026-12-04T09:47:11Z	Qian Cao	Merge remote-tracking branch 'origin/main' into test/scoring-achievement-boundaries
+105eb8a	2026-12-04T09:47:08Z	Qian Cao	Merge pull request #31 from qian-zane/docs/a2-progress-evidence
+d8cfb43	2026-12-04T09:46:54Z	Qian Cao	Expand scoring achievement and leaderboard boundary tests
+23d1b22	2026-12-04T09:44:46Z	Qian Cao	Record A2 integration baseline and December progress review
+7c66362	2026-12-02T11:25:57Z	Qian Cao	Merge pull request #30 from qian-zane/feature/scoring-achievements
+063aa06	2026-12-02T11:24:29Z	Qian Cao	Merge branch 'main' into feature/scoring-achievements
+f025854	2026-12-02T11:22:24Z	Qian Cao	Merge pull request #4 from qian-zane/docs/architecture-a2
+d793cb0	2026-12-02T11:21:23Z	Qian Cao	Merge branch 'main' into docs/architecture-a2
+daad982	2026-12-02T11:20:24Z	Qian Cao	Merge pull request #3 from qian-zane/docs/requirements-a2
+8043403	2026-12-01T10:52:38Z	Qian Cao	Integrate round scoring and achievements into gameplay
+c5d0d07	2026-12-01T10:36:44Z	Qian Cao	Implement top-five leaderboard with validation and unit tests
+d0c24c9	2026-12-01T10:35:28Z	Qian Cao	Implement scoring and achievement systems with unit tests
+0c1ee0b	2026-12-01T10:30:43Z	Qian Cao	Document proposed module integration contracts
+329468c	2026-12-01T10:27:16Z	Qian Cao	Define proposed A2 architecture and module responsibilities
+58b7c1a	2026-12-01T10:23:52Z	Qian Cao	Establish A2 requirements register and traceability
+89d9494	2026-12-01T09:50:35Z	Qian Cao	Merge pull request #2 from qian-zane/feature/a2-website
+4f73853	2026-12-01T09:49:17Z	Qian Cao	Merge branch 'main' into feature/a2-website
+7ba3e09	2026-12-01T09:47:03Z	Qian Cao	Merge pull request #1 from qian-zane/setup/ci
+a0945b2	2026-11-30T12:27:21Z	Qian Cao	Extend inherited website for Team 7 Assessment 2
+3ce1189	2026-11-30T12:01:05Z	Qian Cao	Add A2 continuous integration and JaCoCo coverage
+47c8333	2026-11-15T18:38:52Z	Ahmet Ege Baykoz	Merge pull request #96 from E26180/website/final
+ac6ffbe	2026-11-15T18:35:28Z	Ahmet Ege Baykoz	Add the team's diagram versions and Gantt snapshot to the website
+fd1b7bf	2026-11-10T22:41:02Z	Ahmet Ege Baykoz	Show the team's own diagrams and plan snapshots on the website
+c67cf03	2026-11-15T18:27:19Z	AlzYaPal	Merge pull request #95 from E26180/feature/hidden-event
+217ab1e	2026-11-15T18:24:09Z	AlzYaPal	Arch1 and Impl1
+2ccaa9a	2026-11-15T17:56:16Z	AlzYaPal	Merge pull request #94 from E26180/feature/hidden-event
+1689fb0	2026-11-15T17:53:12Z	AlzYaPal	3 feed per goose
+80113c3	2026-11-15T17:49:44Z	Ahmet Ege Baykoz	Merge pull request #93 from E26180/fix/speed-event-reset
+9b33752	2026-11-15T17:48:40Z	Ahmet Ege Baykoz	Stop speed event resetting geese every frame
+5f1d49e	2026-11-15T17:40:27Z	Ahmet Ege Baykoz	Merge pull request #92 from E26180/feature/end-screen
+134d5c6	2026-11-15T17:39:18Z	Ahmet Ege Baykoz	Merge branch 'main' of https://github.com/E26180/ENG1-GoosePatrol-TeamN
+4020d81	2026-11-15T17:39:05Z	Ahmet Ege Baykoz	Add pause instructions and correct hidden event positions and triggers
+c487e7d	2026-11-15T17:37:47Z	AlzYaPal	Merge pull request #91 from E26180/feature/hidden-event
+a8e88d0	2026-11-15T17:36:19Z	AlzYaPal	Merge pull request #90 from E26180/feature/hidden-event
+8769004	2026-11-15T17:34:55Z	AlzYaPal	Removed Plan1.docx
+cb4e91c	2026-11-15T17:33:14Z	AlzYaPal	Goose Speed event update
+56ea903	2026-11-15T17:18:44Z	AlzYaPal	Tripled activation radius
+055b980	2026-11-15T17:16:10Z	Ahmet Ege Baykoz	Merge pull request #89 from E26180/feature/end-screen
+60f6508	2026-11-15T17:15:03Z	Ahmet Ege Baykoz	Merge branch 'main' of https://github.com/E26180/ENG1-GoosePatrol-TeamN
+b38c24c	2026-11-15T17:13:29Z	Ahmet Ege Baykoz	Last small touches
+412ca50	2026-11-15T17:04:09Z	AlzYaPal	Merge pull request #88 from E26180/feature/hidden-event
+70d240a	2026-11-15T17:02:22Z	AlzYaPal	Merge branch 'main' into feature/hidden-event
+bdf3d49	2026-11-15T17:00:35Z	AlzYaPal	Merge pull request #87 from E26180/feature/end-screen
+43cbeac	2026-11-15T16:58:40Z	Ahmet Ege Baykoz	Merge branch 'main' of https://github.com/E26180/ENG1-GoosePatrol-TeamN
+4f9e576	2026-11-15T16:58:03Z	AlzYaPal	Quick changes
+5aa7d15	2026-11-15T16:56:07Z	Ahmet Ege Baykoz	feat add finishing touches.
+1db2205	2026-11-15T16:43:04Z	AlzYaPal	Merge pull request #86 from E26180/feature/hidden-event
+ccf6d08	2026-11-15T16:40:10Z	AlzYaPal	More Events
+78b1072	2026-11-15T15:46:51Z	Ahmet Ege Baykoz	Merge pull request #85 from E26180/feature/end-screen
+7a1be90	2026-11-15T15:45:16Z	Ahmet Ege Baykoz	Revert PR #84 to restore compatible player implementation
+dea65b4	2026-11-15T15:35:56Z	Kevin Yu	Merge pull request #84 from E26180/feature/mechanics
+ca86b9c	2026-11-15T15:28:04Z	Kevin	Merge branch 'main' of https://github.com/E26180/ENG1-GoosePatrol-TeamN into feature/mechanics
+7dc8aaf	2026-11-15T15:26:35Z	Kevin	Player batch - please test the actual bounds of the polygon region for the player
+87b9e91	2026-11-15T15:20:24Z	AlzYaPal	Merge pull request #83 from E26180/feature/end-screen
+8daf97f	2026-11-15T15:15:43Z	Ahmet Ege Baykoz	Integrate player movement, map collisions and follow camera
+51962ba	2026-11-15T15:12:21Z	AlzYaPal	Merge pull request #82 from E26180/feature/geese
+ae4f415	2026-11-15T15:11:38Z	Leo942371	Merge branch 'main' of https://github.com/E26180/ENG1-GoosePatrol-TeamN into feature/geese # Please enter a commit message to explain why this merge is necessary, # especially if it merges an updated upstream into a topic branch. # # Lines starting with '#' will be ignored, and an empty message aborts # the commit.
+a833a3f	2026-11-15T13:56:05Z	Leo942371	Merge branch 'main' of https://github.com/E26180/ENG1-GoosePatrol-TeamN into feature/geese hi
+7818c3c	2026-11-15T13:54:28Z	AlzYaPal	Merge pull request #81 from E26180/feature/end-screen
+bc52299	2026-11-15T13:50:10Z	Leo942371	Merge branch 'main' of https://github.com/E26180/ENG1-GoosePatrol-TeamN into feature/geese hi
+532d398	2026-11-15T13:48:59Z	Ahmet Ege Baykoz	Fix player movement, keyboard input and collision layer lookup
+daf5446	2026-11-15T13:49:05Z	Leo942371	Merge pull request #80 from E26180/feature/hidden-event
+1d9ea3c	2026-11-15T13:43:23Z	AlzYaPal	Merge Fuckup Avoidance
+4a290fb	2026-11-15T13:35:16Z	Leo942371	Resolve conflicts
+8976425	2026-11-15T13:29:41Z	Leo942371	Geese update (silly)
+d7cdc79	2026-11-15T12:33:24Z	AlzYaPal	Merge pull request #78 from E26180/feature/hidden-event
+004c830	2026-11-15T12:30:14Z	AlzYaPal	SFx for Geese and Hidden Events
+90df565	2026-11-14T19:43:13Z	Ahmet Ege Baykoz	Merge pull request #77 from E26180/feature/end-screen
+2ab34d2	2026-11-14T19:42:34Z	Ahmet Ege Baykoz	Match goose spawn height to the map bounds
+09c1f3b	2026-11-14T19:32:33Z	Ahmet Ege Baykoz	Merge pull request #76 from E26180/feature/end-screen
+47e5626	2026-11-14T19:31:56Z	Ahmet Ege Baykoz	Adjust goose spawn coordinates for the larger map
+9d48cd2	2026-11-14T19:25:54Z	AlzYaPal	Merge pull request #75 from E26180/feature/hidden-event
+c230e0f	2026-11-14T19:22:49Z	AlzYaPal	Geese Spawning
+9877603	2026-11-14T19:02:10Z	AlzYaPal	Merge pull request #74 from E26180/feature/hidden-event
+c991859	2026-11-14T19:01:48Z	AlzYaPal	Merge pull request #73 from E26180/feature/mechanics
+1abb92f	2026-11-14T18:58:45Z	AlzYaPal	Geese Stuff
+adcf9fe	2026-11-14T18:43:43Z	Kevin	Merge branch 'main' of https://github.com/E26180/ENG1-GoosePatrol-TeamN into feature/mechanics
+1ccccda	2026-11-14T18:42:39Z	Kevin	Not finished
+a7fed4a	2026-11-14T18:38:40Z	Ahmet Ege Baykoz	Merge pull request #72 from E26180/docs/game-screen-javadoc
+070539f	2026-11-14T18:37:15Z	Ahmet Ege Baykoz	Add three-wave flow and hidden event setup to GameScreen
+b993605	2026-11-14T17:37:30Z	AlzYaPal	Merge pull request #71 from E26180/feature/hidden-event
+77ade8b	2026-11-14T17:33:49Z	AlzYaPal	Merge branch 'main' of https://github.com/E26180/ENG1-GoosePatrol-TeamN into feature/hidden-event
+84c2566	2026-11-14T17:10:39Z	Ahmet Ege Baykoz	Merge pull request #70 from E26180/docs/game-screen-javadoc
+83bfc5e	2026-11-14T17:09:38Z	Ahmet Ege Baykoz	Clarify GameScreen constructor and timer documentation
+929ba69	2026-11-14T17:08:05Z	AlzYaPal	Hidden Event Trigger (Incomplete)
+987b3c9	2026-11-14T17:04:53Z	Ahmet Ege Baykoz	Merge pull request #69 from E26180/docs/end-screen-javadoc
+6187804	2026-11-14T17:04:04Z	Ahmet Ege Baykoz	Document EndScreen constructor and rendering lifecycle
+4586c95	2026-11-14T16:51:24Z	Leo942371	Merge pull request #68 from E26180/feature/geese
+0e84e29	2026-11-14T16:50:34Z	Leo942371	Geese update
+2222511	2026-11-14T16:48:52Z	Ahmet Ege Baykoz	Merge pull request #67 from E26180/feature/end-screen
+2970a9c	2026-11-14T16:46:23Z	Ahmet Ege Baykoz	Implement end screen and restart controls
+bff99a1	2026-11-14T16:08:47Z	AlzYaPal	Merge pull request #66 from E26180/feature/geese
+fcdab90	2026-11-14T16:08:00Z	Leo942371	Geese update
+f839856	2026-11-14T15:49:47Z	Ahmet Ege Baykoz	Merge pull request #65 from E26180/feature/gamescreen-integration-427fe6f
+427fe6f	2026-11-14T15:48:02Z	Ahmet Ege Baykoz	Implement GameScreen pause, timer, HUD and inventory integration
+0993ec5	2026-11-14T15:25:40Z	Leo942371	Merge pull request #64 from E26180/feature/hidden-event
+ecc66ab	2026-11-14T15:22:14Z	AlzYaPal	Core start
+0a8f6f1	2026-11-14T12:40:57Z	Leo942371	Merge branch 'main' of https://github.com/E26180/ENG1-GoosePatrol-TeamN into feature/geese Merge Numero Dos
+b60b92b	2026-11-14T12:35:43Z	Kevin Yu	Merge pull request #63 from E26180/feature/mechanics
+af84b8e	2026-11-14T12:32:04Z	Kevin	player movement, input processing, use items
+1a3849f	2026-11-14T12:23:54Z	Kevin	Player movement, use items, input processing
+9a629fc	2026-11-14T11:45:11Z	Leo942371	Merge branch 'main' of https://github.com/E26180/ENG1-GoosePatrol-TeamN into feature/geese Merge
+1baf2c3	2026-11-14T11:45:02Z	Leo942371	Hi
+c774655	2026-11-14T11:32:25Z	Leo942371	Merge pull request #62 from E26180/feature/hidden-event
+4c5cf9d	2026-11-14T11:28:33Z	AlzYaPal	Game Timer
+d89090d	2026-11-14T10:43:56Z	AlzYaPal	Game Core Skeleton
+5b057b7	2026-11-12T22:55:24Z	AlzYaPal	Merge pull request #61 from E26180/feature/hidden-event
+69e5176	2026-11-12T22:49:55Z	AlzYaPal	Merge remote-tracking branch 'origin' into feature/hidden-event Merge with main for HUD update
+3da30ec	2026-11-12T22:46:51Z	AlzYaPal	Risk1 added
+21c45c3	2026-11-12T22:35:09Z	AlzYaPal	Merge pull request #60 from E26180/feature/hidden-event
+f28d6ab	2026-11-12T22:33:59Z	AlzYaPal	Merge pull request #58 from E26180/feature/hud-display
+de00631	2026-11-12T21:26:05Z	AlzYaPal	Comments and HEGooseSpeed timer bug fix
+7c11384	2026-11-12T19:57:11Z	AlzYaPal	Hidden Event Trigger Methods and Parent Class
+296007a	2026-11-12T18:57:16Z	8ange	Add warning sounds to HUD (honk, eat, event, win, lose, wave)
+bc54158	2026-11-12T13:59:05Z	AlzYaPal	Merge pull request #59 from E26180/item
+4db6e36	2026-11-12T13:58:39Z	AlzYaPal	Merge branch 'main' of https://github.com/E26180/ENG1-GoosePatrol-TeamN into feature/hidden-event Merging changes
+e0d0d34	2026-11-12T13:58:22Z	AlzYaPal	Goose Speed Event
+6528bd2	2026-11-12T13:26:53Z	Ahmet Ege Baykoz	Add item refills and inventory stacking
+9d23abd	2026-11-12T13:18:49Z	AlzYaPal	Merge branch 'main' into feature/hidden-event Merging HUD into hidden event branch
+9567a46	2026-11-11T21:17:39Z	8ange	Add TODO for temporary HUD values and make test arrays final
+13dd830	2026-11-11T21:00:47Z	8ange	Connect HUD to real data: items used counter and goose feed level
+3b8f210	2026-11-11T19:58:26Z	8ange	Add HUD class with timer, counters and feed bars
+7af79f2	2026-11-11T15:55:10Z	Ahmet Ege Baykoz	Merge pull request #57 from E26180/feature/hidden-event
+5c4f8d4	2026-11-11T15:50:54Z	AlzYaPal	Plan1.pdf
+d1aa12a	2026-11-11T15:46:24Z	AlzYaPal	Plan1.pdf
+3922be0	2026-11-11T12:52:23Z	AlzYaPal	Merge pull request #56 from E26180/feature/geese
+64e781b	2026-11-11T12:51:31Z	Leo942371	Geese update (correct update)
+feb0b1a	2026-11-11T12:41:18Z	AlzYaPal	Merge pull request #55 from E26180/feature/geese
+b1e8471	2026-11-11T12:09:11Z	Leo942371	Geese update
+60c8d40	2026-11-11T11:44:26Z	Leo942371	Merge branch 'main' of https://github.com/E26180/ENG1-GoosePatrol-TeamN into feature/geese Merge main
+28d8705	2026-11-11T11:43:09Z	AlzYaPal	Merge pull request #54 from E26180/item
+1dd9181	2026-11-11T11:41:16Z	Leo942371	Geese rework
+6f8742a	2026-11-10T12:56:42Z	Ahmet Ege Baykoz	Add inventory and feeding tests with JUnit setup
+867241b	2026-11-10T12:40:25Z	Ahmet Ege Baykoz	Add feeding items, inventory and input handling
+08a6880	2026-11-09T23:59:12Z	Ahmet Ege Baykoz	Merge pull request #53 from E26180/chore/restart-from-team-work
+03ec66f	2026-11-09T23:58:56Z	Ahmet Ege Baykoz	Restart main from the team's own work
+4b12a66	2026-11-09T22:43:25Z	Ahmet Ege Baykoz	Merge pull request #52 from E26180/fix/second-review
+aeb5115	2026-11-09T22:43:09Z	Ahmet Ege Baykoz	Record the Windows play test by a team member
+59b7843	2026-11-09T22:37:57Z	Ahmet Ege Baykoz	Fix the findings of the second check: messages, licences, test notes, documents
+ec65270	2026-11-09T21:58:15Z	Ahmet Ege Baykoz	Merge pull request #51 from E26180/fix/platform-test
+56498d8	2026-11-09T21:57:06Z	Ahmet Ege Baykoz	Fix the event message covering the timer; record the platform test
+0c6bace	2026-11-09T20:58:19Z	Ahmet Ege Baykoz	Merge pull request #50 from E26180/fix/review-findings
+27325ed	2026-11-09T20:56:08Z	Ahmet Ege Baykoz	Fix the review findings in the documents, licences and website
+a11a14d	2026-11-09T20:46:11Z	Ahmet Ege Baykoz	Fix the review findings in the code: wall collisions, bread limit, extensibility
+f8edf07	2026-11-09T20:18:51Z	Ahmet Ege Baykoz	Merge pull request #47 from E26180/feature/york-theme-tutorial
+98e972d	2026-11-09T20:18:41Z	Ahmet Ege Baykoz	Merge pull request #46 from E26180/docs/arch1-final
+09b93d5	2026-11-09T20:18:11Z	Ahmet Ege Baykoz	Merge pull request #49 from E26180/feature/geese-game
+6b03802	2026-11-09T20:17:39Z	Ahmet Ege Baykoz	Merge pull request #48 from E26180/fix/revert-pr-45
+75b8b98	2026-11-09T20:17:33Z	Ahmet Ege Baykoz	Revert PR #45, which merged an old goose skeleton by mistake
+e5f8581	2026-11-09T20:16:51Z	Ahmet Ege Baykoz	Merge pull request #45 from E26180/feature/geese
+1e6268b	2026-11-09T20:16:44Z	Ahmet Ege Baykoz	Merge pull request #44 from E26180/chore/javadoc-assets
+68cd1c8	2026-11-09T19:44:52Z	Ahmet Ege Baykoz	Add a play-test plan and results table for first-time players
+ff7a70d	2026-11-09T17:52:00Z	Ahmet Ege Baykoz	Add Campus East signs, hidden-event props and in-game tips
+6746030	2026-11-09T17:20:18Z	Ahmet Ege Baykoz	Add Plan1: method, tools, team organisation and the plan with its versions
+8e666e5	2026-11-09T17:16:38Z	Ahmet Ege Baykoz	Risk1: record that R10 happened (documents deleted in PR #33, restored in PR #34)
+7f65fd4	2026-11-09T17:10:28Z	Ahmet Ege Baykoz	Add Risk1: the risk management process and the reviewed risk register
+7068b79	2026-11-09T16:12:44Z	Ahmet Ege Baykoz	Publish Arch1.pdf and link it and the final diagrams from the website
+04f8d9e	2026-11-09T16:12:22Z	Ahmet Ege Baykoz	Draw the real goose package in the Arch1 diagrams and update the text
+f01266a	2026-11-09T15:08:34Z	Ahmet Ege Baykoz	Add the Arch1 report and the final (v3) architecture diagrams
+4e5d9e7	2026-11-09T16:06:55Z	Ahmet Ege Baykoz	Add the geese: waves, hunger, warnings and snatches, and finish the game
+ec8104d	2026-11-09T15:32:00Z	Ahmet Ege Baykoz	Add an Assessment 1 submission checklist
+55e8664	2026-11-09T15:31:26Z	Ahmet Ege Baykoz	Add Javadoc to the event, map and collision classes; remove the unused UI skin
+37cb634	2026-11-09T14:47:49Z	AlzYaPal	Merge pull request #43 from E26180/feature/hidden-event
+7f26d2f	2026-11-09T14:47:10Z	Ahmet Ege Baykoz	Merge pull request #42 from E26180/fix/map-buildings-vanishing
+e1de75e	2026-11-09T14:47:03Z	Ahmet Ege Baykoz	Stop buildings vanishing near the edge of the screen
+b132204	2026-11-09T14:44:39Z	AlzYaPal	Update to main and Refactor
+a42e7a9	2026-11-09T14:38:00Z	Ahmet Ege Baykoz	Merge pull request #41 from E26180/feature/game-screen
+18c6965	2026-11-09T14:37:43Z	Ahmet Ege Baykoz	Add the game screen: player, timer, pause, HUD, results and hidden events
+7cdd8bb	2026-10-30T22:25:58Z	Aybike Pembecicek	Merge pull request #40 from E26180/map-implementation
+30c36ed	2026-10-30T22:05:47Z	Aybike Pembecicek	Clean up unused tileset assets
+fa266b6	2026-10-30T17:25:31Z	Ahmet Ege Baykoz	Merge pull request #39 from E26180/docs/map-asset-credits
+aad51a2	2026-10-30T17:25:24Z	Ahmet Ege Baykoz	Credit the map tile packs and note their licences
+78ec1c3	2026-10-30T15:39:06Z	Aybike Pembecicek	Add map and tileset assets
+bb088e0	2026-10-30T15:29:52Z	Aybike Pembecicek	Merge pull request #38 from E26180/map-implementation
+80c2f13	2026-10-30T15:16:03Z	Aybike Pembecicek	Implementation of map management and collision detection
+0e331e8	2026-10-28T17:34:18Z	Ahmet Ege Baykoz	Merge pull request #37 from E26180/chore/asset-list
+a5d477f	2026-10-28T17:34:12Z	Ahmet Ege Baykoz	Update the generated asset list with the item icons
+3058bc1	2026-10-28T17:33:11Z	Ahmet Ege Baykoz	Merge pull request #36 from E26180/docs/impl1b-website-sprites
+827135f	2026-10-28T17:33:01Z	Ahmet Ege Baykoz	Website: link Req1 and the architecture versions, add a download section, publish the PDFs from docs
+1fe2db1	2026-10-28T17:33:01Z	Ahmet Ege Baykoz	Add an Impl1 part b draft: libraries, licences and features not yet implemented
+b75fb5d	2026-10-28T17:33:01Z	Ahmet Ege Baykoz	Add item icons (oats, bread, energy drink) and an asset credits list
+ff09321	2026-10-28T17:30:56Z	Ahmet Ege Baykoz	Merge pull request #35 from E26180/docs/items-architecture
+e44de76	2026-10-28T17:30:41Z	Ahmet Ege Baykoz	Add the Items and Inventory subsystem architecture: class and sequence diagrams, CRC cards, evolution and traceability; add an Arch1 outline
+3ed906a	2026-10-28T12:29:17Z	Leo942371	geese skeleton
+ad1e29d	2026-10-28T12:19:41Z	Ahmet Ege Baykoz	Merge pull request #34 from E26180/fix/restore-deleted-docs
+8e4caf4	2026-10-28T12:19:34Z	Ahmet Ege Baykoz	Restore the documents that were deleted by accident in PR #33 (url1.txt, meeting notes, templates, assessment README)
+d4b3f34	2026-10-28T12:03:41Z	Leo942371	Merge pull request #33 from E26180/feature/geese
+d089f54	2026-10-28T12:01:51Z	Leo942371	Updated feature/geese branch
+af193f3	2026-10-28T11:38:06Z	Ahmet Ege Baykoz	Merge pull request #32 from E26180/docs/architecture-v2
+1a977a1	2026-10-28T11:37:57Z	Ahmet Ege Baykoz	Add architecture diagrams: v1 draft and a corrected v2 with its source
+a747967	2026-10-28T11:23:18Z	Ahmet Ege Baykoz	Merge pull request #31 from E26180/refactor/item-package
+40f2c8d	2026-10-28T11:23:12Z	Ahmet Ege Baykoz	Move the item and inventory classes into the item package and update the README layout
+a92722a	2026-10-27T17:40:20Z	Ahmet Ege Baykoz	Merge pull request #30 from E26180/docs/req1-final
+65c45ab	2026-10-27T17:40:12Z	Ahmet Ege Baykoz	Req1: final version with cover page (replaces the proposal and the part a drafts)
+9a08a30	2026-10-27T17:38:01Z	Ahmet Ege Baykoz	Merge pull request #29 from E26180/feature/hidden-events
+e575d8c	2026-10-27T17:28:30Z	AlzYaPal	Merge remote-tracking branch 'refs/remotes/origin/main' into feature/hidden-events Updating my branch to match main as of 17:30 on 27/10/2026
+3c92a15	2026-10-27T17:15:32Z	AlzYaPal	Added Requirements PDF
+5b9ebb3	2026-10-27T16:59:57Z	AlzYaPal	Activation and Goose Speed Timer
+eed89cb	2026-10-27T16:32:12Z	Ahmet Ege Baykoz	Merge pull request #28 from E26180/feature/bread-and-targets
+fcdc50b	2026-10-27T16:32:04Z	Ahmet Ege Baykoz	Bread feeds geese in an area, items find geese through GooseLocator, addUses
+039177a	2026-10-26T15:49:52Z	AlzYaPal	Merge pull request #27 from E26180/feature/hidden-events
+b945465	2026-10-26T15:40:48Z	AlzYaPal	Hidden Events Skeleton
+9a7e0ee	2026-10-26T14:56:28Z	Ahmet Ege Baykoz	Merge pull request #26 from E26180/feature/inventory
+28f4b2b	2026-10-26T14:51:42Z	Ahmet Ege Baykoz	Add Inventory with number-key selection, use counter and slot text
+87d0732	2026-10-26T14:50:52Z	Ahmet Ege Baykoz	Merge pull request #25 from E26180/feature/energy-drink
+a63ccea	2026-10-26T14:47:20Z	Ahmet Ege Baykoz	Add Energy Drink speed boost item with a SpeedBoostTarget interface and tests
+4a2a36a	2026-10-26T14:39:59Z	Ahmet Ege Baykoz	Merge pull request #24 from E26180/feature/items
+5315f66	2026-10-26T14:36:57Z	Ahmet Ege Baykoz	Remove .gitkeep from the package (it has real files now)
+86d1bf8	2026-10-26T14:33:25Z	Ahmet Ege Baykoz	Add JUnit and unit tests for the item classes
+2550c29	2026-10-26T14:31:28Z	Ahmet Ege Baykoz	Add Item base class, OatsItem and BreadPicnicItem
+7bf9161	2026-10-21T11:11:47+01:00	Ahmet Ege Baykoz	Merge pull request #23 from E26180/docs/req1-part-a-client-reply
+845ce03	2026-10-21T11:11:39+01:00	Ahmet Ege Baykoz	Req1 part a: client confirmed hidden events can have hints
+b785116	2026-10-19T14:51:47+01:00	Ahmet Ege Baykoz	Merge pull request #22 from E26180/docs/req1-part-a-draft
+dc687c0	2026-10-19T14:44:32+01:00	Ahmet Ege Baykoz	Req1 part a: use hyphen IDs (UR-/SR-) to match part b
+4180828	2026-10-19T14:18:30+01:00	Ahmet Ege Baykoz	Req1 part a: fix Word font size to 11pt
+9481f59	2026-10-19T14:18:05+01:00	Ahmet Ege Baykoz	Req1 part a: all text 11pt, single spacing (formatting rules)
+79792ca	2026-10-19T14:10:29+01:00	Ahmet Ege Baykoz	Req1 part a: add Word and PDF versions of the draft
+644cca9	2026-10-19T14:09:53+01:00	Ahmet Ege Baykoz	Req1 part a: use UR/SR IDs and MoSCoW priorities to match part b
+798c291	2026-10-19T01:27:02+01:00	Ahmet Ege Baykoz	Add Req1 part a draft (introduction)
+165ab0f	2026-10-19T00:57:37+01:00	Ahmet Ege Baykoz	Merge pull request #21 from E26180/feature/doc-templates
+10ab11e	2026-10-19T00:57:32+01:00	Ahmet Ege Baykoz	Add empty templates for Req1, Risk1 and Plan1 tables
+fa29e03	2026-10-19T00:53:13+01:00	Ahmet Ege Baykoz	Merge pull request #20 from E26180/feature/update-game-concept
+f8275a7	2026-10-19T00:53:03+01:00	Ahmet Ege Baykoz	Update the game concept after the client meeting
+19c5161	2026-10-19T00:40:50+01:00	Ahmet Ege Baykoz	Merge pull request #19 from E26180/feature/team-website
+edc3d2d	2026-10-19T00:39:41+01:00	Ahmet Ege Baykoz	Add the website URL to url1.txt
+827f2f7	2026-10-19T00:39:33+01:00	Ahmet Ege Baykoz	Publish the website folder to GitHub Pages
+9030694	2026-10-18T23:53:28+01:00	Ahmet Ege Baykoz	Add first version of the team website
+9b4a7b1	2026-10-07T12:48:59+01:00	Ahmet Ege Baykoz	Merge pull request #10 from E26180/feature/update-readme
+6529f19	2026-10-07T12:34:11+01:00	Ahmet Ege Baykoz	Update README for the LibGDX project layout and protected main
+55bca9b	2026-10-07T12:30:21+01:00	Ahmet Ege Baykoz	Merge pull request #1 from E26180/feature/fix-project-setup
+697d490	2026-10-07T11:52:42+01:00	Ahmet Ege Baykoz	Fix project setup: package name, gradlew permission, missing libgdx.png
+f5abba1	2026-10-06T19:18:02+01:00	AlzYaPal	LibGDX Skeleton
+24b3fae	2026-10-05T15:04:30+01:00	Ahmet Ege Baykoz	Use real repository URL in README clone instructions
+43bace9	2026-10-05T14:53:53+01:00	Ahmet Ege Baykoz	Initial project structure for Goose Patrol (Assessment 1)
