@@ -27,7 +27,7 @@ not compromise existing functionality.
 |---|---|
 | libGDX 1.14.2 | Apache 2.0; Java rendering, input, audio and map support. |
 | LWJGL 3.4.3 | BSD 3-Clause; configured desktop backend version constraint. |
-| Native dependencies | GLFW, jemalloc and stb notices retained. FreeType 2.13.3: FTL; OpenAL Soft: LGPL. Exact FreeType source revision and upstream licences archived. |
+| Native dependencies | GLFW, jemalloc and stb notices retained. FreeType 2.13.3: FTL; OpenAL Soft: LGPL. Exact FreeType source revision and upstream licences archived. | Release-specific LWJGL-3.4.3 source and build configuration are archived; independent rebuild remains unverified.
 | JUnit 5.10.3; JaCoCo 0.8.13 | EPL 2.0; regression tests and coverage measurement. |
 | Mockito 5.14.2 | MIT; isolates dependencies during testing. |
 | Tiled; Construo 2.2.2 | Map editing and desktop packaging tools; tool and distributed-resource obligations distinguished. |

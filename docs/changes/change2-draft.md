@@ -305,3 +305,18 @@ downloads.
 [Delivery consistency correction](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pull/73)
 
 [Licensing review](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/issues/22)
+
+### Residual risk and delivery decision
+
+The release-specific OpenAL source and build configuration
+were archived rather than repeatedly attempting an
+incompatible native build. This preserves the stable
+candidate while improving source provenance and replacement
+documentation. It does not establish full licence
+compliance.
+
+The candidate remains distinct from the published release.
+Independent acceptance, outstanding permissions and
+final approval remain explicit delivery conditions.
+
+[Supporting risk mitigation evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/ba935b30b19919504c8776b6ee76ad595a634170/docs/licensing/dependency-replacement.md).

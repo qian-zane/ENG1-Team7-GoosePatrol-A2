@@ -98,3 +98,18 @@ passed, with 90.96% line coverage and 76.75%
 branch coverage. Independent retesting and sustained runtime
 verification remain outstanding. No risk is closed solely
 because the regression suite passed.
+
+### Release-specific dependency mitigation
+
+OpenAL distribution risk was reduced by archiving the
+LWJGL-3.4.3 tagged source, exact revision, build configuration
+and cross-platform replacement instructions. External native
+loading was demonstrated on macOS using the original binary.
+An independent build failed; this remains a residual risk.
+Inherited font and map redistribution permissions still
+require documentary confirmation.
+
+Existing risk ownership, ratings and historical milestone
+status are not changed by this evidence update.
+
+[Dependency replacement evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/ba935b30b19919504c8776b6ee76ad595a634170/docs/licensing/dependency-replacement.md).

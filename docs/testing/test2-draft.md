@@ -187,3 +187,14 @@ Independent evaluation, assertion-level review and remaining acceptance criteria
 [Java 17 regression evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/bdacb72/docs/evidence/v1.7.4/java17-final-review)
 
 [Final manual acceptance evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/cef0945/docs/evidence/v1.7.4/final-acceptance)
+
+### Requirement-level acceptance interpretation
+
+The 76 mapped requirements establish traceability, not
+universal acceptance. The 18 developer-reported manual
+cases directly address 16 of the 47 system requirements.
+Remaining criteria require separate evidence or retain
+their documented limitations. Automated platform success
+does not establish graphical runtime acceptance.
+
+[Requirement-level acceptance evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/ba935b30b19919504c8776b6ee76ad595a634170/docs/evidence/v1.7.4/final-acceptance/system-requirement-acceptance.csv).
