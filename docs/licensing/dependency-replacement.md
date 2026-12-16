@@ -83,3 +83,30 @@ Evidence: docs/evidence/v1.7.4/java17-final-review/.
 
 This does not establish exact LWJGL build correspondence,
 full gameplay compatibility or complete LGPL compliance.
+
+## LWJGL-specific OpenAL source archive
+
+Reviewed: 16 December 2026.
+
+The LWJGL-CI OpenAL Soft repository provides the tag
+LWJGL-3.4.3 at commit:
+
+b874cc37a1ea0c094e7d369d892d37d2cda29239
+
+Repository:
+https://github.com/LWJGL-CI/openal-soft/tree/LWJGL-3.4.3
+
+The tagged source archive, SHA-256 checksum, revision
+metadata and CI build configuration are retained under
+docs/licensing/upstream/.
+
+This provides release-specific source provenance in
+addition to the previously archived upstream release.
+
+The archived build configuration supports further
+review of platform-specific build and replacement steps.
+
+Binary-to-source correspondence has not been independently
+reproduced. The previous failed native build attempts
+remain recorded. Complete LGPL compliance and successful
+modified-library gameplay are not asserted.
