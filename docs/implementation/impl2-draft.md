@@ -34,10 +34,10 @@ not compromise existing functionality.
 | Ranitaya city assets | CC BY 4.0; attribution recorded. |
 | Mini Nature Tileset | Inherited scenery; local redistribution terms reviewed. |
 | Cozy World Kit; VCR OSD Mono | Cozy World permits game use but restricts standalone redistribution; AI-generated artwork disclosed. Font redistribution unresolved. |
-| Sprites and audio | Three inherited sprites and six sounds have verified generation provenance. A2 flap audio and icons have recorded generators; revised goose sprite origin remains unresolved. |
+| Sprites and audio | Three inherited sprites and six sounds have verified generation provenance. A2 flap audio and icons have recorded generators; revised goose artwork has team-confirmed authorship. |
 
 The asset register records individual resources, origins,
-licence evidence and outstanding obligations. FreeType and OpenAL notices are prepared for final packaging. JLayer, JOrbis and jnigen-loader sources are archived. LGPL source correspondence and replacement obligations remain under review.
+licence evidence and outstanding obligations. FreeType and OpenAL notices are bundled in the candidate. JLayer, JOrbis and jnigen-loader sources are archived. LGPL source correspondence and replacement obligations remain under review.
 
 FR_TOKENS and its associated UR_TOKENS are not implemented.
 QR_EXTENSIBLE is partially satisfied: item extensions may
@@ -47,8 +47,8 @@ The supply station provides an alternative resource-management
 mechanism without introducing a purchasing economy.
 
 Independent Easy-mode winnability evaluation (QR_WINNABLE),
-remaining interactive platform checks and complete requirement
-acceptance are outstanding verification activities rather
+independent corroboration of reported platform checks and complete requirement
+acceptance remain outstanding verification activities rather
 than confirmed missing implementations. Runtime stability,
 resource disposal and sustained memory behaviour require
 additional verification before final acceptance.

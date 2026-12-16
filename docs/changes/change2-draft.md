@@ -105,8 +105,7 @@ composure and early termination. Unresolved interpretations
 remain recorded separately rather than being treated as agreed.
 
 All 76 requirements have traceability links, but these links
-do not establish complete acceptance. Independent usability,
-licensing and remaining manual verification are outstanding.
+do not establish complete acceptance. Independent usability, licensing and remaining requirement-level verification are outstanding.
 
 ## 2b(ii). Architecture changes
 
@@ -287,13 +286,13 @@ Updated sections: Risk identification and assessment; Mitigation effectiveness; 
 | Integration failure | Branches, pull requests and automated checks. |
 | Requirement ambiguity | Customer decision register and acceptance criteria; unresolved interpretations remain. |
 | Privacy | Local nickname and score storage instead of online accounts. |
-| Cross-platform defects | Automated Windows, macOS and Linux checks; interactive verification remains incomplete. |
+| Cross-platform defects | Automated platform checks passed; graphical checks were developer-reported. Independent corroboration remains outstanding. |
 | Asset licensing | Asset register and attribution records; redistribution permissions remain unresolved. |
 | Evaluation recruitment | Structured protocol and anonymous participant identifiers; five questionnaires recorded; remaining sessions and retesting outstanding. |
 | Visual obstruction | Reduced weather footprint and frequency following developer testing. |
 | Delivery inconsistency | Versioned executable, checksum verification and controlled website deployment. |
 
-The v1.7.3 regression suite passed 732 tests without failures, errors or skipped tests. Recorded line coverage is 90.96% and branch coverage is 76.75%. These measurements support
+The v1.7.4 Java 17 regression suite passed 732 tests without failures, errors or skips. Line coverage was 91.57% and branch coverage 76.93%. These measurements support
 confidence in tested behaviour but do not establish complete
 requirement satisfaction.
 

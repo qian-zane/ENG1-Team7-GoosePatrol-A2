@@ -31,20 +31,20 @@ Five completed user questionnaires are reported separately in Eval2.
 
 ### Recorded regression results
 
-| Metric | v1.7.3 result |
+| Metric | v1.7.4 Java 17 result |
 |---|---|
 | Automated tests executed | 732 |
 | Passed | 732 |
 | Failures | 0 |
 | Errors | 0 |
 | Skipped | 0 |
-| Instruction coverage | 90.85% |
-| Branch coverage | 76.75% |
-| Line coverage | 90.96% |
-| Method coverage | 92.86% |
-| Class coverage | 96.33% |
+| Instruction coverage | 91.51% |
+| Branch coverage | 76.93% |
+| Line coverage | 91.57% |
+| Method coverage | 93.55% |
+| Class coverage | 97.22% |
 
-These measurements belong to the v1.7.3 packaging baseline. Historical v1.7.2 results remain archived separately.
+These measurements were recorded on 16 December 2026 under Java 17. Earlier packaging baselines remain archived separately.
 
 Historical test counts are retained separately: the v1.7.0
 candidate recorded 641 tests, v1.7.1 recorded 723, and the
@@ -96,16 +96,13 @@ independent participant results.
 The specification contains 47 system requirements and
 29 linked user requirements.
 
-A review located explicitly named executed test suites for
-25 system requirements. The remaining 22 require additional
-evidence review.
+An initial review identified named suites for 25 system requirements. A subsequent review identified 44 executed method mappings across the other 22; assertion-level sufficiency remains subject to review.
 
 Candidate mappings identify potentially relevant test
 methods. These mappings require inspection of the assertions
 before they can establish requirement-level verification.
 
-The manual acceptance checklist contains 18 planned cases. The runtime stability checklist adds 14 planned checks; short-duration macOS runtime measurements are recorded separately; full acceptance remains incomplete.
-Candidate mappings require assertion-level review before acceptance.
+All 18 planned manual acceptance cases were reported as passed by the developer on 16 December. The separate 14-case runtime stability checklist retains incomplete endurance and performance measurements.
 
 Additional runtime checks cover complete rounds, repeated
 restarts, screen transitions, memory trends, frame rate and
@@ -118,8 +115,7 @@ Unexecuted cases remain marked NOT RUN; recorded observations do not automatical
 
 Automated verification passed on Windows, macOS and Linux.
 Developer gameplay verification and screenshots were recorded
-on macOS. Interactive Windows and Linux verification remains
-outstanding.
+on macOS. Graphical execution on all three platforms was subsequently reported as passed by the developer; independent corroboration remains outstanding.
 
 The website and release initially contained separately built
 JAR files. Deployment was corrected in PR73 to use the verified
@@ -156,6 +152,15 @@ interactive verification remain outstanding.
 
 [Runtime evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/main/docs/evidence/v1.7.3/runtime)
 
+### Final candidate acceptance
+
+Eight targeted developer checks passed on 15 December,
+followed by 18/18 planned manual acceptance checks on
+16 December. Reported graphical execution covered Windows,
+Linux and macOS. These results are developer self-reports,
+not independent platform certification. Device-specific
+logs and remaining requirement-level criteria are outstanding.
+
 ## 4c. Test evidence and supporting resources
 
 The website provides detailed automated results, coverage,
@@ -171,37 +176,14 @@ manual test descriptions and requirement-level records.
 
 [Historical v1.7.2 evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/main/docs/evidence/v1.7.2)
 
-Completion of independent evaluation, semantic review of candidate test
-mappings and outstanding manual acceptance must be completed
-before claiming full requirement satisfaction.
+Independent evaluation, assertion-level review and remaining acceptance criteria are required before claiming full requirement satisfaction.
 
 
 [Current packaging evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/main/docs/evidence/v1.7.3/packaging)
 
 [Release integration and platform checks](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pull/74)
 
-### v1.7.4 candidate regression
 
-Candidate v1.7.4 (2059bb6): 732 tests passed, with no failures, errors or skips. Instruction coverage 91.46%, line coverage 91.53%, branch coverage 76.82%. The increase partly reflects removal of unused legacy code. Published v1.7.3 platform and runtime evidence remains historical; candidate-specific graphical acceptance is outstanding.
+[Java 17 regression evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/bdacb72/docs/evidence/v1.7.4/java17-final-review)
 
-
-Eight targeted developer checks passed on 15 December
-2026 using the checksum-verified v1.7.4 candidate:
-startup, font rendering, application icons, flap audio,
-supply visibility, movement and pause/resume, round
-results and ranking, and screenshot orientation.
-These are developer-reported observations; independent
-user acceptance and interactive Windows/Linux testing
-remain outstanding.
-
-[Candidate manual results](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/testing/verification-v1.7.4/manual-results.csv).
-
-### Final candidate verification update
-
-On 16 December 2026, Java 17 regression evidence recorded
-732 tests with no failures, errors or skips, 91.57% line
-coverage and 76.93% branch coverage. All 18 planned manual
-checks were subsequently reported as passed by the developer,
-including Windows, Linux and macOS graphical execution.
-Independent corroboration and remaining requirement-specific
-criteria are outstanding.
+[Final manual acceptance evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/cef0945/docs/evidence/v1.7.4/final-acceptance)

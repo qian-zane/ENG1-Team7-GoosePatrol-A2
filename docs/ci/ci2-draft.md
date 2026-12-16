@@ -43,10 +43,10 @@ PR72 macOS ARM64 jobs were cancelled before runner allocation.
 GitHub reported capacity constraints; no tests executed.
 Switching to macos-15-intel resolved the issue: Ubuntu,
 Windows and Intel macOS checks passed for commit 48f8a3d.
-Automated checks do not replace graphical runtime acceptance.
+The subsequent Java 17 review also recorded successful platform, build and website checks. Automated checks do not replace independent graphical acceptance.
 
 **Implementation evidence:**
 [Workflow source](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/main/.github/workflows);
 [PR73 correction](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pull/73);
 [PR74 platform results](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/49283956180);
-[PR72 final platform results](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/49684369558).
+[Latest archived CI evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/bdacb72/docs/evidence/v1.7.4/java17-final-review).
