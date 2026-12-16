@@ -76,3 +76,40 @@ Submission deadline: 11 January 2027, 12:00 UK time.
 
 Review previews must not be represented as approved submission
 documents. Outstanding activities require actual evidence.
+
+
+## 16 December 2026 — Delivery preparation checkpoint
+
+### Verified preparation
+
+- [x] Java 17 candidate: 732 passing automated tests.
+- [x] Line coverage: 91.57%; branch coverage: 76.93%.
+- [x] 78 exact passing test-method mappings across 36 of 47 system requirements.
+- [x] Historical requirement acceptance limitations retained.
+- [x] Previous Windows, Ubuntu and macOS Intel CI checks passed.
+- [x] Assessment evidence links pinned to repository revisions.
+- [x] Fourteen open issues updated with current evidence.
+- [x] Report page-count checks and visual overview completed.
+- [x] Presentation slides and speaker notes prepared.
+- [x] Candidate JAR SHA-256 verified.
+- [x] Review archive builder inspected.
+
+### Outstanding final delivery actions
+
+- [ ] Complete additional genuine user evaluations and update Eval2.
+- [ ] Resolve outstanding redistribution and dependency licensing issues.
+- [ ] Review remaining acceptance gaps and obtain final approval.
+- [ ] Confirm latest CI results.
+- [ ] Rehearse the presentation within five minutes.
+- [ ] Generate final PDFs without review-only cover or footer labels.
+- [ ] Publish approved reports using the required filenames.
+- [ ] Publish the approved executable and verify website download integrity.
+- [ ] Verify final website links and report availability.
+- [ ] Create and inspect the final submission ZIP.
+- [ ] Complete submission and individual peer assessment as required.
+
+The current candidate remains a review version.
+Automated evidence mappings are not full requirement acceptance.
+The review archive must not be submitted as the final deliverable.
+
+Evidence checkpoint: f03de38.
