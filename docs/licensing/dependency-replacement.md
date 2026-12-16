@@ -69,3 +69,17 @@ patches and configurations remains to be established.
 The external-path test used the original native binary.
 A separately rebuilt or modified library has not yet
 been verified. Full LGPL compliance is not asserted.
+
+## Independent OpenAL build attempt: 16 December 2026
+
+The first build failed in CoreAudio callbacks because
+the Apple SDK enforced nonblocking function effects.
+A targeted -Wno-error=function-effects compiler flag
+was used for a compatibility retry.
+
+Independent build and initialization result: FAILED.
+
+Evidence: docs/evidence/v1.7.4/java17-final-review/.
+
+This does not establish exact LWJGL build correspondence,
+full gameplay compatibility or complete LGPL compliance.

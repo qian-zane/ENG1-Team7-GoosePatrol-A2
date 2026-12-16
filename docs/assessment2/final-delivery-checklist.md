@@ -25,6 +25,12 @@ Submission deadline: 11 January 2027, 12:00 UK time.
 - [x] Developer quick interactive acceptance against the rebuilt candidate, 15 December 2026.
 - [ ] Confirm independent acceptance and distribution rights.
 
+- [x] Archive latest Java 17 regression evidence: 732 tests passed.
+- [x] Record latest successful Windows, Intel macOS and Ubuntu CI.
+- [x] Classify individual Git contribution evidence.
+- [x] Audit nine report previews and local website references.
+- [x] Identify OpenAL Soft 1.25.2 and archive upstream source.
+
 ## Remaining acceptance activities
 
 - [ ] Confirm outstanding customer decisions.
