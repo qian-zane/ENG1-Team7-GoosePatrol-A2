@@ -30,7 +30,7 @@ GameScreen remains a substantial integration component. Further decomposition co
 
 50 seconds
 
-The latest candidate, version 1.7.4, passed all 732 automated tests, achieving 91.53 percent line coverage and 76.82 percent branch coverage. Eight targeted developer manual checks also passed.
+The latest candidate, version 1.7.4, passed all 732 automated tests, achieving 91.57 percent line coverage and 76.93 percent branch coverage. Eight targeted developer manual checks also passed.
 
 An earlier regression run exposed two outdated interface assertions. We updated the expected tooltip and warning text following intentional interface changes, rather than deleting the failing tests.
 

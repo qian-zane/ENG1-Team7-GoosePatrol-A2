@@ -49,6 +49,16 @@ Submission deadline: 11 January 2027, 12:00 UK time.
 - [ ] Obtain team approval of final reports.
 - [ ] Prepare and rehearse five-minute presentation.
 
+## Delivery preparation checkpoint
+
+- [x] Consolidate assessed report evidence.
+- [x] Map 18 developer checks to 16 system requirements.
+- [x] Update evidence for the 25 registered risks.
+- [x] Prepare individual contribution and AI declaration review.
+- [x] Review report structure and subsection page positions.
+- [x] Align review packaging with candidate v1.7.4.
+- [ ] Complete final visual inspection and presentation rehearsal.
+
 ## Final submission package
 
 - [ ] url2.txt
