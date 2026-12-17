@@ -14,6 +14,11 @@ public enum Achievement {
         this.bonus = bonus;
     }
 
+    /**
+     * Returns the score bonus associated with this achievement.
+     *
+     * @return achievement score bonus
+     */
     public int getBonus() {
         return bonus;
     }

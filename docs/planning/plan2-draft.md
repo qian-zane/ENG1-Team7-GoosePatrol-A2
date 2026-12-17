@@ -10,6 +10,20 @@ GitHub Issues, milestones and pull requests.
 The approach preserves working inherited functionality
 while allowing changes to be reviewed and tested separately.
 
+## Method selection and practical limitations
+
+A sequential lifecycle was less suitable because inherited
+behaviour and gameplay balance required repeated inspection.
+Iterative development enabled early integration and corrective
+feedback. Issue-based task tracking supported coordination
+without requiring an unsupported claim of formal Scrum adoption.
+
+Actual collaboration was uneven. PR43 and PR49 demonstrate
+contributions outside the principal integration stream.
+Pull request existence and successful CI checks do not establish
+independent human approval. Outstanding reviews therefore remain
+explicitly recorded rather than retrospectively marked complete.
+
 ## 2. Tools and responsibilities
 
 | Tool | Purpose |
@@ -136,6 +150,13 @@ package verification.
 - [Pull request history](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pulls?q=is%3Apr+is%3Aclosed)
 - [Development records](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/b08e878c358aec12bd7a79ed6ab08be1ecc0c10e/docs/planning/development-history)
 
+## Historical plan evolution
+
+Dated repository revisions provide evidence of changing
+integration, verification and delivery priorities.
+The retrospective index is maintained in
+docs/planning/plan-evolution.md.
+
 ## 9. Delivery dependencies
 
 Evaluation authorisation and a stable executable are prerequisites
@@ -200,3 +221,11 @@ Remaining dependencies include two independent participant
 evaluations, licensing clearance, interactive platform
 acceptance and final team approval. These are not treated
 as completed merely because development has progressed.
+
+
+## 16 December 2026 — Java 17 verification
+
+The subsequent candidate review recorded 732 passing tests,
+91.57% line coverage and 76.93% branch coverage.
+Eighteen developer-reported manual cases passed.
+Independent acceptance and licensing clearance remain open.

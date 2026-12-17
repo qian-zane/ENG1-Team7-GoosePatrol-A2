@@ -16,6 +16,10 @@ acceptance criteria, test cases and implementation changes are
 linked through traceability records. Development history records
 iterations, rejected alternatives and corrective changes.
 
+Issue-based incremental development enabled earlier defect
+feedback than waterfall. Formal Scrum adoption is not claimed
+because its roles and ceremonies are not fully evidenced.
+
 Incremental development was selected over a complete rewrite
 because the inherited rendering, movement, inventory and map
 infrastructure already provided a usable foundation. This reduced
@@ -247,9 +251,7 @@ A controlled evaluation baseline is preferable to unrestricted
 feature development because results from different revisions
 may not be directly comparable. Subsequent corrections should identify the affected revision,
 expected behaviour, regression tests and observed results.
-Changes should be monitored for functional regressions,
-resource-management problems and unintended effects.
-Unnecessary redesign is avoided during final acceptance.
+Final acceptance prioritises regression control.
 
 Participants P02 and P04 reported supply obstruction. Commit 0f0dac7 unified expanded-campus placement logic and moved the label below the crate. The original progress interaction was retained. Developer visual verification and 732 regression tests passed. Independent retesting remains pending.
 
@@ -260,6 +262,9 @@ separately. Final team review and individual evaluation
 responsibilities remain outstanding.
 
 ## 2b(iv). Risk assessment and mitigation changes
+
+OpenAL rebuild failed; redistribution remains unresolved.
+
 
 **Original sections:** Risk1 Risk Management Process
 (PDF p.1) and original risk register (pp.2-4).
@@ -306,8 +311,3 @@ downloads.
 [Delivery consistency correction](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pull/73)
 
 [Licensing review](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/issues/22)
-
-Release-specific OpenAL source and build configuration
-were archived to improve provenance without destabilising
-the candidate. Independent rebuilding failed; distribution
-permissions and final approval remain outstanding.

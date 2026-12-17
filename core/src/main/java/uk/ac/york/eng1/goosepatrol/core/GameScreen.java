@@ -148,9 +148,7 @@ public class GameScreen implements Screen {
     private final float basePlayerSpeed =
             keyboard.getControls().getPlayerVelocity();
 
-    /** Creates a new round in the paused state.
-     *
-     * @param game the game managing screens and shared rendering resources */
+    /** Whether this screen runs the introductory tutorial. */
     private final boolean tutorialMode;
     private Texture tutorialPanelTexture;
     private Texture progressPixel;
@@ -161,10 +159,21 @@ public class GameScreen implements Screen {
 
     private final TutorialProgress tutorial = new TutorialProgress();
 
+    /**
+     * Creates a standard gameplay round.
+     *
+     * @param game application managing screens and shared resources
+     */
     public GameScreen(CoreMain game) {
         this(game, false);
     }
 
+    /**
+     * Creates a paused round or introductory tutorial.
+     *
+     * @param game application managing screens and shared resources
+     * @param tutorialMode whether to initialise the tutorial
+     */
     public GameScreen(CoreMain game, boolean tutorialMode) {
         this.tutorialMode = tutorialMode;
         var progressPixmap = new com.badlogic.gdx.graphics.Pixmap(

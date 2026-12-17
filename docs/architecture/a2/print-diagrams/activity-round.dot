@@ -3,32 +3,44 @@ graph [rankdir=TB, bgcolor="white", nodesep=0.1, ranksep=0.1];
 node [shape=box, margin="0.05,0.03", style="rounded,filled", fillcolor="#eef3f8", color="#64748b", fontname="Helvetica", fontsize=18];
 edge [color="#64748b", fontname="Helvetica", fontsize=18, arrowsize=0.65];
 "A" [label="Active gameplay"];
-"B" [label="Enter secret garden?"];
+"B" [label="Enter secret garden?", shape=diamond, style=filled];
 "C" [label="Optional arena with shared timer"];
 "D" [label="Return or claim reward"];
-"E" [label="Time expired?"];
+"E" [label="Time expired?", shape=diamond, style=filled];
 "J" [label="Score and achievements"];
 "F" [label="Movement, events and item use"];
 "G" [label="Weather, waves and supply"];
-"H" [label="Round finished?"];
+"H" [label="Round finished?", shape=diamond, style=filled];
 "P" [label="Paused round"];
 "K" [label="Results and optional local ranking"];
 "R" [label="Initialise paused round"];
 "M" [label="Main menu"];
 "A" -> "B" [];
-"B" -> "C" [label="Yes"];
+"B" -> "C" [label="[Yes]"];
 "C" -> "D" [];
 "D" -> "E" [];
-"E" -> "A" [label="No"];
-"E" -> "J" [label="Yes"];
-"B" -> "F" [label="No"];
+"E" -> "A" [label="[No]"];
+"E" -> "J" [label="[Yes]"];
+"B" -> "F" [label="[No]"];
 "F" -> "G" [];
 "G" -> "H" [];
-"H" -> "A" [label="No"];
-"H" -> "J" [label="Yes"];
-"A" -> "P" [label="Pause"];
-"P" -> "A" [label="Resume"];
+"H" -> "A" [label="[No]"];
+"H" -> "J" [label="[Yes]"];
+"A" -> "P" [label="[Pause]"];
+"P" -> "A" [label="[Resume]"];
 "J" -> "K" [];
-"K" -> "R" [label="Replay"];
-"K" -> "M" [label="Menu"];
+"K" -> "R" [label="[Replay]"];
+"K" -> "M" [label="[Menu]"];
+
+    initial [label="", shape=circle,
+        width=0.18, height=0.18,
+        fixedsize=true, style=filled,
+        fillcolor="#222222"];
+    final [label="", shape=doublecircle,
+        width=0.24, height=0.24,
+        fixedsize=true, style=filled,
+        fillcolor="#222222"];
+    initial -> A;
+    R -> final;
+    M -> final;
 }

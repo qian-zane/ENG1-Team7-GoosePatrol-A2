@@ -1,6 +1,6 @@
 digraph G {
 graph [rankdir=TB, bgcolor="white", nodesep=0.1, ranksep=0.1];
-node [shape=box, margin="0.05,0.03", style="rounded,filled", fillcolor="#eef3f8", color="#64748b", fontname="Helvetica", fontsize=18];
+node [shape=box, margin="0.05,0.03", style=filled, fillcolor="#eef3f8", color="#64748b", fontname="Helvetica", fontsize=18];
 edge [color="#64748b", fontname="Helvetica", fontsize=18, arrowsize=0.65];
 "CoreMain" [label="CoreMain"];
 "DifficultyLeaderboards" [label="DifficultyLeaderboards"];
@@ -8,7 +8,7 @@ edge [color="#64748b", fontname="Helvetica", fontsize=18, arrowsize=0.65];
 "Inventory" [label="Inventory"];
 "FeedingTargets" [label="FeedingTargets"];
 "RoundResult" [label="RoundResult"];
-"Feedable" [label="Feedable"];
+"Feedable" [label="«interface»\nFeedable"];
 "Geese" [label="Geese"];
 "Item" [label="Item"];
 "ItemInput" [label="ItemInput"];
@@ -23,7 +23,7 @@ edge [color="#64748b", fontname="Helvetica", fontsize=18, arrowsize=0.65];
 "GameScreen" -> "Inventory" [dir=back,arrowtail=diamond];
 "GameScreen" -> "FeedingTargets" [style=dashed];
 "GameScreen" -> "RoundResult" [];
-"Feedable" -> "Geese" [dir=back,arrowtail=empty];
+"Feedable" -> "Geese" [dir=back,arrowtail=empty,style=dashed];
 "Inventory" -> "Item" [dir=back,arrowtail=odiamond];
 "ItemInput" -> "Inventory" [];
 "Item" -> "Oats" [dir=back,arrowtail=empty];

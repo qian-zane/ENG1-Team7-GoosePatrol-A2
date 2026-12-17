@@ -1,6 +1,6 @@
 digraph G {
 graph [rankdir=LR, bgcolor="white", nodesep=0.1, ranksep=0.1];
-node [shape=box, margin="0.05,0.03", style="rounded,filled", fillcolor="#eef3f8", color="#64748b", fontname="Helvetica", fontsize=18];
+node [shape=box, margin="0.05,0.03", style=filled, fillcolor="#eef3f8", color="#64748b", fontname="Helvetica", fontsize=18];
 edge [color="#64748b", fontname="Helvetica", fontsize=18, arrowsize=0.65];
 "GameScreen" [label="GameScreen"];
 "SupplyStation" [label="SupplyStation"];
@@ -9,7 +9,7 @@ edge [color="#64748b", fontname="Helvetica", fontsize=18, arrowsize=0.65];
 "CollisionManager" [label="CollisionManager"];
 "SpawnPositionFinder" [label="SpawnPositionFinder"];
 "Geese" [label="Geese"];
-"Feedable" [label="Feedable"];
+"Feedable" [label="«interface»\nFeedable"];
 "GardenArena" [label="GardenArena"];
 "SecretGardenChallenge" [label="SecretGardenChallenge"];
 "CampusEventZones" [label="CampusEventZones"];
@@ -22,7 +22,7 @@ edge [color="#64748b", fontname="Helvetica", fontsize=18, arrowsize=0.65];
 "MapManager" -> "CollisionManager" [dir=back,arrowtail=diamond];
 "MapManager" -> "SpawnPositionFinder" [style=dashed];
 "GooseWaveManager" -> "Geese" [dir=back,arrowtail=odiamond];
-"Feedable" -> "Geese" [dir=back,arrowtail=empty];
+"Feedable" -> "Geese" [dir=back,arrowtail=empty,style=dashed];
 "GameScreen" -> "GardenArena" [dir=back,arrowtail=diamond];
 "GameScreen" -> "SecretGardenChallenge" [dir=back,arrowtail=diamond];
 "GameScreen" -> "CampusEventZones" [dir=back,arrowtail=diamond];

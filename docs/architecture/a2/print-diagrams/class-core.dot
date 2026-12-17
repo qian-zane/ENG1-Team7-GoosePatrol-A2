@@ -1,6 +1,6 @@
 digraph G {
 graph [rankdir=LR, bgcolor="white", nodesep=0.1, ranksep=0.1];
-node [shape=box, margin="0.05,0.03", style="rounded,filled", fillcolor="#eef3f8", color="#64748b", fontname="Helvetica", fontsize=18];
+node [shape=box, margin="0.05,0.03", style=filled, fillcolor="#eef3f8", color="#64748b", fontname="Helvetica", fontsize=18];
 edge [color="#64748b", fontname="Helvetica", fontsize=18, arrowsize=0.65];
 "CoreMain" [label="CoreMain"];
 "GameScreen" [label="GameScreen"];

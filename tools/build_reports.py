@@ -377,15 +377,38 @@ for name, relative in REPORTS.items():
                     ("Updated likelihood / severity",
                      risk["A2 Likelihood"] + " / " +
                      risk["A2 Severity"]),
+                    ("Risk priority",
+                     risk["A2 Risk Score"] + " / " +
+                     risk["A2 Risk Level"]),
+                    ("Proposed owner role",
+                     risk["Proposed Owner Role"]),
                     ("Mitigation", risk["Mitigation"]),
                     ("Evidence", risk["Current Evidence"]),
                     ("Owner", risk["Owner"]),
                     ("Review status", risk["Review Status"])
                 ]:
-                    entry.append(Paragraph(
-                        inline("**" + label + ":** " + value),
-                        styles["ReportBody"]
-                    ))
+                    if label == "Risk priority":
+                        palette = {
+                            "Low": "#D1FAE5",
+                            "Medium": "#FEF08A",
+                            "High": "#FED7AA",
+                            "Critical": "#FECACA"
+                        }
+                        priority_style = styles["ReportBody"].clone(
+                            "RiskPriority"
+                        )
+                        priority_style.backColor = colors.HexColor(
+                            palette[risk["A2 Risk Level"]]
+                        )
+                        entry.append(Paragraph(
+                            inline("**" + label + ":** " + value),
+                            priority_style
+                        ))
+                    else:
+                        entry.append(Paragraph(
+                            inline("**" + label + ":** " + value),
+                            styles["ReportBody"]
+                        ))
                 story.append(KeepTogether(entry))
 
     if name == "Arch2":

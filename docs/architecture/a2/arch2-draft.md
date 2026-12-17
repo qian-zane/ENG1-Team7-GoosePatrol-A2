@@ -10,6 +10,24 @@ Assessment 2 retains Java 17, Gradle, libGDX and the
 existing application structure. Incremental extension
 avoids unnecessary replacement of working components.
 
+## Architectural style and abstraction
+
+The implementation uses an object-oriented modular architecture
+within an event-driven libGDX application lifecycle. Screen-level
+coordination integrates gameplay services, domain state and
+presentation components. This is not a strictly layered or
+fully implemented MVC architecture.
+
+The component view describes subsystem responsibilities and
+dependencies. Class views describe implementation-level types
+and relationships. Behavioural views describe control flow
+and runtime interactions. These abstraction levels serve
+different purposes and should not be interpreted interchangeably.
+
+The design favours separation of concerns, cohesion and reduced
+coupling while retaining inherited integration interfaces.
+GameScreen remains a significant coupling point.
+
 ## 2. Architectural responsibilities
 
 | Subsystem | Principal responsibilities |

@@ -23,6 +23,20 @@ CD02-CD06 and CD09-CD11 remain pending. Implemented
 interpretations must not be represented as customer-approved
 requirements without supporting evidence.
 
+## Requirements elicitation and validation
+
+Requirements were derived from the inherited specification,
+customer clarifications, implementation inspection and observed
+usability problems. These sources have different authority:
+customer decisions establish confirmed changes, whereas developer
+observations and participant feedback identify candidate refinements.
+
+MoSCoW priorities preserve the inherited classification.
+Stable identifiers support traceability and impact analysis.
+Acceptance criteria operationalise requirements through observable
+behaviour. Ambiguous, conflicting and unconfirmed requirements
+remain subject to review rather than silent reinterpretation.
+
 ## Detailed requirements
 
 

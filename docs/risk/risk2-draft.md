@@ -12,6 +12,44 @@ and High classifications. Updated ratings remain provisional
 until reviewed by the team. They are qualitative judgements,
 not measured probabilities.
 
+## Risk assessment matrix
+
+Likelihood describes the assessed chance of occurrence;
+severity describes the potential impact on functionality,
+assessment delivery or compliance.
+
+Low, Medium and High correspond to ordinal values 1, 2 and 3.
+Their product provides a prioritisation aid rather than a
+statistical probability.
+
+| Likelihood / Severity | Low | Medium | High |
+|---|---|---|---|
+| Low | 1 Low | 2 Low | 3 Medium |
+| Medium | 2 Low | 4 Medium | 6 High |
+| High | 3 Medium | 6 High | 9 Critical |
+
+Scores 1-2 are Low (green), 3-4 Medium (yellow),
+6 High (orange) and 9 Critical (red).
+
+Current ratings are provisional. Residual risk should be
+reassessed using demonstrated mitigation effectiveness.
+Successful tests may reduce defect likelihood but do not
+necessarily reduce the severity of a remaining defect.
+High and Critical risks require prioritised mitigation and
+explicit review before delivery. Ratings remain provisional.
+
+A named risk owner should monitor mitigation and escalation.
+Unconfirmed allocations remain visible; ownership must not
+be inferred solely from commit authorship.
+
+## Residual risk review
+
+Six proposed likelihood reductions reflect recorded integration,
+documentation, version-control and regression evidence.
+Severity remains unchanged. Previous ratings and individual
+justifications are retained in the risk register.
+These proposals require team review before final approval.
+
 ## Mitigation effectiveness
 
 | Risk | Evidence | Remaining exposure |
