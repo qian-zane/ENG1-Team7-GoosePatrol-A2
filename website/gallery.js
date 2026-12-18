@@ -1,3 +1,15 @@
+const correctedGameplayImages = {
+  "goose-patrol_2026-12-10_03-49-13-428.png": "assets/gameplay-corrected/v1.7.2-goose-patrol_2026-12-10_03-49-13-428.png",
+  "goose-patrol_2026-12-10_03-49-23-243.png": "assets/gameplay-corrected/v1.7.2-goose-patrol_2026-12-10_03-49-23-243.png",
+  "goose-patrol_2026-12-10_03-49-36-026.png": "assets/gameplay-corrected/v1.7.2-goose-patrol_2026-12-10_03-49-36-026.png",
+  "goose-patrol_2026-12-10_03-50-00-934.png": "assets/gameplay-corrected/v1.7.2-goose-patrol_2026-12-10_03-50-00-934.png",
+  "goose-patrol_2026-12-10_03-50-11-792.png": "assets/gameplay-corrected/v1.7.2-goose-patrol_2026-12-10_03-50-11-792.png",
+  "goose-patrol_2026-12-10_03-50-15-984.png": "assets/gameplay-corrected/v1.7.2-goose-patrol_2026-12-10_03-50-15-984.png",
+  "goose-patrol_2026-12-10_03-50-27-059.png": "assets/gameplay-corrected/v1.7.2-goose-patrol_2026-12-10_03-50-27-059.png",
+  "goose-patrol_2026-12-10_03-50-35-623.png": "assets/gameplay-corrected/v1.7.2-goose-patrol_2026-12-10_03-50-35-623.png",
+  "goose-patrol_2026-12-10_03-51-10-948.png": "assets/gameplay-corrected/v1.7.2-goose-patrol_2026-12-10_03-51-10-948.png"
+};
+
 // Shows every file the team has put in one docs folder (docs/architecture or docs/plan).
 // The website build writes <folder>/files.json with the file names, so a new diagram or plan
 // snapshot appears here as soon as it is merged into main; nobody has to edit this page.
@@ -14,8 +26,23 @@ function showGallery(folder, targetId) {
         return; // keep the "nothing yet" message that is already in the page
       }
       target.textContent = "";
+      const compactGameplay = targetId === "gameplay-gallery";
+
+      if (compactGameplay) {
+        const summary = document.querySelector(
+          "#gameplay-gallery-toggle > summary"
+        );
+        if (summary) {
+          summary.textContent =
+            `View gameplay screenshots (${files.length})`;
+        }
+      }
       for (const name of files) {
-        const path = folder + "/" + encodeURIComponent(name);
+        const originalPath = folder + "/" + encodeURIComponent(name);
+        const path = compactGameplay &&
+          correctedGameplayImages[name]
+          ? correctedGameplayImages[name]
+          : originalPath;
         const card = document.createElement("div");
         card.className = "card";
 
@@ -36,7 +63,16 @@ function showGallery(folder, targetId) {
           img.src = path;
           img.alt = title.textContent;
           img.loading = "lazy";
-          card.appendChild(img);
+          if (compactGameplay) {
+            const preview = document.createElement("a");
+            preview.href = path;
+            preview.target = "_blank";
+            preview.rel = "noopener";
+            preview.appendChild(img);
+            card.appendChild(preview);
+          } else {
+            card.appendChild(img);
+          }
         }
         target.appendChild(card);
       }
