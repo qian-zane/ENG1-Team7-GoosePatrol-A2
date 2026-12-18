@@ -1,0 +1,26 @@
+sequenceDiagram
+    participant G as GameScreen
+    participant O as RoundOutcome
+    participant R as RoundResult
+    participant A as AchievementManager
+    participant S as ScoreCalculator
+
+    G->>O: Evaluate composure, timer and wave state
+    O-->>G: Round outcome
+    G->>G: Capture RoundStats and duck discovery
+    G->>R: Calculate round result
+    R->>A: Evaluate achievements
+    A-->>R: Achievement set
+    R->>A: Calculate achievement bonus
+    A-->>R: Bonus
+    R->>S: Calculate score
+    S-->>R: Final score
+    R-->>G: RoundResult
+    opt Secret garden completed
+        G->>G: Add SECRET_GARDEN_CONQUEROR
+        G->>A: Recalculate achievement bonus
+        A-->>G: Updated bonus
+        G->>S: Recalculate score
+        S-->>G: Updated score
+        G->>G: Reconstruct RoundResult
+    end

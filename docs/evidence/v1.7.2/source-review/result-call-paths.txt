@@ -1,0 +1,61 @@
+core/src/main/java/uk/ac/york/eng1/goosepatrol/achievement/Achievement.java:9:    SECRET_GARDEN_CONQUEROR(500);
+core/src/main/java/uk/ac/york/eng1/goosepatrol/core/GameScreen.java:917:        return new RoundStats(
+core/src/main/java/uk/ac/york/eng1/goosepatrol/core/GameScreen.java:937:        RoundResult result = RoundResult.calculate(
+core/src/main/java/uk/ac/york/eng1/goosepatrol/core/GameScreen.java:948:                    .SECRET_GARDEN_CONQUEROR);
+core/src/main/java/uk/ac/york/eng1/goosepatrol/core/GameTimer.java:48:    public void addTime(float timeAdded) {
+core/src/main/java/uk/ac/york/eng1/goosepatrol/score/RoundResult.java:39:    public static RoundResult calculate(
+core/src/main/java/uk/ac/york/eng1/goosepatrol/score/RoundResult.java:47:    public static RoundResult calculate(
+core/src/test/java/uk/ac/york/eng1/goosepatrol/achievement/AchievementManagerTest.java:17:                new RoundStats(true, 100, 9, 3, 5, 10);
+core/src/test/java/uk/ac/york/eng1/goosepatrol/achievement/AchievementManagerTest.java:26:                new RoundStats(true, 100, 9, 3, 4, 10);
+core/src/test/java/uk/ac/york/eng1/goosepatrol/achievement/AchievementManagerTest.java:35:                new RoundStats(false, 0, 0, 0, 0, 0);
+core/src/test/java/uk/ac/york/eng1/goosepatrol/achievement/AchievementManagerTest.java:44:                new RoundStats(false, 0, 8, 2, 2, 10);
+core/src/test/java/uk/ac/york/eng1/goosepatrol/achievement/AchievementManagerTest.java:53:                new RoundStats(true, 180, 9, 3, 2, 10);
+core/src/test/java/uk/ac/york/eng1/goosepatrol/achievement/AchievementManagerTest.java:69:                new RoundStats(false, 0, 0, 0, 0, 0);
+core/src/test/java/uk/ac/york/eng1/goosepatrol/achievement/DuckAchievementTest.java:11:            new RoundStats(true, 100, 10, 3, 1, 5);
+core/src/test/java/uk/ac/york/eng1/goosepatrol/achievement/DuckAchievementTest.java:15:        var result = RoundResult.calculate(
+core/src/test/java/uk/ac/york/eng1/goosepatrol/achievement/DuckAchievementTest.java:24:        var result = RoundResult.calculate(
+core/src/test/java/uk/ac/york/eng1/goosepatrol/achievement/DuckAchievementTest.java:33:        var normal = RoundResult.calculate(
+core/src/test/java/uk/ac/york/eng1/goosepatrol/achievement/DuckAchievementTest.java:36:        var discovered = RoundResult.calculate(
+core/src/test/java/uk/ac/york/eng1/goosepatrol/achievement/DuckAchievementTest.java:46:                RoundResult.calculate(stats, 5, 0),
+core/src/test/java/uk/ac/york/eng1/goosepatrol/achievement/DuckAchievementTest.java:47:                RoundResult.calculate(stats, 5, 0, false));
+core/src/test/java/uk/ac/york/eng1/goosepatrol/achievement/DuckAchievementTest.java:52:        var lost = new RoundStats(
+core/src/test/java/uk/ac/york/eng1/goosepatrol/achievement/DuckAchievementTest.java:55:        var result = RoundResult.calculate(
+core/src/test/java/uk/ac/york/eng1/goosepatrol/core/GameScreenIntegrationTest.java:1406:                        .Achievement.SECRET_GARDEN_CONQUEROR)),
+core/src/test/java/uk/ac/york/eng1/goosepatrol/core/GameTimerTest.java:61:        t.addTime(5f);
+core/src/test/java/uk/ac/york/eng1/goosepatrol/core/RoundPlayTimeTest.java:26:        timer.addTime(20f);
+core/src/test/java/uk/ac/york/eng1/goosepatrol/core/RoundPlayTimeTest.java:27:        timer.addTime(-10f);
+core/src/test/java/uk/ac/york/eng1/goosepatrol/core/TimerAdjustmentTest.java:12:        timer.addTime(20f);
+core/src/test/java/uk/ac/york/eng1/goosepatrol/core/TimerAdjustmentTest.java:19:        timer.addTime(-20f);
+core/src/test/java/uk/ac/york/eng1/goosepatrol/core/TimerAdjustmentTest.java:30:                () -> timer.addTime(Float.NaN));
+core/src/test/java/uk/ac/york/eng1/goosepatrol/core/TimerAdjustmentTest.java:38:                () -> timer.addTime(Float.POSITIVE_INFINITY));
+core/src/test/java/uk/ac/york/eng1/goosepatrol/core/TimerAdjustmentTest.java:46:                () -> timer.addTime(Float.NEGATIVE_INFINITY));
+core/src/test/java/uk/ac/york/eng1/goosepatrol/core/TimerAdjustmentTest.java:56:                () -> timer.addTime(Float.MAX_VALUE));
+core/src/test/java/uk/ac/york/eng1/goosepatrol/score/RoundBoundaryTest.java:25:                new RoundStats(true, 300, 0, 0, 0, 0);
+core/src/test/java/uk/ac/york/eng1/goosepatrol/score/RoundBoundaryTest.java:33:                () -> new RoundStats(false, -1, 0, 0, 0, 0));
+core/src/test/java/uk/ac/york/eng1/goosepatrol/score/RoundBoundaryTest.java:38:        RoundStats stats = new RoundStats(
+core/src/test/java/uk/ac/york/eng1/goosepatrol/score/RoundBoundaryTest.java:49:                new RoundStats(false, 0, 2, 1, 1, 3);
+core/src/test/java/uk/ac/york/eng1/goosepatrol/score/RoundBoundaryTest.java:57:                new RoundStats(true, 179, 9, 3, 0, 0);
+core/src/test/java/uk/ac/york/eng1/goosepatrol/score/RoundBoundaryTest.java:66:                new RoundStats(false, 200, 0, 0, 0, 0);
+core/src/test/java/uk/ac/york/eng1/goosepatrol/score/RoundBoundaryTest.java:75:                new RoundStats(false, 0, 7, 2, 0, 0);
+core/src/test/java/uk/ac/york/eng1/goosepatrol/score/RoundBoundaryTest.java:84:                new RoundStats(true, 180, 9, 3, 5, 10);
+core/src/test/java/uk/ac/york/eng1/goosepatrol/score/RoundBoundaryTest.java:93:                new RoundStats(true, 180, 9, 3, 5, 10);
+core/src/test/java/uk/ac/york/eng1/goosepatrol/score/RoundBoundaryTest.java:96:                RoundResult.calculate(stats, 5, 0);
+core/src/test/java/uk/ac/york/eng1/goosepatrol/score/RoundBoundaryTest.java:108:                new RoundStats(true, 180, 9, 3, 5, 10);
+core/src/test/java/uk/ac/york/eng1/goosepatrol/score/RoundPlayTimeResultTest.java:11:        RoundStats stats = new RoundStats(true, 180, 9, 3, 5, 10);
+core/src/test/java/uk/ac/york/eng1/goosepatrol/score/RoundPlayTimeResultTest.java:19:        RoundStats stats = new RoundStats(true, 180, 9, 3, 5, 10);
+core/src/test/java/uk/ac/york/eng1/goosepatrol/score/RoundResultTest.java:13:                new RoundStats(true, 180, 9, 3, 5, 10);
+core/src/test/java/uk/ac/york/eng1/goosepatrol/score/RoundResultTest.java:16:                RoundResult.calculate(stats, 5, 0);
+core/src/test/java/uk/ac/york/eng1/goosepatrol/score/RoundResultTest.java:32:                new RoundStats(false, 0, 8, 2, 1, 10);
+core/src/test/java/uk/ac/york/eng1/goosepatrol/score/RoundResultTest.java:35:                RoundResult.calculate(stats, 5, 1);
+core/src/test/java/uk/ac/york/eng1/goosepatrol/score/RoundResultTest.java:44:                new RoundStats(true, 180, 9, 3, 5, 10);
+core/src/test/java/uk/ac/york/eng1/goosepatrol/score/RoundResultTest.java:47:                RoundResult.calculate(stats, 5, 0);
+core/src/test/java/uk/ac/york/eng1/goosepatrol/score/ScoreCalculatorTest.java:12:        RoundStats stats = new RoundStats(
+core/src/test/java/uk/ac/york/eng1/goosepatrol/score/ScoreCalculatorTest.java:20:        RoundStats stats = new RoundStats(
+core/src/test/java/uk/ac/york/eng1/goosepatrol/score/ScoreCalculatorTest.java:28:        RoundStats stats = new RoundStats(
+core/src/test/java/uk/ac/york/eng1/goosepatrol/score/ScoreCalculatorTest.java:36:        RoundStats fast = new RoundStats(
+core/src/test/java/uk/ac/york/eng1/goosepatrol/score/ScoreCalculatorTest.java:39:        RoundStats slow = new RoundStats(
+core/src/test/java/uk/ac/york/eng1/goosepatrol/score/ScoreCalculatorTest.java:48:        RoundStats efficient = new RoundStats(
+core/src/test/java/uk/ac/york/eng1/goosepatrol/score/ScoreCalculatorTest.java:51:        RoundStats inefficient = new RoundStats(
+core/src/test/java/uk/ac/york/eng1/goosepatrol/score/ScoreCalculatorTest.java:61:                () -> new RoundStats(true, 301, 0, 0, 0, 0));
+core/src/test/java/uk/ac/york/eng1/goosepatrol/score/ScoreCalculatorTest.java:64:                () -> new RoundStats(false, 0, -1, 0, 0, 0));
+core/src/test/java/uk/ac/york/eng1/goosepatrol/score/ScoreCalculatorTest.java:69:        RoundStats stats = new RoundStats(

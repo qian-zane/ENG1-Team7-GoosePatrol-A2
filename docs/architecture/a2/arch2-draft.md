@@ -10,6 +10,24 @@ Assessment 2 retains Java 17, Gradle, libGDX and the
 existing application structure. Incremental extension
 avoids unnecessary replacement of working components.
 
+## Architectural style and abstraction
+
+The implementation uses an object-oriented modular architecture
+within an event-driven libGDX application lifecycle. Screen-level
+coordination integrates gameplay services, domain state and
+presentation components. This is not a strictly layered or
+fully implemented MVC architecture.
+
+The component view describes subsystem responsibilities and
+dependencies. Class views describe implementation-level types
+and relationships. Behavioural views describe control flow
+and runtime interactions. These abstraction levels serve
+different purposes and should not be interpreted interchangeably.
+
+The design favours separation of concerns, cohesion and reduced
+coupling while retaining inherited integration interfaces.
+GameScreen remains a significant coupling point.
+
 ## 2. Architectural responsibilities
 
 | Subsystem | Principal responsibilities |
@@ -90,9 +108,24 @@ execution and visual previews. This prevents inconsistent
 targeting rules. ItemInput separates selection from use so
 tutorial restrictions apply to the newly selected item.
 
-TutorialProgress tracks seven training stages, including
+The tutorial contains seven training stages, including
 both cyclic selection directions, collection and resupply.
-GameScreen remains the principal integration point.
+GameScreen remains the principal integration point. In v1.7.3, tutorial and normal gameplay share the expanded-campus supply placement logic. The existing SupplyStation progress and cooldown interfaces are retained.
+
+### Campus expansion and secret garden
+
+The expanded 64 x 48 tile map retains the existing collision and navigation interfaces. GameScreen coordinates the optional GardenArena, while SecretGardenChallenge manages discovery, completion and one-time rewards. The arena uses temporary inventory and the shared round timer. CampusEventZones manages local rain, ambush and recovery effects independently of global item effects. EventFeedback provides visual notices. Garden completion adds SECRET_GARDEN_CONQUEROR to the round achievements, then recalculates the score through AchievementManager and ScoreCalculator. The optional challenge does not replace the main wave objective.
+
+### Weather architecture
+
+PersistentWeather encapsulates round-owned weather scheduling,
+random generation, cloud movement and boundary handling.
+GameScreen coordinates active-time updates, rendering and
+mutual exclusion with CampusEventZones.
+
+CampusEventZones retains the original spatial hazard and
+puddle slowdown responsibilities. Weather is disabled in training.
+The design introduces no external asset dependency.
 
 ## 4. Behavioural architecture
 
@@ -118,40 +151,25 @@ Additional refactoring before evaluation would introduce
 regression risk. Current priorities are stable integration,
 independent evaluation and evidence-based corrections.
 
-The diagrams now incorporate v1.7 navigation and usability components alongside persistent
+The diagrams incorporate v1.7.2 navigation and weather and usability components alongside persistent
 storage and centralised gameplay balance. Successful rendering
 does not constitute complete source-level diagram validation.
 
 ## 6. Supporting evidence
 
-- [Design decisions](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/main/docs/architecture/a2/design-decisions.md)
-- [Module interfaces](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/main/docs/architecture/a2/module-interfaces.md)
-- [Architecture traceability](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/main/docs/architecture/a2/architecture-traceability.csv)
+- [Design decisions](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/b08e878c358aec12bd7a79ed6ab08be1ecc0c10e/docs/architecture/a2/design-decisions.md)
+- [Module interfaces](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/b08e878c358aec12bd7a79ed6ab08be1ecc0c10e/docs/architecture/a2/module-interfaces.md)
+- [Architecture traceability](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/b08e878c358aec12bd7a79ed6ab08be1ecc0c10e/docs/architecture/a2/architecture-traceability.csv)
 - [Persistent leaderboard PR55](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pull/55)
 - [Gameplay balance PR56](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pull/56)
 
-### Campus expansion and secret garden
+## Maintainability and runtime stability
 
-The expanded 64 x 48 tile map retains the existing collision and navigation interfaces. GameScreen coordinates the optional GardenArena, while SecretGardenChallenge manages discovery, completion and one-time rewards. The arena uses temporary inventory and the shared round timer. CampusEventZones manages local rain, ambush and recovery effects independently of global item effects. EventFeedback provides visual notices. Garden completion adds SECRET_GARDEN_CONQUEROR to the round achievements, then recalculates the score through AchievementManager and ScoreCalculator. The optional challenge does not replace the main wave objective.
+The final architecture review prioritises consistency with
+the implemented system, component responsibilities and
+resource ownership. Further redesign is justified only where
+it addresses a demonstrated defect or maintenance problem.
 
-## v1.7.2 weather architecture
-
-PersistentWeather encapsulates round-owned weather scheduling,
-random generation, cloud movement and boundary handling.
-GameScreen coordinates active-time updates, rendering and
-mutual exclusion with CampusEventZones.
-
-CampusEventZones retains the original spatial hazard and
-puddle slowdown responsibilities. Weather is disabled in training.
-The design introduces no external asset dependency.
-
-## Consolidated v1.7.2 verification
-
-PersistentWeather represents intermittent ambient weather.
-GameScreen coordinates its timing and rendering with the
-existing CampusEventZones rain hazard.
-
-The ambient effect does not itself impose a movement
-penalty. Spatial puddles retain their separate gameplay
-effect. This separation supports independent model testing
-and limits changes to existing event behaviour.
+Resource disposal, repeated screen transitions and sustained
+runtime behaviour require verification. Architecture diagrams
+alone do not establish the absence of memory leaks.

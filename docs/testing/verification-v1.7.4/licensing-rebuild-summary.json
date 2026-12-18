@@ -1,0 +1,15 @@
+{
+  "version": "1.7.4",
+  "status": "licensing-notice rebuild",
+  "date": "2026-12-15",
+  "sha256": "3e1d8ec255ba1f2cc50c75316edd23144162a070e80308aa4fe37570b32cee0e",
+  "bytes": 22658238,
+  "tests": 732,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "website_tests_passed": 6,
+  "previous_candidate_sha256": "a20dcde23678dc495fd9c4542b2372b169036be861fb37758608352cb6da797e",
+  "manual_acceptance": "Previous candidate only",
+  "distribution_clearance": "Outstanding"
+}

@@ -36,7 +36,7 @@ public final class ScreenshotCapture {
                     Gdx.graphics.getBackBufferWidth(),
                     Gdx.graphics.getBackBufferHeight());
 
-            PixmapIO.writePNG(file, pixmap);
+            PixmapIO.writePNG(file, pixmap, 6, true);
 
             Gdx.app.log("Screenshot",
                     file.file().getAbsolutePath());

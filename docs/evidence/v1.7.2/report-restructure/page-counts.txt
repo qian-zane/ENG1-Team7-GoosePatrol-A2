@@ -1,0 +1,9 @@
+Arch2-preview.pdf         Total:  6  Excluding cover:  5
+CI2-preview.pdf           Total:  2  Excluding cover:  1
+Change2-preview.pdf       Total:  5  Excluding cover:  4
+Eval2-preview.pdf         Total:  3  Excluding cover:  2
+Impl2-preview.pdf         Total:  2  Excluding cover:  1
+Plan2-preview.pdf         Total:  4  Excluding cover:  3
+Req2-preview.pdf          Total:  7  Excluding cover:  6
+Risk2-preview.pdf         Total:  7  Excluding cover:  6
+Test2-preview.pdf         Total:  5  Excluding cover:  4

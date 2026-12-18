@@ -1,15 +1,14 @@
 Asset,Category,Origin,Licence evidence,Review status
 assets/assets.txt,.txt,Project asset manifest,Repository history,"Manifest, not third-party artwork"
 assets/audio/background.wav,.wav,A2 project-generated audio,tools/generate_background_music.py,Generation provenance recorded
-assets/audio/eat.wav,.wav,Inherited sound effect modified during A2,A1 implementation report and Git blob comparison,Modification confirmed; individual generation provenance pending
-assets/audio/event.wav,.wav,Inherited sound effect modified during A2,A1 implementation report and Git blob comparison,Modification confirmed; individual generation provenance pending
-assets/audio/flap.wav,.wav,Inherited sound effect modified during A2,A1 implementation report and Git blob comparison,Modification confirmed; individual generation provenance pending
-assets/audio/honk.wav,.wav,Inherited sound effect modified during A2,A1 implementation report and Git blob comparison,Modification confirmed; individual generation provenance pending
-assets/audio/lose.wav,.wav,Inherited sound effect modified during A2,A1 implementation report and Git blob comparison,Modification confirmed; individual generation provenance pending
-assets/audio/wave.wav,.wav,Inherited sound effect modified during A2,A1 implementation report and Git blob comparison,Modification confirmed; individual generation provenance pending
-assets/audio/win.wav,.wav,Inherited sound effect modified during A2,A1 implementation report and Git blob comparison,Modification confirmed; individual generation provenance pending
+assets/audio/eat.wav,.wav,Inherited A1 synthesised audio; A2 amplitude adjustment,4e5d9e7; 762cb23; recovered generator; PCM comparison,Generation and amplitude modification verified
+assets/audio/event.wav,.wav,Inherited A1 synthesised audio; A2 amplitude adjustment,4e5d9e7; 762cb23; recovered generator; PCM comparison,Generation and amplitude modification verified
+assets/audio/flap.wav,.wav,A2 procedurally synthesised replacement,eb9d96c; tools/asset-generation/generate_flap.py,Generation provenance recorded; developer listening review passed 2026-12-15
+assets/audio/honk.wav,.wav,Inherited A1 synthesised audio; A2 amplitude adjustment,4e5d9e7; 762cb23; recovered generator; PCM comparison,Generation and amplitude modification verified
+assets/audio/lose.wav,.wav,Inherited A1 synthesised audio; A2 amplitude adjustment,4e5d9e7; 762cb23; recovered generator; PCM comparison,Generation and amplitude modification verified
+assets/audio/wave.wav,.wav,Inherited A1 synthesised audio; A2 amplitude adjustment,4e5d9e7; 762cb23; recovered generator; PCM comparison,Generation and amplitude modification verified
+assets/audio/win.wav,.wav,Inherited A1 synthesised audio; A2 amplitude adjustment,4e5d9e7; 762cb23; recovered generator; PCM comparison,Generation and amplitude modification verified
 assets/font/font.ttf,.ttf,"Inherited VCR OSD Mono 1.001, Riciery Leal (MrManet)",https://www.dafont.com/vcr-osd-mono.font; author comment dated 2017-02-24,Commercial use confirmed by author; redistribution pending
-assets/libgdx.png,.png,Inherited gdx-liftoff template logo,"Historical assets/CREDITS.md, aad51a2",Template provenance confirmed; removal or permission review pending
 assets/licenses/Apache-2.0.txt,.txt,Third-party licence notice,assets/licenses/Apache-2.0.txt,Notice retained; dependency obligations pending
 assets/licenses/GLFW-zlib.txt,.txt,Third-party licence notice,assets/licenses/GLFW-zlib.txt,Notice retained; dependency obligations pending
 assets/licenses/LGPL-2.0.txt,.txt,Third-party licence notice,assets/licenses/LGPL-2.0.txt,Notice retained; dependency obligations pending
@@ -21,41 +20,41 @@ assets/licenses/stb-MIT-or-Unlicense.txt,.txt,Third-party licence notice,assets/
 assets/maps/Buildingsss.tsx,.tsx,Inherited Team 2 Tiled map definition,aad51a2; unchanged Git blob,Map provenance confirmed; underlying tileset terms apply
 assets/maps/Campus-Goose Patrol.tmx,.tmx,Inherited Team 2 map expanded during A2,aad51a2; 23d5c62; underlying tileset licences,Expanded from 50 x 40 to 64 x 48; underlying asset obligations remain applicable
 assets/maps/Cozy_World.tsx,.tsx,Inherited Team 2 Tiled map definition,aad51a2; unchanged Git blob,Map provenance confirmed; underlying tileset terms apply
-assets/maps/Mini Nature Tileset Free/readme.txt.txt,.txt,Inherited Mini Nature Tileset,Local readme,Local redistribution terms reviewed
-assets/maps/Mini Nature Tileset Free/tiles/stone1.png,.png,Inherited Mini Nature Tileset,Local readme,Local redistribution terms reviewed
+assets/maps/Mini Nature Tileset Free/readme.txt.txt,.txt,Inherited Mini Nature Tileset,Local readme,"Use, modification and redistribution permitted by local readme; no attribution required"
+assets/maps/Mini Nature Tileset Free/tiles/stone1.png,.png,Inherited Mini Nature Tileset,Local readme,"Use, modification and redistribution permitted by local readme; no attribution required"
 assets/maps/Ranitaya’s 50+ City Essential Assets Pack/Buildings/Pngs/Building1.png,.png,Inherited Ranitaya asset pack,https://ranitaya-studios.itch.io/ranitayas-city-essential; https://creativecommons.org/licenses/by/4.0/; assets/licenses/Ranitaya-CC-BY-4.0.txt,CC BY 4.0 verified; bundled attribution added
 assets/maps/Ranitaya’s 50+ City Essential Assets Pack/Buildings/Pngs/Building2.png,.png,Inherited Ranitaya asset pack,https://ranitaya-studios.itch.io/ranitayas-city-essential; https://creativecommons.org/licenses/by/4.0/; assets/licenses/Ranitaya-CC-BY-4.0.txt,CC BY 4.0 verified; bundled attribution added
 assets/maps/Ranitaya’s 50+ City Essential Assets Pack/Buildings/Pngs/Building4.png,.png,Inherited Ranitaya asset pack,https://ranitaya-studios.itch.io/ranitayas-city-essential; https://creativecommons.org/licenses/by/4.0/; assets/licenses/Ranitaya-CC-BY-4.0.txt,CC BY 4.0 verified; bundled attribution added
 assets/maps/Ranitaya’s 50+ City Essential Assets Pack/Buildings/Pngs/Building6.png,.png,Inherited Ranitaya asset pack,https://ranitaya-studios.itch.io/ranitayas-city-essential; https://creativecommons.org/licenses/by/4.0/; assets/licenses/Ranitaya-CC-BY-4.0.txt,CC BY 4.0 verified; bundled attribution added
 assets/maps/Ranitaya’s 50+ City Essential Assets Pack/Buildings/Pngs/Building7.png,.png,Inherited Ranitaya asset pack,https://ranitaya-studios.itch.io/ranitayas-city-essential; https://creativecommons.org/licenses/by/4.0/; assets/licenses/Ranitaya-CC-BY-4.0.txt,CC BY 4.0 verified; bundled attribution added
-assets/maps/cozy_world_kit_32_free/LICENSE.txt,.txt,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
-assets/maps/cozy_world_kit_32_free/README.txt,.txt,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
-assets/maps/cozy_world_kit_32_free/fills/grass/grass_fill_04.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
-assets/maps/cozy_world_kit_32_free/fills/grass/grass_variant_10.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
-assets/maps/cozy_world_kit_32_free/fills/grass/grass_variant_13.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
-assets/maps/cozy_world_kit_32_free/fills/grass/grass_variant_15.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
-assets/maps/cozy_world_kit_32_free/fills/grass/grass_variant_16.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
-assets/maps/cozy_world_kit_32_free/props/props_32/berry_bush.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
-assets/maps/cozy_world_kit_32_free/props/props_32/blue_flowers_patch.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
-assets/maps/cozy_world_kit_32_free/props/props_32/red_mushrooms.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
-assets/maps/cozy_world_kit_32_free/props/props_32/small_rocks_cluster.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
-assets/maps/cozy_world_kit_32_free/props/props_32/small_round_bush.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
-assets/maps/cozy_world_kit_32_free/props/props_32/street_lamp_post.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
-assets/maps/cozy_world_kit_32_free/props/props_32/tall_grass_tuft.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
-assets/maps/cozy_world_kit_32_free/props/props_32/wooden_bench.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
-assets/maps/cozy_world_kit_32_free/props/props_32/yellow_flowers_patch.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
-assets/maps/cozy_world_kit_32_free/props/props_64/large_oak_tree.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
-assets/maps/cozy_world_kit_32_free/props/props_64/large_willow_tree.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
-assets/maps/cozy_world_kit_32_free/props/water_64/cattail_reeds_bank.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
-assets/maps/cozy_world_kit_32_free/props/water_64/lily_pads_lotus.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
-assets/maps/cozy_world_kit_32_free/props/water_64/small_wooden_rowboat_floating.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
-assets/maps/cozy_world_kit_32_free/terrain/grass_dirt/grass_dirt_uuuu.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
-assets/maps/cozy_world_kit_32_free/terrain/grass_water/grass_water_llll.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
-assets/maps/cozy_world_kit_32_free/terrain/grass_water/grass_water_uuuu.png,.png,Inherited Cozy World Kit,Local LICENSE.txt,Standalone redistribution clarification required
+assets/maps/cozy_world_kit_32_free/LICENSE.txt,.txt,Inherited Cozy World Kit,Local LICENSE.txt; game use permitted; standalone asset redistribution restricted; generative AI disclosed,Game use permitted; public raw-source redistribution requires clarification
+assets/maps/cozy_world_kit_32_free/README.txt,.txt,Inherited Cozy World Kit,Local LICENSE.txt; game use permitted; standalone asset redistribution restricted; generative AI disclosed,Game use permitted; public raw-source redistribution requires clarification
+assets/maps/cozy_world_kit_32_free/fills/grass/grass_fill_04.png,.png,Inherited Cozy World Kit,Local LICENSE.txt; game use permitted; standalone asset redistribution restricted; generative AI disclosed,Game use permitted; public raw-source redistribution requires clarification
+assets/maps/cozy_world_kit_32_free/fills/grass/grass_variant_10.png,.png,Inherited Cozy World Kit,Local LICENSE.txt; game use permitted; standalone asset redistribution restricted; generative AI disclosed,Game use permitted; public raw-source redistribution requires clarification
+assets/maps/cozy_world_kit_32_free/fills/grass/grass_variant_13.png,.png,Inherited Cozy World Kit,Local LICENSE.txt; game use permitted; standalone asset redistribution restricted; generative AI disclosed,Game use permitted; public raw-source redistribution requires clarification
+assets/maps/cozy_world_kit_32_free/fills/grass/grass_variant_15.png,.png,Inherited Cozy World Kit,Local LICENSE.txt; game use permitted; standalone asset redistribution restricted; generative AI disclosed,Game use permitted; public raw-source redistribution requires clarification
+assets/maps/cozy_world_kit_32_free/fills/grass/grass_variant_16.png,.png,Inherited Cozy World Kit,Local LICENSE.txt; game use permitted; standalone asset redistribution restricted; generative AI disclosed,Game use permitted; public raw-source redistribution requires clarification
+assets/maps/cozy_world_kit_32_free/props/props_32/berry_bush.png,.png,Inherited Cozy World Kit,Local LICENSE.txt; game use permitted; standalone asset redistribution restricted; generative AI disclosed,Game use permitted; public raw-source redistribution requires clarification
+assets/maps/cozy_world_kit_32_free/props/props_32/blue_flowers_patch.png,.png,Inherited Cozy World Kit,Local LICENSE.txt; game use permitted; standalone asset redistribution restricted; generative AI disclosed,Game use permitted; public raw-source redistribution requires clarification
+assets/maps/cozy_world_kit_32_free/props/props_32/red_mushrooms.png,.png,Inherited Cozy World Kit,Local LICENSE.txt; game use permitted; standalone asset redistribution restricted; generative AI disclosed,Game use permitted; public raw-source redistribution requires clarification
+assets/maps/cozy_world_kit_32_free/props/props_32/small_rocks_cluster.png,.png,Inherited Cozy World Kit,Local LICENSE.txt; game use permitted; standalone asset redistribution restricted; generative AI disclosed,Game use permitted; public raw-source redistribution requires clarification
+assets/maps/cozy_world_kit_32_free/props/props_32/small_round_bush.png,.png,Inherited Cozy World Kit,Local LICENSE.txt; game use permitted; standalone asset redistribution restricted; generative AI disclosed,Game use permitted; public raw-source redistribution requires clarification
+assets/maps/cozy_world_kit_32_free/props/props_32/street_lamp_post.png,.png,Inherited Cozy World Kit,Local LICENSE.txt; game use permitted; standalone asset redistribution restricted; generative AI disclosed,Game use permitted; public raw-source redistribution requires clarification
+assets/maps/cozy_world_kit_32_free/props/props_32/tall_grass_tuft.png,.png,Inherited Cozy World Kit,Local LICENSE.txt; game use permitted; standalone asset redistribution restricted; generative AI disclosed,Game use permitted; public raw-source redistribution requires clarification
+assets/maps/cozy_world_kit_32_free/props/props_32/wooden_bench.png,.png,Inherited Cozy World Kit,Local LICENSE.txt; game use permitted; standalone asset redistribution restricted; generative AI disclosed,Game use permitted; public raw-source redistribution requires clarification
+assets/maps/cozy_world_kit_32_free/props/props_32/yellow_flowers_patch.png,.png,Inherited Cozy World Kit,Local LICENSE.txt; game use permitted; standalone asset redistribution restricted; generative AI disclosed,Game use permitted; public raw-source redistribution requires clarification
+assets/maps/cozy_world_kit_32_free/props/props_64/large_oak_tree.png,.png,Inherited Cozy World Kit,Local LICENSE.txt; game use permitted; standalone asset redistribution restricted; generative AI disclosed,Game use permitted; public raw-source redistribution requires clarification
+assets/maps/cozy_world_kit_32_free/props/props_64/large_willow_tree.png,.png,Inherited Cozy World Kit,Local LICENSE.txt; game use permitted; standalone asset redistribution restricted; generative AI disclosed,Game use permitted; public raw-source redistribution requires clarification
+assets/maps/cozy_world_kit_32_free/props/water_64/cattail_reeds_bank.png,.png,Inherited Cozy World Kit,Local LICENSE.txt; game use permitted; standalone asset redistribution restricted; generative AI disclosed,Game use permitted; public raw-source redistribution requires clarification
+assets/maps/cozy_world_kit_32_free/props/water_64/lily_pads_lotus.png,.png,Inherited Cozy World Kit,Local LICENSE.txt; game use permitted; standalone asset redistribution restricted; generative AI disclosed,Game use permitted; public raw-source redistribution requires clarification
+assets/maps/cozy_world_kit_32_free/props/water_64/small_wooden_rowboat_floating.png,.png,Inherited Cozy World Kit,Local LICENSE.txt; game use permitted; standalone asset redistribution restricted; generative AI disclosed,Game use permitted; public raw-source redistribution requires clarification
+assets/maps/cozy_world_kit_32_free/terrain/grass_dirt/grass_dirt_uuuu.png,.png,Inherited Cozy World Kit,Local LICENSE.txt; game use permitted; standalone asset redistribution restricted; generative AI disclosed,Game use permitted; public raw-source redistribution requires clarification
+assets/maps/cozy_world_kit_32_free/terrain/grass_water/grass_water_llll.png,.png,Inherited Cozy World Kit,Local LICENSE.txt; game use permitted; standalone asset redistribution restricted; generative AI disclosed,Game use permitted; public raw-source redistribution requires clarification
+assets/maps/cozy_world_kit_32_free/terrain/grass_water/grass_water_uuuu.png,.png,Inherited Cozy World Kit,Local LICENSE.txt; game use permitted; standalone asset redistribution restricted; generative AI disclosed,Game use permitted; public raw-source redistribution requires clarification
 assets/maps/stone1.tsx,.tsx,Inherited Team 2 Tiled map definition,aad51a2; unchanged Git blob,Map provenance confirmed; underlying tileset terms apply
-assets/textures/events/backpack.png,.png,Unchanged inherited Team 2 sprite,A1 implementation report and Git blob comparison,Inherited identity confirmed; individual provenance pending
-assets/textures/events/duck.png,.png,Unchanged inherited Team 2 sprite,A1 implementation report and Git blob comparison,Inherited identity confirmed; individual provenance pending
-assets/textures/geese/goose.png,.png,Unchanged inherited Team 2 sprite,A1 implementation report and Git blob comparison,Inherited identity confirmed; individual provenance pending
+assets/textures/events/backpack.png,.png,Inherited A1 procedurally generated sprite,ff7a70d; recovered generator; exact RGBA match,Generation provenance verified; inherited coursework asset
+assets/textures/events/duck.png,.png,Inherited A1 procedurally generated sprite,ff7a70d; recovered generator; exact RGBA match,Generation provenance verified; inherited coursework asset
+assets/textures/geese/goose.png,.png,Original team-created artwork,"Team member confirmation, 15 December 2026",Team authorship confirmed
 assets/textures/items/bread.png,.png,Inherited Team 2 generated item icon,b75fb5d; historical tools/draw_item_sprites.py,Inherited generation provenance confirmed
 assets/textures/items/energy-drink.png,.png,Inherited Team 2 generated item icon,b75fb5d; historical tools/draw_item_sprites.py,Inherited generation provenance confirmed
 assets/textures/items/frozen-peas.png,.png,A2 project-generated icon,tools/generate_item_icons.py,Generation provenance recorded
@@ -66,5 +65,12 @@ assets/textures/items/picnic-basket.png,.png,A2 project-generated icon,tools/gen
 assets/textures/items/rubber-duck.png,.png,A2 project-generated icon,tools/generate_item_icons.py,Generation provenance recorded
 assets/textures/items/time-watch.png,.png,A2 project-generated icon,tools/generate_item_icons.py,Generation provenance recorded
 assets/textures/items/umbrella.png,.png,A2 project-generated icon,tools/generate_item_icons.py,Generation provenance recorded
-assets/textures/player/student.png,.png,Unchanged inherited Team 2 sprite,A1 implementation report and Git blob comparison,Inherited identity confirmed; individual provenance pending
+assets/textures/player/student.png,.png,Inherited A1 procedurally generated sprite,18c6965; recovered generator; exact RGBA match,Generation provenance verified; inherited coursework asset
 assets/licenses/Ranitaya-CC-BY-4.0.txt,.txt,A2 attribution notice,Original creator page and CC BY 4.0,Attribution notice added
+lwjgl3/src/main/resources/goose-patrol128.png,.png,Generated from original team goose artwork,Team authorship confirmation and recorded icon generator,Team authorship confirmed
+lwjgl3/src/main/resources/goose-patrol64.png,.png,Generated from original team goose artwork,Team authorship confirmation and recorded icon generator,Team authorship confirmed
+lwjgl3/src/main/resources/goose-patrol32.png,.png,Generated from original team goose artwork,Team authorship confirmation and recorded icon generator,Team authorship confirmed
+lwjgl3/src/main/resources/goose-patrol16.png,.png,Generated from original team goose artwork,Team authorship confirmation and recorded icon generator,Team authorship confirmed
+assets/licenses/FreeType-FTL.txt,.txt,FreeType 2.13.3 official licence,Upstream revision 42608f77f20749dd6ddc9e0536788eaad70ea4b5,Exact licence archived; final packaging pending
+assets/licenses/OpenAL-Soft-LGPL.txt,.txt,LWJGL 3.4.3 upstream OpenAL Soft licence,Official upstream licence; whitespace normalised,Licence archived; corresponding source obligations pending
+assets/licenses/THIRD-PARTY-NOTICES.txt,.txt,A2 third-party attribution and source notices,"FreeType, OpenAL, JLayer and JOrbis",Notices prepared; final packaging pending

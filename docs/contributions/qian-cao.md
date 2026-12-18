@@ -2,7 +2,68 @@
 
 Contributor: Qian Cao
 Team: Team 7 (Nuketown)
-Last updated: 9 December 2026
+Last updated: 16 December 2026
+
+## Final contribution and engineering decision summary
+
+Evidence reviewed: 16 December 2026.
+
+This summary indexes recorded work associated with Qian Cao.
+It distinguishes engineering rationale from proof of original
+idea ownership. AI-assisted development was used throughout.
+Historical entries below retain the status at their original
+checkpoint and must not be read as current project status.
+
+### Decision, implementation and verification evidence
+
+| Area | Problem | Decision and rationale | Git evidence | Outcome and limitation |
+|---|---|---|---|---|
+| Requirements compliance | Physical damage conflicted with inherited non-violence requirements. | Replace injury with non-contact composure pressure while retaining challenge. | [a4ef530](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/commit/a4ef530), [cdd9064](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/commit/cdd9064), [f18db5b](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/commit/f18db5b), [590d3a2](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/commit/590d3a2) | Corrective design and regression evidence; CD07 records customer clarification. |
+| Map and collision | Fixed boundaries and unsafe movement or spawn positions limited map expansion. | Use map-derived boundaries, collision-aware movement and validated spawn positions. | [70501e9](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/commit/70501e9), [02da7ab](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/commit/02da7ab), [83be41b](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/commit/83be41b) | 29 additional map tests and eight historical developer manual checks. |
+| Boss and difficulty | A distinct final-wave challenge was needed without simply adding more geese. | Introduce difficulty-dependent boss feeding, visible progress and independent pressure. | [1ebaab6](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/commit/1ebaab6), [c942f55](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/commit/c942f55), [dece4b7](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/commit/dece4b7) | 398-test checkpoint; compilation and changed-cooldown test problems recorded. |
+| Inventory and extensibility | Additional items required consistent selection, timing and resource handling. | Extend shared item abstractions, centralise metadata and test boundary conditions. | [3e6cbc3](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/commit/3e6cbc3), [c9d7305](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/commit/c9d7305), [dece4b7](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/commit/dece4b7) | Regression evidence retained; complete one-class extensibility not established. |
+| Persistent leaderboard | Session-only rankings did not satisfy clarified persistence requirements. | Store local nicknames and scores rather than introduce online accounts. | [c5d0d07](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/commit/c5d0d07), [7ef9836](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/commit/7ef9836) | 541-test checkpoint includes nine persistence and failure-handling tests. |
+| Onboarding and feedback | Developer observations and participant feedback identified unclear controls and guidance. | Expand interactive training, targeting feedback and inventory descriptions. | [85f93e1](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/commit/85f93e1), [f4653bd](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/commit/f4653bd), [243a314](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/commit/243a314), [69f0e9e](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/commit/69f0e9e) | 672-test checkpoint; independent retesting remains outstanding. |
+| Supply visibility | Participants reported obstruction around the supply station. | Unify placement logic and move the label below the crate while retaining progress interaction. | [0f0dac7](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/commit/0f0dac7) | Developer visual verification and 732 passing regression tests. |
+| Weather design | An initial multi-cloud prototype obstructed gameplay. | Select one intermittent moving cloud with an opening grace period. | [91b35bd](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/commit/91b35bd), [da29865](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/commit/da29865) | Nine additional weather tests; developer review, not independent evaluation. |
+| Testing strategy | Isolated unit tests did not adequately exercise integrated gameplay and UI state. | Expand boundary, lifecycle, integration and regression tests using mocks where appropriate. | [301174e](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/commit/301174e), [0611482](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/commit/0611482), [6413690](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/commit/6413690), [7e3cbcc](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/commit/7e3cbcc) | Historical coverage progression retained; mocked rendering does not prove visual usability. |
+| Regression failure analysis | Two tests expected obsolete tooltip and aiming-warning text. | Review intended interface changes and update the corresponding assertions. | [1dc0b1b](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/commit/1dc0b1b) | 645-test regression subsequently passed without deleting the failing tests. |
+| Cross-platform CI | Hosted ARM64 macOS jobs were cancelled before runner allocation. | Use an Intel macOS runner while retaining Windows and Ubuntu checks. | [48f8a3d](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/commit/48f8a3d), [787f5f6](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/commit/787f5f6), [bdacb72](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/commit/bdacb72) | All three automated platform checks passed; graphical verification remains distinct. |
+| Release integrity | The website-built executable differed from the published release artifact. | Deploy the verified release JAR and enforce checksum validation. | [4431bf8](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/commit/4431bf8), [0fa8397](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/commit/0fa8397) | Published release and website download verified byte-identical. |
+| Screenshot and asset quality | Developer screenshots were inverted and legacy branding remained. | Correct capture orientation, derive application icons and replace flap audio. | [eb9d96c](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/commit/eb9d96c), [801b98b](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/commit/801b98b) | Rebuilt candidate verified; developer interactive acceptance recorded. |
+| Licensing investigation | Native dependency source correspondence and replacement procedures required review. | Archive licences, release-specific source and build configuration; document replacement. | [84759af](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/commit/84759af), [f5d432e](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/commit/f5d432e), [ba935b3](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/commit/ba935b3) | External native loading verified; independent build failed; full compliance not asserted. |
+| Final delivery | Reports, verification evidence and presentation metrics needed reconciliation. | Maintain a consistent candidate baseline and preserve historical evidence. | [66d432a](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/commit/66d432a), [b5e5445](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/commit/b5e5445), [a6fd204](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/commit/a6fd204) | Nine report previews and candidate delivery tooling prepared. |
+
+### Current project-level verification
+
+- Java 17 regression: 732 tests passed.
+- Line coverage: 91.57%; branch coverage: 76.93%.
+- Automated Windows, Intel macOS and Ubuntu checks passed.
+- All 18 manual acceptance cases were developer-reported as passed.
+- Five independent questionnaires are currently available.
+- Candidate v1.7.4 is distinct from published v1.7.3.
+
+These are project-level outcomes, not exclusive individual
+authorship claims or measures of individual effort.
+
+### Assessment relevance
+
+| Assessment area | Contribution evidence |
+|---|---|
+| Website | Deployment, evidence navigation and artifact integrity |
+| Change2 | Requirements, architectural decisions, planning and risk mitigation |
+| Impl2 | Gameplay implementation, defect correction and dependency review |
+| Test2 | Test design, failure analysis, regression and acceptance evidence |
+| Eval2 | Evaluation support and feedback-driven changes |
+| CI2 | Build automation, platform diagnosis and controlled release |
+| Presentation | Slide preparation and verification evidence |
+
+Confidential peer assessment is submitted separately.
+Individual attribution and the AI-use declaration require
+contributor review. This summary does not claim exclusive
+ownership of ideas or team deliverables.
+
+## Historical development and contribution records
 
 ## Contributions to date
 
@@ -755,3 +816,41 @@ with ChatGPT assistance.
 - Initial evidence commit: `da29865`
 - Initial verification: 732 passing core tests.
 - [Development record](../evidence/v1.7.2/development-record.md)
+
+## 11-16 December 2026: Final delivery preparation
+
+Contributor: Qian Cao (qian-zane).
+
+- Maintained release packaging and website artifact integrity.
+- Integrated the supply station usability correction.
+- Improved screenshot orientation, application branding and audio.
+- Consolidated architecture diagrams and nine report previews.
+- Maintained requirement traceability and asset provenance.
+- Archived Java 17 regression and cross-platform CI evidence.
+- Recorded 18 developer-reported manual acceptance checks.
+- Consolidated assessed reports and candidate website evidence.
+- Maintained historical development and contribution records.
+
+### Selected evidence
+
+| Commit | Contribution |
+|---|---|
+| 0f0dac7 | Supply station correction |
+| eb9d96c | Screenshot, branding and audio improvements |
+| 66d432a | Print architecture diagrams |
+| 787f5f6 | Classified contribution and CI evidence |
+| 84759af | OpenAL upstream source archive |
+| bdacb72 | Java 17 verification evidence |
+| cef0945 | Manual acceptance record |
+| 1b72659 | Candidate evidence and website integration |
+| a3d4c38 | Assessed report consistency |
+
+The integrated candidate recorded 732 passing tests,
+91.57% line coverage and 76.93% branch coverage.
+These are project-level results, not a claim that every
+test or every line of code was authored by this contributor.
+
+AI assistance supported implementation, debugging,
+test generation, documentation and engineering scripts.
+Independent acceptance, team approval and unresolved
+licensing obligations are not claimed as completed.

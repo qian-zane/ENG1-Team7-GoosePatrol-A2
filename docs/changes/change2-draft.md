@@ -1,218 +1,313 @@
 # Assessment 2 Change Report
 
-## 1. Processes, tools and conventions
+## 2a. Processes, tools and conventions
 
-Team 7 continued development of the inherited Team N game rather than replacing it. The original Assessment 1 documents and the a1-baseline tag preserve the starting point for comparison.
+Team 7 (Nuketown) extended the inherited Team 2 Goose Patrol
+implementation rather than replacing it. The original reports
+and a1-baseline Git tag preserve the starting point.
 
-GitHub Issues, milestones, branches and pull requests provide traceable task allocation and integration. GitHub Actions, JUnit and JaCoCo support repeatable verification. Development records preserve implementation decisions, failed tests, corrective changes and individual contributions.
+GitHub Issues and milestones support planning and task tracking.
+Feature branches isolate changes, while pull requests provide
+review and integration points. GitHub Actions, JUnit and JaCoCo
+provide repeatable build, regression and coverage evidence.
 
-A complete rewrite was rejected because the inherited game already provided working rendering, movement, inventory and map infrastructure. Incremental extension reduced unnecessary replacement and regression risk.
+Requirements retain stable identifiers. Architecture decisions,
+acceptance criteria, test cases and implementation changes are
+linked through traceability records. Development history records
+iterations, rejected alternatives and corrective changes.
 
-## 2. Requirements changes
+Issue-based incremental development enabled earlier defect
+feedback than waterfall. Formal Scrum adoption is not claimed
+because its roles and ceremonies are not fully evidenced.
 
-The updated specification retains inherited identifiers and distinguishes user, functional and quality requirements. The register contains 76 requirements: 29 user, 28 functional and 19 quality requirements.
+Incremental development was selected over a complete rewrite
+because the inherited rendering, movement, inventory and map
+infrastructure already provided a usable foundation. This reduced
+replacement effort and allowed existing behaviour to be checked
+through regression tests.
 
-| Area | A2 change | Rationale |
-|---|---|---|
-| Inventory | Five starting and five additional collectible types | Extend resource management and satisfy the product brief |
-| Hidden events | Five beneficial or adverse event types | Introduce exploration and meaningful gameplay variation |
-| Scoring | Round statistics, score calculation and achievements | Reward completion, efficient item use and event management |
-| Leaderboard | Persistent top-five rankings per difficulty | Satisfy customer clarification CD01 |
-| Round outcomes | Early victory or composure-based defeat | Support meaningful outcomes before the time limit |
-| Goose behaviour | Configurable difficulty and final-wave boss | Increase challenge while retaining non-violent interaction |
-| Accessibility | Feeding counts, targeting indicators and status feedback | Reduce reliance on colour and improve interaction clarity |
+Versioned releases distinguish development and evaluation
+baselines. Individual contributions are supported by Git history
+rather than inferred from planned issue ownership.
 
-Customer clarification on 8 December confirmed persistent rankings, composure and early round termination (CD01, CD07 and CD08). Other proposed interpretations remain explicitly pending.
+[Inherited baseline](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/a1-baseline)
 
-### Requirements-driven correction
+[Development history](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/b08e878c358aec12bd7a79ed6ab08be1ecc0c10e/docs/planning/development-history)
 
-An early A2 implementation introduced physical health and damage mechanics. Review against the inherited non-violence requirements identified a conflict with the intended family-friendly design.
+## 2b(i). Requirements changes
 
-Physical injury was replaced with non-contact composure pressure. Movement, stamina, difficulty and outcome infrastructure were retained where possible.
+**Original sections:** Req1 Part a (PDF p.2);
+Part b, user requirements (p.3), functional requirements
+(p.4) and quality requirements (p.5).
 
-This approach preserves gameplay challenge without treating injury as the consequence of goose interactions. Removing all adverse interactions was an alternative, but would have reduced the intended challenge.
+Req1 specified two starting items, two hidden events,
+a five-minute timer and no leaderboard. Scoring, replay,
+difficulty selection and collectible items were recorded
+as unimplemented A1 requirements. A2 extends these areas
+while retaining the original identifiers and non-violence
+constraint. UR_NO_DATA and QR_NO_DATA require particular
+review because local persistent rankings change the
+original storage restriction.
 
-### Leaderboard design evolution
+### Document comparison
 
-Session-only rankings initially avoided persistent data storage. The customer subsequently confirmed that rankings must survive application restarts, superseding the inherited restriction for this functionality.
+Updated sections: Scope and baseline; Customer clarification; Detailed requirements; Traceability and acceptance; Additional usability refinements.
 
-The implemented solution stores player-selected nicknames and scores locally, separated by difficulty. Online accounts and networked rankings were avoided because they would introduce unnecessary infrastructure and privacy risks.
+[Original Req1](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/docs/Req1.pdf)
 
-Automated persistence and failure-handling tests pass. Cross-process persistence was confirmed by the developer on macOS; independent acceptance remains outstanding.
+[Updated requirements specification](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/b08e878c358aec12bd7a79ed6ab08be1ecc0c10e/docs/requirements/req2-draft.md)
 
-### Updated specification evidence
+[Acceptance criteria](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/b08e878c358aec12bd7a79ed6ab08be1ecc0c10e/docs/requirements/acceptance-criteria.md)
 
-- [Original A1 documents](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/main/docs/assessment1)
-- [Updated requirements and acceptance criteria](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/main/docs/requirements)
+[Requirements traceability](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/b08e878c358aec12bd7a79ed6ab08be1ecc0c10e/docs/requirements/traceability.csv)
 
-## 3. Architecture changes
+The updated specification retains inherited identifiers and
+distinguishes 29 user, 28 functional and 19 quality requirements.
+Acceptance criteria make expected behaviour more explicit.
 
-The original Java/libGDX technology stack and principal gameplay infrastructure are retained. A2 introduces dedicated components for responsibilities that benefit from independent testing.
-
-| Component | Change and rationale |
+| Requirement area | Change and justification |
 |---|---|
-| Round statistics and results | Provide consistent data for scoring and end-screen presentation |
-| Scoring and achievements | Separate calculation from rendering |
-| LeaderboardStorage | Isolate persistent ranking storage from gameplay |
-| GameplayBalance | Centralise difficulty-specific resources and targeting rules |
-| GoosePressure and GooseCharge | Separate threatening behaviour and pressure timing |
-| TacticalOverlay and InventoryView | Present gameplay information without embedding all drawing logic in GameScreen |
+| Inventory and feeding | Extend starting resources, collectible items and targeting rules to support tactical decisions. |
+| Hidden events | Introduce beneficial and adverse spatial interactions to reward exploration. |
+| Scoring | Record round statistics, achievements and efficient resource use to provide meaningful feedback. |
+| Leaderboard | Persist separate top-five rankings for each difficulty following customer clarification. |
+| Round outcomes | Permit early victory and composure-based defeat rather than requiring every round to expire. |
+| Difficulty | Introduce difficulty-specific waves, resource allocation and goose behaviour. |
+| Accessibility | Add feeding counts, targeting indicators, warnings and clearer objectives. |
 
-A monolithic extension of GameScreen would have been simpler initially but would increase coupling and make regression testing more difficult. The selected design extracts testable responsibilities while retaining the existing integration structure.
+### Non-violent gameplay
 
-GameScreen remains a substantial integration component. Further decomposition is a potential improvement, but unnecessary refactoring immediately before evaluation would increase regression risk.
+An early implementation introduced physical health and damage.
+Review against the inherited non-violence requirements identified
+a conflict with the intended family-friendly design.
 
-### Gameplay balancing and feedback
+Physical injury was replaced with non-contact composure pressure.
+Existing movement, stamina and round-outcome infrastructure was
+retained where appropriate. Removing all adverse interactions
+was considered but would have reduced gameplay challenge.
 
-PR #56 introduced difficulty-specific inventory quantities, casting-distance validation, limits on area feeding and safeguards against premature effect refresh.
+### Persistent rankings
 
-Developer playtesting identified that the first targeting overlay was visually intrusive. A subsequent iteration removed heavy backgrounds and used lighter range indicators. Feeding counts, inventory hints, HUD styling and radar layout were refined.
+Session-only rankings initially avoided persistent storage.
+Customer clarification CD01 established that rankings should
+survive application restarts.
 
-The developer accepted all five final interface checks. These observations are development evidence, not independent usability results.
+Local nickname and score storage was selected instead of online
+accounts because networked rankings would introduce additional
+infrastructure and privacy concerns.
 
-- [Architecture documents and diagrams](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/main/docs/architecture/a2)
-- [Gameplay balance and UI changes](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pull/56)
+Automated persistence tests and developer macOS verification
+support the implementation. Independent acceptance remains open.
 
-### v1.7 usability and navigation refinements
+### Scope and acceptance
 
-An optional interactive tutorial was introduced to support
-new players without requiring experienced players to repeat it.
+Optional token-based purchasing (FR_TOKENS) is not implemented.
+It remains a documented Could-priority requirement.
 
-Difficulty-specific waves and a tactical supply station
-address resource pressure. Mandatory rest periods and a
-coin-based shop prototype were not pursued. Resupply instead
-requires a stationary three-second interaction, with limited
-stock, interruption conditions and a cooldown.
+Customer decisions CD01, CD07 and CD08 clarify persistence,
+composure and early termination. Unresolved interpretations
+remain recorded separately rather than being treated as agreed.
+
+All 76 requirements have traceability links, but these links
+do not establish complete acceptance. Independent usability, licensing and remaining requirement-level verification are outstanding.
+
+## 2b(ii). Architecture changes
+
+**Original sections:** Arch1 Sections 1-2, Figures 1-2
+(PDF pp.2-4); Section 3, Figure 3 (p.4);
+Section 4, Figure 4 (p.5); Sections 5-7 (pp.5-7).
+
+Arch1 identified collectible and scoring systems as future
+extensions. A2 implements these responsibilities and extends
+the original component, activity, class and traceability
+models. The original Feedable abstraction is retained
+where applicable. Composure replaces physical injury,
+consistent with the non-violent design evolution already
+documented in Arch1 Section 7.
+
+### Document comparison
+
+Updated sections: Architectural responsibilities; Significant design decisions; Behavioural architecture; Architectural evaluation.
+
+[Original Arch1](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/docs/Arch1.pdf)
+
+[Updated architecture](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/b08e878c358aec12bd7a79ed6ab08be1ecc0c10e/docs/architecture/a2/arch2-draft.md)
+
+[Design decisions](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/b08e878c358aec12bd7a79ed6ab08be1ecc0c10e/docs/architecture/a2/design-decisions.md)
+
+[Module interfaces](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/b08e878c358aec12bd7a79ed6ab08be1ecc0c10e/docs/architecture/a2/module-interfaces.md)
+
+The Java/libGDX stack and principal inherited infrastructure
+were retained. New responsibilities were extracted into
+components that can be tested independently.
+
+| Component | Architectural rationale |
+|---|---|
+| RoundStats and round results | Provide consistent state for scoring and presentation. |
+| Scoring and achievements | Separate calculation from rendering. |
+| LeaderboardStorage | Isolate persistent storage from gameplay. |
+| GameplayBalance | Centralise difficulty and targeting rules. |
+| GoosePressure and GooseCharge | Separate pressure and threatening behaviour. |
+| TacticalOverlay and InventoryView | Separate presentation responsibilities from game integration. |
+| PersistentWeather | Isolate intermittent ambient weather timing and movement. |
+
+A monolithic extension of GameScreen was considered but would
+increase coupling and complicate testing. Extracting specific
+responsibilities provides a compromise between maintainability
+and the regression risk of extensive refactoring.
+
+GameScreen remains a substantial integration component.
+Further decomposition is a potential future improvement.
+
+### Navigation and resource management
 
 Developer testing identified geese becoming trapped near
 buildings. Obstacle-aware navigation was introduced, followed
 by throttled visibility checks and allocation optimisation
-to address intermittent stuttering.
+to address observed stuttering.
 
-Player animation, inventory grouping, radar obstacle markers
-and control documentation were refined. The developer
-subsequently completed Hard mode.
+Mandatory rest periods and a coin-based shop were not pursued.
+A tactical supply station instead provides limited resupply
+through an interruptible stationary interaction and cooldown.
 
-These changes are recorded in PR63. Independent usability
-acceptance and controlled performance measurement remain open.
+### Spatial events and weather
 
-## 4. Project management changes
+The campus expanded from 50 x 40 to 64 x 48 tiles. Spatial
+hidden events replaced global effects, and the secret garden
+introduced an optional challenge with separate temporary
+inventory and controlled rewards.
 
-The original internal milestones were retained as a planning baseline. Implementation progressed ahead of the original 20 December core implementation target, with integrated gameplay available during early December.
+The larger map supports exploration while retaining the
+five-minute round structure.
 
-The revised plan prioritises evaluation during the December practical sessions, followed by evidence-driven corrections, final regression testing and report preparation.
+The initial persistent five-cloud weather prototype obstructed
+gameplay during developer testing. It was replaced by one
+intermittent moving cloud with an opening grace period and
+a reduced visual footprint. Ambient weather is separated from
+the inherited rain event's gameplay effects.
 
-Issue ownership distinguishes planned responsibilities from demonstrated individual contributions. Git commits, pull requests, reviews and development records provide evidence of actual work.
+[Campus expansion evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/commit/23d5c62)
 
-A feature-freeze approach is appropriate during evaluation because uncontrolled changes would make participant results difficult to compare. Any subsequent corrective changes should be recorded against the tested version.
+[Weather refinement and integration](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pull/71)
 
-Version management was introduced in PR #57. The published v1.6.0 baseline provides consistent executable naming, embedded version metadata and website download links. Earlier milestone labels are retrospective descriptions rather than claims of historical releases.
+### Source inheritance
 
-The website demonstration was removed in PR #58 to prioritise access to the actual game and assessment evidence.
+The latest source index records 62 new, 24 modified
+and one removed Java file relative to A1. The initial
+29 annotated files were supplemented by two further
+comment-only annotations.
 
-- [Project issues](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/issues)
-- [Milestones](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/milestones)
-- [Development and contribution records](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/main/docs/planning)
+The contextual source diff supplements these annotations.
+File-level classification does not imply individual authorship
+of inherited code.
 
-## 5. Risk management changes
+[Source annotation review](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/b08e878c358aec12bd7a79ed6ab08be1ecc0c10e/docs/implementation/a2-source-index.csv)
 
-The inherited risk register was extended to address takeover-specific uncertainties.
+## 2b(iii). Method selection and planning changes
 
-| Risk | Mitigation and remaining exposure |
+**Original sections:** Plan1 Method selection and
+Development and collaboration tools (PDF p.2);
+Alternative tools and Team Organisation (p.3);
+Project Overview and Planning Approach (p.4);
+Evolution of the Project Schedule (p.5).
+
+A1 reported inconsistent independent PR review, declining
+issue-tracking consistency and late integration. A2 retains
+iterative planning but adds automated verification,
+versioned delivery checkpoints and explicit evidence
+of integration and acceptance.
+
+### Document comparison
+
+Updated sections: 1-7, covering development approach, responsibilities, schedule, change control and outstanding work.
+
+[Original Plan1](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/docs/Plan1.pdf)
+
+[Updated Plan2](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/b08e878c358aec12bd7a79ed6ab08be1ecc0c10e/docs/planning/plan2-draft.md)
+
+[Issues](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/issues)
+
+[Milestones](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/milestones)
+
+The inherited planning baseline was retained, with additional
+work for integration, regression testing, evaluation and
+delivery. Integrated gameplay became available in early
+December, ahead of the original 20 December implementation
+target.
+
+Iterative development was selected because gameplay balance,
+navigation and interface usability required practical feedback.
+A single final integration phase would have delayed discovery
+of inherited-code and compatibility problems.
+
+Developer observations motivated improvements to onboarding,
+targeting, inventory presentation and navigation. These
+observations are distinguished from independent user evaluation.
+
+The v1.7.0 and v1.7.1 baselines preserve earlier iterations.
+The v1.7.2 release preserves the weather refinement. The v1.7.3 release corrects supply visibility following recorded usability concerns.
+
+A controlled evaluation baseline is preferable to unrestricted
+feature development because results from different revisions
+may not be directly comparable. Subsequent corrections should identify the affected revision,
+expected behaviour, regression tests and observed results.
+Final acceptance prioritises regression control.
+
+Participants P02 and P04 reported supply obstruction. Commit 0f0dac7 unified expanded-campus placement logic and moved the label below the crate. The original progress interaction was retained. Developer visual verification and 732 regression tests passed. Independent retesting remains pending.
+
+[Correction and release integration](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pull/74)
+
+Planned issue ownership and actual contributions are recorded
+separately. Final team review and individual evaluation
+responsibilities remain outstanding.
+
+## 2b(iv). Risk assessment and mitigation changes
+
+OpenAL rebuild failed; redistribution remains unresolved.
+
+
+**Original sections:** Risk1 Risk Management Process
+(PDF p.1) and original risk register (pp.2-4).
+
+The revised register retains inherited integration,
+software-defect, testing, documentation, data-loss,
+dependency, submission and legal risks. A2 adds
+takeover-specific regression, persistent-data privacy,
+evaluation and release-consistency considerations.
+Residual risks remain open where evidence is incomplete.
+
+### Document comparison
+
+Updated sections: Risk identification and assessment; Mitigation effectiveness; Remaining priorities; Ownership and review.
+
+[Original Risk1](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/docs/Risk1.pdf)
+
+[Updated Risk2](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/b08e878c358aec12bd7a79ed6ab08be1ecc0c10e/docs/risk/risk2-draft.md)
+
+[Detailed risk register](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/b08e878c358aec12bd7a79ed6ab08be1ecc0c10e/docs/risk/risk-register.csv)
+
+| Risk | Mitigation and residual exposure |
 |---|---|
-| Inherited-code regression | Automated regression tests and incremental changes; untested paths remain |
-| Integration failure | Branches, pull requests and automated checks |
-| Requirement ambiguity | Customer decision register and explicit acceptance criteria |
-| Privacy | Local nickname and score storage; no networked leaderboard |
-| Cross-platform defects | Three-platform automated verification; interactive testing remains incomplete |
-| Asset licensing | Provenance register and dependency review; redistribution obligations remain open |
-| Evaluation recruitment | Structured protocol and planned independent participants; results pending |
-| Submission errors | Versioned downloads, report previews and page-count checks |
+| Inherited-code regression | Incremental extension and automated regression tests; uncovered paths remain. |
+| Integration failure | Branches, pull requests and automated checks. |
+| Requirement ambiguity | Customer decision register and acceptance criteria; unresolved interpretations remain. |
+| Privacy | Local nickname and score storage instead of online accounts. |
+| Cross-platform defects | Automated platform checks passed; graphical checks were developer-reported. Independent corroboration remains outstanding. |
+| Asset licensing | Asset register and attribution records; redistribution permissions remain unresolved. |
+| Evaluation recruitment | Structured protocol and anonymous participant identifiers; five questionnaires recorded; remaining sessions and retesting outstanding. |
+| Visual obstruction | Reduced weather footprint and frequency following developer testing. |
+| Delivery inconsistency | Versioned executable, checksum verification and controlled website deployment. |
 
-Risk reduction is supported by evidence rather than inferred from feature completion. In particular, successful builds do not eliminate licensing or usability risks.
+The v1.7.4 Java 17 regression suite passed 732 tests without failures, errors or skips. Line coverage was 91.57% and branch coverage 76.93%. These measurements support
+confidence in tested behaviour but do not establish complete
+requirement satisfaction.
 
-- [Updated risk records](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/main/docs/risk)
-- [Licensing records](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/main/docs/licensing)
+The website initially served a separately built executable
+whose checksum differed from the release asset. PR73 changed
+deployment to use the verified release artifact. Subsequent
+verification confirmed byte-identical website and release
+downloads.
 
-## 6. Verification and change effectiveness
+[Delivery consistency correction](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pull/73)
 
-The coverage improvement phase increased the automated suite from 411 to 531 tests without changing production gameplay logic. Line coverage reached 88.42% at that historical baseline.
-
-Subsequent persistence, balancing and interface changes expanded the suite to 555 tests. The v1.7 candidate subsequently passed 641 tests, with 91.12% line and 77.44% branch coverage.
-
-PR #56 passed five relevant CI checks, including three-platform automated verification. PR #57 verified matching local and published executable checksums. PR #59 updated workflow dependencies and reconciled requirement and architecture traceability.
-
-These results support confidence in tested behaviour but do not establish complete requirement satisfaction.
-
-| Change evidence | Reference |
-|---|---|
-| Coverage improvement | [PR #52](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pull/52) |
-| Persistent rankings | [PR #55](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pull/55) |
-| Gameplay balance and feedback | [PR #56](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pull/56) |
-| Version management | [PR #57](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pull/57) |
-| Website simplification | [PR #58](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pull/58) |
-| CI and traceability | [PR #59](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pull/59) |
-| Licensing review | [PR #60](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pull/60) |
-
-## 7. Remaining acceptance activities
-
-Developer macOS cross-process persistence passed. Independent user evaluation, remaining interactive platform verification and licensing obligations remain open.
-
-Final updated document links and the submission package must be verified before delivery. The current report is a consolidated review draft, not a claim that every requirement has been accepted.
-
-## Change scope and evidence
-
-The comparison between the inherited A1 baseline and A2 main revision 052c373 records:
-
-337 files changed, 23369 insertions(+), 394 deletions(-).
-
-These figures include source code, assets, tests, documentation and website changes. They are not a measure of individual contribution or software quality.
-
-[Full baseline comparison](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/compare/a1-baseline...main)
-
-[Development history](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/main/docs/planning/development-history)
-
-The recorded changes distinguish inherited functionality, new requirements, defect corrections and usability refinements. Historical evidence remains available through Git commits and pull requests.
-
-## Post-baseline usability correction
-
-Preliminary feedback and developer inspection motivated
-clearer onboarding, item descriptions, composure warnings,
-radar placement and feeding previews.
-
-A separate branch preserves the v1.7.0 evaluation baseline.
-Shared target selection was preferred over duplicate preview
-rules. The tutorial now demonstrates seven skills.
-
-The candidate subsequently expanded the campus from 50 x 40 to 64 x 48 tiles, introduced a secret garden and replaced global hidden-event effects with spatial interactions. The larger map provides exploration space while retaining the five-minute round and existing wave sizes. Temporary garden inventory and one-time rewards limit interference with the main round.
-
-The latest candidate passed 723 local automated tests, with 91.27% line and 77.12% branch coverage. Independent retesting remains pending. See [development evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/commit/23d5c62) and [regression evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/857ee81/docs/testing/evidence/2026-12-10-campus-regression/summary.json).
-Independent retesting and candidate CI remain pending.
-
-[Implementation](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/commit/69f0e9e65411bc2ee573be65771fafb6258e555d) |
-[Verification evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/857ee81/docs/testing/evidence/2026-12-10-campus-regression).
-
-## Dynamic weather refinement — v1.7.2
-
-The static rain presentation was replaced with a moving
-procedural storm cloud. A five-cloud persistent prototype
-was rejected because it obstructed gameplay. Subsequent
-iterations reduced the system to one intermittent cloud
-and introduced an opening grace period.
-
-This change was driven by developer playtesting rather than
-independent participant feedback.
-
-## Consolidated v1.7.2 verification
-
-The v1.7.2 weather refinement preserves the inherited
-rain event while introducing intermittent ambient weather.
-
-Developer playtesting rejected the initial five-cloud
-prototype because of visual obstruction. The selected
-design limits visible weather to one cloud, reduces
-its visual footprint and introduces an opening grace period.
-
-Nine additional automated tests increased the regression
-suite from 723 to 732. Independent participant feedback
-must be recorded separately from developer observations.
+[Licensing review](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/issues/22)

@@ -1,0 +1,24 @@
+digraph G {
+graph [rankdir=LR, bgcolor="white", nodesep=0.1, ranksep=0.1];
+node [shape=box, margin="0.05,0.03", style=filled, fillcolor="#eef3f8", color="#64748b", fontname="Helvetica", fontsize=18];
+edge [color="#64748b", fontname="Helvetica", fontsize=18, arrowsize=0.65];
+"CoreMain" [label="CoreMain"];
+"GameScreen" [label="GameScreen"];
+"DifficultyLeaderboards" [label="DifficultyLeaderboards"];
+"TutorialProgress" [label="TutorialProgress"];
+"Player" [label="Player"];
+"ItemInput" [label="ItemInput"];
+"InventoryView" [label="InventoryView"];
+"TacticalOverlay" [label="TacticalOverlay"];
+"EventFeedback" [label="EventFeedback"];
+"Inventory" [label="Inventory"];
+"CoreMain" -> "GameScreen" [];
+"CoreMain" -> "DifficultyLeaderboards" [];
+"GameScreen" -> "TutorialProgress" [dir=back,arrowtail=diamond];
+"GameScreen" -> "Player" [dir=back,arrowtail=diamond];
+"GameScreen" -> "ItemInput" [];
+"GameScreen" -> "InventoryView" [];
+"GameScreen" -> "TacticalOverlay" [];
+"GameScreen" -> "EventFeedback" [dir=back,arrowtail=diamond];
+"ItemInput" -> "Inventory" [];
+}

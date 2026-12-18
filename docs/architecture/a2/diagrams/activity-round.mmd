@@ -1,0 +1,17 @@
+flowchart TD
+    A([Active gameplay]) --> B{Enter secret garden?}
+    B -->|Yes| C[Optional arena with shared timer]
+    C --> D[Return or claim reward]
+    D --> E{Time expired?}
+    E -->|No| A
+    E -->|Yes| J
+    B -->|No| F[Movement, events and item use]
+    F --> G[Weather, waves and supply]
+    G --> H{Round finished?}
+    H -->|No| A
+    H -->|Yes| J[Score and achievements]
+    A -->|Pause| P[Paused round]
+    P -->|Resume| A
+    J --> K[Results and optional local ranking]
+    K -->|Replay| R([Initialise paused round])
+    K -->|Menu| M([Main menu])

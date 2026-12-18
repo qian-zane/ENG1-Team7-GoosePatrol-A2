@@ -1,0 +1,6 @@
+verify (macos-latest)	pass	1m6s	https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/49283956180/job/151633629951
+deploy	skipping	0	https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/49283956171/job/151634304312
+build	pass	1m3s	https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/49283956171/job/151633630043
+build-and-test	pass	45s	https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/49283956373/job/151633630019
+verify (ubuntu-latest)	pass	31s	https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/49283956180/job/151633629153
+verify (windows-latest)	pass	1m9s	https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/49283956180/job/151633629692

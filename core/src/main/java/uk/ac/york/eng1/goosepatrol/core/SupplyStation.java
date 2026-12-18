@@ -1,3 +1,4 @@
+// A2: New source file introduced during Assessment 2.
 package uk.ac.york.eng1.goosepatrol.core;
 
 /** Active-play resupply interaction with interruption and cooldown. */

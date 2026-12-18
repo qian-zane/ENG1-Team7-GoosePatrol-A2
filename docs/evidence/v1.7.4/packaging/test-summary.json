@@ -1,0 +1,21 @@
+{
+  "version": "1.7.4",
+  "status": "delivery candidate",
+  "tests": {
+    "tests": 732,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "coverage_percent": {
+    "INSTRUCTION": 91.46,
+    "BRANCH": 76.82,
+    "LINE": 91.53,
+    "COMPLEXITY": 71.5,
+    "METHOD": 93.55,
+    "CLASS": 97.22
+  },
+  "jar": "GoosePatrol-1.7.4.jar",
+  "sha256": "a20dcde23678dc495fd9c4542b2372b169036be861fb37758608352cb6da797e",
+  "bytes": 22645354
+}

@@ -61,17 +61,51 @@ def build_site(root, jar):
 
     # Curated developer screenshots; do not copy private evaluation records.
     screenshot_source = (
-        root / "docs/evidence/v1.7.2/visual-review/screenshots"
+        root / "docs/evidence/v1.7.3/visual-review/screenshots"
     )
     screenshot_destination = output / "gameplay"
     screenshot_destination.mkdir(exist_ok=True)
     screenshots = []
     if screenshot_source.is_dir():
-        for item in sorted(screenshot_source.glob("goose-patrol_*.png")):
+        for item in sorted(screenshot_source.glob("*.png")):
             shutil.copy2(item, screenshot_destination / item.name)
             screenshots.append(item.name)
     (screenshot_destination / "files.json").write_text(
         json.dumps(screenshots), encoding="utf-8")
+
+    # Curated A2 verification evidence.
+    verification = output / "testing" / "verification"
+    verification.mkdir(parents=True, exist_ok=True)
+    evidence_files = {
+        "docs/requirements/traceability.csv": "requirements.csv",
+        "docs/requirements/user-requirement-traceability.csv": "user-requirements.csv",
+        "docs/evidence/v1.7.2/source-review/executed-test-inventory.csv": "executed-tests.csv",
+        "docs/evidence/v1.7.2/requirements-review/system-requirement-review.csv": "requirement-review.csv",
+        "docs/evidence/v1.7.2/requirements-review/candidate-test-mappings.csv": "candidate-mappings.csv",
+        "docs/evidence/v1.7.2/requirements-review/manual-acceptance-checklist.csv": "manual-acceptance.csv",
+    }
+    for source_name, public_name in evidence_files.items():
+        source = root / source_name
+        if source.is_file():
+            shutil.copy2(source, verification / public_name)
+            available["verification-" + public_name] = (
+                "testing/verification/" + public_name,
+                "Download CSV"
+            )
+
+    # Publish explicitly labelled review previews.
+    preview_destination = output / "docs" / "review"
+    preview_destination.mkdir(parents=True, exist_ok=True)
+
+    for report in REPORTS:
+        name = report.replace(".pdf", "-preview.pdf")
+        source = root / "docs" / "report-previews" / name
+        if source.is_file():
+            shutil.copy2(source, preview_destination / name)
+            available["review-" + report] = (
+                "docs/review/" + name,
+                "Review PDF"
+            )
 
     # Preserve the existing download URL even if the Gradle project version changes.
     shutil.copy2(jar, output / jar.name)
@@ -121,6 +155,41 @@ def build_site(root, jar):
     if (root / ".github/workflows/ci.yml").is_file():
         available["ci-workflow"] = (f"{REPOSITORY}/actions/workflows/ci.yml", "Build and Test workflow")
 
+    # Register release evidence after public files have been copied.
+    release_dir = output / "testing/verification-v1.7.3"
+    for release_path in sorted(release_dir.glob("*")):
+        if release_path.is_file():
+            available["release-evidence-" + release_path.name] = (
+                "testing/verification-v1.7.3/" + release_path.name,
+                "View evidence"
+            )
+
+    # Publish candidate evidence separately from released versions.
+    candidate_source = root / "docs/testing/verification-v1.7.4"
+    candidate_output = output / "testing/verification-v1.7.4"
+    for filename in ("test-summary.json", "SHA256SUMS.txt",
+                     "exact-test-mappings.csv", "manual-results.csv",
+        "final-manual-acceptance.csv",
+        "final-manual-acceptance-summary.json",
+        "final-manual-acceptance-review.md",
+        "java17-regression-summary.json",
+        "java17-platform-ci.json",
+        "java17-build-ci.json",
+        "java17-website-ci.json",
+
+                     "licensing-rebuild-summary.json",
+                     "licensing-rebuild-SHA256SUMS.txt",
+                     "author-confirmations.md",
+                     "dependency-replacement.md"):
+        source = candidate_source / filename
+        if source.is_file():
+            candidate_output.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(source, candidate_output / filename)
+            available["candidate-evidence-" + filename] = (
+                "testing/verification-v1.7.4/" + filename,
+                "View evidence"
+            )
+
     def resource_link(match):
         key = match.group(1)
         if key not in available:
@@ -133,6 +202,21 @@ def build_site(root, jar):
     content = content.replace("{{GAME_VERSION}}", version)
     content = content.replace("{{GAME_JAR}}", jar.name)
     index.write_text(RESOURCE.sub(resource_link, content), encoding="utf-8")
+    # Preserve links when historical Markdown pages are flattened.
+    history_index = output / "testing/history-README.html"
+    if history_index.is_file():
+        page_content = history_index.read_text()
+        for source in (root / "docs/testing/history").glob("*.md"):
+            target = "history-" + source.stem + ".html"
+            if (output / "testing" / target).is_file():
+                page_content = page_content.replace(
+                    'href="' + source.stem + '.html"',
+                    'href="' + target + '"')
+        page_content = page_content.replace(
+            'href="../latest-verification.html"',
+            'href="latest-verification.html"')
+        history_index.write_text(page_content)
+
     # Publish the curated version history without private evaluation data.
     changelog = root / "CHANGELOG.md"
     if changelog.is_file():
@@ -141,6 +225,16 @@ def build_site(root, jar):
              str(changelog), str(output / "changelog.html")],
             check=True)
         page = output / "changelog.html"
+        # Preserve changelog source links
+        page_content = page.read_text()
+        page_content = page_content.replace(
+            'href="../index.html"', 'href="index.html"')
+        page_content = page_content.replace(
+            'href="docs/evidence/v1.7.2/development-record.html"',
+            'href="' + REPOSITORY +
+            '/blob/main/docs/evidence/v1.7.2/development-record.md"')
+        page.write_text(page_content)
+
         content = page.read_text(encoding="utf-8")
         for path in (
             "docs/planning/development-history/a2-commit-history",

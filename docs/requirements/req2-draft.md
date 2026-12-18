@@ -2,7 +2,7 @@
 
 ## Scope and baseline
 
-This specification extends the inherited Team N requirements
+This specification extends the inherited Team 2 requirements
 while preserving existing identifiers and reported A1 status.
 
 The register contains 76 requirements: 29 user requirements,
@@ -22,6 +22,20 @@ through composure depletion.
 CD02-CD06 and CD09-CD11 remain pending. Implemented
 interpretations must not be represented as customer-approved
 requirements without supporting evidence.
+
+## Requirements elicitation and validation
+
+Requirements were derived from the inherited specification,
+customer clarifications, implementation inspection and observed
+usability problems. These sources have different authority:
+customer decisions establish confirmed changes, whereas developer
+observations and participant feedback identify candidate refinements.
+
+MoSCoW priorities preserve the inherited classification.
+Stable identifiers support traceability and impact analysis.
+Acceptance criteria operationalise requirements through observable
+behaviour. Ambiguous, conflicting and unconfirmed requirements
+remain subject to review rather than silent reinterpretation.
 
 ## Detailed requirements
 
@@ -124,21 +138,20 @@ All 29 user requirements are linked to system requirements.
 All 47 system requirements have acceptance criteria and
 planned test mappings.
 
-The published evaluation baseline is v1.7.0. The v1.7.1 development candidate is maintained separately pending acceptance. Automated verification,
+The current published delivery-review baseline is v1.7.3. Earlier v1.7.0, v1.7.1 and v1.7.2 baselines are retained for historical comparison. Automated verification,
 developer-reported checks and independent acceptance are
 recorded separately.
 
-The v1.7.0 baseline passed 641 tests; the latest v1.7.1 candidate passed 723 local tests. Independent candidate evaluation remains pending.
-Independent usability, learnability and win-rate evaluation
-remain outstanding.
+The v1.7.4 Java 17 candidate passed 732 tests with no failures, errors or skips. Line coverage was 91.57% and branch coverage 76.93%. All 18 planned manual checks were developer-reported as passed, directly supporting 16 system requirements. This does not establish full acceptance of all 76 requirements.
+Initial usability results are available. QR_NEWBIE and QR_WINNABLE remain unverified because attempt-level data and exact participant revisions are incomplete.
 
-Optional token purchasing is not implemented. Strict
+FR_TOKENS and UR_TOKENS are not implemented. FR_ACHIEVEMENTS and the proposed inventory and event extensions remain design decisions unless separately confirmed by the customer. Strict
 single-class item extensibility, complete documentation,
-licensing and graphical platform acceptance remain open.
+licensing and independent graphical platform corroboration remain open.
 
 ## Additional usability refinements
 
-The v1.7 candidate introduces an optional interactive tutorial,
+The published v1.7.3 preview includes an optional interactive tutorial,
 difficulty-specific wave counts, tactical resupply, improved
 obstacle navigation, grouped inventory and expanded radar feedback.
 
@@ -148,15 +161,15 @@ of QR_NEWBIE or QR_WINNABLE.
 
 ## Supporting records
 
-- [Requirements register](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/main/docs/requirements/requirements-register.csv)
-- [User requirement links](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/main/docs/requirements/requirement-links.csv)
-- [Acceptance criteria](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/main/docs/requirements/acceptance-criteria.md)
-- [Test traceability](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/main/docs/requirements/traceability.csv)
-- [Customer decisions](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/main/docs/requirements/client-decisions.md)
+- [Requirements register](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/b08e878c358aec12bd7a79ed6ab08be1ecc0c10e/docs/requirements/requirements-register.csv)
+- [User requirement links](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/b08e878c358aec12bd7a79ed6ab08be1ecc0c10e/docs/requirements/requirement-links.csv)
+- [Acceptance criteria](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/b08e878c358aec12bd7a79ed6ab08be1ecc0c10e/docs/requirements/acceptance-criteria.md)
+- [Test traceability](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/b08e878c358aec12bd7a79ed6ab08be1ecc0c10e/docs/requirements/traceability.csv)
+- [Customer decisions](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/b08e878c358aec12bd7a79ed6ab08be1ecc0c10e/docs/requirements/client-decisions.md)
 
-## v1.7.2 candidate refinement
+## v1.7.2 weather acceptance criteria
 
-The latest development candidate is v1.7.2. Ambient weather
+Introduced in v1.7.2 and retained in v1.7.3, ambient weather
 must not activate during the first 30 seconds of active gameplay.
 At most one storm cloud should be rendered at a time.
 Weather should pause with gameplay and remain within map bounds.
@@ -165,3 +178,22 @@ retains its local puddle slowdown.
 
 These are candidate design refinements, not newly confirmed
 client requirements. Independent acceptance remains pending.
+
+## Final requirement acceptance
+
+Implementation status and verification status are distinct.
+A requirement is not accepted solely because a related class
+or candidate test has been identified. Acceptance requires
+evidence that the expected behaviour has been demonstrated.
+
+Mandatory functionality takes priority over optional additions.
+Incomplete or partially verified requirements remain explicitly
+identified until supported by appropriate evidence.
+
+## Candidate acceptance evidence
+
+The 47-row system requirement acceptance register links
+the inherited verification record to the 18 developer-reported
+manual checks. Historical results are preserved. Partial
+criteria, customer-dependent decisions and independent
+acceptance remain explicitly distinguished.

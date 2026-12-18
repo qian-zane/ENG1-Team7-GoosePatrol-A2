@@ -1,4 +1,4 @@
-Liberation Sans (the font libGDX includes as its default bitmap font, used for all text)
+Liberation Sans (libGDX bundled default bitmap font)
 Copyright (c) 2012 Red Hat, Inc. with Reserved Font Name Liberation.
 Digitized data copyright (c) 2010 Google Corporation.
 

@@ -1,193 +1,202 @@
-# Assessment 2 Testing Report
+# Assessment 2 Software Testing Report
 
-## 1. Testing strategy
+## 4a. Testing methods and justification
 
-Testing combines automated unit and integration tests, cross-platform CI, developer gameplay checks and independent user evaluation.
+Testing combines automated unit tests, integration tests,
+boundary-value analysis, regression testing and manual
+gameplay verification.
 
-Unit tests isolate gameplay calculations and state transitions. Integration tests exercise interactions between components. Developer playtesting investigates graphical and interaction behaviour that headless tests cannot establish.
+Unit tests isolate scoring, inventory, timing, difficulty,
+weather and persistent storage. Integration tests examine
+interactions between components, including round outcomes,
+event effects and gameplay state.
 
-Independent participant evaluation is reported separately in Eval2.
+Boundary tests examine invalid inputs, timing limits,
+resource exhaustion and storage failure. Regression tests
+protect inherited behaviour during incremental development.
 
-## 2. Automated verification
+JUnit provides repeatable execution. JaCoCo identifies
+untested instructions and branches. Coverage is interpreted
+alongside test assertions rather than treated as proof of
+correctness.
 
-JUnit and the Gradle wrapper provide repeatable regression testing using Java 17. Mockito supports controlled testing of components that depend on graphical or application services. JaCoCo measures structural coverage.
+Manual gameplay verification is necessary for rendering,
+visual clarity, audio, keyboard interaction and perceived
+gameplay balance. Automated checks cannot fully substitute
+for these observations.
 
-| Test area | Behaviour verified |
+Five completed user questionnaires are reported separately in Eval2.
+
+## 4b. Test execution, results and interpretation
+
+### Recorded regression results
+
+| Metric | v1.7.4 Java 17 result |
 |---|---|
-| Inventory and items | Consumption, selection, targeting distance, feeding limits and timed effects |
-| Player state | Movement, stamina, composure and pressure |
-| Goose behaviour | Feeding progress, wave transitions, boss configuration and charge behaviour |
-| Round management | Pause, timing, victory, defeat and restart |
-| Results | Score calculation, achievements and difficulty-specific rankings |
-| Persistence | Storage, restoration, invalid entries and save failure handling |
-| Integration | Screen transitions, input handling and resource lifecycle |
+| Automated tests executed | 732 |
+| Passed | 732 |
+| Failures | 0 |
+| Errors | 0 |
+| Skipped | 0 |
+| Instruction coverage | 91.51% |
+| Branch coverage | 76.93% |
+| Line coverage | 91.57% |
+| Method coverage | 93.55% |
+| Class coverage | 97.22% |
 
-The requirements traceability matrix records requirement identifiers, implementation references, planned test identifiers and verification evidence. A passing test does not automatically establish complete acceptance of the associated requirement.
+These measurements were recorded on 16 December 2026 under Java 17. Earlier packaging baselines remain archived separately.
 
-## 3. Regression results
+Historical test counts are retained separately: the v1.7.0
+candidate recorded 641 tests, v1.7.1 recorded 723, and the
+v1.7.2 weather refinement added nine tests.
 
-| Development baseline | Passing tests |
-|---|---:|
-| PR #51 | 411 |
-| PR #52 | 531 |
-| PR #54 | 532 |
-| PR #55 | 541 |
-| PR #56 | 555 |
-| PR #63 | 641 |
-| v1.7.1 tutorial checkpoint | 672 |
-| Campus expansion checkpoint | 696 |
-| Latest campus regression | 723 |
+### Functional verification
 
-The v1.7.0 baseline passed 641 tests; the latest v1.7.1 candidate passed 723 tests, with zero failures, errors or skips. Website packaging has six passing automated tests.
+| Area | Verification focus |
+|---|---|
+| Inventory | Starting resources, collection, consumption and selection. |
+| Scoring | Round statistics, bonuses, achievements and result boundaries. |
+| Leaderboard | Ranking order, persistence and storage failure handling. |
+| Difficulty | Wave schedules, resource allocation and round outcomes. |
+| Hidden events | Activation, duration, spatial effects and pause behaviour. |
+| Weather | Initial clear period, movement, duration, reset and map boundaries. |
+| Integration | Gameplay state, pause and resume, event interactions and result construction. |
 
-The coverage-focused PR #52 increased line coverage to 88.42%. Subsequent production changes expanded the measured codebase.
+The complete executed-test inventory records test classes,
+method names and execution outcomes.
 
-| Coverage measure | Latest recorded result |
-|---|---:|
-| Instructions | 90.56% |
-| Branches | 77.44% |
-| Lines | 91.12% |
-| Complexity | 73.11% |
-| Methods | 91.77% |
-| Classes | 95.83% |
+### Correctness and completeness
 
-These measurements were recorded for the v1.7.0 candidate at revision 2f2f103 on 8 December 2026.
+No failures were recorded in the final 732-test regression
+run. Passing tests are a release baseline, not proof of
+complete functionality.
 
-## 4. Defect detection and corrective testing
+On 9 December, 645 tests initially produced two failures.
+GameplayFeedbackTest expected an outdated inventory tooltip,
+while TacticalOverlayRegressionTest expected the previous
+out-of-range warning. The intended interface changes added
+item quantities and replaced "Too far" with "Move closer".
+The corresponding assertions were updated without removing
+tests. All 645 tests subsequently passed.
 
-The coverage improvement phase exposed previously untested paths. Additional experimental tests that did not pass were not counted as successful verification.
+[Regression correction evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/commit/1dc0b1b)
 
-During gameplay balancing, existing tests identified conflicts with revised feeding limits and backpack contents. Assertions were reviewed against the intended behaviour, and additional tests covered resource limits, effect refresh, targeting boundaries and inventory input isolation.
+Branch coverage remains lower than line coverage, indicating
+that some alternative execution paths remain untested.
+Additional review should prioritise exceptional conditions,
+legacy input paths and state transitions.
 
-Developer playtesting identified insufficient out-of-range feedback and an intrusive first targeting overlay. Subsequent UI changes introduced clearer range indicators and improved visual presentation.
+Developer testing identified navigation obstruction, visual
+clutter and intrusive weather effects. Navigation and weather
+were subsequently refined. These observations are not
+independent participant results.
 
-The developer reported successful manual acceptance of the five final UI refinements. Independent participant confirmation remains outstanding.
+### Requirement traceability
 
-### Final developer acceptance
+The specification contains 47 system requirements and
+29 linked user requirements.
 
-On 8 December, the developer completed Hard mode on macOS:
-30 geese, five waves, 4795 points and 2:18 elapsed time.
-The result also recorded 78 item uses and five hidden events.
+An initial review identified named suites for 25 system requirements. A subsequent review identified 44 executed method mappings across the other 22; assertion-level sufficiency remains subject to review.
 
-Earlier gameplay observations indicated approximately
-100-120 FPS, with intermittent stuttering. Navigation
-optimisation was followed by successful developer gameplay.
-No controlled post-optimisation frame-time benchmark was recorded.
+Candidate mappings identify potentially relevant test
+methods. These mappings require inspection of the assertions
+before they can establish requirement-level verification.
 
-Automated tests cover tutorial transitions, supply timing,
-navigation, radar projection and difficulty-specific waves.
-These tests do not replace independent gameplay evaluation.
+All 18 planned manual acceptance cases were reported as passed by the developer on 16 December. The separate 14-case runtime stability checklist retains incomplete endurance and performance measurements.
 
-## 5. Platform and executable verification
+Additional runtime checks cover complete rounds, repeated
+restarts, screen transitions, memory trends, frame rate and
+resource disposal. These checks assess stability rather than
+unnecessary performance optimisation.
 
-GitHub Actions verifies relevant changes on Ubuntu, Windows and macOS using Java 17. PR #56 passed all five relevant CI checks, including the three-platform matrix.
+Unexecuted cases remain marked NOT RUN; recorded observations do not automatically establish acceptance.
 
-The v1.6.0 executable was packaged and checked for archive integrity. PR #57 verified matching SHA-256 checksums for the local and published executable.
+### Platform and delivery verification
 
-Recorded v1.6.0 checksum:
+Automated verification passed on Windows, macOS and Linux.
+Developer gameplay verification and screenshots were recorded
+on macOS. Graphical execution on all three platforms was subsequently reported as passed by the developer; independent corroboration remains outstanding.
 
-`a6701f9a609789668ffb76a0a491de5bf56c6156456f50f0e77d394812abc213`
+The website and release initially contained separately built
+JAR files. Deployment was corrected in PR73 to use the verified
+release artifact. The resulting downloads are byte-identical.
 
-Automated cross-platform builds do not establish full graphical compatibility. Interactive checks must be recorded against the actual executable and operating system used.
+### Completeness and correctness of verification
 
-The final PR63 revision passed Build and Test, website
-packaging and automated verification on all three platforms.
+The v1.7.3 requirement review identifies 44 executed
+test-method mappings across 22 system requirements.
+Each mapped method is present in the recorded JUnit results
+and passed. These mappings supplement existing test evidence;
+they do not establish complete requirement acceptance.
 
-- [Final CI run](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/48157661022)
-- [Platform matrix](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/48157661018)
-- [Website packaging](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/48157661024)
+Boundary tests cover invalid inputs, map limits and scoring
+conditions. Integration tests exercise pause/resume, wave
+progression, victory, timeout and composure depletion.
+Persistence tests cover leaderboard restoration.
 
-## 6. Evidence
+Coverage measures execution, not requirement satisfaction.
+Graphical presentation, audio suitability, sustained runtime,
+licensing and independent usability require additional evidence.
 
-- [Automated test source](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/main/core/src/test)
-- [Requirements traceability](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/main/docs/requirements)
-- [Coverage improvement PR #52](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pull/52)
-- [Persistence tests PR #55](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pull/55)
-- [Gameplay regression PR #56](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pull/56)
-- [Version verification PR #57](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pull/57)
-- [Main build results](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions/runs/48054316231)
+### Short-duration runtime verification
 
-## 7. Remaining verification
+On 15 December, the verified v1.7.3 JAR ran for
+317 seconds on macOS arm64 with Java 21 and exited
+normally. Sampled heap usage peaked at 146.1 MiB,
+with repeated garbage collection. Process RSS peaked
+at 441.1 MiB and subsequently stabilised.
 
-Independent user evaluation is required for learnability, usability and win-rate acceptance. Developer macOS cross-process leaderboard persistence passed. Remaining interactive platform checks require recorded evidence.
+This provides preliminary stability evidence.
+Thirty-minute endurance, FPS measurement and Java 17
+interactive verification remain outstanding.
 
-Coverage indicates exercised code, not defect absence. Licensing compliance is a separate acceptance activity.
+[Runtime evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/b08e878c358aec12bd7a79ed6ab08be1ecc0c10e/docs/evidence/v1.7.3/runtime)
 
-The final regression results must be updated if the executable changes following user evaluation.
+### Final candidate acceptance
 
-## 8. Representative regression cases
+Eight targeted developer checks passed on 15 December,
+followed by 18/18 planned manual acceptance checks on
+16 December. Reported graphical execution covered Windows,
+Linux and macOS. These results are developer self-reports,
+not independent platform certification. Device-specific
+logs and remaining requirement-level criteria are outstanding.
 
-| Scenario | Expected behaviour | Recorded result |
-|---|---|---|
-| Out-of-range item use | Reject use without consuming stock | Automated pass |
-| Inventory click | Select item without casting into world | Automated pass |
-| Area feeding | Respect distinct-target limit | Automated pass |
-| Active effect refresh | Reject premature refresh | Automated pass |
-| Leaderboard restoration | Restore saved rankings in a new storage instance | Automated pass |
-| Difficulty isolation | Keep rankings separate | Automated pass |
-| Failed leaderboard save | Restore previous in-memory ranking | Automated pass |
+### Requirement-level acceptance interpretation
 
-A separate developer application exit and relaunch check passed on macOS.
+The reconciled Java 17 evidence contains 78 exact passing test-method mappings across 36 of 47 system requirements. Remaining requirements rely on other verification methods or retain explicit acceptance gaps. These mappings do not establish full requirement acceptance. [Reconciled acceptance matrix](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/2c346cb55accfab022e01e441206ab895401f02b/docs/evidence/v1.7.4/final-acceptance/system-requirement-acceptance.csv).
 
-[Detailed test suite results](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/main/docs/testing/automated/suite-results.csv)
+The 76 mapped requirements establish traceability, not
+universal acceptance. The 18 developer-reported manual
+cases directly address 16 of the 47 system requirements.
+Remaining criteria require separate evidence or retain
+their documented limitations. Automated platform success
+does not establish graphical runtime acceptance.
 
-## Versioned candidate evidence
+## 4c. Test evidence and supporting resources
 
-Tested revision: `2f2f103` (v1.7.0).
+The website provides detailed automated results, coverage,
+manual test descriptions and requirement-level records.
 
-- [Candidate verification records](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/187dde1/docs/testing/evidence/2026-12-08-v1.7.0-candidate)
+[Automated test results](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/testing/automated/index.html)
 
-## Post-baseline regression
+[JaCoCo coverage](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/testing/coverage/index.html)
 
-The seven-stage tutorial initially caused three integration
-test failures because the completion helper omitted Q/E.
-The helper and assertions were updated for the intended
-new sequence. A same-frame selection/use restriction defect
-was also corrected.
+[Manual test cases and notes](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/testing/index.html)
 
-The latest candidate passed 723 tests, with 91.27% line and 77.12%
-branch coverage. New tests verify shared feeding selection,
-tutorial inputs, resupply, spawn safety and composure warnings.
+[Requirement verification evidence](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/index.html#verification-evidence)
 
-[Raw candidate evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/857ee81/docs/testing/evidence/2026-12-10-campus-regression).
+[Historical v1.7.2 evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/b08e878c358aec12bd7a79ed6ab08be1ecc0c10e/docs/evidence/v1.7.2)
 
-These results do not establish independent usability acceptance.
+Independent evaluation, assertion-level review and remaining acceptance criteria are required before claiming full requirement satisfaction.
 
-## v1.7.2 verification checkpoint
 
-The initial weather candidate passed 732 core tests with zero
-failures, errors or skips. Nine new tests cover initial absence,
-opening delay, appearance, movement, zero-delta behaviour,
-expiry, bounds, invalid time and round reset.
+[Published v1.7.3 packaging evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/b08e878c358aec12bd7a79ed6ab08be1ecc0c10e/docs/evidence/v1.7.3/packaging)
 
-These tests primarily verify the weather model. Developer
-playtesting is recorded separately; independent evaluation
-and full integration acceptance remain pending.
+[Release integration and platform checks](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pull/74)
 
-[Evidence](../evidence/v1.7.2/)
 
-## Consolidated v1.7.2 verification
+[Java 17 regression evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/bdacb72/docs/evidence/v1.7.4/java17-final-review)
 
-| Candidate | Passing tests |
-|---|---:|
-| v1.7.0 | 641 |
-| v1.7.1 | 723 |
-| v1.7.2 | 732 |
+[Final manual acceptance evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/cef0945/docs/evidence/v1.7.4/final-acceptance)
 
-The packaged v1.7.2 candidate recorded zero failures,
-errors or skipped tests.
-
-| Coverage measure | v1.7.2 |
-|---|---:|
-| Instructions | 90.67% |
-| Branches | 76.58% |
-| Lines | 90.82% |
-| Complexity | 71.09% |
-| Methods | 92.86% |
-| Classes | 96.33% |
-
-Earlier measurements remain historical checkpoints.
-Coverage changes reflect both additional tests and
-changes to the measured production code.
-
-Independent usability acceptance remains outstanding.
+[Requirement-level acceptance evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/ba935b30b19919504c8776b6ee76ad595a634170/docs/evidence/v1.7.4/final-acceptance/system-requirement-acceptance.csv).

@@ -1,0 +1,11 @@
+classDiagram
+    direction TB
+    CoreMain --> GameScreen
+    CoreMain --> DifficultyLeaderboards
+    GameScreen *-- TutorialProgress
+    GameScreen *-- Player
+    GameScreen --> ItemInput
+    GameScreen --> InventoryView
+    GameScreen --> TacticalOverlay
+    GameScreen *-- EventFeedback
+    ItemInput --> Inventory

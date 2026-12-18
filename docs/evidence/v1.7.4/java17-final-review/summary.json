@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-16",
+  "java": "Temurin 17.0.21",
+  "platform": "macOS ARM64",
+  "tests": {
+    "tests": 732,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "coverage_percent": {
+    "INSTRUCTION": 91.51,
+    "BRANCH": 76.93,
+    "LINE": 91.57,
+    "COMPLEXITY": 71.65,
+    "METHOD": 93.55,
+    "CLASS": 97.22
+  },
+  "openal_independent_build_and_load": "FAILED",
+  "reported_local_website_references": 4952,
+  "reported_missing_local_references": 0,
+  "reported_website_tests_passed": 6,
+  "reported_report_previews_checked": 9
+}

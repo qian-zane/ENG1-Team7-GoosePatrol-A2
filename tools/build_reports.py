@@ -48,7 +48,7 @@ styles.add(ParagraphStyle(
     fontName="Helvetica",
     fontSize=11,
     leading=12.5,
-    spaceAfter=3
+    spaceAfter=2
 ))
 
 styles.add(ParagraphStyle(
@@ -63,7 +63,7 @@ styles.add(ParagraphStyle(
     fontName="Helvetica-Bold",
     fontSize=13,
     leading=15,
-    spaceBefore=7,
+    spaceBefore=5,
     spaceAfter=4,
     keepWithNext=True
 ))
@@ -206,12 +206,12 @@ def render_markdown(source):
                     ("VALIGN", (0,0), (-1,-1), "TOP"),
                     ("GRID", (0,0), (-1,-1), 0.3,
                      colors.HexColor("#c4cbd2")),
-                    ("TOPPADDING", (0,0), (-1,-1), 2),
-                    ("BOTTOMPADDING", (0,0), (-1,-1), 2),
+                    ("TOPPADDING", (0,0), (-1,-1), 1.5),
+                    ("BOTTOMPADDING", (0,0), (-1,-1), 1.5),
                 ]))
 
                 story.append(table)
-                story.append(Spacer(1, 6))
+                story.append(Spacer(1, 4))
 
             continue
 
@@ -256,15 +256,25 @@ def add_diagrams(story):
     diagrams = ROOT / "docs/architecture/a2/rendered"
 
     for name in [
-        "component-overview", "class-overview",
-        "activity-overview", "scoring-sequence"
+        "component-overview", "class-core",
+        "class-world", "class-items-results",
+        "activity-start", "activity-round",
+        "sequence-scoring", "sequence-ranking"
     ]:
         path = diagrams / f"{name}.png"
+        print_pdf = diagrams.parent / "print-diagrams" / f"{name}.pdf"
+        if print_pdf.is_file():
+            import fitz
+            with fitz.open(print_pdf) as pdf:
+                page = pdf[0]
+                pix = page.get_pixmap(matrix=fitz.Matrix(3, 3))
+                path = print_pdf.with_suffix(".png")
+                pix.save(str(path))
 
         if not path.exists():
             continue
 
-        story.append(Spacer(1, 10))
+        story.append(PageBreak())
 
         story.append(Paragraph(
             name.replace("-", " ").title(),
@@ -367,15 +377,38 @@ for name, relative in REPORTS.items():
                     ("Updated likelihood / severity",
                      risk["A2 Likelihood"] + " / " +
                      risk["A2 Severity"]),
+                    ("Risk priority",
+                     risk["A2 Risk Score"] + " / " +
+                     risk["A2 Risk Level"]),
+                    ("Proposed owner role",
+                     risk["Proposed Owner Role"]),
                     ("Mitigation", risk["Mitigation"]),
                     ("Evidence", risk["Current Evidence"]),
                     ("Owner", risk["Owner"]),
                     ("Review status", risk["Review Status"])
                 ]:
-                    entry.append(Paragraph(
-                        inline("**" + label + ":** " + value),
-                        styles["ReportBody"]
-                    ))
+                    if label == "Risk priority":
+                        palette = {
+                            "Low": "#D1FAE5",
+                            "Medium": "#FEF08A",
+                            "High": "#FED7AA",
+                            "Critical": "#FECACA"
+                        }
+                        priority_style = styles["ReportBody"].clone(
+                            "RiskPriority"
+                        )
+                        priority_style.backColor = colors.HexColor(
+                            palette[risk["A2 Risk Level"]]
+                        )
+                        entry.append(Paragraph(
+                            inline("**" + label + ":** " + value),
+                            priority_style
+                        ))
+                    else:
+                        entry.append(Paragraph(
+                            inline("**" + label + ":** " + value),
+                            styles["ReportBody"]
+                        ))
                 story.append(KeepTogether(entry))
 
     if name == "Arch2":

@@ -1,0 +1,7 @@
+core/src/main/java/uk/ac/york/eng1/goosepatrol/mechanics/KeyboardInput.java:74:                controls.quickUse(selectedItem, new ArrayList<>());
+core/src/main/java/uk/ac/york/eng1/goosepatrol/mechanics/KeyboardInput.java:79:                boolean anySelected = controls.dropItem(selectedItem, inventory);
+core/src/main/java/uk/ac/york/eng1/goosepatrol/mechanics/PlayerMovement.java:108:    public boolean quickUse(Item item, List<Feedable> geese) {
+core/src/main/java/uk/ac/york/eng1/goosepatrol/mechanics/PlayerMovement.java:119:    protected boolean dropItem(Item item, Inventory equippedItems) {
+core/src/test/java/uk/ac/york/eng1/goosepatrol/hidden_event/LegacyEventCoverageTest.java:27:            HEGooseSpeed event = new HEGooseSpeed(10, 20);
+core/src/test/java/uk/ac/york/eng1/goosepatrol/hidden_event/LegacyEventCoverageTest.java:47:            HEGooseSpeed event = new HEGooseSpeed(10, 20);
+core/src/test/java/uk/ac/york/eng1/goosepatrol/hidden_event/LegacyEventCoverageTest.java:81:            HEItems event = new HEItems(10, 20);

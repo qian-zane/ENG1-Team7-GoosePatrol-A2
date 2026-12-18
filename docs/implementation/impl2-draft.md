@@ -1,56 +1,51 @@
-# Implementation report
+# Assessment 2 Implementation Report
 
-## Implemented product
+## 3a. Implementation
 
-The v1.7 development candidate extends the inherited Java/libGDX game with five starting item types, five additional collectible types, five hidden events, timed effects, scoring, achievements and persistent difficulty-specific top-five leaderboards. Additional features include stamina, non-injurious composure pressure, boss geese, tactical radar and audio controls.
+The inherited Java/libGDX game is extended as documented in Change2, Req2 and Arch2.
 
-The inherited game structure was retained where practical. Dedicated scoring, round outcome, leaderboard storage and gameplay balance components support maintainability and deterministic testing.
+The published v1.7.3 preview includes difficulty-specific
+waves, expanded inventory, spatial hidden events, scoring,
+achievements, persistent rankings, an interactive tutorial,
+obstacle-aware navigation and intermittent weather. The v1.7.3 correction improves supply visibility while preserving the original resupply interaction. Candidate v1.7.4 corrects screenshot orientation, replaces legacy branding and flap audio, and removes unused template code.
 
-The candidate also provides optional onboarding, tactical
-resupply, obstacle-aware goose navigation, player animation
-and expanded radar feedback. Hard mode was completed during
-developer testing.
+A2 annotations and Git differences identify new and modified code. Regression verification supports maintainability and gameplay correctness.
 
-## Outstanding requirements
+[Source repository](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2)
 
-- FR_TOKENS: optional token-based purchasing is not implemented.
-- FR_PICKUP_ITEMS: final acceptance of random placement remains pending.
-- QR_EXTENSIBLE: adding an item still requires catalogue registration.
-- QR_NEWBIE and QR_WINNABLE: independent user evaluation is outstanding.
-- QR_PLATFORM: automated builds pass on three operating systems; full graphical verification remains incomplete.
-- FR_LEADERBOARD: Automated tests and developer macOS relaunch checks pass; independent acceptance remains outstanding.
-- QR_LICENSING: outstanding redistribution obligations are recorded in issue #22.
+[Executable](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/GoosePatrol-1.7.3.jar)
 
-## Third-party software and assets
+## 3b. Third-party resources and implementation limitations
 
-The game uses libGDX, LWJGL, FreeType, OpenAL, JLayer and JOrbis. Inherited artwork, fonts and audio are documented alongside newly generated item icons and background music. AI assistance was used during development and asset generation.
+| Resource | Suitability and licence position |
+|---|---|
+| libGDX 1.14.2 | Apache 2.0; Java rendering, input, audio and map support. |
+| LWJGL 3.4.3 | BSD 3-Clause; configured desktop backend version constraint. |
+| Native dependencies | GLFW, jemalloc and stb notices retained. FreeType 2.13.3: FTL; OpenAL Soft: LGPL. FreeType revision and LWJGL OpenAL sources archived; independent rebuild unverified. |
+| JUnit 5.10.3; JaCoCo 0.8.13 | EPL 2.0; regression tests and coverage measurement. |
+| Mockito 5.14.2 | MIT; isolates dependencies during testing. |
+| Tiled; Construo 2.2.2 | Map editing and packaging; separate tool licensing review. |
+| Ranitaya city assets | CC BY 4.0; attribution recorded. |
+| Mini Nature Tileset | Inherited scenery; local redistribution terms reviewed. |
+| Cozy World Kit; VCR OSD Mono | Cozy World permits game use but restricts standalone redistribution; AI-generated artwork disclosed. Font redistribution unresolved. |
+| Sprites and audio | Three inherited sprites and six sounds have verified generation provenance. A2 flap audio and icons have recorded generators; revised goose artwork has team-confirmed authorship. |
 
-Licence notices and provenance records are maintained in the repository. Remaining font, asset and native-library distribution obligations prevent a claim of complete licensing compliance.
+The asset register records provenance and licence obligations. Native notices are bundled; relevant dependency sources are archived. LGPL compliance remains under review.
 
-## Deliverables and evidence
+FR_TOKENS and its associated UR_TOKENS are not implemented.
+QR_EXTENSIBLE is partially satisfied: item extensions may
+require catalogue registration. Complete QR_DOCUMENTATION
+and QR_LICENSING compliance is not established.
+The supply station provides an alternative resource-management
+mechanism without introducing a purchasing economy.
 
-- [Versioned candidate source](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/2f2f103)
-- [Source code](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2)
-- [Published evaluation baseline v1.7.0](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/GoosePatrol-1.7.0.jar)
-- [Asset and dependency records](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/main/docs/licensing)
-- [Development history](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/main/docs/planning/development-history)
+Independent winnability, platform acceptance, runtime stability and sustained memory behaviour remain unverified.
 
-The separate v1.7.1 candidate adds seven-stage training, shared feeding previews, a 53.6% larger campus, spatial events and an optional secret garden. All 723 local tests passed; candidate CI passed at `857ee81`; independent retesting remains pending.
+[Asset and dependency register](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/14b807f1ecb369155cad8d984f70dd751299d85a/docs/licensing/asset-register.csv)
 
-## v1.7.2 implementation refinement
+[Outstanding licensing review](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/issues/22)
 
-Implemented intermittent dynamic weather using PersistentWeather,
-procedural cloud rendering and active-round timing.
-The original spatial rain hazard remains separate from ambient
-weather. Nine dedicated regression tests were added.
-Initial candidate verification recorded 732 passing core tests.
+OpenAL sources and build instructions are archived. External loading passed; independent compilation failed. Binary correspondence and asset redistribution rights remain unverified.
 
-## Consolidated v1.7.2 verification
 
-Executable: GoosePatrol-1.7.2.jar
-
-SHA-256:
-2457ab5fdb2761614e17e67b3bb6bcee0e67658fe92cb0422a689bd17984210f
-
-Archive integrity and local website download checks passed.
-The candidate is not yet the final published release.
+[Development tool licensing review](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/development-tools.html)

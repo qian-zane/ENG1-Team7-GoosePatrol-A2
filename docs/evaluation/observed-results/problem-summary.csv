@@ -1,0 +1,12 @@
+Participant,Source,Problem,Participant maximum severity,Status
+P01,Questionnaire,Health indication unclear,1,Review required
+P01,Observer,Tutorial cannot be exited early,,Review required
+P01,Observer,Goose movement concern,,Clarification required
+P02,Questionnaire,Map obscures supply station and cooldown concern,2,Placement addressed in v1.7.3; retest pending
+P02,Questionnaire,Trackpad aiming difficult,,Review required
+P02,Observer,Oats difficult to locate initially,,Review required
+P03,Observer,Insufficient time to read item effects,,Review required
+P03,Observer,Inexperienced players may feel lost,,Review required
+P03,Questionnaire,Problem reported without description,0,Inconsistent response
+P04,Questionnaire,Minimap obscures supply station,3,Placement addressed in v1.7.3; retest pending
+P05,Questionnaire,Simpler control instructions suggested,0,Improvement suggestion

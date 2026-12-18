@@ -1,86 +1,138 @@
-# Assessment 2 User Evaluation
+# Eval2: User Evaluation
 
-Project: Goose Patrol
+## 5a. Evaluation method and rationale
 
-Team: Team 7 (Nuketown)
+### Recruitment and testing environment
 
-Evaluation baseline: v1.7.0; verify against each participant record.
+Participants were recruited through direct invitations
+to students from other teams in the ENG1 classroom.
+Teaching staff were also invited to try the game and
+provide supplementary feedback. Staff feedback is
+treated separately from the student evaluation sample.
 
-Status: Independent evaluation outstanding.
+Testing took place in the classroom using either
+team members' computers or participants' own computers.
+This provided a practical setting for evaluating the
+game with its intended student audience.
 
-## Evaluation objectives
+Five participants provided recorded consent and
+completed questionnaires. All five reported no previous
+experience of Goose Patrol. Four sessions took place
+on 9 December and one on 14 December 2026.
 
-The evaluation investigates learnability, gameplay clarity,
-difficulty, accessibility and interaction problems that
-automated regression tests cannot establish.
+### Method, tools and procedure
 
-Particular attention is given to QR_NEWBIE, QR_WINNABLE,
-QR_ACCESS_CUES and the clarity of non-contact composure pressure.
+The formative evaluation combined observed gameplay,
+gameplay outcome records and a post-session questionnaire.
 
-## Method and participants
+Participants played the game and interacted with its
+controls, objectives, inventory, warnings and difficulty
+settings. Evaluators recorded gameplay outcomes,
+attempts, difficulties and usability observations.
+Participants subsequently provided questionnaire ratings
+and qualitative feedback.
 
-The planned sample consists of seven adult students from
-other ENG1 teams. Participation is voluntary and requires
-informed consent before the session.
+The evaluation tools comprised the playable game,
+desktop or laptop computers, structured observation
+records and a questionnaire using five-point ratings
+and participant-reported problem severity.
 
-Evaluation authorisation must be confirmed before recruitment
-and participant testing proceed.
+Direct observation was chosen to identify practical
+interaction difficulties that satisfaction ratings
+alone might overlook. Questionnaires captured users'
+own perceptions, while gameplay outcomes provided
+behavioural evidence of learnability and difficulty.
 
-Each session uses predefined gameplay tasks, observation,
-think-aloud feedback and a post-session questionnaire.
-Sessions are limited to 30 minutes.
+### Recorded gameplay outcomes
 
-## Evaluation tasks
+| Participant | Difficulty | Attempts | Outcome |
+|---|---|---|---|
+| P01 | Normal | 2 | Win |
+| P02 | Easy | 1 | Win |
+| P03 | Easy | 3 | Win |
+| P04 | Easy | 1 | Win |
+| P05 | Normal | 2 | Loss |
 
-| Area | Observation |
+Four of five participants achieved a victory.
+All three Easy-mode participants eventually won,
+including two who won on their first attempt.
+All five respondents considered the difficulty
+appropriate. These results provide preliminary
+evidence of accessibility for inexperienced players.
+
+### Ethics and limitations
+
+Participant identifiers are anonymised, and raw
+questionnaires and consent records remain private.
+The recorded game version is 1.7; the exact patch
+revision requires confirmation.
+
+Round outcomes and attempts are available, although
+individual task completion, assistance and timing
+records are incomplete. The five completed records
+provide useful formative evidence but fall short of
+the seven-user target. Two further complete evaluations
+and confirmation of individual group-member participation
+remain outstanding.
+
+## 5b. Findings and participant-rated severity
+
+### Questionnaire results
+
+| Evaluation measure | Mean / 5 |
 |---|---|
-| Starting a round | Difficulty selection and initial pause |
-| Understanding objectives | Recognition of the timer, waves and remaining geese |
-| Item interaction | Selection, targeting, feeding and collection |
-| Player feedback | Interpretation of stamina, composure and warnings |
-| Pause and resume | Ability to interrupt and continue gameplay |
-| Round completion | Understanding victory, defeat, score and achievements |
-| Leaderboard | Optional submission using a fictional nickname |
+| Understanding objectives | 4.4 |
+| Learning controls | 3.4 |
+| Inventory selection and use | 3.8 |
+| Understanding screen information | 3.8 |
+| Recognising goose warnings | 4.4 |
+| Understanding items and hidden events | 3.0 |
+| Menus and pause | 4.2 |
+| Enjoyment | 4.6 |
 
-Record completion, assistance, difficulties and participant
-severity ratings using the agreed evaluation protocol.
+The five responses indicate strong enjoyment and
+objective clarity. Understanding item and event
+effects was the weakest area, followed by learning
+the controls.
 
-## Results and analysis
+### Usability problems
 
-Participant records require consolidation and ethics verification before final aggregate results are reported.
+| Participant | Reported problem | Maximum severity |
+|---|---|---|
+| P01 | Health indication unclear | 1 |
+| P02 | Supply obstruction and cooldown concern | 2 |
+| P02 | Trackpad aiming difficulty | Not separately rated |
+| P03 | Problem indicated without description | 0 |
+| P04 | Minimap obscures supply station | 3 |
+| P05 | Simpler control instructions suggested | 0 |
 
-The final analysis will report actual participant numbers,
-task completion, observed usability problems, severity ratings,
-Easy-mode outcomes and evidence-based recommendations.
+Severity values are participant-reported maximum
+ratings, rather than separate ratings assigned to
+every individual problem. P03's response is internally
+inconsistent and is retained without reinterpretation.
 
-The observed win rate must identify its denominator and
-distinguish first-attempt success from success within two attempts.
+Additional observer notes identified difficulty
+locating oats, insufficient time to read item effects,
+tutorial navigation difficulties and uncertainty among
+inexperienced players.
 
-Developer playtesting and the 641 passing automated tests
-are development evidence, not independent usability results.
+### Evaluation-driven improvement
 
-## Data protection and evidence
+Two participants independently identified supply
+station obstruction. P04 assigned the highest
+recorded severity of 3.
 
-Use participant codes and fictional leaderboard nicknames.
-Keep consent records and raw evaluation data in restricted
-University storage, separately from published project evidence.
+The supply station placement and label were corrected
+in v1.7.3 through commit 0f0dac7 and PR74.
+The correction retained the existing resupply
+interaction while improving visibility.
 
-Only appropriately anonymised findings may be published.
+Developer visual verification and automated
+regression testing passed. The subsequent v1.7.4
+candidate also passed targeted developer checks
+covering the supply station and core gameplay.
 
-- [Evaluation baseline](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/main/docs/evaluation/evaluation-baseline-v1.6.0.md)
-- [Evaluation protocol](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/main/docs/evaluation/protocol.md)
-
-## Limitations
-
-The planned sample is small and consists of students.
-Results cannot establish usability for every potential player.
-Record the actual executable version and testing environment
-for each session. Any subsequent changes require separate
-verification.
-
-## Candidate version control
-
-v1.7.2 is a separate development candidate. Existing participant
-results must retain their original tested version. Future
-evaluation should record the exact candidate commit and JAR
-checksum. Developer playtesting is not independent evaluation.
+Independent user retesting is still required.
+The remaining evaluations should prioritise supply
+visibility, control instructions and understanding
+item effects.
