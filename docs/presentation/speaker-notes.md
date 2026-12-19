@@ -43,9 +43,9 @@ We also replaced injury-oriented mechanics with composure pressure, preserving t
 
 45 seconds
 
-Our version 1.7.4 candidate passed all 732 automated tests, with 91.57 percent line coverage and 76.93 percent branch coverage.
+Our latest v1.7.4 source regression passed all 732 automated tests, with 91.51 percent line coverage and 76.89 percent branch coverage.
 
-Java 17 automated checks passed on Windows, Intel macOS and Ubuntu. Eighteen manual acceptance cases were also reported as passed by a developer.
+Java 17 automated checks passed on Windows, Intel macOS and Ubuntu. Eighteen manual acceptance cases passed according to the developer's 16 December report. Current executable acceptance is recorded separately.
 
 When interface changes caused two earlier tests to fail, we reviewed and corrected the obsolete assertions rather than removing the tests.
 
@@ -57,11 +57,11 @@ These results support confidence in the software, although complete requirement 
 
 We used observed gameplay and questionnaires to understand the player experience.
 
-Five completed questionnaires currently give an average enjoyment rating of 4.6 out of five. Controls and item effects received lower ratings.
+Seven questionnaires give mean enjoyment of 4.71 out of five. Later participants rated controls 5.0 compared with 3.4 earlier.
 
 Two participants reported that interface elements obstructed the supply station. We responded by revising its placement and moving the label.
 
-Developer verification supports this correction, but independent retesting remains outstanding. Further participant evaluation is planned before submission.
+Neither of the two later participants reported supply obstruction. This supports the correction, although the sample is small and screen-information clarity remains an improvement opportunity.
 
 ## Section 6 — Product value and conclusion
 

@@ -25,7 +25,7 @@ visual clarity, audio, keyboard interaction and perceived
 gameplay balance. Automated checks cannot fully substitute
 for these observations.
 
-Five completed user questionnaires are reported separately in Eval2.
+Seven completed user questionnaires, including two v1.7.4 sessions, are reported separately in Eval2.
 
 ## 4b. Test execution, results and interpretation
 
@@ -187,7 +187,7 @@ manual test descriptions and requirement-level records.
 
 [Historical v1.7.2 evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/b08e878c358aec12bd7a79ed6ab08be1ecc0c10e/docs/evidence/v1.7.2)
 
-Independent evaluation, assertion-level review and remaining acceptance criteria are required before claiming full requirement satisfaction.
+Seven user evaluations complement regression testing. Assertion-level review and remaining acceptance criteria are required before claiming full requirement satisfaction.
 
 
 [Published v1.7.3 packaging evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/b08e878c358aec12bd7a79ed6ab08be1ecc0c10e/docs/evidence/v1.7.3/packaging)
@@ -200,3 +200,14 @@ Independent evaluation, assertion-level review and remaining acceptance criteria
 [Final manual acceptance evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/cef0945/docs/evidence/v1.7.4/final-acceptance)
 
 [Requirement-level acceptance evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/ba935b30b19919504c8776b6ee76ad595a634170/docs/evidence/v1.7.4/final-acceptance/system-requirement-acceptance.csv).
+
+### 19 December regression checkpoint
+
+All 732 source-level tests passed under Java 17, with no failures,
+errors or skips. Line coverage was 91.51% and branch coverage
+76.89%. The current JAR passed archive integrity checks.
+Its checksum differs from the 16 December candidate;
+binary equivalence and current-JAR manual acceptance remain
+unconfirmed. Historical results are retained separately.
+
+[Latest regression evidence](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/verification-latest/summary.json).

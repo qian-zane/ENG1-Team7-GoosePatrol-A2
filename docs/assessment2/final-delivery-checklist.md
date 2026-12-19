@@ -113,3 +113,33 @@ Automated evidence mappings are not full requirement acceptance.
 The review archive must not be submitted as the final deliverable.
 
 Evidence checkpoint: f03de38.
+
+## 19 December 2026 — Integration checkpoint
+
+Completed:
+
+- Seven participant questionnaires and corresponding consent records.
+- Eval2 sections 5a and 5b separated into individual pages.
+- Both presentation decks updated with seven-participant results.
+- Evaluation comparison page assembled locally.
+- Main branch gallery correction integrated in commit 4a98b1a.
+- Nine corrected gameplay screenshots preserved.
+- Six website build tests passed.
+- Java 17 regression: 732 tests, zero failures, errors or skips.
+- Latest line coverage: 91.51%; branch coverage: 76.89%.
+- Current executable archive integrity verified.
+
+Outstanding:
+
+- Confirm participant recruitment and publication permissions.
+- Confirm individual team-member evaluation participation.
+- Perform manual acceptance on the current executable.
+- Confirm third-party redistribution obligations.
+- Confirm risk ownership and residual ratings.
+- Complete presentation playback and rehearsal.
+- Approve final reports and release package.
+- Publish final website and submit through the VLE.
+
+Previous regression and acceptance records remain historical
+evidence. Binary equivalence between candidate builds has not
+been established.

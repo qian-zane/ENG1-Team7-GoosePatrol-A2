@@ -854,3 +854,17 @@ AI assistance supported implementation, debugging,
 test generation, documentation and engineering scripts.
 Independent acceptance, team approval and unresolved
 licensing obligations are not claimed as completed.
+
+## 19 December — integration and delivery preparation
+
+- [Strengthen A2 engineering documentation and verification evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/commit/fa8857df7ee736f6c24c7d3ea61860fd0aea4d02)
+- [Fix inverted gameplay screenshots and add collapsible responsive gallery](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/commit/f12e16ef52d4421849b04fe1581f3ee3c6722505)
+- [Merge published gallery correction while preserving A2 engineering evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/commit/4a98b1a25ce8ad0a6b81faffee86c827587284ac)
+
+Additional local review work includes evaluation-report
+consolidation, presentation data synchronisation and a
+Java 17 regression checkpoint recording 732 passing tests.
+
+These activities are recorded as local work pending
+commit and review. Commit counts do not measure effort
+or establish exclusive authorship.

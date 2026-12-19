@@ -215,6 +215,10 @@ def render_markdown(source):
 
             continue
 
+        # Explicit assessment section page break
+        if line.startswith("## 5b."):
+            story.append(PageBreak())
+
         if line.startswith("#"):
             story.append(Paragraph(
                 inline(line.lstrip("#").strip()),

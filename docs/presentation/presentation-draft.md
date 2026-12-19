@@ -32,8 +32,8 @@ Explain the rationale and trade-offs rather than listing classes.
 ## Slide 4 — Testing and continuous integration (45 seconds)
 
 - 732 passing automated tests.
-- 91.57% candidate line coverage.
-- 76.93% candidate branch coverage.
+- 91.51% candidate line coverage.
+- 76.89% candidate branch coverage.
 - Java 17 automated verification on three operating systems.
 - GitHub Actions and verified release deployment.
 
@@ -41,12 +41,12 @@ Distinguish automated verification from interactive acceptance.
 
 ## Slide 5 — Evaluation and improvements (45 seconds)
 
-- Five completed questionnaires; two participant records incomplete.
-- Mean enjoyment: 4.6/5.
-- Learning controls: 3.4/5.
+- Seven completed questionnaires; seven consent records.
+- Mean enjoyment: 4.71/5.
+- Controls: 3.4 earlier; 5.0 in the later cohort.
 - Understanding item and event effects: 3.0/5.
 - P02 and P04 reported supply obstruction.
-- v1.7.3 corrects placement; independent retesting pending.
+- v1.7.3 corrects placement; two v1.7.4 participants reported no recurrence.
 
 Do not present developer playtesting as independent evaluation.
 

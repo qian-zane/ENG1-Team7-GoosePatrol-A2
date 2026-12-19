@@ -109,7 +109,7 @@ composure and early termination. Unresolved interpretations
 remain recorded separately rather than being treated as agreed.
 
 All 76 requirements have traceability links, but these links
-do not establish complete acceptance. Independent usability, licensing and remaining requirement-level verification are outstanding.
+do not establish complete acceptance. Seven user questionnaires are available; licensing and remaining requirement-level verification are outstanding.
 
 ## 2b(ii). Architecture changes
 
@@ -253,7 +253,7 @@ may not be directly comparable. Subsequent corrections should identify the affec
 expected behaviour, regression tests and observed results.
 Final acceptance prioritises regression control.
 
-Participants P02 and P04 reported supply obstruction. Commit 0f0dac7 unified expanded-campus placement logic and moved the label below the crate. The original progress interaction was retained. Developer visual verification and 732 regression tests passed. Independent retesting remains pending.
+Participants P02 and P04 reported supply obstruction. Commit 0f0dac7 unified expanded-campus placement logic and moved the label below the crate. The original progress interaction was retained. Developer visual verification and 732 regression tests passed. Two v1.7.4 participants reported no recurrence of supply obstruction; the small sample limits confidence.
 
 [Correction and release integration](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pull/74)
 
@@ -269,12 +269,7 @@ OpenAL rebuild failed; redistribution remains unresolved.
 **Original sections:** Risk1 Risk Management Process
 (PDF p.1) and original risk register (pp.2-4).
 
-The revised register retains inherited integration,
-software-defect, testing, documentation, data-loss,
-dependency, submission and legal risks. A2 adds
-takeover-specific regression, persistent-data privacy,
-evaluation and release-consistency considerations.
-Residual risks remain open where evidence is incomplete.
+A2 retains inherited risks and adds takeover regression, local-data privacy, evaluation and release consistency. Residual risks remain open where evidence is incomplete.
 
 ### Document comparison
 
@@ -292,21 +287,15 @@ Updated sections: Risk identification and assessment; Mitigation effectiveness; 
 | Integration failure | Branches, pull requests and automated checks. |
 | Requirement ambiguity | Customer decision register and acceptance criteria; unresolved interpretations remain. |
 | Privacy | Local nickname and score storage instead of online accounts. |
-| Cross-platform defects | Automated platform checks passed; graphical checks were developer-reported. Independent corroboration remains outstanding. |
+| Cross-platform defects | Platform CI passed. Graphical checks are developer-reported; independent evidence remains outstanding. |
 | Asset licensing | Asset register and attribution records; redistribution permissions remain unresolved. |
-| Evaluation recruitment | Structured protocol and anonymous participant identifiers; five questionnaires recorded; remaining sessions and retesting outstanding. |
+| Evaluation recruitment | Structured protocol; seven questionnaires, including two v1.7.4 sessions. Recruitment compliance remains unconfirmed. |
 | Visual obstruction | Reduced weather footprint and frequency following developer testing. |
 | Delivery inconsistency | Versioned executable, checksum verification and controlled website deployment. |
 
-The v1.7.4 Java 17 regression suite passed 732 tests without failures, errors or skips. Line coverage was 91.57% and branch coverage 76.93%. These measurements support
-confidence in tested behaviour but do not establish complete
-requirement satisfaction.
+On 19 December, all 732 Java 17 source-level tests passed (91.51% line and 76.89% branch coverage). Coverage supports confidence in tested behaviour, not complete requirement satisfaction.
 
-The website initially served a separately built executable
-whose checksum differed from the release asset. PR73 changed
-deployment to use the verified release artifact. Subsequent
-verification confirmed byte-identical website and release
-downloads.
+PR73 resolved a website/release checksum mismatch by deploying the verified release artifact. Subsequent v1.7.3 downloads were byte-identical.
 
 [Delivery consistency correction](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pull/73)
 

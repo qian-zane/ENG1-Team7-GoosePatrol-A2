@@ -76,7 +76,7 @@ during the practical sessions of 7-11 December.
 |---|---|---|
 | Integrated build review | 4-6 Dec | Candidate available |
 | Ethics and evaluation preparation | 4-6 Dec | Materials prepared; authorisation to confirm |
-| Initial user evaluation | 7-11 Dec | Four questionnaires by 9 Dec; fifth on 14 Dec |
+| Initial user evaluation | 7-11 Dec | Four by 9 Dec; fifth on 14 Dec; seven by 18 Dec |
 | Evidence-driven improvements | 12-20 Dec | Supply correction released; candidate refinements verified |
 | Final integration and regression | 27 Dec | v1.7.4 candidate verified locally |
 | Final reports and website | 8 Jan | Nine report previews consolidated |
@@ -111,7 +111,7 @@ PR58 simplified website navigation. PR59 updated CI
 configuration and traceability. PR60 reviewed asset
 provenance and dependency licence metadata.
 
-Historical baselines recorded 641 tests for v1.7.0 and 723 for v1.7.1. Both v1.7.2 and v1.7.3 passed 732 tests. Five independent questionnaires are recorded; final acceptance remains incomplete.
+Historical baselines recorded 641 tests for v1.7.0 and 723 for v1.7.1. Both v1.7.2 and v1.7.3 passed 732 tests. Seven user questionnaires are recorded; final acceptance remains incomplete.
 Automated verification passed on Windows, macOS and Linux.
 Independent graphical and usability acceptance remain
 separate activities.
@@ -205,7 +205,7 @@ Final ownership and completion dates require team confirmation.
 ## 14 December 2026 release checkpoint
 
 PR74 merged and v1.7.3 was deployed. All 732 automated tests
-passed. Five questionnaires are available, with two further completed evaluations required. Final acceptance, licensing, runtime checks
+passed. Five questionnaires formed the earlier checkpoint; two additional v1.7.4 sessions on 18 December brought the total to seven. Final acceptance, licensing, runtime checks
 and team approval remain outstanding.
 
 ## 15 December 2026 — Candidate delivery checkpoint
@@ -217,8 +217,7 @@ presentation slides and 75 registered assets are available.
 Website packaging passed all six regression tests.
 
 The published v1.7.3 baseline remains available.
-Remaining dependencies include two independent participant
-evaluations, licensing clearance, interactive platform
+Remaining dependencies include evaluation compliance confirmation, licensing clearance, interactive platform
 acceptance and final team approval. These are not treated
 as completed merely because development has progressed.
 

@@ -8,7 +8,7 @@ import zipfile
 root = Path.cwd()
 
 expected = (
-    "3e1d8ec255ba1f2cc50c75316edd23144162a070e80308aa4fe37570b32cee0e"
+    "52ce179086ccc859dff5ae16beabbccec5535a95706f91e7b6bd83f734b65546"
 )
 
 jar = root / "lwjgl3/build/libs/GoosePatrol-1.7.4.jar"
