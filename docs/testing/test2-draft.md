@@ -207,7 +207,6 @@ All 732 source-level tests passed under Java 17, with no failures,
 errors or skips. Line coverage was 91.51% and branch coverage
 76.89%. The current JAR passed archive integrity checks.
 Its checksum differs from the 16 December candidate;
-binary equivalence and current-JAR manual acceptance remain
-unconfirmed. Historical results are retained separately.
+123 freshly compiled project classes matched the current JAR byte-for-byte. All 18 manual cases were developer-confirmed on 19 December. Full dependency reproducibility and independent runtime verification remain unverified.
 
 [Latest regression evidence](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/verification-latest/summary.json).

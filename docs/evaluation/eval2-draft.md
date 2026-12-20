@@ -1,138 +1,49 @@
-# Eval2: User Evaluation
+# Eval2 — User Evaluation
 
-## 5a. Evaluation method and rationale
+## 5a. Evaluation method and justification
 
-### Recruitment and testing environment
+The evaluation investigated whether first-time players could understand and enjoy Goose Patrol, identify relevant information and use its controls and items. Seven participants completed questionnaires and have corresponding consent records. Sessions took place on 9, 14 and 18 December 2026. Four participants used v1.7.2, one used v1.7.3 and two used v1.7.4.
 
-Participants were recruited through direct invitations
-to students from other teams in the ENG1 classroom.
-Teaching staff were also invited to try the game and
-provide supplementary feedback. Staff feedback is
-treated separately from the student evaluation sample.
+Participants were recruited through classroom contacts. Their reported gaming experience ranged from occasional to daily play. Two evaluators and three observers are identified in the session records. All seven participants were confirmed as members of other ENG1 teams. Actual evaluator and observer participation was recorded; not every team member participated.
 
-Testing took place in the classroom using either
-team members' computers or participants' own computers.
-This provided a practical setting for evaluating the
-game with its intended student audience.
+The evaluation combined gameplay observation, recorded round outcomes and a post-session questionnaire. The planned tasks covered starting a game, understanding objectives, movement, inventory use, collecting resources, interpreting warnings, pausing, completing a round and reviewing results. This approach combines behavioural evidence with participants' perceptions rather than relying exclusively on developer testing.
 
-Five participants provided recorded consent and
-completed questionnaires. All five reported no previous
-experience of Goose Patrol. Four sessions took place
-on 9 December and one on 14 December 2026.
+Eight questionnaire measures used five-point scales. Open-ended responses captured specific problems and improvement suggestions. Participants rated their most significant usability problem from 0 (no problem) to 4 (critical). Observer findings were recorded separately because they do not constitute participant-assigned severity ratings.
 
-### Method, tools and procedure
+Five of seven participants achieved a recorded victory. Three of the four Easy-mode participants won on their first recorded attempt; the fourth won on the third. Six participants considered difficulty appropriate and one considered it slightly too easy. Mean enjoyment was 4.71/5.
 
-The formative evaluation combined observed gameplay,
-gameplay outcome records and a post-session questionnaire.
+The later sessions assessed v1.7.4 following interface and supply-location improvements. Different participants and difficulty settings prevent causal conclusions. Task-level timing, errors and assistance were not completed in the records, and ambiguous duration values were excluded. Only anonymised summaries are published.
 
-Participants played the game and interacted with its
-controls, objectives, inventory, warnings and difficulty
-settings. Evaluators recorded gameplay outcomes,
-attempts, difficulties and usability observations.
-Participants subsequently provided questionnaire ratings
-and qualitative feedback.
+## 5b. Usability problems and participant severity
 
-The evaluation tools comprised the playable game,
-desktop or laptop computers, structured observation
-records and a questionnaire using five-point ratings
-and participant-reported problem severity.
-
-Direct observation was chosen to identify practical
-interaction difficulties that satisfaction ratings
-alone might overlook. Questionnaires captured users'
-own perceptions, while gameplay outcomes provided
-behavioural evidence of learnability and difficulty.
-
-### Recorded gameplay outcomes
-
-| Participant | Difficulty | Attempts | Outcome |
-|---|---|---|---|
-| P01 | Normal | 2 | Win |
-| P02 | Easy | 1 | Win |
-| P03 | Easy | 3 | Win |
-| P04 | Easy | 1 | Win |
-| P05 | Normal | 2 | Loss |
-
-Four of five participants achieved a victory.
-All three Easy-mode participants eventually won,
-including two who won on their first attempt.
-All five respondents considered the difficulty
-appropriate. These results provide preliminary
-evidence of accessibility for inexperienced players.
-
-### Ethics and limitations
-
-Participant identifiers are anonymised, and raw
-questionnaires and consent records remain private.
-The recorded game version is 1.7; the exact patch
-revision requires confirmation.
-
-Round outcomes and attempts are available, although
-individual task completion, assistance and timing
-records are incomplete. The five completed records
-provide useful formative evidence but fall short of
-the seven-user target. Two further complete evaluations
-and confirmation of individual group-member participation
-remain outstanding.
-
-## 5b. Findings and participant-rated severity
-
-### Questionnaire results
-
-| Evaluation measure | Mean / 5 |
-|---|---|
-| Understanding objectives | 4.4 |
-| Learning controls | 3.4 |
-| Inventory selection and use | 3.8 |
-| Understanding screen information | 3.8 |
-| Recognising goose warnings | 4.4 |
-| Understanding items and hidden events | 3.0 |
-| Menus and pause | 4.2 |
-| Enjoyment | 4.6 |
-
-The five responses indicate strong enjoyment and
-objective clarity. Understanding item and event
-effects was the weakest area, followed by learning
-the controls.
-
-### Usability problems
-
-| Participant | Reported problem | Maximum severity |
+| Participant | Problem or feedback | Severity |
 |---|---|---|
 | P01 | Health indication unclear | 1 |
-| P02 | Supply obstruction and cooldown concern | 2 |
+| P02 | Map obscures supply; reload duration concern | 2 |
 | P02 | Trackpad aiming difficulty | Not separately rated |
-| P03 | Problem indicated without description | 0 |
-| P04 | Minimap obscures supply station | 3 |
+| P03 | Problem indicated but not described | 0 |
+| P04 | Minimap obscures supply | 3 |
 | P05 | Simpler control instructions suggested | 0 |
+| P06 | Higher difficulty suggested | 0 |
+| P07 | Tutorial map instruction and objective unclear | 0 |
 
-Severity values are participant-reported maximum
-ratings, rather than separate ratings assigned to
-every individual problem. P03's response is internally
-inconsistent and is retained without reinterpretation.
+Severity represents each participant's maximum reported problem rating, not an independently assigned rating for every observation. P03's inconsistent response is retained. P05–P07 reported no usability problem; their comments are improvement suggestions.
 
-Additional observer notes identified difficulty
-locating oats, insufficient time to read item effects,
-tutorial navigation difficulties and uncertainty among
-inexperienced players.
+### Comparison across versions
 
-### Evaluation-driven improvement
+| Questionnaire measure | Earlier (n=5) | v1.7.4 (n=2) |
+|---|---:|---:|
+| Objectives | 4.4 | 4.5 |
+| Controls | 3.4 | 5.0 |
+| Inventory | 3.8 | 4.5 |
+| Screen information | 3.8 | 3.5 |
+| Goose warnings | 4.4 | 5.0 |
+| Item and event effects | 3.0 | 4.0 |
+| Menus and pause | 4.2 | 4.5 |
+| Enjoyment | 4.6 | 5.0 |
 
-Two participants independently identified supply
-station obstruction. P04 assigned the highest
-recorded severity of 3.
+The most severe reported problem was the minimap obscuring supply access. The subsequent supply-location and label changes addressed this concern. Neither later participant reported the same obstruction. This provides limited supporting evidence rather than proof of resolution.
 
-The supply station placement and label were corrected
-in v1.7.3 through commit 0f0dac7 and PR74.
-The correction retained the existing resupply
-interaction while improving visibility.
+Controls and item-effect ratings were higher in the later sessions, while screen-information ratings were lower. Tutorial clarity and difficulty balancing remain improvement opportunities. Observer findings concerning tutorial exit, resource discovery and item-effect reading time remain separate from the severity table.
 
-Developer visual verification and automated
-regression testing passed. The subsequent v1.7.4
-candidate also passed targeted developer checks
-covering the supply station and core gameplay.
-
-Independent user retesting is still required.
-The remaining evaluations should prioritise supply
-visibility, control instructions and understanding
-item effects.
+[Evaluation findings and supporting evidence](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/evaluation/index.html).

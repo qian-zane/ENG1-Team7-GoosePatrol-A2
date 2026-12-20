@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 from xml.sax.saxutils import escape
 import re
@@ -16,7 +17,8 @@ from reportlab.lib.units import cm
 from PIL import Image as PILImage
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "docs/report-previews"
+FINAL_MODE = os.environ.get("GOOSE_FINAL_REPORTS") == "1"
+OUT = ROOT / ("docs/assessment2" if FINAL_MODE else "docs/report-previews")
 OUT.mkdir(parents=True, exist_ok=True)
 
 REPORTS = {
@@ -146,7 +148,7 @@ def footer(canvas, doc):
     canvas.setFont("Helvetica", 9)
     canvas.drawString(
         1.5 * cm, 0.8 * cm,
-        "Team 7 | Goose Patrol | Review draft"
+        "Team 7 | Goose Patrol" if FINAL_MODE else "Team 7 | Goose Patrol | Review draft"
     )
     canvas.drawRightString(
         A4[0] - 1.5 * cm,
@@ -306,7 +308,7 @@ for name, relative in REPORTS.items():
         print("MISSING:", source)
         continue
 
-    output = OUT / f"{name}-preview.pdf"
+    output = OUT / (f"{name}.pdf" if FINAL_MODE else f"{name}-preview.pdf")
 
     doc = SimpleDocTemplate(
         str(output),
@@ -347,7 +349,7 @@ for name, relative in REPORTS.items():
     story.extend([
         Spacer(1, 1 * cm),
         Paragraph(
-            "REVIEW DRAFT - NOT FOR SUBMISSION",
+            "Assessment 2" if FINAL_MODE else "REVIEW DRAFT - NOT FOR SUBMISSION",
             styles["ReportHeading"]
         ),
         PageBreak()

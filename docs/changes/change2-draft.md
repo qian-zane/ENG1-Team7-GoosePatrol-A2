@@ -289,7 +289,7 @@ Updated sections: Risk identification and assessment; Mitigation effectiveness; 
 | Privacy | Local nickname and score storage instead of online accounts. |
 | Cross-platform defects | Platform CI passed. Graphical checks are developer-reported; independent evidence remains outstanding. |
 | Asset licensing | Asset register and attribution records; redistribution permissions remain unresolved. |
-| Evaluation recruitment | Structured protocol; seven questionnaires, including two v1.7.4 sessions. Recruitment compliance remains unconfirmed. |
+| Evaluation recruitment | Structured protocol; seven questionnaires, including two v1.7.4 sessions. All seven participants came from other ENG1 teams; individual participation was not uniform. |
 | Visual obstruction | Reduced weather footprint and frequency following developer testing. |
 | Delivery inconsistency | Versioned executable, checksum verification and controlled website deployment. |
 

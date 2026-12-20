@@ -1,9 +1,9 @@
-Measure,Responses,Mean out of 5
-Understanding objectives,5,4.4
-Learning controls,5,3.4
-Inventory selection and use,5,3.8
-Understanding screen information,5,3.8
-Recognising goose warnings,5,4.4
-Understanding items and hidden events,5,3.0
-Menus and pause,5,4.2
-Enjoyment,5,4.6
+Measure,Earlier n,Earlier mean,Latest n,Latest mean,Overall n,Overall mean,Difference
+Objectives,5,4.4,2,4.5,7,4.43,0.1
+Controls,5,3.4,2,5,7,3.86,1.6
+Inventory,5,3.8,2,4.5,7,4,0.7
+Screen information,5,3.8,2,3.5,7,3.71,-0.3
+Goose warnings,5,4.4,2,5,7,4.57,0.6
+Item and event effects,5,3,2,4,7,3.29,1
+Menus and pause,5,4.2,2,4.5,7,4.29,0.3
+Enjoyment,5,4.6,2,5,7,4.71,0.4

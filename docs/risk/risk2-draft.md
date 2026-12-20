@@ -55,14 +55,14 @@ These proposals require team review before final approval.
 | Risk | Evidence | Remaining exposure |
 |---|---|---|
 | R1 Requirements | CD01, CD07 and CD08 confirmed | Eight client questions remain pending |
-| R2 Schedule | v1.7.3 released and verified | Final evaluation, approval and submission outstanding |
+| R2 Schedule | v1.7.3 released and verified | Evaluation completed; final approval and submission outstanding |
 | R4 Integration | Five relevant CI checks passed for PR74 | Future integration failures |
 | R5 Defects | 732 Java 17 tests and 18 planned developer checks passed | Independent gameplay acceptance |
 | R8 Documentation | Nine PDF previews generated | Final consistency and visual review |
 | R14 Licensing | Asset provenance, three source archives, exact FreeType revision and OpenAL licence recorded | Font, Cozy World and LGPL obligations unresolved; goose authorship team-confirmed |
 | R17 Testability | v1.7.4: 91.57% line; 76.93% branch | Graphical behaviour and untested paths |
-| R18 Recruitment | Five valid questionnaires recorded | Two further participants and independent retesting |
-| R19 Privacy and ethics | Local leaderboard storage clarified | Research consent and data handling |
+| R18 Recruitment | Seven valid questionnaires and seven consent records verified | Individual participation requirement and limited retest sample |
+| R19 Privacy and ethics | Local leaderboard storage clarified | Consent verified; public reporting scope and data handling |
 | R20 Deployment | Published executable checksum verified | Future publication errors |
 | R21 Balance | Resupply added; developer completed Hard mode | Independent difficulty calibration |
 | R24 Compatibility | Three-platform automated checks passed | Independent graphical runtime corroboration |
@@ -70,7 +70,7 @@ These proposals require team review before final approval.
 ## Remaining priorities
 
 Before final submission, verify evaluation authorisation,
-complete independent participant sessions, review outstanding
+review completed participant sessions, review outstanding
 licensing obligations and reconcile the final assessment
 documents with the actual tested executable.
 

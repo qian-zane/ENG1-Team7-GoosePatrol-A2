@@ -39,3 +39,24 @@ permission to redistribute their original source files.
 
 Original A1 licence evidence should be retained and
 referenced wherever available.
+
+## 19 December inherited licence verification
+
+The original Team 2 implementation report and bundled
+licence files were inspected at the inherited A1 baseline.
+
+The inherited implementation report identifies the
+Cozy World standalone redistribution restriction and
+LGPL source and replacement obligations.
+
+Mini Nature explicitly permits redistribution.
+
+The original report does not establish unrestricted
+redistribution permission for all inherited resources.
+
+The existing assets and licence notices are retained.
+No additional permission is inferred from inheritance.
+
+The current executable contains all 71 checked game
+resources byte-for-byte. Resource correspondence does
+not establish redistribution permission.

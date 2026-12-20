@@ -41,8 +41,8 @@ Submission deadline: 11 January 2027, 12:00 UK time.
 - [ ] Corroborate developer-reported graphical runtime on Windows, macOS and Linux with platform-specific evidence.
 - [ ] Reconcile the 18 passed developer checks with remaining requirement-level acceptance criteria.
 - [ ] Confirm evaluation ethics and approved consent materials.
-- [ ] Complete required independent participant sessions.
-- [ ] Complete usability findings and severity records; five questionnaires available.
+- [x] Complete seven participant sessions; individual participation limitation retained.
+- [x] Consolidate seven questionnaires and available severity records.
 - [ ] Resolve outstanding asset and dependency obligations.
 - [ ] Verify individual contributions and AI-use declarations.
 - [ ] Inspect final report layout and subsection page limits.
@@ -143,3 +143,23 @@ Outstanding:
 Previous regression and acceptance records remain historical
 evidence. Binary equivalence between candidate builds has not
 been established.
+
+## 19 December 2026 — Acceptance and evaluation confirmation
+
+- [x] Current candidate checksum verified.
+- [x] Eighteen developer-reported acceptance cases confirmed.
+- [x] Windows, Linux and macOS runtime checks developer-confirmed.
+- [x] Seven participants from other ENG1 teams confirmed.
+- [x] Seven electronic informed-consent responses verified.
+- [x] Actual evaluator and observer participation recorded.
+- [ ] Individual evaluation participation requirement reviewed.
+- [x] Project class correspondence verified: 123/123 byte-identical.
+- [x] Verify all 71 direct game resources against the candidate JAR.
+- [ ] Full third-party dependency reproducibility reviewed.
+- [ ] Remaining redistribution permissions resolved.
+- [ ] Risk ownership and residual ratings approved.
+- [ ] Public evaluation evidence reviewed.
+- [ ] Final release and submission approved.
+
+Developer confirmation is not independent runtime verification.
+Identifiable participant records must remain private.
