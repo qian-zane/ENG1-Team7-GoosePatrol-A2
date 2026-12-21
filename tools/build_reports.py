@@ -386,11 +386,11 @@ def add_risk_register(story):
     story.append(Paragraph("Detailed risk register", S["h2"]))
     story.append(Paragraph(
         "L/S = likelihood/severity (Low, Medium, High). Priority is the "
-        "ordinal product described above, not a probability. Owners remain "
-        "'Pending team allocation' where the team has not confirmed one.",
+        "ordinal product described above, not a probability. The team "
+        "confirmed one named owner for every risk on 21 December 2026.",
         S["body"]))
     header = ["Risk", "A1 L/S", "A2 L/S", "Priority",
-              "Mitigation", "Current evidence", "Owner role / status"]
+              "Mitigation", "Current evidence", "Owner (role) / status"]
     raw = [header]
     with (ROOT / "docs/risk/risk-register.csv").open(newline="") as f:
         risks = list(csv.DictReader(f))
@@ -402,8 +402,8 @@ def add_risk_register(story):
             f"{r['A2 Risk Score']} {r['A2 Risk Level']}",
             r["Mitigation"],
             r["Current Evidence"],
-            f"{r['Proposed Owner Role']} (proposed); "
-            f"{r['Owner']}; {r['Review Status']}",
+            f"{r['Owner']} ({r['Proposed Owner Role']}); "
+            f"{r['Review Status']}",
         ])
     widths = [w * CONTENT_W for w in
               (0.15, 0.065, 0.065, 0.085, 0.2, 0.26, 0.175)]

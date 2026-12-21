@@ -90,7 +90,7 @@
 
 **Updated:** [Risk2](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/docs/assessment2/Risk2.pdf) sections "Risk identification and assessment", "Risk assessment matrix", "Residual risk review", "Mitigation effectiveness" and the detailed register.
 
-**What changed and why.** Risk1 rated risks for a greenfield build. Taking over another team's code introduced new risks: inherited-code regression, persistent local data, evaluation recruitment and consent, release/website consistency, dependency licensing and concentrated workload. A2 keeps R1-R14 with their A1 ratings beside the updated ratings, and adds R15-R25. Ratings use an ordinal Low/Medium/High product as a prioritisation aid, not a probability. Owners are recorded as proposed roles ("Pending team allocation") because the team has not confirmed named owners. This addresses the A1 criticism of shared or unclear ownership without inventing one.
+**What changed and why.** Risk1 rated risks for a greenfield build. Taking over another team's code introduced new risks: inherited-code regression, persistent local data, evaluation recruitment and consent, release/website consistency, dependency licensing and concentrated workload. A2 keeps R1-R14 with their A1 ratings beside the updated ratings, and adds R15-R25. Ratings use an ordinal Low/Medium/High product as a prioritisation aid, not a probability. Each risk now has a responsibility role and a named owner; on 21 December 2026 the team confirmed Qian Cao as owner of all 25 risks. This addresses the A1 criticism of shared or unclear ownership, while R6/R22 record that a single owner concentrates workload.
 
 | Risk | Trigger observed | Mitigation and outcome | Residual exposure |
 |---|---|---|---|
@@ -99,7 +99,7 @@
 | R16 inherited regression | Interface changes broke two assertions (9 Dec) | Assertions corrected to the new intended behaviour; 732/732 now pass (Test2) | Branch coverage 76.89%; rendering not unit-tested |
 | R1 requirement ambiguity | Leaderboard conflicted with UR_NO_DATA | CD01 obtained before implementation changed | 8 decisions pending |
 | R14 licensing | OpenAL Soft (LGPL) bundled natively; font and kit redistribution terms | Sources archived; replacement mechanism tested; independent native rebuild failed | Issue #22 open |
-| R6/R22 workload concentration | Most integration by one member | Work recorded in issues and history so others could take it over | Owner allocation unconfirmed |
+| R6/R22 workload concentration | Most integration by one member | Work recorded in issues and history so others could take it over | Single named owner for all risks (confirmed 21 Dec) |
 
 On 19 December 2026 all 732 Java 17 tests passed (91.51% line, 76.89% branch coverage). This lowers the likelihood of an undetected regression in tested logic, but it does not lower the severity of defects in untested rendering paths, so severities were left unchanged.
 

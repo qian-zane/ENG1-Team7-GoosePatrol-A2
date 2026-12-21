@@ -38,9 +38,11 @@ necessarily reduce the severity of a remaining defect.
 High and Critical risks require prioritised mitigation and
 explicit review before delivery. Ratings remain provisional.
 
-A named risk owner should monitor mitigation and escalation.
-Unconfirmed allocations remain visible; ownership must not
-be inferred solely from commit authorship.
+A named risk owner monitors mitigation and escalation. On
+21 December 2026 the team confirmed Qian Cao as owner of all
+25 risks; the role column records which responsibility each
+risk falls under. A single owner is itself a concentration
+risk (R6, R22), so any member may raise a risk at any time.
 
 ## Residual risk review
 
@@ -81,8 +83,7 @@ These proposals require team review before final approval.
 
 Before final submission: record team approval of v1.7.4,
 publish the approved release so the guarded deployment can
-run, resolve or disclose the outstanding licensing questions,
-and confirm the named risk owners.
+run, and resolve or disclose the outstanding licensing questions.
 
 Keep the evaluation candidate stable during participant
 sessions. Record subsequent corrective changes and their
@@ -90,7 +91,8 @@ verification against the relevant version.
 
 ## Ownership and review
 
-Risk ownership and ratings require team confirmation.
+Risk ownership was confirmed by the team on 21 December 2026
+(owner: Qian Cao for all risks). Ratings remain provisional.
 Successful mitigation evidence does not automatically
 justify closing a risk.
 
