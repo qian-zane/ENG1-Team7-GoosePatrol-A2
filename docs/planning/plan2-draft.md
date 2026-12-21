@@ -251,7 +251,8 @@ Independent acceptance and licensing clearance remain open.
 
 The audited reports were agreed and v1.7.4 was published as a
 GitHub release from commit b325f4b after five CI checks passed.
-Merging to `main`, live-site verification and submission remain.
+PR72 was then merged to `main` and the website deployed; the
+live download matches the release checksum. Submission remains.
 
 ## References
 
