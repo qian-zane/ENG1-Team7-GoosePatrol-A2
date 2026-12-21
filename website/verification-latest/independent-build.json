@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-21",
+  "version": "1.7.4",
+  "java": "Temurin 17.0.21",
+  "evidence_type": "Developer-reported local build verification",
+  "source": "Extracted review submission archive",
+  "review_archive_sha256": "862f044f71bcf8fa7f6f343d39292907c7c4a6913c6b0391164d8c274915e9df",
+  "source_files": 257,
+  "archive_entries": 265,
+  "submitted_jar_sha256": "52ce179086ccc859dff5ae16beabbccec5535a95706f91e7b6bd83f734b65546",
+  "rebuilt_jar_sha256": "52ce179086ccc859dff5ae16beabbccec5535a95706f91e7b6bd83f734b65546",
+  "binary_equivalence": "PASS",
+  "project_classes_checked": 123,
+  "missing_classes": 0,
+  "different_classes": 0,
+  "jar_integrity": "PASS",
+  "original_artifact_unchanged": true,
+  "limitations": [
+    "Existing local Gradle dependency cache available",
+    "Not a clean-machine verification",
+    "Not independent third-party acceptance",
+    "Gradle task execution and cache details not captured",
+    "Final release approval pending"
+  ]
+}

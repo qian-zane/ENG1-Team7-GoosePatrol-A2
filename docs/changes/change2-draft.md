@@ -55,7 +55,7 @@ Updated sections: Scope and baseline; Customer clarification; Detailed requireme
 
 [Original Req1](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/docs/Req1.pdf)
 
-[Updated requirements specification](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/b08e878c358aec12bd7a79ed6ab08be1ecc0c10e/docs/requirements/req2-draft.md)
+[Updated requirements specification](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/docs/assessment2/Req2.pdf)
 
 [Acceptance criteria](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/b08e878c358aec12bd7a79ed6ab08be1ecc0c10e/docs/requirements/acceptance-criteria.md)
 
@@ -131,7 +131,7 @@ Updated sections: Architectural responsibilities; Significant design decisions; 
 
 [Original Arch1](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/docs/Arch1.pdf)
 
-[Updated architecture](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/b08e878c358aec12bd7a79ed6ab08be1ecc0c10e/docs/architecture/a2/arch2-draft.md)
+[Updated architecture](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/docs/assessment2/Arch2.pdf)
 
 [Design decisions](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/b08e878c358aec12bd7a79ed6ab08be1ecc0c10e/docs/architecture/a2/design-decisions.md)
 
@@ -223,7 +223,7 @@ Updated sections: 1-7, covering development approach, responsibilities, schedule
 
 [Original Plan1](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/docs/Plan1.pdf)
 
-[Updated Plan2](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/b08e878c358aec12bd7a79ed6ab08be1ecc0c10e/docs/planning/plan2-draft.md)
+[Updated Plan2](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/docs/assessment2/Plan2.pdf)
 
 [Issues](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/issues)
 
@@ -277,7 +277,7 @@ Updated sections: Risk identification and assessment; Mitigation effectiveness; 
 
 [Original Risk1](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/docs/Risk1.pdf)
 
-[Updated Risk2](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/b08e878c358aec12bd7a79ed6ab08be1ecc0c10e/docs/risk/risk2-draft.md)
+[Updated Risk2](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/docs/assessment2/Risk2.pdf)
 
 [Detailed risk register](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/b08e878c358aec12bd7a79ed6ab08be1ecc0c10e/docs/risk/risk-register.csv)
 

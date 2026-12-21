@@ -163,3 +163,35 @@ been established.
 
 Developer confirmation is not independent runtime verification.
 Identifiable participant records must remain private.
+
+
+## 21 December 2026 — Delivery verification
+
+- [x] Nine formal-format report candidates generated.
+- [x] PDF structural checks completed.
+- [x] 4993 local website references checked; zero missing targets.
+- [x] Delivery checkpoint d51f505 pushed.
+- [x] Five GitHub CI checks passed for d51f505.
+- [x] PR72 reported mergeable.
+- [x] Latest manual acceptance evidence synchronised locally.
+- [ ] PDF visual inspection completed.
+- [ ] Public evaluation evidence reviewed.
+- [ ] Final redistribution obligations resolved.
+- [ ] Approved v1.7.4 executable pinned in deployment.
+- [ ] Final release and submission approved.
+
+PR72 remains a draft. Website deployment was skipped.
+
+## 21 December — Submission archive verification
+
+- [x] Review archive constructed and integrity checked.
+- [x] 257 selected source files verified.
+- [x] Gradle wrapper executable permission preserved.
+- [x] Build from extracted source completed under Java 17.
+- [x] Rebuilt JAR SHA256 matched the submitted JAR.
+- [x] All 123 project classes matched.
+- [ ] Clean-machine build independently verified.
+- [ ] Updated review archive regenerated.
+- [ ] Final licensing, privacy and release approval completed.
+
+The verified archive is a historical review checkpoint.

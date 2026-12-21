@@ -38,13 +38,13 @@ Seven completed user questionnaires, including two v1.7.4 sessions, are reported
 | Failures | 0 |
 | Errors | 0 |
 | Skipped | 0 |
-| Instruction coverage | 91.51% |
-| Branch coverage | 76.93% |
-| Line coverage | 91.57% |
+| Instruction coverage | 91.42% |
+| Branch coverage | 76.89% |
+| Line coverage | 91.51% |
 | Method coverage | 93.55% |
 | Class coverage | 97.22% |
 
-These measurements were recorded on 16 December 2026 under Java 17. Earlier packaging baselines remain archived separately.
+These measurements were recorded on 19 December 2026 under Java 17. The 16 December results remain archived as historical evidence. Earlier packaging baselines remain archived separately.
 
 Historical test counts are retained separately: the v1.7.0
 candidate recorded 641 tests, v1.7.1 recorded 723, and the
@@ -210,3 +210,5 @@ Its checksum differs from the 16 December candidate;
 123 freshly compiled project classes matched the current JAR byte-for-byte. All 18 manual cases were developer-confirmed on 19 December. Full dependency reproducibility and independent runtime verification remain unverified.
 
 [Latest regression evidence](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/verification-latest/summary.json).
+
+On 21 December 2026, a build from the extracted review submission archive reproduced the submitted v1.7.4 JAR with an identical SHA256. All 123 project classes matched. The local Gradle dependency cache was available; this was not a clean-machine or independent third-party verification.

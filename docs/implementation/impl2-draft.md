@@ -13,7 +13,9 @@ A2 annotations and Git differences identify new and modified code. Regression ve
 
 [Source repository](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2)
 
-[Executable](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/GoosePatrol-1.7.3.jar)
+[Candidate executable v1.7.4](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/GoosePatrol-1.7.4.jar)
+
+[Historical v1.7.3 release](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/releases/tag/v1.7.3-delivery-review)
 
 ## 3b. Third-party resources and implementation limitations
 
@@ -45,7 +47,9 @@ Independent winnability, platform acceptance, runtime stability and sustained me
 
 [Outstanding licensing review](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/issues/22)
 
-OpenAL sources and build instructions are archived. External loading passed; independent compilation failed. Binary correspondence and asset redistribution rights remain unverified.
+OpenAL sources and build instructions are archived. External loading passed; independent compilation failed. All 123 checked project classes and 71 direct game resources match the candidate JAR byte-for-byte. Full dependency correspondence and redistribution rights remain unverified.
 
 
 [Development tool licensing review](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/development-tools.html)
+
+On 21 December 2026, a build from the extracted review submission archive reproduced the submitted v1.7.4 JAR with an identical SHA256. All 123 project classes matched. The local Gradle dependency cache was available; this was not a clean-machine or independent third-party verification.
