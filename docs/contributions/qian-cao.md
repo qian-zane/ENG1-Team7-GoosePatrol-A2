@@ -2,7 +2,7 @@
 
 Contributor: Qian Cao
 Team: Team 7 (Nuketown)
-Last updated: 16 December 2026
+Last updated: 21 December 2026
 
 ## Final contribution and engineering decision summary
 
@@ -36,11 +36,13 @@ checkpoint and must not be read as current project status.
 
 ### Current project-level verification
 
+Figures from the 19 December 2026 checkpoint.
+
 - Java 17 regression: 732 tests passed.
-- Line coverage: 91.57%; branch coverage: 76.93%.
+- Line coverage: 91.51%; branch coverage: 76.89%.
 - Automated Windows, Intel macOS and Ubuntu checks passed.
 - All 18 manual acceptance cases were developer-reported as passed.
-- Five independent questionnaires are currently available.
+- Seven questionnaires from participants in other ENG1 teams are available.
 - Candidate v1.7.4 is distinct from published v1.7.3.
 
 These are project-level outcomes, not exclusive individual
@@ -846,7 +848,8 @@ Contributor: Qian Cao (qian-zane).
 | a3d4c38 | Assessed report consistency |
 
 The integrated candidate recorded 732 passing tests,
-91.57% line coverage and 76.93% branch coverage.
+91.57% line coverage and 76.93% branch coverage on
+16 December 2026 (91.51% and 76.89% on 19 December).
 These are project-level results, not a claim that every
 test or every line of code was authored by this contributor.
 

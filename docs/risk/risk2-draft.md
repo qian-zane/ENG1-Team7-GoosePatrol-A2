@@ -18,7 +18,7 @@ Likelihood describes the assessed chance of occurrence;
 severity describes the potential impact on functionality,
 assessment delivery or compliance.
 
-Low, Medium and High correspond to ordinal values 1, 2 and 3.
+Low, Medium and High correspond to ordinal values 1, 2 and 3 [1].
 Their product provides a prioritisation aid rather than a
 statistical probability.
 
@@ -38,9 +38,11 @@ necessarily reduce the severity of a remaining defect.
 High and Critical risks require prioritised mitigation and
 explicit review before delivery. Ratings remain provisional.
 
-A named risk owner should monitor mitigation and escalation.
-Unconfirmed allocations remain visible; ownership must not
-be inferred solely from commit authorship.
+A named risk owner monitors mitigation and escalation. On
+21 December 2026 the team confirmed Qian Cao as owner of all
+25 risks; the role column records which responsibility each
+risk falls under. A single owner is itself a concentration
+risk (R6, R22), so any member may raise a risk at any time.
 
 ## Residual risk review
 
@@ -60,19 +62,28 @@ These proposals require team review before final approval.
 | R5 Defects | 732 Java 17 tests and 18 planned developer checks passed | Independent gameplay acceptance |
 | R8 Documentation | Nine PDF previews generated | Final consistency and visual review |
 | R14 Licensing | Asset provenance, three source archives, exact FreeType revision and OpenAL licence recorded | Font, Cozy World and LGPL obligations unresolved; goose authorship team-confirmed |
-| R17 Testability | v1.7.4: 91.57% line; 76.93% branch | Graphical behaviour and untested paths |
+| R17 Testability | v1.7.4, 19 Dec: 91.51% line; 76.89% branch (16 Dec: 91.57%; 76.93%) | Graphical behaviour and untested paths |
 | R18 Recruitment | Seven valid questionnaires and seven consent records verified | Individual participation requirement and limited retest sample |
 | R19 Privacy and ethics | Local leaderboard storage clarified | Consent verified; public reporting scope and data handling |
-| R20 Deployment | Published executable checksum verified | Future publication errors |
+| R20 Deployment | PR73 pins the release artifact with a SHA256 check; v1.7.3 download byte-identical; v1.7.4 deploy blocked until approval recorded | Incorrect approval data or missing release would block (not corrupt) deployment |
 | R21 Balance | Resupply added; developer completed Hard mode | Independent difficulty calibration |
 | R24 Compatibility | Three-platform automated checks passed | Independent graphical runtime corroboration |
 
+## Triggers and contingency for the highest current risks
+
+| Risk | Early-warning trigger | Contingency if it occurs |
+|---|---|---|
+| R2 Schedule | Approval of v1.7.4 or reports not recorded by early January | Submit the verified v1.7.4 artefacts already in the review package; do not start new features |
+| R5/R16 Defects and regression | Any red CI check, or a crash report from a tester | Revert to the last green tag; fix with a test before re-release |
+| R6/R22 Team availability | No response to review requests within the agreed period | Raise it early with the module staff; keep work documented so others can continue it |
+| R14 Licensing | No reply from asset authors before submission | Keep the assets (game use is permitted) and disclose the open redistribution question; replace raw files only with team agreement |
+| R20 Deployment | Live site checksum differs from the release | The workflow fails and the previous site stays online; re-run after correcting the release |
+
 ## Remaining priorities
 
-Before final submission, verify evaluation authorisation,
-review completed participant sessions, review outstanding
-licensing obligations and reconcile the final assessment
-documents with the actual tested executable.
+Before final submission: record team approval of v1.7.4,
+publish the approved release so the guarded deployment can
+run, and resolve or disclose the outstanding licensing questions.
 
 Keep the evaluation candidate stable during participant
 sessions. Record subsequent corrective changes and their
@@ -80,7 +91,8 @@ verification against the relevant version.
 
 ## Ownership and review
 
-Risk ownership and ratings require team confirmation.
+Risk ownership was confirmed by the team on 21 December 2026
+(owner: Qian Cao for all risks). Ratings remain provisional.
 Successful mitigation evidence does not automatically
 justify closing a risk.
 
@@ -88,8 +100,8 @@ The accompanying risk register preserves all 25 identifiers,
 inherited ratings, current provisional ratings, mitigation
 actions and residual evidence.
 
-- [Risk register](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/b08e878c358aec12bd7a79ed6ab08be1ecc0c10e/docs/risk/risk-register.csv)
-- [Licensing review](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/b08e878c358aec12bd7a79ed6ab08be1ecc0c10e/docs/licensing)
+- [Risk register](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/52b5ef0fdf58fdb242ee8846e73a2d368ed1f1e0/docs/risk/risk-register.csv)
+- [Licensing review](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/52b5ef0fdf58fdb242ee8846e73a2d368ed1f1e0/docs/licensing)
 - [Project issues](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/issues)
 
 ## Weather-related usability risk
@@ -151,3 +163,8 @@ Existing risk ownership, ratings and historical milestone
 status are not changed by this evidence update.
 
 [Dependency replacement evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/ba935b30b19919504c8776b6ee76ad595a634170/docs/licensing/dependency-replacement.md).
+
+## References
+
+1. I. Sommerville, Software Engineering, 10th ed. Harlow: Pearson, 2016, ch. 22 (risk management).
+2. Team 2, Risk1: Risk Assessment and Mitigation, ENG1 Assessment 1. https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/docs/Risk1.pdf

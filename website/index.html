@@ -49,8 +49,6 @@
       <a href="plan.html">Plan<span>Snapshots of the plan (Gantt chart)</span></a>
     </div>
 
-
-
     <h2 id="assessment2">Assessment 2 · Team 7 (Nuketown)</h2>
     <p>Documents become available here when published. Pending entries are not yet available.</p>
     <div class="card table-card">
@@ -228,29 +226,6 @@
     <footer>Goose Patrol · ENG1 Team 7 (A2) · Original project by Team 2 (A1) · University of York, 2026–27
     </footer>
 
-
-
-
-<section id="weather-candidate-v172"
-         style="max-width:1100px;margin:2rem auto;padding:1.5rem">
-  <h2>Development milestone — v1.7.2</h2>
-  <p>Intermittent moving storm clouds introduce environmental
-     variety without continuous visual obstruction.</p>
-  <ul>
-    <li>One translucent moving cloud at a time.</li>
-    <li>Clear opening period of at least 30 seconds.</li>
-    <li>Random weather timing and map positions.</li>
-    <li>Original hidden rain and puddle mechanics retained.</li>
-  </ul>
-  <p>Initial local verification: 732 passing core tests.
-     Seven participant evaluations are recorded. Final release approval remains pending.</p>
-  <p><a href="https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/feature/dynamic-rain-clouds/docs/evidence/v1.7.2">
-     Candidate development evidence</a></p>
-  <p>The existing published evaluation download is retained
-     until candidate publication is approved.</p>
-</section>
-
-
 <!-- V172-GAMEPLAY-START -->
 <section id="gameplay-evidence">
   <h2>Gameplay Gallery</h2>
@@ -272,6 +247,49 @@
 <!-- V172-GAMEPLAY-END -->
 
 
+<section id="latest-regression-checkpoint">
+<h2>Latest regression checkpoint</h2>
+<p>19 December 2026 | Java 17 | v1.7.4</p>
+<ul>
+<li>732 automated source-level tests passed.</li>
+<li>Zero failures, errors or skipped tests.</li>
+<li>Line coverage: 91.51%.</li>
+<li>Branch coverage: 76.89%.</li>
+<li>Current executable archive integrity: PASS.</li>
+</ul>
+<p>The previous candidate checksum and acceptance
+records are retained. Current-JAR acceptance is developer-confirmed. All 123 project classes and 71 game resources match the current executable byte-for-byte.</p>
+<ul>
+<li><a href="verification-latest/summary.json">Regression summary</a></li>
+<li><a href="verification-latest/JAR-SHA256SUMS.txt">Current executable checksum</a></li>
+<li><a href="verification-latest/jacoco.xml">Coverage evidence</a></li>
+</ul>
+</section>
+
+<section id="candidate-acceptance-evidence">
+  <h2>Latest candidate acceptance evidence</h2>
+  <p>Version 1.7.4 — 19 December 2026 verification checkpoint.
+  Developer-reported acceptance is distinguished from independent
+  runtime verification. Formal release approval remains pending.</p>
+  <ul>
+    <li><a href="verification-latest/summary.json">Regression summary</a></li>
+    <li><a href="verification-latest/manual-acceptance.csv">18 manual acceptance cases</a></li>
+    <li><a href="verification-latest/acceptance-confirmation.md">Acceptance confirmation and limitations</a></li>
+    <li><a href="verification-latest/source-correspondence.json">Source and executable correspondence</a></li>
+    <li><a href="verification-latest/independent-build.json">Extracted submission build verification</a></li>
+    <li><a href="verification-latest/delivery-summary.json">Consolidated delivery verification</a></li>
+  </ul>
+</section>
+
+<section id="evaluation-results">
+<h2>User evaluation results</h2>
+<p>Seven completed questionnaires, including two v1.7.4
+sessions. Mean enjoyment: 4.71/5.</p>
+<p><a href="evaluation/index.html">
+View evaluation findings, comparison charts and anonymised evidence
+</a></p>
+</section>
+
 <section id="verification-evidence">
   <h2>Requirement verification evidence</h2>
   <p>Executed tests, candidate mappings and manual acceptance
@@ -286,13 +304,33 @@
   </ul>
 </section>
 
+<details id="historical-evidence" class="history">
+<summary>Earlier and superseded evidence (v1.7.2 to 16 December 2026)</summary>
+<p class="soon">These records are retained with their original dates. Figures here are superseded by the 19 December 2026 checkpoint above.</p>
+<section id="weather-candidate-v172">
+  <h2>Development milestone — v1.7.2</h2>
+  <p>Intermittent moving storm clouds introduce environmental
+     variety without continuous visual obstruction.</p>
+  <ul>
+    <li>One translucent moving cloud at a time.</li>
+    <li>Clear opening period of at least 30 seconds.</li>
+    <li>Random weather timing and map positions.</li>
+    <li>Original hidden rain and puddle mechanics retained.</li>
+  </ul>
+  <p>Initial local verification: 732 passing core tests.
+     Seven participant evaluations are recorded. Final release approval remains pending.</p>
+  <p><a href="https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/feature/dynamic-rain-clouds/docs/evidence/v1.7.2">
+     Candidate development evidence</a></p>
+  <p>The existing published evaluation download is retained
+     until candidate publication is approved.</p>
+</section>
 
 <section id="release-verification">
   <h2>v1.7.3 release verification</h2>
   <p>732 automated tests passed. Line coverage: 90.96%;
   branch coverage: 76.75%. Automated platform checks
   passed on Windows, macOS and Linux.</p>
-  <p>Manual acceptance and independent evaluation remain
+  <p>At the time of this release, manual acceptance and independent evaluation were
   in progress. Short-duration runtime evidence does not
   establish long-duration stability.</p>
   <ul>
@@ -328,7 +366,7 @@
 
 <section id="report-review">
 <h2>Assessment 2 report previews</h2>
-<p>Review drafts only. These documents are not the approved submission. Evaluation findings and remaining licensing and acceptance limitations are explicitly recorded.</p>
+<p>Earlier review drafts, retained for traceability. These are not the approved submission; current report copies are published only after release approval. Evaluation findings and remaining licensing and acceptance limitations are explicitly recorded.</p>
 <table><thead><tr><th>Report</th><th>Review copy</th></tr></thead><tbody>
 <tr><td>Change report</td><td><span data-resource="review-Change2.pdf" class="status pending">Pending</span></td></tr>
 <tr><td>Implementation</td><td><span data-resource="review-Impl2.pdf" class="status pending">Pending</span></td></tr>
@@ -346,7 +384,7 @@
   <h2>Final Candidate Acceptance</h2>
   <p>Version 1.7.4 | 16 December 2026</p>
   <p>732 automated tests passed under Java 17.
-  Line coverage: 91.57%; branch coverage: 76.93%.</p>
+  Line coverage: 91.57%; branch coverage: 76.93% (16 December run; superseded by the 19 December checkpoint: 91.51% and 76.89%).</p>
   <p>18/18 planned manual checks passed according to
   developer self-report. Independent platform evidence
   and remaining acceptance criteria are outstanding.</p>
@@ -360,55 +398,8 @@
     <li>Website CI evidence: <span data-resource="candidate-evidence-java17-website-ci.json" class="status pending">Pending</span></li>
   </ul>
 </section>
-
-<section id="evaluation-results">
-<h2>User evaluation results</h2>
-<p>Seven completed questionnaires, including two v1.7.4
-sessions. Mean enjoyment: 4.71/5.</p>
-<p><a href="evaluation/index.html">
-View evaluation findings, comparison charts and anonymised evidence
-</a></p>
-</section>
-
-
-<section id="latest-regression-checkpoint">
-<h2>Latest regression checkpoint</h2>
-<p>19 December 2026 | Java 17 | v1.7.4</p>
-<ul>
-<li>732 automated source-level tests passed.</li>
-<li>Zero failures, errors or skipped tests.</li>
-<li>Line coverage: 91.51%.</li>
-<li>Branch coverage: 76.89%.</li>
-<li>Current executable archive integrity: PASS.</li>
-</ul>
-<p>The previous candidate checksum and acceptance
-records are retained. Current-JAR acceptance is developer-confirmed. All 123 project classes and 71 game resources match the current executable byte-for-byte.</p>
-<ul>
-<li><a href="verification-latest/summary.json">Regression summary</a></li>
-<li><a href="verification-latest/JAR-SHA256SUMS.txt">Current executable checksum</a></li>
-<li><a href="verification-latest/jacoco.xml">Coverage evidence</a></li>
-</ul>
-</section>
-
-
-<section id="candidate-acceptance-evidence">
-  <h2>Latest candidate acceptance evidence</h2>
-  <p>Version 1.7.4 — 19 December 2026 verification checkpoint.
-  Developer-reported acceptance is distinguished from independent
-  runtime verification. Formal release approval remains pending.</p>
-  <ul>
-    <li><a href="verification-latest/summary.json">Regression summary</a></li>
-    <li><a href="verification-latest/manual-acceptance.csv">18 manual acceptance cases</a></li>
-    <li><a href="verification-latest/acceptance-confirmation.md">Acceptance confirmation and limitations</a></li>
-    <li><a href="verification-latest/source-correspondence.json">Source and executable correspondence</a></li>
-    <li><a href="verification-latest/independent-build.json">Extracted submission build verification</a></li>
-    <li><a href="verification-latest/delivery-summary.json">Consolidated delivery verification</a></li>
-  </ul>
-</section>
+</details>
 </main>
-
-
-
 
 <script src="goose-rain.js" defer></script>
 

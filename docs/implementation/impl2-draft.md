@@ -1,55 +1,25 @@
-# Assessment 2 Implementation Report
+# Implementation
 
 ## 3a. Implementation
 
-The inherited Java/libGDX game is extended as documented in Change2, Req2 and Arch2.
+The code is in the [repository](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2) and the submitted executable is `GoosePatrol-1.7.4.jar` (SHA256 52ce1790...). The `a1-baseline` tag marks the inherited Team 2 code. A2 code is identified by an "A2" Javadoc marker and listed in a [source index](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/52b5ef0fdf58fdb242ee8846e73a2d368ed1f1e0/docs/implementation/a2-source-index.csv) (62 new, 24 modified, 1 removed Java file). All 123 compiled project classes in the JAR are byte-identical to a fresh compile of the submitted source (a rebuild used a populated local Gradle cache, so it was not a clean-machine build).
 
-The published v1.7.3 preview includes difficulty-specific
-waves, expanded inventory, spatial hidden events, scoring,
-achievements, persistent rankings, an interactive tutorial,
-obstacle-aware navigation and intermittent weather. The v1.7.3 correction improves supply visibility while preserving the original resupply interaction. Candidate v1.7.4 corrects screenshot orientation, replaces legacy branding and flap audio, and removes unused template code.
+## 3b. Third-party resources, licences and incomplete features
 
-A2 annotations and Git differences identify new and modified code. Regression verification supports maintainability and gameplay correctness.
+| Resource | Type | Licence | Use and position |
+|---|---|---|---|
+| libGDX 1.14.2 (incl. FreeType extension) | Runtime library | Apache-2.0 | Rendering, input, audio, Tiled maps; notice bundled |
+| LWJGL 3.4.3 with GLFW, OpenGL, jemalloc, stb | Runtime native | BSD-3 / zlib / BSD-2 / MIT | Desktop backend; notices bundled in the JAR |
+| FreeType 2.13.3 | Runtime native | FTL | Font rasterisation; licence and source revision archived |
+| OpenAL Soft 1.25.2 | Runtime native | LGPL-2.0 | Audio. Source for the shipped revision, LWJGL build patch and relinking instructions archived; replacement by an external library tested. An independent native rebuild failed on the local SDK |
+| JLayer 1.0.1-gdx, JOrbis 0.0.17 | Runtime library | LGPL | MP3/Ogg decoding; replaceable on the classpath (tested) |
+| JUnit 5.10.3, Mockito 5.14.2, JaCoCo 0.8.13, Gradle; Tiled, Construo, Graphviz | Build, test and development tools | EPL-2.0 / MIT / EPL-2.0 / Apache-2.0; various | Not shipped in the JAR |
+| Ranitaya City Essentials | Inherited art | CC BY 4.0 | Attribution bundled |
+| Mini Nature Tileset | Inherited art | Bundled readme | Use, modification and redistribution permitted |
+| Cozy World Kit 32 | Inherited art | Author licence | Game use and modification permitted; standalone redistribution prohibited; the author discloses AI-assisted creation. Whether publishing raw files in the public source counts as "standalone" is unresolved |
+| VCR OSD Mono font | Inherited font | Author terms | Commercial game use reported as permitted; raw font redistribution unconfirmed |
+| Sprites, icons, sounds, music | Generated / team-made | Provenance recorded | Generation records or team authorship recorded for each file |
 
-[Source repository](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2)
+The 75-entry [asset register](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/52b5ef0fdf58fdb242ee8846e73a2d368ed1f1e0/docs/licensing/asset-register.csv) records the origin and obligations of each file. QR_LICENSING is not claimed as met until the Cozy World and font questions ([issue #22](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/issues/22)) are answered by their authors.
 
-[Candidate executable v1.7.4](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/GoosePatrol-1.7.4.jar)
-
-[Historical v1.7.3 release](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/releases/tag/v1.7.3-delivery-review)
-
-## 3b. Third-party resources and implementation limitations
-
-| Resource | Suitability and licence position |
-|---|---|
-| libGDX 1.14.2 | Apache 2.0; Java rendering, input, audio and map support. |
-| LWJGL 3.4.3 | BSD 3-Clause; configured desktop backend version constraint. |
-| Native dependencies | GLFW, jemalloc and stb notices retained. FreeType 2.13.3: FTL; OpenAL Soft: LGPL. FreeType revision and LWJGL OpenAL sources archived; independent rebuild unverified. |
-| JUnit 5.10.3; JaCoCo 0.8.13 | EPL 2.0; regression tests and coverage measurement. |
-| Mockito 5.14.2 | MIT; isolates dependencies during testing. |
-| Tiled; Construo 2.2.2 | Map editing and packaging; separate tool licensing review. |
-| Ranitaya city assets | CC BY 4.0; attribution recorded. |
-| Mini Nature Tileset | Inherited scenery; local redistribution terms reviewed. |
-| Cozy World Kit; VCR OSD Mono | Cozy World permits game use but restricts standalone redistribution; AI-generated artwork disclosed. Font redistribution unresolved. |
-| Sprites and audio | Three inherited sprites and six sounds have verified generation provenance. A2 flap audio and icons have recorded generators; revised goose artwork has team-confirmed authorship. |
-
-The asset register records provenance and licence obligations. Native notices are bundled; relevant dependency sources are archived. LGPL compliance remains under review.
-
-FR_TOKENS and its associated UR_TOKENS are not implemented.
-QR_EXTENSIBLE is partially satisfied: item extensions may
-require catalogue registration. Complete QR_DOCUMENTATION
-and QR_LICENSING compliance is not established.
-The supply station provides an alternative resource-management
-mechanism without introducing a purchasing economy.
-
-Independent winnability, platform acceptance, runtime stability and sustained memory behaviour remain unverified.
-
-[Asset and dependency register](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/14b807f1ecb369155cad8d984f70dd751299d85a/docs/licensing/asset-register.csv)
-
-[Outstanding licensing review](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/issues/22)
-
-OpenAL sources and build instructions are archived. External loading passed; independent compilation failed. All 123 checked project classes and 71 direct game resources match the candidate JAR byte-for-byte. Full dependency correspondence and redistribution rights remain unverified.
-
-
-[Development tool licensing review](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/development-tools.html)
-
-On 21 December 2026, a build from the extracted review submission archive reproduced the submitted v1.7.4 JAR with an identical SHA256. All 123 project classes matched. The local Gradle dependency cache was available; this was not a clean-machine or independent third-party verification.
+**Not implemented or not fully met.** **FR_TOKENS/UR_TOKENS** (Could): token purchasing is not implemented; the supply station gives limited resupply instead. **QR_EXTENSIBLE**: a new item needs a subclass plus a catalogue entry, not a single class (CD11 pending). **QR_DOCUMENTATION**: all 88 main source files have class-level Javadoc, but only 89 of 375 public methods do (scripted count, 21 December 2026). **QR_WINNABLE, QR_NEWBIE, QR_STABLE**: implemented but not fully verified (too little attempt data; no 30-minute endurance run; see Test2, Eval2).

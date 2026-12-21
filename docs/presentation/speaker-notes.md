@@ -45,7 +45,7 @@ We also replaced injury-oriented mechanics with composure pressure, preserving t
 
 Our latest v1.7.4 source regression passed all 732 automated tests, with 91.51 percent line coverage and 76.89 percent branch coverage.
 
-Java 17 automated checks passed on Windows, Intel macOS and Ubuntu. Eighteen manual acceptance cases passed according to the developer's 16 December report. Current executable acceptance is recorded separately.
+Java 17 automated checks passed on Windows, Intel macOS and Ubuntu. Eighteen manual acceptance cases were reported as passed by the developer and re-confirmed against the v1.7.4 candidate on 19 December. These are developer self-reports, not independent acceptance.
 
 When interface changes caused two earlier tests to fail, we reviewed and corrected the obsolete assertions rather than removing the tests.
 

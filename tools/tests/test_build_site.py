@@ -9,7 +9,7 @@ import unittest
 from urllib.parse import unquote, urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from build_site import build_site
+from build_site import build_site, mask_local_paths
 
 
 class Links(HTMLParser):
@@ -125,6 +125,25 @@ class WebsiteBuildTest(unittest.TestCase):
             self.build()
         self.assertTrue((output / "index.html").is_file())
 
+
+
+class LocalPathMaskingTest(unittest.TestCase):
+    def test_masks_home_directories_but_keeps_results(self):
+        with tempfile.TemporaryDirectory() as folder:
+            report = Path(folder) / "TEST-Example.xml"
+            report.write_text('<testsuite tests="3" failures="0">'
+                              '<property value="/Users/alice/.gradle/x"/>'
+                              '<property value="/home/runner/work/y"/>'
+                              '</testsuite>', encoding="utf-8")
+            binary = Path(folder) / "game.jar"
+            binary.write_bytes(b"/Users/alice/")
+            self.assertEqual(mask_local_paths(folder), 1)
+            text = report.read_text(encoding="utf-8")
+            self.assertNotIn("alice", text)
+            self.assertNotIn("runner", text)
+            self.assertIn('tests="3" failures="0"', text)
+            self.assertEqual(binary.read_bytes(), b"/Users/alice/")
+            self.assertEqual(mask_local_paths(folder), 0)
 
 if __name__ == "__main__":
     unittest.main()

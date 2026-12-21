@@ -1,6 +1,0 @@
-Checkpoint: ba935b30b19919504c8776b6ee76ad595a634170
-Scope: a1-baseline..checkpoint
-   241	Qian Cao
-     3	jtj534-cyber
-
-Commit counts are not measures of effort or marks.
