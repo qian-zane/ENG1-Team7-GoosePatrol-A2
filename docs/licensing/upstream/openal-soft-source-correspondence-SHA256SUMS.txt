@@ -1,0 +1,3 @@
+a6423b0efd2fee3d7d07c169388e7bf453aab5d5b57fb9bc335d970b7e44e397  openal-soft-exact-upstream.tar.gz
+85435a0804ed6c27ef3dcb5064944749087c592641f2296a48997bee66dfa9ac  openal-soft-LWJGL-3.4.3.tar.gz
+2ac6554bd37083d2fd648b360a706a66f45dedbb0adfe7f60f934b8d5cd985d1  openal-soft-LWJGL-build.diff

@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-21",
+  "verified_checkpoint": "d445d939b3cdd44ab0f548f18d2cdcee89814638",
+  "version": "1.7.4",
+  "automated_tests": 732,
+  "failed_tests": 0,
+  "line_coverage": 91.51,
+  "branch_coverage": 76.89,
+  "developer_confirmed_manual_cases": 18,
+  "evaluation_participants": 7,
+  "project_classes_matched": 123,
+  "direct_game_resources_matched": 71,
+  "extracted_archive_binary_equivalence": "PASS",
+  "jar_sha256": "52ce179086ccc859dff5ae16beabbccec5535a95706f91e7b6bd83f734b65546",
+  "ci": {
+    "website": {
+      "run": 50703480487,
+      "status": "PASS"
+    },
+    "build_and_test": {
+      "run": 50703480470,
+      "status": "PASS"
+    },
+    "platform": {
+      "run": 50703480496,
+      "ubuntu": "PASS",
+      "windows": "PASS",
+      "macos_intel": "PASS"
+    },
+    "deployment": "SKIPPED"
+  },
+  "limitations": [
+    "Developer-reported manual acceptance",
+    "Clean-machine build not independently verified",
+    "Individual evaluation participation requirement outstanding",
+    "Full privacy review pending",
+    "Third-party redistribution review pending",
+    "Final team approval pending"
+  ]
+}

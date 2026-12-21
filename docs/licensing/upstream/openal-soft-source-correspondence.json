@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-21",
+  "native_revision": "7f9c6de1162b1d4604b9a2f8bcd6c53021566221",
+  "lwjgl_build_revision": "b874cc37a1ea0c094e7d369d892d37d2cda29239",
+  "build_revision_ahead_by": 1,
+  "build_revision_behind_by": 0,
+  "native_metadata": {
+    "META-INF/linux/x64/org/lwjgl/openal/libopenal.so.git": "7f9c6de1162b1d4604b9a2f8bcd6c53021566221",
+    "META-INF/linux/arm32/org/lwjgl/openal/libopenal.so.git": "7f9c6de1162b1d4604b9a2f8bcd6c53021566221",
+    "META-INF/linux/arm64/org/lwjgl/openal/libopenal.so.git": "7f9c6de1162b1d4604b9a2f8bcd6c53021566221",
+    "META-INF/macos/x64/org/lwjgl/openal/libopenal.dylib.git": "7f9c6de1162b1d4604b9a2f8bcd6c53021566221",
+    "META-INF/macos/arm64/org/lwjgl/openal/libopenal.dylib.git": "7f9c6de1162b1d4604b9a2f8bcd6c53021566221",
+    "META-INF/windows/x64/org/lwjgl/openal/OpenAL.dll.git": "7f9c6de1162b1d4604b9a2f8bcd6c53021566221",
+    "META-INF/windows/x86/org/lwjgl/openal/OpenAL.dll.git": "7f9c6de1162b1d4604b9a2f8bcd6c53021566221"
+  },
+  "revision_relationship": "CONFIRMED",
+  "source_archives": "RETAINED",
+  "independent_native_rebuild": "NOT VERIFIED",
+  "redistribution_clearance": "PENDING"
+}

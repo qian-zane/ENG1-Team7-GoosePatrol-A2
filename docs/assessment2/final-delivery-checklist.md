@@ -195,3 +195,35 @@ PR72 remains a draft. Website deployment was skipped.
 - [ ] Final licensing, privacy and release approval completed.
 
 The verified archive is a historical review checkpoint.
+
+## Consolidated delivery status — 21 December 2026
+
+### Verified engineering evidence
+
+- [x] 732 automated tests passed.
+- [x] 91.51% line and 76.89% branch coverage.
+- [x] 18 developer-confirmed manual acceptance cases.
+- [x] Seven user evaluation questionnaires recorded.
+- [x] All five CI checks passed for d445d93.
+- [x] Nine formal-format reports generated.
+- [x] Extracted review archive successfully built.
+- [x] Rebuilt and submitted JAR hashes matched.
+- [x] All 123 checked project classes matched.
+- [x] OpenAL native revision relationship confirmed.
+- [x] Applicable source archives and notices identified.
+
+### Final approval gates
+
+- [ ] Complete visual inspection of final PDFs.
+- [ ] Review public evaluation content and consent scope.
+- [ ] Confirm evaluation participation compliance.
+- [ ] Resolve outstanding third-party redistribution rights.
+- [ ] Confirm risk ownership and team approval.
+- [ ] Confirm individual contribution and AI declarations.
+- [ ] Rehearse presentation within five minutes.
+- [ ] Approve final archive and release.
+- [ ] Verify deployed website and executable.
+- [ ] Submit through VLE and complete peer assessment.
+
+Historical checkpoints remain above for traceability.
+This summary does not constitute release approval.
