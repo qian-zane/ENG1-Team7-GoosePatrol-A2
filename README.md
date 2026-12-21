@@ -9,12 +9,12 @@ The A2 repository is [qian-zane/ENG1-Team7-GoosePatrol-A2](https://github.com/qi
 | Resource | Location |
 |---|---|
 | Live project website | [GitHub Pages](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/) |
-| Game download | [Executable JAR](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/GoosePatrol-1.6.0.jar) |
+| Game download | [Website download](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/) (published release: v1.7.3; submission candidate v1.7.4 awaits approval) |
 | Documentation | [Documentation index](docs/README.md) |
 | Assessment 1 | [Inherited reports](docs/assessment1/) |
 | Assessment 2 | [Deliverables](docs/assessment2/) |
-| Evaluation baseline | [Tagged source](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/v1.6.0) |
-| Verification | [Evaluation build evidence](docs/testing/evaluation-v1-verification.md) |
+| Published release | [v1.7.3-delivery-review](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/releases/tag/v1.7.3-delivery-review) |
+| Verification | [v1.7.4 regression evidence](docs/evidence/v1.7.4/regression-52ce179086cc/) |
 | Project management | [GitHub Issues](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/issues) |
 | Continuous integration | [GitHub Actions](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions) |
 
@@ -86,20 +86,27 @@ assistance from OpenAI Codex is also disclosed on the website.
 
 ## Current game version
 
-- Version: v1.6.0
-- Purpose: A2 independent user evaluation baseline.
-- Executable: `GoosePatrol-1.6.0.jar`.
-- The legacy download URL remains available as a compatibility alias.
-- Previous evaluation tags and historical evidence are retained.
-- Release history: [CHANGELOG.md](CHANGELOG.md).
+- Submission candidate: **v1.7.4** (`GoosePatrol-1.7.4.jar`,
+  SHA256 `52ce179086ccc859dff5ae16beabbccec5535a95706f91e7b6bd83f734b65546`).
+  Status: `PENDING_APPROVAL` in `docs/assessment2/release-candidate.json`;
+  not yet published as a GitHub release.
+- Latest published release: v1.7.3 (`v1.7.3-delivery-review`), which the live
+  website serves until the v1.7.4 release is approved and deployed.
+- 19 December 2026, Java 17: 732/732 tests passed; 91.51% line and
+  76.89% branch coverage.
+- Earlier baselines (v1.6.0 evaluation build, v1.7.0-v1.7.2) remain tagged;
+  see [CHANGELOG.md](CHANGELOG.md).
 
-## Latest development candidate: v1.7.2
+## Building the submitted source
 
-The v1.7.2 candidate introduces intermittent moving storm clouds
-with a 30-second opening grace period and reduced visual obstruction.
+From the extracted `source/` folder with a Java 17 JDK on the PATH:
 
-The existing evaluation baseline and its historical download
-references are retained. The candidate is not yet a published release.
+```sh
+./gradlew --no-daemon test lwjgl3:jar     # macOS / Linux
+gradlew.bat --no-daemon test lwjgl3:jar   # Windows
+```
 
-- [Candidate source](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/feature/dynamic-rain-clouds)
-- [Development and verification evidence](docs/evidence/v1.7.2/)
+The JAR is written to `lwjgl3/build/libs/GoosePatrol-1.7.4.jar`. Run it with
+`java -jar` (on macOS the launcher restarts itself with `-XstartOnFirstThread` when needed). The first build downloads
+Gradle and dependencies, so it needs an internet connection. Third-party
+licences and notices are in `assets/licenses/` and `docs/licensing/`.

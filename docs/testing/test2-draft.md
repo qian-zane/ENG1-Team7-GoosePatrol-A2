@@ -1,214 +1,92 @@
-# Assessment 2 Software Testing Report
+# Software Testing Report
 
-## 4a. Testing methods and justification
+## 4a. Testing methods and approach
 
-Testing combines automated unit tests, integration tests,
-boundary-value analysis, regression testing and manual
-gameplay verification.
+Goose Patrol is a libGDX desktop game. Its correctness depends on deterministic rules (scoring, timing, ranking, inventory) and on what appears on screen. We split testing along that boundary. The deterministic rules are checked with repeatable automated tests. Rendering, audio, feel and platform behaviour are checked manually, because headless tests cannot observe them [1].
 
-Unit tests isolate scoring, inventory, timing, difficulty,
-weather and persistent storage. Integration tests examine
-interactions between components, including round outcomes,
-event effects and gameplay state.
+| Technique | Where used | Why it suits this project | What it cannot show |
+|---|---|---|---|
+| Unit tests (JUnit 5 [4]) | ScoreCalculator, GameTimer, Inventory, EffectManager, LeaderboardStorage, PersistentWeather | Rules separated from rendering (Arch2) can be tested without a GPU context, so a failure points to one class | Whether the player sees or understands the result |
+| Integration tests with test doubles (Mockito) | GameScreen with mocked map, input and renderer; leaderboard with an in-memory Preferences double | Exercises real coordination (pause, waves, outcomes, persistence) while replacing only the libGDX services that need a window | Real file-system and graphics behaviour is replaced, so a fault in the double is not detected |
+| Boundary-value and invalid-input tests | Timer expiry at exactly 0 s, negative statistics, 301 s remaining, sixth leaderboard score, malformed stored records | Most scoring and ranking defects in games occur at limits (cut-offs, clamping, expiry) [2] | Values between the chosen points are assumed to behave the same |
+| State-transition tests | PAUSED to RUNNING to PAUSED, focus loss, tutorial stages, garden entry and exit | Pause/resume and round lifecycle are state machines; transitions are where time leaks occur | Only modelled transitions are covered |
+| Regression suite | All 732 tests on every PR in CI | Detects changes to inherited behaviour during incremental extension | Only behaviour that has a test |
+| Coverage analysis (JaCoCo) | Line, branch and method counters | Shows code the suite never executes, to direct new tests [3] | Execution is not correct behaviour; requirement coverage is measured separately |
+| Manual acceptance and platform runs | AT01-AT18, runtime session, Windows/Linux/macOS | Needed for visuals, audio, controls and real hardware | Developer-reported, not independent; no timestamps or device logs |
 
-Boundary tests examine invalid inputs, timing limits,
-resource exhaustion and storage failure. Regression tests
-protect inherited behaviour during incremental development.
+User evaluation with seven participants (Eval2) checks usability and is not counted here as functional verification. Equivalence partitioning, mutation testing and property-based testing were not used, so no results are claimed for them.
 
-JUnit provides repeatable execution. JaCoCo identifies
-untested instructions and branches. Coverage is interpreted
-alongside test assertions rather than treated as proof of
-correctness.
+<!-- pagebreak -->
 
-Manual gameplay verification is necessary for rendering,
-visual clarity, audio, keyboard interaction and perceived
-gameplay balance. Automated checks cannot fully substitute
-for these observations.
+## 4b. Testing results and analysis
 
-Seven completed user questionnaires, including two v1.7.4 sessions, are reported separately in Eval2.
+### Results
 
-## 4b. Test execution, results and interpretation
-
-### Recorded regression results
-
-| Metric | v1.7.4 Java 17 result |
+| Measure (Java 17, v1.7.4, 19 December 2026) | Result |
 |---|---|
-| Automated tests executed | 732 |
-| Passed | 732 |
-| Failures | 0 |
-| Errors | 0 |
-| Skipped | 0 |
-| Instruction coverage | 91.42% |
-| Branch coverage | 76.89% |
-| Line coverage | 91.51% |
-| Method coverage | 93.55% |
-| Class coverage | 97.22% |
+| Tests executed / passed / failed / errors / skipped | 732 / 732 / 0 / 0 / 0 |
+| Line / branch coverage | 91.51% / 76.89% |
+| Instruction / method / class coverage | 91.42% / 93.55% / 97.22% |
+| System requirements with an exact passing test method | 36 of 47 (78 method references) |
+| Manual acceptance cases (developer-reported) | 18 of 18 PASS, covering 16 system requirements |
 
-These measurements were recorded on 19 December 2026 under Java 17. The 16 December results remain archived as historical evidence. Earlier packaging baselines remain archived separately.
+Earlier checkpoints are kept with their own dates: 641 tests (v1.7.0), 723 (v1.7.1), 732 (v1.7.2 onwards), and 91.57%/76.93% line/branch coverage on 16 December. The 19 December values above are the current ones.
 
-Historical test counts are retained separately: the v1.7.0
-candidate recorded 641 tests, v1.7.1 recorded 723, and the
-v1.7.2 weather refinement added nine tests.
+### Are the tests correct? Assertion review
 
-### Functional verification
+A passing suite matters only if its assertions would fail when the code is wrong. We reviewed representative tests against the faults they should catch.
 
-| Area | Verification focus |
-|---|---|
-| Inventory | Starting resources, collection, consumption and selection. |
-| Scoring | Round statistics, bonuses, achievements and result boundaries. |
-| Leaderboard | Ranking order, persistence and storage failure handling. |
-| Difficulty | Wave schedules, resource allocation and round outcomes. |
-| Hidden events | Activation, duration, spatial effects and pause behaviour. |
-| Weather | Initial clear period, movement, duration, reset and map boundaries. |
-| Integration | Gameplay state, pause and resume, event interactions and result construction. |
+| Test | Assertion | Defect it would detect | Weakness found |
+|---|---|---|---|
+| ScoreCalculatorTest.calculatesWinningScore | Exact value 3750 from known inputs | Wrong victory bonus, time bonus, per-goose, per-wave, per-event or item penalty (any change to the formula changes the total) | One exact case only; two errors that cancel out would pass |
+| ...lossDoesNotReceiveVictoryOrTimeBonus | Loss with 120 s left scores 0 | Victory or time bonus wrongly given on a loss | All other inputs are zero, so it would also pass if a loss wrongly lost goose and wave points |
+| ...scoreCannotBeNegative / fasterVictoryReceivesHigherScore | Clamped to 0; more time gives a higher score | Missing clamp; time bonus with the wrong sign | Relational only, so the size of the time bonus is checked only by the exact case |
+| LeaderboardStorageTest.persistsOnlyFiveHighestScores | A new instance reloads exactly [1000..600] | Reversed sorting, off-by-one cut-off, lost persistence | None significant |
+| ...preservesEqualScoreOrder / malformedRecords... | Ties keep first-come order; invalid rows skipped, valid row kept | Unstable sort; corrupt storage blocking all rankings | Preferences is replaced by a map double, so a real disk write failure is only simulated |
+| GameScreenIntegrationTest.pauseAndResumePreserveElapsedTime | 10 s while paused does not change 299 s remaining | Timer advancing while paused | Uses a mocked renderer |
+| EffectManagerTest.pausePreservesDuration; AdventureEventTest.hiddenZonesHaveNoEffectsBeforeDiscovery | Timed effects frozen during pause; no event effect before discovery | Effects expiring while paused; hidden events revealed early | Visual concealment is not tested |
 
-The complete executed-test inventory records test classes,
-method names and execution outcomes.
+The review found two gaps worth fixing: a loss case with non-zero geese and waves, and a second exact-value scoring case. We recorded them as future tests instead of adding them during final delivery, because the existing evidence was produced against the verified JAR.
 
-### Correctness and completeness
+### A real failure and how it was handled
 
-No failures were recorded in the final 732-test regression
-run. Passing tests are a release baseline, not proof of
-complete functionality.
+On 9 December the suite (then 645 tests) produced two failures after an interface change. GameplayFeedbackTest still expected the old inventory tooltip without item quantities. TacticalOverlayRegressionTest still expected the old "Too far" warning, which had been deliberately replaced by "Move closer". We first checked that the new behaviour was the intended one, then corrected the two expected strings in commit [1dc0b1b](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/commit/1dc0b1b). No test was removed or disabled, and all 645 then passed. This follows the lecturer's guidance not to remove valid tests just to get a pass.
 
-On 9 December, 645 tests initially produced two failures.
-GameplayFeedbackTest expected an outdated inventory tooltip,
-while TacticalOverlayRegressionTest expected the previous
-out-of-range warning. The intended interface changes added
-item quantities and replaced "Too far" with "Move closer".
-The corresponding assertions were updated without removing
-tests. All 645 tests subsequently passed.
+### What coverage does and does not show
 
-[Regression correction evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/commit/1dc0b1b)
+Branch coverage (76.89%) is 14.6 points below line coverage, so many lines run without every decision outcome being exercised. JaCoCo also does not count exception handling as branches [3], so error paths (e.g. storage failure) can be under-tested even at high branch coverage. GameScreen alone accounts for 245 of the 641 missed branches (38%), and menu, pause, inventory-view and end-screen input handling for a further 132 (21%). This matches the architectural risk noted in Arch2: coordination code is the least tested. 36 of 47 system requirements have an exact passing test. The other 11 cannot sensibly be shown by a unit test, and none was invented for them:
 
-Branch coverage remains lower than line coverage, indicating
-that some alternative execution paths remain untested.
-Additional review should prioritise exceptional conditions,
-legacy input paths and state transitions.
+| Requirement | Appropriate evidence | Current status |
+|---|---|---|
+| FR_AVATAR, QR_THEMATIC | Visual inspection (AT01, AT11) | Developer-reported pass |
+| QR_PLATFORM | Runs on each OS (AT12-AT14) plus CI builds on Windows, Ubuntu and Intel macOS | CI passed; graphical runs developer-reported, no device logs |
+| QR_STABLE | Sustained-play and memory observation | One 317 s run (v1.7.3, Java 21): heap peak 146.1 MiB; 30-minute run not done |
+| QR_WINNABLE | User outcomes on Easy | 3 of 4 Easy participants won on their first recorded attempt (Eval2); too few attempts recorded to confirm the criterion |
+| QR_ACCESS_CUES, QR_NO_HARM | Inspection and user feedback | Warnings rated 4.57/5 by users; no formal accessibility audit |
+| QR_LICENSING, QR_DOCUMENTATION, QR_DEV_SOFTWARE | Document and build inspection | Java 17/Gradle/libGDX confirmed by CI; licensing issue #22 and Javadoc completeness open |
+| FR_TOKENS | Not applicable | Could requirement, not implemented |
 
-Developer testing identified navigation obstruction, visual
-clutter and intrusive weather effects. Navigation and weather
-were subsequently refined. These observations are not
-independent participant results.
+### Manual and platform evidence
 
-### Requirement traceability
+AT01-AT18 were reported as passed by the developer on 16 December and re-confirmed against the current JAR (SHA256 52ce1790...) on 19 December. These are self-reports without timestamps or device details, so they are not independent acceptance. Automated platform jobs build and test on Windows, Ubuntu and Intel macOS, but the jobs are headless and do not open a window.
 
-The specification contains 47 system requirements and
-29 linked user requirements.
+## 4c. Test evidence
 
-An initial review identified named suites for 25 system requirements. A subsequent review identified 44 executed method mappings across the other 22; assertion-level sufficiency remains subject to review.
+Published test artefacts (available on the website once the approved v1.7.4 deployment runs):
 
-Candidate mappings identify potentially relevant test
-methods. These mappings require inspection of the assertions
-before they can establish requirement-level verification.
+- [Automated test results (JUnit HTML)](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/testing/automated/index.html)
+- [JaCoCo coverage report](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/testing/coverage/index.html)
+- [Manual test cases and notes](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/testing/index.html)
+- [Regression summary, 19 December (JSON)](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/verification-latest/summary.json)
+- [Manual acceptance cases AT01-AT18: ID, requirement, procedure, expected and actual result, status, version, date, evidence type (CSV)](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/verification-latest/manual-acceptance.csv)
+- [Acceptance confirmation and its limitations](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/verification-latest/acceptance-confirmation.md)
+- [Source-to-JAR class correspondence (123/123 classes identical)](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/verification-latest/source-correspondence.json)
 
-All 18 planned manual acceptance cases were reported as passed by the developer on 16 December. The separate 14-case runtime stability checklist retains incomplete endurance and performance measurements.
+Fixed-revision copies in the repository: [requirement-level acceptance matrix](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/52b5ef0fdf58fdb242ee8846e73a2d368ed1f1e0/docs/evidence/v1.7.4/final-acceptance/system-requirement-acceptance.csv); [19 December regression evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/52b5ef0fdf58fdb242ee8846e73a2d368ed1f1e0/docs/evidence/v1.7.4/regression-52ce179086cc); [runtime session](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/52b5ef0fdf58fdb242ee8846e73a2d368ed1f1e0/docs/evidence/v1.7.3/runtime); [test source](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/52b5ef0fdf58fdb242ee8846e73a2d368ed1f1e0/core/src/test/java/uk/ac/york/eng1/goosepatrol).
 
-Additional runtime checks cover complete rounds, repeated
-restarts, screen transitions, memory trends, frame rate and
-resource disposal. These checks assess stability rather than
-unnecessary performance optimisation.
+## References
 
-Unexecuted cases remain marked NOT RUN; recorded observations do not automatically establish acceptance.
-
-### Platform and delivery verification
-
-Automated verification passed on Windows, macOS and Linux.
-Developer gameplay verification and screenshots were recorded
-on macOS. Graphical execution on all three platforms was subsequently reported as passed by the developer; independent corroboration remains outstanding.
-
-The website and release initially contained separately built
-JAR files. Deployment was corrected in PR73 to use the verified
-release artifact. The resulting downloads are byte-identical.
-
-### Completeness and correctness of verification
-
-The v1.7.3 requirement review identifies 44 executed
-test-method mappings across 22 system requirements.
-Each mapped method is present in the recorded JUnit results
-and passed. These mappings supplement existing test evidence;
-they do not establish complete requirement acceptance.
-
-Boundary tests cover invalid inputs, map limits and scoring
-conditions. Integration tests exercise pause/resume, wave
-progression, victory, timeout and composure depletion.
-Persistence tests cover leaderboard restoration.
-
-Coverage measures execution, not requirement satisfaction.
-Graphical presentation, audio suitability, sustained runtime,
-licensing and independent usability require additional evidence.
-
-### Short-duration runtime verification
-
-On 15 December, the verified v1.7.3 JAR ran for
-317 seconds on macOS arm64 with Java 21 and exited
-normally. Sampled heap usage peaked at 146.1 MiB,
-with repeated garbage collection. Process RSS peaked
-at 441.1 MiB and subsequently stabilised.
-
-This provides preliminary stability evidence.
-Thirty-minute endurance, FPS measurement and Java 17
-interactive verification remain outstanding.
-
-[Runtime evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/b08e878c358aec12bd7a79ed6ab08be1ecc0c10e/docs/evidence/v1.7.3/runtime)
-
-### Final candidate acceptance
-
-Eight targeted developer checks passed on 15 December,
-followed by 18/18 planned manual acceptance checks on
-16 December. Reported graphical execution covered Windows,
-Linux and macOS. These results are developer self-reports,
-not independent platform certification. Device-specific
-logs and remaining requirement-level criteria are outstanding.
-
-### Requirement-level acceptance interpretation
-
-The reconciled Java 17 evidence contains 78 exact passing test-method mappings across 36 of 47 system requirements. Remaining requirements rely on other verification methods or retain explicit acceptance gaps. These mappings do not establish full requirement acceptance. [Reconciled acceptance matrix](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/2c346cb55accfab022e01e441206ab895401f02b/docs/evidence/v1.7.4/final-acceptance/system-requirement-acceptance.csv).
-
-The 76 mapped requirements establish traceability, not
-universal acceptance. The 18 developer-reported manual
-cases directly address 16 of the 47 system requirements.
-Remaining criteria require separate evidence or retain
-their documented limitations. Automated platform success
-does not establish graphical runtime acceptance.
-
-## 4c. Test evidence and supporting resources
-
-The website provides detailed automated results, coverage,
-manual test descriptions and requirement-level records.
-
-[Automated test results](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/testing/automated/index.html)
-
-[JaCoCo coverage](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/testing/coverage/index.html)
-
-[Manual test cases and notes](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/testing/index.html)
-
-[Requirement verification evidence](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/index.html#verification-evidence)
-
-[Historical v1.7.2 evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/b08e878c358aec12bd7a79ed6ab08be1ecc0c10e/docs/evidence/v1.7.2)
-
-Seven user evaluations complement regression testing. Assertion-level review and remaining acceptance criteria are required before claiming full requirement satisfaction.
-
-
-[Published v1.7.3 packaging evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/b08e878c358aec12bd7a79ed6ab08be1ecc0c10e/docs/evidence/v1.7.3/packaging)
-
-[Release integration and platform checks](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pull/74)
-
-
-[Java 17 regression evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/bdacb72/docs/evidence/v1.7.4/java17-final-review)
-
-[Final manual acceptance evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/cef0945/docs/evidence/v1.7.4/final-acceptance)
-
-[Requirement-level acceptance evidence](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/ba935b30b19919504c8776b6ee76ad595a634170/docs/evidence/v1.7.4/final-acceptance/system-requirement-acceptance.csv).
-
-### 19 December regression checkpoint
-
-All 732 source-level tests passed under Java 17, with no failures,
-errors or skips. Line coverage was 91.51% and branch coverage
-76.89%. The current JAR passed archive integrity checks.
-Its checksum differs from the 16 December candidate;
-123 freshly compiled project classes matched the current JAR byte-for-byte. All 18 manual cases were developer-confirmed on 19 December. Full dependency reproducibility and independent runtime verification remain unverified.
-
-[Latest regression evidence](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/verification-latest/summary.json).
-
-On 21 December 2026, a build from the extracted review submission archive reproduced the submitted v1.7.4 JAR with an identical SHA256. All 123 project classes matched. The local Gradle dependency cache was available; this was not a clean-machine or independent third-party verification.
+1. libGDX, "The Life-Cycle", libGDX Wiki. https://libgdx.com/wiki/app/the-life-cycle
+2. G. J. Myers, C. Sandler and T. Badgett, The Art of Software Testing, 3rd ed. Hoboken, NJ: Wiley, 2011, ch. 4 (boundary-value analysis).
+3. Mountainminds GmbH, "Coverage Counters", JaCoCo documentation. https://www.jacoco.org/jacoco/trunk/doc/counters.html
+4. JUnit team, "JUnit 5 User Guide". https://junit.org/junit5/docs/current/user-guide/

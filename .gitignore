@@ -143,3 +143,9 @@ screenshots/
 .venv-report/
 
 docs/report-previews/
+
+# Private individual review material (kept outside the public repository)
+docs/contributions/qian-cao-*-review.md
+docs/contributions/qian-cao-classified-*
+docs/contributions/qian-cao-evidence.txt
+docs/contributions/qian-cao-final-checkpoint.txt

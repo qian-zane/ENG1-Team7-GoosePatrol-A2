@@ -41,20 +41,20 @@ FR_START_PAUSED|Start each session paused until the player is ready.
 FR_PAUSE_KEY|Provide a pause control that freezes gameplay and its timer.
 FR_TIMER|Display a five-minute countdown.
 FR_COUNTERS|Display the number of items used and events triggered.
-FR_START_INVENTORY|Provide at least five initial item types under the proposed A2 extension.
+FR_START_INVENTORY|Provide at least five initial item types.
 FR_SINGLE_TARGET|Provide an item that satisfies one goose.
 FR_MULTI_TARGET|Provide an item that satisfies multiple geese.
 FR_ENEMY|Simulate hungry geese approaching the player for food.
 FR_WAVES|Provide a predetermined number of goose waves.
 FR_WAVE_COMPLETE|Detect when all geese in a wave are satisfied.
 FR_JUDGEMENT|Display victory when the objective is met or defeat when time expires; early composure-based defeat requires review.
-FR_EVENTS|Provide at least five distinct hidden events under the proposed A2 extension.
+FR_EVENTS|Provide at least five distinct hidden events.
 FR_EVENT_EFFECT|Provide beneficial and adverse hidden-event effects.
 FR_EVENT_HINT|Allow hints without revealing the event effect.
 FR_CAMPUS_MAP|Provide a map resembling Campus East.
 FR_POCKET_MAP|Display a mini-map.
 FR_REPLAY|Allow another game after a win or loss.
-FR_PICKUP_ITEMS|Provide randomly spawned collectible items, including at least five additional types under the proposed A2 extension.
+FR_PICKUP_ITEMS|Provide randomly spawned collectible items, including at least five additional types.
 FR_SCORE|Calculate a score using remaining time, item use and event management.
 FR_LEVELS|Provide selectable difficulty levels.
 FR_GOOSE_VAR|Vary goose speed, hunger, size and resistance.

@@ -12,6 +12,14 @@ while allowing changes to be reviewed and tested separately.
 
 ## Method selection and practical limitations
 
+We compared four options [1][2]. A sequential (waterfall)
+lifecycle suits stable requirements but would have placed user
+evaluation after integration. Full Scrum assumes a stable team,
+a product owner and regular ceremonies. Kanban suits uneven
+availability but needs maintained WIP limits and a current board.
+Iterative, issue-based development with versioned increments was
+chosen as the closest fit to our constraints.
+
 A sequential lifecycle was less suitable because inherited
 behaviour and gameplay balance required repeated inspection.
 Iterative development enabled early integration and corrective
@@ -62,6 +70,16 @@ and architecture review remain open under issues #5 and #7.
 Core implementation progressed ahead of the original
 schedule, with an integrated candidate available on
 4 December and subsequent improvements through 8 December.
+
+A second snapshot taken on 21 December 2026 shows exactly the same
+counts (10 closed, 15 open) although user evaluation (#23), the
+persistent leaderboard (#15) and pause verification (#12) had
+progressed in the meantime. Issue tracking was not maintained
+after 8 December; progress was instead recorded in pull requests,
+dated development-history notes and the delivery checklist. This
+is a monitoring weakness: the issue board stopped reflecting
+actual progress, and the team should close or update these
+issues against their evidence before submission.
 
 The issue closure rate in the 8 December snapshot was 40%. This measures tracked task
 closure, not the percentage of software functionality
@@ -132,7 +150,7 @@ recorded before participant sessions.
 | #15 | Leaderboard acceptance |
 | #19, #20 | Gameplay balance and regression review |
 | #22 | Outstanding licensing obligations |
-| #23 | Independent user evaluation |
+| #23 | User evaluation: seven sessions completed 9-18 December; issue not yet updated |
 | #24-#29 | Final reports and submission preparation |
 
 The evaluation candidate should remain stable during
@@ -148,7 +166,7 @@ package verification.
 - [Project issues](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/issues)
 - [Project milestones](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/milestones)
 - [Pull request history](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pulls?q=is%3Apr+is%3Aclosed)
-- [Development records](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/b08e878c358aec12bd7a79ed6ab08be1ecc0c10e/docs/planning/development-history)
+- [Development records](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/52b5ef0fdf58fdb242ee8846e73a2d368ed1f1e0/docs/planning/development-history)
 
 ## Historical plan evolution
 
@@ -228,3 +246,9 @@ The subsequent candidate review recorded 732 passing tests,
 91.57% line coverage and 76.93% branch coverage.
 Eighteen developer-reported manual cases passed.
 Independent acceptance and licensing clearance remain open.
+
+## References
+
+1. I. Sommerville, Software Engineering, 10th ed. Harlow: Pearson, 2016, ch. 2-3 (software processes; agile software development).
+2. K. Schwaber and J. Sutherland, The Scrum Guide, November 2020. https://scrumguides.org/scrum-guide.html
+3. Team 2, Plan1: Method Selection and Planning, ENG1 Assessment 1. https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/docs/Plan1.pdf

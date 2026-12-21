@@ -19,6 +19,32 @@ REPORTS = ("Change2.pdf", "Impl2.pdf", "Test2.pdf", "Eval2.pdf", "CI2.pdf",
 RESOURCE = re.compile(r'<span data-resource="([^"]+)" class="status pending">Pending</span>')
 
 
+LOCAL_PATH = re.compile(r"(/Users/|/home/|[A-Za-z]:\\Users\\)(?!REDACTED)[^/\\\s\"'<>]+")
+TEXT_SUFFIXES = {".xml", ".log", ".txt", ".md", ".json", ".csv", ".html"}
+
+
+def mask_local_paths(output):
+    """Replace developer home-directory names in generated public text files.
+
+    Source evidence in docs/ is left byte-for-byte unchanged; only the
+    published copies are masked, so test counts and results are unaffected.
+    Returns the number of files changed.
+    """
+    changed = 0
+    for path in Path(output).rglob("*"):
+        if not path.is_file() or path.suffix.lower() not in TEXT_SUFFIXES:
+            continue
+        try:
+            text = path.read_text(encoding="utf-8")
+        except UnicodeDecodeError:
+            continue
+        masked = LOCAL_PATH.sub(lambda m: m.group(1) + "REDACTED", text)
+        if masked != text:
+            path.write_text(masked, encoding="utf-8")
+            changed += 1
+    return changed
+
+
 def copy_public_tree(source, destination):
     if source.is_dir():
         shutil.copytree(source, destination, dirs_exist_ok=True,
@@ -268,6 +294,8 @@ def build_site(root, jar):
             '</main></body></html>',
             encoding="utf-8")
 
+    masked = mask_local_paths(output)
+    print(f"Masked local user paths in {masked} published file(s)")
     print(f"Website assembled in {output}")
     return output
 

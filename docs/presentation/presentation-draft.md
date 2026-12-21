@@ -44,7 +44,7 @@ Distinguish automated verification from interactive acceptance.
 - Seven completed questionnaires; seven consent records.
 - Mean enjoyment: 4.71/5.
 - Controls: 3.4 earlier; 5.0 in the later cohort.
-- Understanding item and event effects: 3.0/5.
+- Understanding item and event effects: 3.29/5 (n=7).
 - P02 and P04 reported supply obstruction.
 - v1.7.3 corrects placement; two v1.7.4 participants reported no recurrence.
 
