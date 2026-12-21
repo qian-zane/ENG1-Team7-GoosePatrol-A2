@@ -57,7 +57,7 @@ These proposals require team review before final approval.
 | Risk | Evidence | Remaining exposure |
 |---|---|---|
 | R1 Requirements | CD01, CD07 and CD08 confirmed | Eight client questions remain pending |
-| R2 Schedule | v1.7.3 released and verified | Evaluation completed; final approval and submission outstanding |
+| R2 Schedule | v1.7.4 released on 21 December; evaluation completed | Live deployment and submission outstanding |
 | R4 Integration | Five relevant CI checks passed for PR74 | Future integration failures |
 | R5 Defects | 732 Java 17 tests and 18 planned developer checks passed | Independent gameplay acceptance |
 | R8 Documentation | Nine PDF previews generated | Final consistency and visual review |
@@ -65,7 +65,7 @@ These proposals require team review before final approval.
 | R17 Testability | v1.7.4, 19 Dec: 91.51% line; 76.89% branch (16 Dec: 91.57%; 76.93%) | Graphical behaviour and untested paths |
 | R18 Recruitment | Seven valid questionnaires and seven consent records verified | Individual participation requirement and limited retest sample |
 | R19 Privacy and ethics | Local leaderboard storage clarified | Consent verified; public reporting scope and data handling |
-| R20 Deployment | PR73 pins the release artifact with a SHA256 check; v1.7.3 download byte-identical; v1.7.4 deploy blocked until approval recorded | Incorrect approval data or missing release would block (not corrupt) deployment |
+| R20 Deployment | PR73 pins the release artifact with a SHA256 check; v1.7.3 and v1.7.4 release downloads match their checksums; v1.7.4 approval recorded | Incorrect approval data or missing release would block (not corrupt) deployment |
 | R21 Balance | Resupply added; developer completed Hard mode | Independent difficulty calibration |
 | R24 Compatibility | Three-platform automated checks passed | Independent graphical runtime corroboration |
 
@@ -73,7 +73,7 @@ These proposals require team review before final approval.
 
 | Risk | Early-warning trigger | Contingency if it occurs |
 |---|---|---|
-| R2 Schedule | Approval of v1.7.4 or reports not recorded by early January | Submit the verified v1.7.4 artefacts already in the review package; do not start new features |
+| R2 Schedule | v1.7.4 not live on the website by early January | Submit the verified v1.7.4 package and link the GitHub release; do not start new features |
 | R5/R16 Defects and regression | Any red CI check, or a crash report from a tester | Revert to the last green tag; fix with a test before re-release |
 | R6/R22 Team availability | No response to review requests within the agreed period | Raise it early with the module staff; keep work documented so others can continue it |
 | R14 Licensing | No reply from asset authors before submission | Keep the assets (game use is permitted) and disclose the open redistribution question; replace raw files only with team agreement |
@@ -81,9 +81,10 @@ These proposals require team review before final approval.
 
 ## Remaining priorities
 
-Before final submission: record team approval of v1.7.4,
-publish the approved release so the guarded deployment can
-run, and resolve or disclose the outstanding licensing questions.
+Version 1.7.4 was approved and released on 21 December 2026.
+Before final submission: merge to `main` so the guarded
+deployment runs, confirm the live checksum, and resolve or
+disclose the outstanding licensing questions.
 
 Keep the evaluation candidate stable during participant
 sessions. Record subsequent corrective changes and their

@@ -9,11 +9,11 @@ The A2 repository is [qian-zane/ENG1-Team7-GoosePatrol-A2](https://github.com/qi
 | Resource | Location |
 |---|---|
 | Live project website | [GitHub Pages](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/) |
-| Game download | [Website download](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/) (published release: v1.7.3; submission candidate v1.7.4 awaits approval) |
+| Game download | [Website download](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/) or the [v1.7.4 release](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/releases/tag/v1.7.4) |
 | Documentation | [Documentation index](docs/README.md) |
 | Assessment 1 | [Inherited reports](docs/assessment1/) |
 | Assessment 2 | [Deliverables](docs/assessment2/) |
-| Published release | [v1.7.3-delivery-review](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/releases/tag/v1.7.3-delivery-review) |
+| Published release | [v1.7.4](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/releases/tag/v1.7.4) |
 | Verification | [v1.7.4 regression evidence](docs/evidence/v1.7.4/regression-52ce179086cc/) |
 | Project management | [GitHub Issues](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/issues) |
 | Continuous integration | [GitHub Actions](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/actions) |
@@ -86,12 +86,13 @@ assistance from OpenAI Codex is also disclosed on the website.
 
 ## Current game version
 
-- Submission candidate: **v1.7.4** (`GoosePatrol-1.7.4.jar`,
-  SHA256 `52ce179086ccc859dff5ae16beabbccec5535a95706f91e7b6bd83f734b65546`).
-  Status: `PENDING_APPROVAL` in `docs/assessment2/release-candidate.json`;
-  not yet published as a GitHub release.
-- Latest published release: v1.7.3 (`v1.7.3-delivery-review`), which the live
-  website serves until the v1.7.4 release is approved and deployed.
+- Submitted version: **v1.7.4** (`GoosePatrol-1.7.4.jar`,
+  SHA256 `52ce179086ccc859dff5ae16beabbccec5535a95706f91e7b6bd83f734b65546`),
+  published as a [GitHub release](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/releases/tag/v1.7.4) on 21 December 2026.
+  Approval is recorded in `docs/assessment2/release-candidate.json`.
+- The website serves this same JAR once the release is merged to `main`; the
+  deployment checks the SHA256 before publishing.
+- Previous release: v1.7.3 (`v1.7.3-delivery-review`).
 - 19 December 2026, Java 17: 732/732 tests passed; 91.51% line and
   76.89% branch coverage.
 - Earlier baselines (v1.6.0 evaluation build, v1.7.0-v1.7.2) remain tagged;

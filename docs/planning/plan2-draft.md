@@ -247,6 +247,12 @@ The subsequent candidate review recorded 732 passing tests,
 Eighteen developer-reported manual cases passed.
 Independent acceptance and licensing clearance remain open.
 
+## 21 December 2026 — v1.7.4 release
+
+The audited reports were agreed and v1.7.4 was published as a
+GitHub release from commit b325f4b after five CI checks passed.
+Merging to `main`, live-site verification and submission remain.
+
 ## References
 
 1. I. Sommerville, Software Engineering, 10th ed. Harlow: Pearson, 2016, ch. 2-3 (software processes; agile software development).

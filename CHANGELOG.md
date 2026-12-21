@@ -127,3 +127,13 @@ using the evidence associated with each actual commit.
 - Independent evaluation and release approval remain pending.
 
 [Development evidence](docs/evidence/v1.7.2/development-record.md)
+
+## v1.7.4 — Assessment 2 release (21 December 2026)
+
+- Replaced inherited libGDX icons with Goose Patrol icons.
+- Replaced the goose flap audio and corrected screenshot orientation.
+- Bundled FreeType, OpenAL Soft and font licence notices in the JAR.
+- Clarified A2 source provenance in code comments.
+- Verification: 732 tests passed; 91.51% line and 76.89% branch coverage.
+
+[Release and download](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/releases/tag/v1.7.4)

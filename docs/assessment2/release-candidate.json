@@ -4,12 +4,15 @@
   "sha256": "52ce179086ccc859dff5ae16beabbccec5535a95706f91e7b6bd83f734b65546",
   "size_bytes": 22662893,
   "java_version": 17,
-  "status": "PENDING_APPROVAL",
-  "proposed_release_tag": "v1.7.4",
-  "ci_checkpoint": "d51f505",
+  "status": "APPROVED",
+  "approved_on": "2026-12-21",
+  "approval_recorded_by": "Qian Cao",
+  "release_tag": "v1.7.4",
+  "release_commit": "b325f4be4b7893c2ae707438899a48904f942de6",
+  "ci_checkpoint": "b325f4b",
   "ci_runs": {
-    "website": 50630378620,
-    "build_and_test": 50630378659,
-    "platform": 50630378745
+    "website": 50833885762,
+    "build_and_test": 50833886562,
+    "platform": 50833885779
   }
 }
