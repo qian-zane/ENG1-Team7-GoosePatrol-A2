@@ -118,6 +118,16 @@ class WebsiteBuildTest(unittest.TestCase):
         self.assertFalse((output / "architecture/.private").exists())
         self.assertFalse((output / "docs/assessment2/.gitkeep").exists())
 
+    def test_only_relative_markdown_links_become_html_pages(self):
+        self.write("docs/testing/other.md", "# Other")
+        self.write("docs/testing/note.md",
+                   "# Note\n\n[Other](other.md) and "
+                   "[raw file](https://example.org/evidence/raw.md)")
+        output = self.build()
+        page = (output / "testing/note.html").read_text(encoding="utf-8")
+        self.assertIn('href="other.html"', page)
+        self.assertIn('href="https://example.org/evidence/raw.md"', page)
+
     def test_missing_game_fails_before_removing_existing_site(self):
         output = self.build()
         self.jar.unlink()
