@@ -1,3 +1,4 @@
+// A2: Secret garden arena and associated gameplay presentation.
 package uk.ac.york.eng1.goosepatrol.core;
 
 import com.badlogic.gdx.Gdx;

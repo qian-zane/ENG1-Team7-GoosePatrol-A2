@@ -49,8 +49,6 @@
       <a href="plan.html">Plan<span>Snapshots of the plan (Gantt chart)</span></a>
     </div>
 
-
-
     <h2 id="assessment2">Assessment 2 · Team 7 (Nuketown)</h2>
     <p>Documents become available here when published. Pending entries are not yet available.</p>
     <div class="card table-card">
@@ -228,36 +226,12 @@
     <footer>Goose Patrol · ENG1 Team 7 (A2) · Original project by Team 2 (A1) · University of York, 2026–27
     </footer>
 
-
-
-
-<section id="weather-candidate-v172"
-         style="max-width:1100px;margin:2rem auto;padding:1.5rem">
-  <h2>Latest development candidate — v1.7.2</h2>
-  <p>Intermittent moving storm clouds introduce environmental
-     variety without continuous visual obstruction.</p>
-  <ul>
-    <li>One translucent moving cloud at a time.</li>
-    <li>Clear opening period of at least 30 seconds.</li>
-    <li>Random weather timing and map positions.</li>
-    <li>Original hidden rain and puddle mechanics retained.</li>
-  </ul>
-  <p>Initial local verification: 732 passing core tests.
-     Independent evaluation and release approval remain pending.</p>
-  <p><a href="https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/feature/dynamic-rain-clouds/docs/evidence/v1.7.2">
-     Candidate development evidence</a></p>
-  <p>The existing published evaluation download is retained
-     until candidate publication is approved.</p>
-</section>
-
-
 <!-- V172-GAMEPLAY-START -->
 <section id="gameplay-evidence">
   <h2>Gameplay Gallery</h2>
-  <p>Actual screenshots from the v1.7.2 developer
-  playtesting session on 10 December 2026.
+  <p>Developer gameplay screenshots from v1.7.2 and v1.7.3.
   These are not independent participant evaluation results.</p>
-  <p class="gallery-note">Historical screenshots are displayed with corrected orientation where necessary. Original evidence is preserved.</p>
+  <p class="gallery-note">Historical screenshots with inverted orientation are displayed using vertically corrected copies. Original evidence is preserved.</p>
 <details id="gameplay-gallery-toggle">
 <summary>View gameplay screenshots</summary>
 <div id="gameplay-gallery" class="grid">
@@ -272,11 +246,204 @@
 </section>
 <!-- V172-GAMEPLAY-END -->
 
+
+<section id="latest-regression-checkpoint">
+<h2>Latest regression checkpoint</h2>
+<p>19 December 2026 | Java 17 | v1.7.4</p>
+<ul>
+<li>732 automated source-level tests passed.</li>
+<li>Zero failures, errors or skipped tests.</li>
+<li>Line coverage: 91.51%.</li>
+<li>Branch coverage: 76.89%.</li>
+<li>Current executable archive integrity: PASS.</li>
+</ul>
+<p>The previous candidate checksum and acceptance
+records are retained. Current-JAR acceptance is developer-confirmed. All 123 project classes and 71 game resources match the current executable byte-for-byte.</p>
+<ul>
+<li><a href="verification-latest/summary.json">Regression summary</a></li>
+<li><a href="verification-latest/JAR-SHA256SUMS.txt">Current executable checksum</a></li>
+<li><a href="verification-latest/jacoco.xml">Coverage evidence</a></li>
+</ul>
+</section>
+
+<section id="candidate-acceptance-evidence">
+  <h2>Latest candidate acceptance evidence</h2>
+  <p>Version 1.7.4 — 19 December 2026 verification checkpoint.
+  Developer-reported acceptance is distinguished from independent
+  runtime verification. Version 1.7.4 was approved and
+  <a href="https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/releases/tag/v1.7.4">released</a> on 21 December 2026.</p>
+  <ul>
+    <li><a href="verification-latest/summary.json">Regression summary</a></li>
+    <li><a href="verification-latest/manual-acceptance.csv">18 manual acceptance cases</a></li>
+    <li><a href="verification-latest/acceptance-confirmation.md">Acceptance confirmation and limitations</a></li>
+    <li><a href="verification-latest/source-correspondence.json">Source and executable correspondence</a></li>
+    <li><a href="verification-latest/independent-build.json">Extracted submission build verification</a></li>
+    <li><a href="verification-latest/delivery-summary.json">Consolidated delivery verification</a></li>
+  </ul>
+</section>
+
+<section id="evaluation-results">
+<h2>User evaluation results</h2>
+<p>Seven completed questionnaires, including two v1.7.4
+sessions. Mean enjoyment: 4.71/5.</p>
+<p><a href="evaluation/index.html">
+View evaluation findings, comparison charts and anonymised evidence
+</a></p>
+</section>
+
+<section id="verification-evidence">
+  <h2>Requirement verification evidence</h2>
+  <p>Executed tests, candidate mappings and manual acceptance
+  plans are distinguished. A planned test is not a passed test.</p>
+  <ul>
+    <li>System requirements traceability: <span data-resource="verification-requirements.csv" class="status pending">Pending</span></li>
+    <li>User requirements traceability: <span data-resource="verification-user-requirements.csv" class="status pending">Pending</span></li>
+    <li>Executed automated test inventory: <span data-resource="verification-executed-tests.csv" class="status pending">Pending</span></li>
+    <li>Requirement evidence review: <span data-resource="verification-requirement-review.csv" class="status pending">Pending</span></li>
+    <li>Candidate test mappings: <span data-resource="verification-candidate-mappings.csv" class="status pending">Pending</span></li>
+    <li>Manual acceptance checklist: <span data-resource="verification-manual-acceptance.csv" class="status pending">Pending</span></li>
+  </ul>
+</section>
+
+<details id="historical-evidence" class="history">
+<summary>Earlier and superseded evidence (v1.7.2 to 16 December 2026)</summary>
+<p class="soon">These records are retained with their original dates. Figures here are superseded by the 19 December 2026 checkpoint above.</p>
+<section id="weather-candidate-v172">
+  <h2>Development milestone — v1.7.2</h2>
+  <p>Intermittent moving storm clouds introduce environmental
+     variety without continuous visual obstruction.</p>
+  <ul>
+    <li>One translucent moving cloud at a time.</li>
+    <li>Clear opening period of at least 30 seconds.</li>
+    <li>Random weather timing and map positions.</li>
+    <li>Original hidden rain and puddle mechanics retained.</li>
+  </ul>
+  <p>Initial local verification: 732 passing core tests.
+     Seven participant evaluations are recorded. Final release approval remains pending.</p>
+  <p><a href="https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/feature/dynamic-rain-clouds/docs/evidence/v1.7.2">
+     Candidate development evidence</a></p>
+  <p>The existing published evaluation download is retained
+     until candidate publication is approved.</p>
+</section>
+
+<section id="release-verification">
+  <h2>v1.7.3 release verification</h2>
+  <p>732 automated tests passed. Line coverage: 90.96%;
+  branch coverage: 76.75%. Automated platform checks
+  passed on Windows, macOS and Linux.</p>
+  <p>At the time of this release, manual acceptance and independent evaluation were
+  in progress. Short-duration runtime evidence does not
+  establish long-duration stability.</p>
+  <ul>
+    <li>Exact requirement-to-test mappings: <span data-resource="release-evidence-exact-test-mappings.csv" class="status pending">Pending</span></li>
+    <li>macOS runtime observations: <span data-resource="release-evidence-macos-runtime-review.html" class="status pending">Pending</span></li>
+    <li>Measured memory and CPU samples: <span data-resource="release-evidence-macos-runtime-samples.csv" class="status pending">Pending</span></li>
+    <li>Runtime acceptance checklist: <span data-resource="release-evidence-runtime-stability-checklist.csv" class="status pending">Pending</span></li>
+    <li>Platform CI results: <span data-resource="release-evidence-platform-checks.txt" class="status pending">Pending</span></li>
+    <li>Release baseline: <span data-resource="release-evidence-release-baseline.html" class="status pending">Pending</span></li>
+    <li>Executable checksum: <span data-resource="release-evidence-live-sha256.txt" class="status pending">Pending</span></li>
+  </ul>
+</section>
+
+<section id="candidate-verification">
+  <h2>v1.7.4 candidate verification</h2>
+  <p>732 automated tests passed; line coverage 91.53%,
+  branch coverage 76.82%. All 44 existing exact test mappings
+  were reverified against candidate JUnit results.</p>
+  <p>This candidate is distinct from the published v1.7.3
+  executable. Interactive acceptance and licensing review
+  remain outstanding.</p>
+  <ul>
+    <li>Regression summary: <span data-resource="candidate-evidence-test-summary.json" class="status pending">Pending</span></li>
+    <li>Candidate checksum: <span data-resource="candidate-evidence-SHA256SUMS.txt" class="status pending">Pending</span></li>
+    <li>Exact test mappings: <span data-resource="candidate-evidence-exact-test-mappings.csv" class="status pending">Pending</span></li>
+  </ul>
+
+    <p>Eight targeted developer manual checks passed
+    on 15 December 2026. These are developer observations,
+    not independent user acceptance.</p>
+    <p><span data-resource="candidate-evidence-manual-results.csv" class="status pending">Pending</span></p>
+</section>
+
+<section id="report-review">
+<h2>Assessment 2 report previews</h2>
+<p>Earlier review drafts, retained for traceability. These are not the approved submission; current report copies are published only after release approval. Evaluation findings and remaining licensing and acceptance limitations are explicitly recorded.</p>
+<table><thead><tr><th>Report</th><th>Review copy</th></tr></thead><tbody>
+<tr><td>Change report</td><td><span data-resource="review-Change2.pdf" class="status pending">Pending</span></td></tr>
+<tr><td>Implementation</td><td><span data-resource="review-Impl2.pdf" class="status pending">Pending</span></td></tr>
+<tr><td>Software testing</td><td><span data-resource="review-Test2.pdf" class="status pending">Pending</span></td></tr>
+<tr><td>User evaluation</td><td><span data-resource="review-Eval2.pdf" class="status pending">Pending</span></td></tr>
+<tr><td>Continuous integration</td><td><span data-resource="review-CI2.pdf" class="status pending">Pending</span></td></tr>
+<tr><td>Requirements</td><td><span data-resource="review-Req2.pdf" class="status pending">Pending</span></td></tr>
+<tr><td>Architecture</td><td><span data-resource="review-Arch2.pdf" class="status pending">Pending</span></td></tr>
+<tr><td>Method and planning</td><td><span data-resource="review-Plan2.pdf" class="status pending">Pending</span></td></tr>
+<tr><td>Risk assessment</td><td><span data-resource="review-Risk2.pdf" class="status pending">Pending</span></td></tr>
+</tbody></table>
+</section>
+
+<section id="final-candidate-acceptance">
+  <h2>Final Candidate Acceptance</h2>
+  <p>Version 1.7.4 | 16 December 2026</p>
+  <p>732 automated tests passed under Java 17.
+  Line coverage: 91.57%; branch coverage: 76.93% (16 December run; superseded by the 19 December checkpoint: 91.51% and 76.89%).</p>
+  <p>18/18 planned manual checks passed according to
+  developer self-report. Independent platform evidence
+  and remaining acceptance criteria are outstanding.</p>
+  <ul>
+    <li>Manual acceptance results: <span data-resource="candidate-evidence-final-manual-acceptance.csv" class="status pending">Pending</span></li>
+    <li>Manual acceptance summary: <span data-resource="candidate-evidence-final-manual-acceptance-summary.json" class="status pending">Pending</span></li>
+    <li>Acceptance review and limitations: <span data-resource="candidate-evidence-final-manual-acceptance-review.md" class="status pending">Pending</span></li>
+    <li>Java 17 regression summary: <span data-resource="candidate-evidence-java17-regression-summary.json" class="status pending">Pending</span></li>
+    <li>Platform CI evidence: <span data-resource="candidate-evidence-java17-platform-ci.json" class="status pending">Pending</span></li>
+    <li>Build and test CI evidence: <span data-resource="candidate-evidence-java17-build-ci.json" class="status pending">Pending</span></li>
+    <li>Website CI evidence: <span data-resource="candidate-evidence-java17-website-ci.json" class="status pending">Pending</span></li>
+  </ul>
+</section>
+</details>
 </main>
 
-
-
-
 <script src="goose-rain.js" defer></script>
+
+<section id="implementation-evidence">
+<h2>Implementation and assessment evidence</h2>
+<p>Supporting evidence for the A2 review candidate.
+Source classifications distinguish new files from inherited
+files; they do not establish exclusive individual authorship.</p>
+<ul>
+<li><a href="https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/docs/a2-final-delivery-review/docs/implementation/a2-source-index.csv">Source change index</a></li>
+<li><a href="https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/2c346cb55accfab022e01e441206ab895401f02b/docs/evidence/v1.7.4/final-acceptance/system-requirement-acceptance.csv">System requirement acceptance matrix</a></li>
+<li><a href="https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/docs/a2-final-delivery-review/docs/architecture/a2/module-map.csv">Architecture module map</a></li>
+<li><a href="https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/docs/a2-final-delivery-review/docs/licensing/dependency-replacement.md">Dependency replacement and licensing evidence</a></li>
+</ul>
+</section>
+
+<section id="licensing-evidence">
+<h2>Third-party licensing evidence</h2>
+<ul>
+<li><span data-resource="candidate-evidence-licensing-rebuild-summary.json" class="status pending">Pending</span></li>
+<li><span data-resource="candidate-evidence-licensing-rebuild-SHA256SUMS.txt" class="status pending">Pending</span></li>
+<li><span data-resource="candidate-evidence-author-confirmations.md" class="status pending">Pending</span></li>
+<li><span data-resource="candidate-evidence-dependency-replacement.md" class="status pending">Pending</span></li>
+</ul>
+<p>Team artwork authorship, upstream permissions and dependency replacement verification.</p>
+<ul>
+<li><a href="https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/docs/a2-final-delivery-review/docs/licensing/author-confirmations.md">Asset authorship and permissions</a></li>
+<li><a href="https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/docs/a2-final-delivery-review/docs/licensing/dependency-replacement.md">Dependency replacement verification</a></li>
+<li><a href="https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/docs/a2-final-delivery-review/docs/evidence/v1.7.4/licensing-rebuild">Candidate checksum and bundled licences</a></li>
+</ul>
+<p>Original goose artwork is team-confirmed. External Java dependency loading is verified. Raw asset redistribution and complete OpenAL source obligations remain under review.</p>
+</section>
+
+<section id="engineering-review-evidence">
+<h2>Engineering Review Evidence</h2>
+<p>Supporting evidence for development methodology,
+planning evolution and licensing review.</p>
+<ul>
+<li><a href="plan-evolution.html">Historical plan evolution</a></li>
+<li><a href="development-tools.html">Development tool licensing review</a></li>
+<li><a href="architecture-review.html">Architecture diagram review</a></li>
+</ul>
+</section>
+
 </body>
 </html>

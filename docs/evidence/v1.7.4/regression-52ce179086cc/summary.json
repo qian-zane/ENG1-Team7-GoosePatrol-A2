@@ -1,0 +1,38 @@
+{
+  "recorded_at": "2026-12-19T01:57:15.087042+00:00",
+  "version": "1.7.4",
+  "candidate_jar_sha256": "52ce179086ccc859dff5ae16beabbccec5535a95706f91e7b6bd83f734b65546",
+  "jar_bytes": 22662893,
+  "jar_content_fingerprint": "70698255f45e69f80b3048531552caa40240fc0b69b816b63e07379220fb673c",
+  "archive_integrity": "PASS",
+  "source_regression": {
+    "tests": 732,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "coverage_percent": {
+    "INSTRUCTION": 91.42,
+    "BRANCH": 76.89,
+    "LINE": 91.51,
+    "COMPLEXITY": 71.6,
+    "METHOD": 93.55,
+    "CLASS": 97.22
+  },
+  "historical_checksum_preserved": true,
+  "binary_equivalence_to_previous_candidate": "NOT ESTABLISHED",
+  "current_jar_manual_acceptance": "DEVELOPER_REPORTED_PASS",
+  "participant_binary_checksum": "NOT RECORDED",
+  "release_approval": "PENDING",
+  "manual_acceptance_confirmation_date": "2026-12-19",
+  "manual_acceptance_cases": 18,
+  "independent_runtime_verification": false,
+  "project_class_correspondence": "PASS",
+  "byte_identical_project_classes": 123,
+  "source_correspondence_evidence": "source-correspondence.json",
+  "asset_comparison_counts": {
+    "matched": 71,
+    "different": 0,
+    "missing": 0
+  }
+}

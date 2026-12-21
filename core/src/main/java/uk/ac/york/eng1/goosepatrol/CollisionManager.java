@@ -13,10 +13,20 @@ public class CollisionManager {
     private final float worldWidth;
     private final float worldHeight;
 
+    /**
+     * Returns the horizontal extent of the game world.
+     *
+     * @return world width
+     */
     public float getWorldWidth() {
         return worldWidth;
     }
 
+    /**
+     * Returns the vertical extent of the game world.
+     *
+     * @return world height
+     */
     public float getWorldHeight() {
         return worldHeight;
     }
@@ -66,6 +76,12 @@ public class CollisionManager {
         System.out.println("Collision areas loaded:" + collisionAreas.size);
     }
     //Receives the player's bounding rectangle and check if it intersects with any collision rectangle
+    /**
+     * Checks the supplied player bounds against collision geometry.
+     *
+     * @param playerBounds bounds to test
+     * @return whether a collision is detected
+     */
     public boolean collidesWith(Rectangle playerBounds){
         //Check every rectangle in the array one by one.
         for(Rectangle area:collisionAreas){

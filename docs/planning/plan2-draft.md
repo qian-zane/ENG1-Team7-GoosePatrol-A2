@@ -3,12 +3,34 @@
 ## 1. Development approach
 
 Team 7 adopts incremental development of the inherited
-Team N game. Requirements, implementation, integration,
+Team 2 game. Requirements, implementation, integration,
 verification and documentation are coordinated through
 GitHub Issues, milestones and pull requests.
 
 The approach preserves working inherited functionality
 while allowing changes to be reviewed and tested separately.
+
+## Method selection and practical limitations
+
+We compared four options [1][2]. A sequential (waterfall)
+lifecycle suits stable requirements but would have placed user
+evaluation after integration. Full Scrum assumes a stable team,
+a product owner and regular ceremonies. Kanban suits uneven
+availability but needs maintained WIP limits and a current board.
+Iterative, issue-based development with versioned increments was
+chosen as the closest fit to our constraints.
+
+A sequential lifecycle was less suitable because inherited
+behaviour and gameplay balance required repeated inspection.
+Iterative development enabled early integration and corrective
+feedback. Issue-based task tracking supported coordination
+without requiring an unsupported claim of formal Scrum adoption.
+
+Actual collaboration was uneven. PR43 and PR49 demonstrate
+contributions outside the principal integration stream.
+Pull request existence and successful CI checks do not establish
+independent human approval. Outstanding reviews therefore remain
+explicitly recorded rather than retrospectively marked complete.
 
 ## 2. Tools and responsibilities
 
@@ -29,7 +51,7 @@ documentation and evaluation evidence.
 
 ## 3. Original schedule and actual progress
 
-Progress snapshot: 8 December 2026.
+Historical milestone snapshot: 8 December 2026.
 
 | Milestone | Original target | Closed | Open |
 |---|---|---:|---:|
@@ -40,7 +62,7 @@ Progress snapshot: 8 December 2026.
 | M5 Final Deliverables | 8 Jan | 0 | 6 |
 | Total | | 10 | 15 |
 
-Official submission deadline: 11 January 2027.
+Official submission deadline: 11 January 2027, 12:00 UK time.
 
 M1 has exceeded its internal target. Requirements approval
 and architecture review remain open under issues #5 and #7.
@@ -49,7 +71,17 @@ Core implementation progressed ahead of the original
 schedule, with an integrated candidate available on
 4 December and subsequent improvements through 8 December.
 
-The issue closure rate is 40%. This measures tracked task
+A second snapshot taken on 21 December 2026 shows exactly the same
+counts (10 closed, 15 open) although user evaluation (#23), the
+persistent leaderboard (#15) and pause verification (#12) had
+progressed in the meantime. Issue tracking was not maintained
+after 8 December; progress was instead recorded in pull requests,
+dated development-history notes and the delivery checklist. This
+is a monitoring weakness: the issue board stopped reflecting
+actual progress, and the team should close or update these
+issues against their evidence before submission.
+
+The issue closure rate in the 8 December snapshot was 40%. This measures tracked task
 closure, not the percentage of software functionality
 implemented or assessment marks achieved.
 
@@ -62,10 +94,10 @@ during the practical sessions of 7-11 December.
 |---|---|---|
 | Integrated build review | 4-6 Dec | Candidate available |
 | Ethics and evaluation preparation | 4-6 Dec | Materials prepared; authorisation to confirm |
-| Initial user evaluation | 7-11 Dec | Results outstanding |
-| Evidence-driven improvements | 12-20 Dec | Planned |
-| Final integration and regression | 27 Dec | Planned |
-| Final reports and website | 8 Jan | Draft consolidation underway |
+| Initial user evaluation | 7-11 Dec | Four by 9 Dec; fifth on 14 Dec; seven by 18 Dec |
+| Evidence-driven improvements | 12-20 Dec | Supply correction released; candidate refinements verified |
+| Final integration and regression | 27 Dec | v1.7.4 candidate verified locally |
+| Final reports and website | 8 Jan | Nine report previews consolidated |
 | Official submission | 11 Jan | Outstanding |
 
 These internal targets remain subject to team coordination,
@@ -86,7 +118,7 @@ criteria are satisfied and supporting evidence is available.
 
 ## 6. Current development baseline
 
-The published evaluation baseline is v1.7.0. The v1.7.1 development candidate is maintained separately pending acceptance.
+The current published delivery-review baseline is v1.7.3. Earlier v1.7.0, v1.7.1 and v1.7.2 baselines are retained for historical comparison.
 
 PR55 introduced persistent local leaderboards following
 customer clarification. PR56 refined gameplay balance
@@ -97,7 +129,7 @@ PR58 simplified website navigation. PR59 updated CI
 configuration and traceability. PR60 reviewed asset
 provenance and dependency licence metadata.
 
-The v1.7.0 baseline passed 641 tests; the latest v1.7.1 candidate passed 723 local tests. Independent candidate evaluation remains pending.
+Historical baselines recorded 641 tests for v1.7.0 and 723 for v1.7.1. Both v1.7.2 and v1.7.3 passed 732 tests. Seven user questionnaires are recorded; final acceptance remains incomplete.
 Automated verification passed on Windows, macOS and Linux.
 Independent graphical and usability acceptance remain
 separate activities.
@@ -118,7 +150,7 @@ recorded before participant sessions.
 | #15 | Leaderboard acceptance |
 | #19, #20 | Gameplay balance and regression review |
 | #22 | Outstanding licensing obligations |
-| #23 | Independent user evaluation |
+| #23 | User evaluation: seven sessions completed 9-18 December; issue not yet updated |
 | #24-#29 | Final reports and submission preparation |
 
 The evaluation candidate should remain stable during
@@ -134,7 +166,14 @@ package verification.
 - [Project issues](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/issues)
 - [Project milestones](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/milestones)
 - [Pull request history](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/pulls?q=is%3Apr+is%3Aclosed)
-- [Development records](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/main/docs/planning/development-history)
+- [Development records](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/tree/52b5ef0fdf58fdb242ee8846e73a2d368ed1f1e0/docs/planning/development-history)
+
+## Historical plan evolution
+
+Dated repository revisions provide evidence of changing
+integration, verification and delivery priorities.
+The retrospective index is maintained in
+docs/planning/plan-evolution.md.
 
 ## 9. Delivery dependencies
 
@@ -145,12 +184,11 @@ changes, followed by regression testing and final report updates.
 Licensing review and team approval must be completed before
 the submission package is finalised.
 
-## 10 December 2026 — Weather candidate checkpoint
+## 10 December 2026 — Weather release checkpoint
 
 Implemented and locally verified v1.7.2 dynamic weather.
 The previous evaluation baseline remains preserved.
-Candidate packaging, website integration, CI review and
-independent evaluation are tracked separately.
+Packaging, release publication, automated verification and website deployment are complete for v1.7.2. Independent acceptance and final delivery remain outstanding.
 
 ## Consolidated v1.7.2 verification
 
@@ -163,6 +201,60 @@ Repository issue snapshot, 10 December 2026:
 These figures cover repository issues and are not
 directly equivalent to the earlier milestone-only snapshot.
 
-The v1.7.2 candidate is packaged and documented.
+The v1.7.2 preview is published, documented and deployed.
 Remaining work concerns independent evaluation,
 licensing, team review and final delivery.
+
+## Final acceptance and delivery planning
+
+Remaining work prioritises mandatory functionality,
+regression verification, runtime stability, independent
+evaluation, licensing and deliverable consistency.
+
+Significant corrections require an identified owner, review,
+verification evidence and an updated issue status.
+The team should agree an internal completion date before
+the holiday where practical, retaining contingency time
+before the formal submission deadline.
+
+Final ownership and completion dates require team confirmation.
+
+
+## 14 December 2026 release checkpoint
+
+PR74 merged and v1.7.3 was deployed. All 732 automated tests
+passed. Five questionnaires formed the earlier checkpoint; two additional v1.7.4 sessions on 18 December brought the total to seven. Final acceptance, licensing, runtime checks
+and team approval remain outstanding.
+
+## 15 December 2026 — Candidate delivery checkpoint
+
+Candidate v1.7.4 passed 732 automated tests and eight
+developer manual checks, with 91.53% line coverage and
+76.82% branch coverage. Nine report previews, six
+presentation slides and 75 registered assets are available.
+Website packaging passed all six regression tests.
+
+The published v1.7.3 baseline remains available.
+Remaining dependencies include evaluation compliance confirmation, licensing clearance, interactive platform
+acceptance and final team approval. These are not treated
+as completed merely because development has progressed.
+
+
+## 16 December 2026 — Java 17 verification
+
+The subsequent candidate review recorded 732 passing tests,
+91.57% line coverage and 76.93% branch coverage.
+Eighteen developer-reported manual cases passed.
+Independent acceptance and licensing clearance remain open.
+
+## 21 December 2026 — v1.7.4 release
+
+The audited reports were agreed and v1.7.4 was published as a
+GitHub release from commit b325f4b after five CI checks passed.
+Merging to `main`, live-site verification and submission remain.
+
+## References
+
+1. I. Sommerville, Software Engineering, 10th ed. Harlow: Pearson, 2016, ch. 2-3 (software processes; agile software development).
+2. K. Schwaber and J. Sutherland, The Scrum Guide, November 2020. https://scrumguides.org/scrum-guide.html
+3. Team 2, Plan1: Method Selection and Planning, ENG1 Assessment 1. https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/docs/Plan1.pdf

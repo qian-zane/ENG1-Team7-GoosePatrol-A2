@@ -34,20 +34,20 @@ FR_START_PAUSED,Start each session paused until the player is ready.,Must,Yes,Re
 FR_PAUSE_KEY,Provide a pause control that freezes gameplay and its timer.,Must,Yes,Verify
 FR_TIMER,Display a five-minute countdown.,Must,Yes,Retain
 FR_COUNTERS,Display the number of items used and events triggered.,Must,Yes,Retain
-FR_START_INVENTORY,Provide at least five initial item types under the proposed A2 extension.,Must,Yes,Extend
+FR_START_INVENTORY,Provide at least five initial item types.,Must,Yes,Extend
 FR_SINGLE_TARGET,Provide an item that satisfies one goose.,Must,Yes,Retain
 FR_MULTI_TARGET,Provide an item that satisfies multiple geese.,Must,Yes,Retain
 FR_ENEMY,Simulate hungry geese approaching the player for food.,Must,Yes,Retain
 FR_WAVES,Provide a predetermined number of goose waves.,Must,Yes,Retain
 FR_WAVE_COMPLETE,Detect when all geese in a wave are satisfied.,Must,Yes,Verify
 FR_JUDGEMENT,Display victory when the objective is met or defeat when time expires; early composure-based defeat requires review.,Must,Yes,Extend
-FR_EVENTS,Provide at least five distinct hidden events under the proposed A2 extension.,Must,Yes,Extend
+FR_EVENTS,Provide at least five distinct hidden events.,Must,Yes,Extend
 FR_EVENT_EFFECT,Provide beneficial and adverse hidden-event effects.,Must,Yes,Extend
 FR_EVENT_HINT,Allow hints without revealing the event effect.,Should,No,Review
 FR_CAMPUS_MAP,Provide a map resembling Campus East.,Must,Yes,Review
 FR_POCKET_MAP,Display a mini-map.,Should,No,Review
 FR_REPLAY,Allow another game after a win or loss.,Should,No,Verify
-FR_PICKUP_ITEMS,"Provide randomly spawned collectible items, including at least five additional types under the proposed A2 extension.",Must,No,Implement
+FR_PICKUP_ITEMS,"Provide randomly spawned collectible items, including at least five additional types.",Must,No,Implement
 FR_SCORE,"Calculate a score using remaining time, item use and event management.",Must,No,Implement
 FR_LEVELS,Provide selectable difficulty levels.,Should,No,Review
 FR_GOOSE_VAR,"Vary goose speed, hunger, size and resistance.",Should,No,Review
@@ -73,5 +73,5 @@ QR_NO_HARM,Ensure no animation depicts injury to any character.,Must,Yes,Verify
 QR_EXTENSIBLE,"Support new items, events and goose types; adding an item should require only one new class.",Must,Yes,Review
 QR_DOCUMENTATION,"Document classes and methods using Javadoc, with class headers for all classes.",Must,Yes,Review
 QR_BONUS_SCORE,"Reward effective item and event use, combinations, early completion and wave clearance.",Could,No,Review
-FR_ACHIEVEMENTS,Detect defined achievements and apply specified score adjustments.,Must,N/A,Proposed
+FR_ACHIEVEMENTS,Detect defined achievements and apply specified score adjustments.,Must,N/A,Implement
 FR_LEADERBOARD,"Display the five highest scores and player-selected names, subject to privacy clarification.",Must,N/A,Implement per CD01

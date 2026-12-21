@@ -1,0 +1,71 @@
+
+===== Arch2-preview.pdf =====
+Body pages: 5
+Page 1: 253 characters, 0 clickable links
+Page 2: 2817 characters, 0 clickable links
+Page 3: 3004 characters, 5 clickable links
+Page 4: 72 characters, 0 clickable links
+REVIEW: sparse page or diagram page
+Page 5: 56 characters, 0 clickable links
+REVIEW: sparse page or diagram page
+Page 6: 55 characters, 0 clickable links
+REVIEW: sparse page or diagram page
+
+===== CI2-preview.pdf =====
+Body pages: 1
+Page 1: 251 characters, 0 clickable links
+Page 2: 2150 characters, 5 clickable links
+
+===== Change2-preview.pdf =====
+Body pages: 4
+Page 1: 255 characters, 0 clickable links
+Page 2: 2341 characters, 6 clickable links
+Page 3: 2880 characters, 4 clickable links
+Page 4: 2913 characters, 10 clickable links
+Page 5: 1514 characters, 2 clickable links
+
+===== Eval2-preview.pdf =====
+Body pages: 1
+Page 1: 253 characters, 0 clickable links
+Page 2: 2410 characters, 2 clickable links
+
+===== Impl2-preview.pdf =====
+Body pages: 1
+Page 1: 253 characters, 0 clickable links
+Page 2: 1945 characters, 4 clickable links
+
+===== Plan2-preview.pdf =====
+Body pages: 3
+Page 1: 253 characters, 0 clickable links
+Page 2: 2327 characters, 0 clickable links
+Page 3: 2697 characters, 4 clickable links
+Page 4: 857 characters, 0 clickable links
+
+===== Req2-preview.pdf =====
+Body pages: 6
+Page 1: 252 characters, 0 clickable links
+Page 2: 878 characters, 0 clickable links
+Page 3: 2304 characters, 0 clickable links
+Page 4: 150 characters, 0 clickable links
+REVIEW: sparse page or diagram page
+Page 5: 2562 characters, 0 clickable links
+Page 6: 2581 characters, 0 clickable links
+Page 7: 1220 characters, 5 clickable links
+
+===== Risk2-preview.pdf =====
+Body pages: 6
+Page 1: 253 characters, 0 clickable links
+Page 2: 2356 characters, 3 clickable links
+Page 3: 2012 characters, 0 clickable links
+Page 4: 1805 characters, 0 clickable links
+Page 5: 1915 characters, 0 clickable links
+Page 6: 2057 characters, 0 clickable links
+Page 7: 1116 characters, 0 clickable links
+
+===== Test2-preview.pdf =====
+Body pages: 2
+Page 1: 253 characters, 0 clickable links
+Page 2: 2331 characters, 0 clickable links
+Page 3: 1989 characters, 5 clickable links
+
+PDF structural audit completed.

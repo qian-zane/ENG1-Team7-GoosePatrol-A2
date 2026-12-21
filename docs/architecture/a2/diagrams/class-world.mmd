@@ -1,0 +1,16 @@
+classDiagram
+    direction LR
+    GameScreen *-- SupplyStation
+    GameScreen *-- MapManager
+    GameScreen *-- GooseWaveManager
+    MapManager *-- CollisionManager
+    MapManager ..> SpawnPositionFinder
+    GooseWaveManager o-- Geese
+    Feedable <|.. Geese
+    GameScreen *-- GardenArena
+    GameScreen *-- SecretGardenChallenge
+    GameScreen *-- CampusEventZones
+    GameScreen *-- PersistentWeather
+    GardenArena --> SecretGardenChallenge
+    GardenArena --> GameTimer
+    GardenArena --> Inventory

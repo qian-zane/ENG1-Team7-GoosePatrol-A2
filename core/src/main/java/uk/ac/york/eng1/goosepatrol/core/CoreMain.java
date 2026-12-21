@@ -20,10 +20,20 @@ public class CoreMain extends Game {
 
     private Difficulty difficulty = Difficulty.NORMAL;
 
+    /**
+     * Returns the currently selected gameplay difficulty.
+     *
+     * @return current difficulty
+     */
     public Difficulty getDifficulty() {
         return difficulty;
     }
 
+    /**
+     * Updates the difficulty selected for gameplay.
+     *
+     * @param difficulty selected difficulty
+     */
     public void setDifficulty(Difficulty difficulty) {
         this.difficulty = java.util.Objects.requireNonNull(difficulty);
     }
@@ -127,18 +137,30 @@ public class CoreMain extends Game {
         return leaderboards.get(difficulty);
     }
 
+    /**
+     * Opens the difficulty selection screen.
+     */
     public void showDifficultyMenu() {
         switchScreen(new MainMenuScreen(this, true));
     }
 
+    /**
+     * Transitions to the main menu.
+     */
     public void showMainMenu() {
         switchScreen(new MainMenuScreen(this));
     }
 
+    /**
+     * Starts the introductory training round.
+     */
     public void startTutorial() {
         switchScreen(new GameScreen(this, true));
     }
 
+    /**
+     * Starts a new gameplay round.
+     */
     public void startNewGame() {
         //Calls switchScreen method to the starting (pause) screen
         switchScreen(new GameScreen(this));

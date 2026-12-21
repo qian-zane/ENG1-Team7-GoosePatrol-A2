@@ -73,5 +73,5 @@ QR_NO_HARM,Must,Yes,Verify
 QR_EXTENSIBLE,Must,Yes,Review
 QR_DOCUMENTATION,Must,Yes,Review
 QR_BONUS_SCORE,Could,No,Review
-FR_ACHIEVEMENTS,Must,N/A,Proposed
+FR_ACHIEVEMENTS,Must,N/A,Implement
 FR_LEADERBOARD,Must,N/A,Implement per CD01

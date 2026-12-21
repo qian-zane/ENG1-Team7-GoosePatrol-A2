@@ -1,0 +1,8 @@
+Participant,Date,Version,Consent recorded,Difficulty,Recorded attempt,Outcome
+P01,2026-12-09,1.7.2,Yes,Normal,2,Win
+P02,2026-12-09,1.7.2,Yes,Easy,1,Win
+P03,2026-12-09,1.7.2,Yes,Easy,3,Win
+P04,2026-12-09,1.7.2,Yes,Easy,1,Win
+P05,2026-12-14,1.7.3,Yes,Normal,2,Loss
+P06,2026-12-18,1.7.4,Yes,Easy,1,Win
+P07,2026-12-18,1.7.4,Yes,Hard,1,Loss

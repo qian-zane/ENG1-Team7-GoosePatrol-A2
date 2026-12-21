@@ -30,6 +30,11 @@ public final class AudioSettings {
         return soundVolume;
     }
 
+    /**
+     * Reports whether audio is currently muted.
+     *
+     * @return current mute state
+     */
     public boolean isMuted() {
         return muted;
     }
@@ -38,10 +43,20 @@ public final class AudioSettings {
         muted = !muted;
     }
 
+    /**
+     * Returns the effective music volume.
+     *
+     * @return music volume after mute handling
+     */
     public float effectiveMusicVolume() {
         return muted ? 0f : musicVolume;
     }
 
+    /**
+     * Returns the effective sound-effects volume.
+     *
+     * @return sound volume after mute handling
+     */
     public float effectiveSoundVolume() {
         return muted ? 0f : soundVolume;
     }

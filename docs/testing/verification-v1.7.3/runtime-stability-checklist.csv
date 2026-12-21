@@ -1,0 +1,15 @@
+Test ID,Test,Expected result,Status,Revision,Environment,Actual result,Evidence,Tester,Date
+ST01,Complete Easy round,Expected outcome and score recorded,NOT RUN,,,,,,
+ST02,Complete Normal round,Expected outcome and score recorded,NOT RUN,,,,,,
+ST03,Complete Hard round,Expected outcome and score recorded,NOT RUN,,,,,,
+ST04,Continuous gameplay for 30 minutes,No crash or unexpected termination,PARTIAL,v1.7.3,macOS arm64; Temurin Java 21.0.13,317 seconds; normal exit; 30-minute target outstanding,docs/evidence/v1.7.3/runtime/macos-runtime-review.md,,2026-12-15
+ST05,Restart game ten times,Fresh state and no persistent unintended effects,NOT RUN,,,,,,
+ST06,Repeated screen transitions,No crash or corrupted game state,NOT RUN,,,,,,
+ST07,Monitor JVM memory across rounds,No unexplained sustained memory growth,PARTIAL,v1.7.3,macOS arm64; Temurin Java 21.0.13,Repeated heap recovery; RSS stabilised during short observation,docs/evidence/v1.7.3/runtime/macos-runtime-review.md,,2026-12-15
+ST08,Observe FPS in demanding scenes,Reasonable playable frame rate,NOT RUN,,,,,,
+ST09,Weather and hidden events,Correct activation and recovery,NOT RUN,,,,,,
+ST10,Leaderboard persistence,Scores retained after application restart,NOT RUN,,,,,,
+ST11,Resource lifecycle review,Owned resources released appropriately,NOT RUN,,,,,,
+ST12,Windows packaged JAR,Launch and gameplay verified,NOT RUN,,,,,,
+ST13,macOS packaged JAR,Launch and gameplay verified,PARTIAL,v1.7.3,macOS arm64; Temurin Java 21.0.13,Verified JAR launched and exited normally; Java 17 check outstanding,docs/evidence/v1.7.3/runtime/macos-runtime-review.md,,2026-12-15
+ST14,Linux packaged JAR,Launch and gameplay verified,NOT RUN,,,,,,

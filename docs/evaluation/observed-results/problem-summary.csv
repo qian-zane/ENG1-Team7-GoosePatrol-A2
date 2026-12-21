@@ -1,0 +1,10 @@
+Participant,Version,Feedback,Participant maximum severity,Problem reported,Interpretation
+P01,1.7.2,Health indication unclear,1,Yes,Participant report
+P02,1.7.2,Map obscures supply; reload duration concern,2,Yes,Combined report; maximum severity
+P02,1.7.2,Trackpad aiming difficulty,,Yes,No separate severity recorded
+P03,1.7.2,No specific problem described,0,Yes,Response inconsistent with severity
+P04,1.7.2,Minimap obscures supply,3,Yes,Participant report
+P05,1.7.3,Simpler control instructions suggested,0,No,Improvement suggestion
+P06,1.7.4,Increase difficulty,0,No,Balance suggestion
+P07,1.7.4,Clarify Map = Tab tutorial instruction,0,No,Improvement suggestion
+P07,1.7.4,Explain overall objective more clearly,0,No,Improvement suggestion

@@ -1,0 +1,29 @@
+Goose Patrol - Additional third-party notices
+
+FreeType 2.13.3
+Portions of this software are copyright (c) The FreeType
+Project (www.freetype.org). All rights reserved.
+Licence: FreeType Licence (FreeType-FTL.txt).
+Source revision:
+42608f77f20749dd6ddc9e0536788eaad70ea4b5
+https://github.com/freetype/freetype/tree/42608f77f20749dd6ddc9e0536788eaad70ea4b5
+
+OpenAL Soft
+Distributed through LWJGL 3.4.3.
+See OpenAL-Soft-LGPL.txt.
+https://github.com/kcat/openal-soft
+
+JLayer 1.0.1-gdx and JOrbis 0.0.17
+LGPL-licensed dependencies.
+Source archives are retained in the project repository:
+docs/licensing/dependency-sources/
+
+Repository:
+https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2
+
+The project does not intend to restrict rights granted
+by applicable third-party licences, including modification
+and reverse engineering for debugging such modifications.
+
+Exact OpenAL native source correspondence and practical
+LGPL replacement and relinking procedures remain under review.

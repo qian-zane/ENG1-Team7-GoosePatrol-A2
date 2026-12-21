@@ -1,0 +1,50 @@
+[
+  {
+    "original": "goose-patrol_2026-12-15_20-37-29-924.png",
+    "published": "01-main-menu.png",
+    "version": "1.7.3",
+    "transformation": "Vertical flip only",
+    "original_sha256": "39f081c2eaee3a4d5a295204f86a2072939ad80723849d9f3f0dee521a49b026",
+    "published_sha256": "1a5a6c2195b049fcbb00a2ad7c8f07a39fcbb8a230f0dacce35ed31727024cee"
+  },
+  {
+    "original": "goose-patrol_2026-12-15_20-37-35-505.png",
+    "published": "02-tutorial-movement.png",
+    "version": "1.7.3",
+    "transformation": "Vertical flip only",
+    "original_sha256": "9dd7a75bff5639ccda503049edd57695b63679d6188b34001771b47353201a6d",
+    "published_sha256": "84cf1ef36e2a8d2c8fbafb5ba1151923776f9043579d172d116d7c29eb9e181b"
+  },
+  {
+    "original": "goose-patrol_2026-12-15_20-37-46-325.png",
+    "published": "03-tutorial-resupply.png",
+    "version": "1.7.3",
+    "transformation": "Vertical flip only",
+    "original_sha256": "7ec6e8865816a5767b74b44aa9f8a3c67e5bf240ebc0ba27387f1fb90809de66",
+    "published_sha256": "b651fdcbef263219d5df9e898d7f404de5b7d1cd94c6484b1550673f243efd79"
+  },
+  {
+    "original": "goose-patrol_2026-12-15_20-38-10-030.png",
+    "published": "04-secret-garden.png",
+    "version": "1.7.3",
+    "transformation": "Vertical flip only",
+    "original_sha256": "3f2226efd9501dcee2d4819a542af26a9ddc39251e9acf91593041c1ded127f4",
+    "published_sha256": "61097757a9b01c2e479015d8a0e8569b153767f574d7541c5de4b8abf5c504f2"
+  },
+  {
+    "original": "goose-patrol_2026-12-15_20-38-20-639.png",
+    "published": "05-campus-event.png",
+    "version": "1.7.3",
+    "transformation": "Vertical flip only",
+    "original_sha256": "2e04721f0e6da10b479747c7672fc264093994f15d149c43e4cc633f62285009",
+    "published_sha256": "783c1cbb31744c88ee290b03a8a200a374c5114140fd47a867b43bc58e9829f9"
+  },
+  {
+    "original": "goose-patrol_2026-12-15_20-38-53-829.png",
+    "published": "06-victory-leaderboard.png",
+    "version": "1.7.3",
+    "transformation": "Vertical flip only",
+    "original_sha256": "ef35b405f210da849d498f8be8e513ca725dc2b4b81c1418d880508d1e82775e",
+    "published_sha256": "bca8f863b32444f662dae15ebe767652be373d641b891d72f267837305c5b82f"
+  }
+]

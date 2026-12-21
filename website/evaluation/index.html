@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>User Evaluation | Goose Patrol</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f9;color:#172b26;
+font:16px/1.65 system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:32px 20px}
+header{background:#163d32;color:white;padding:32px;
+border-radius:16px}
+h1{font-size:2.2rem;margin:8px 0}
+h2{margin-top:32px}
+a{color:#17644e}
+header a{color:#d1fae5}
+.stats,.charts{display:grid;gap:16px;
+grid-template-columns:repeat(2,minmax(0,1fr))}
+.stat,.metric,section{background:white;border-radius:12px;
+padding:20px;border:1px solid #dce5e0}
+.stat b{display:block;font-size:2rem;color:#17644e}
+.track{background:#e2e8f0;height:12px;border-radius:8px;
+overflow:hidden;margin-top:8px}
+.earlier{background:#64748b;height:100%}
+.later{background:#16836a;height:100%}
+small{color:#475569}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:12px;border-bottom:1px solid #ddd}
+th{background:#e6eee9}
+.table-wrap{overflow-x:auto}
+section{margin-top:20px}
+@media(max-width:650px){
+.stats,.charts{grid-template-columns:1fr}
+h1{font-size:1.7rem}
+}
+</style>
+</head>
+<body><main>
+<header>
+<a href="../index.html">Back to Goose Patrol</a>
+<h1>User Evaluation</h1>
+<p>Assessment 2 | Observed gameplay and participant feedback</p>
+</header>
+<h2>Evaluation overview</h2>
+<div class="stats">
+<div class="stat"><b>7</b>Completed questionnaires</div>
+<div class="stat"><b>7/7</b>Recorded consent confirmations</div>
+<div class="stat"><b>4.71/5</b>Mean enjoyment</div>
+<div class="stat"><b>5/7</b>Recorded victories</div>
+</div>
+<h2>Comparison across versions</h2>
+<p>Earlier cohort: five participants using v1.7.2 or v1.7.3.
+Later cohort: two participants using v1.7.4.</p>
+<div class="charts">
+    <div class="metric">
+      <strong>Objectives</strong>
+      <div class="track">
+        <div class="earlier" style="width:88.0%"></div>
+      </div>
+      <small>Earlier: 4.4/5</small>
+      <div class="track">
+        <div class="later" style="width:90.0%"></div>
+      </div>
+      <small>v1.7.4: 4.5/5</small>
+    </div>
+
+    <div class="metric">
+      <strong>Controls</strong>
+      <div class="track">
+        <div class="earlier" style="width:68.0%"></div>
+      </div>
+      <small>Earlier: 3.4/5</small>
+      <div class="track">
+        <div class="later" style="width:100.0%"></div>
+      </div>
+      <small>v1.7.4: 5.0/5</small>
+    </div>
+
+    <div class="metric">
+      <strong>Inventory</strong>
+      <div class="track">
+        <div class="earlier" style="width:76.0%"></div>
+      </div>
+      <small>Earlier: 3.8/5</small>
+      <div class="track">
+        <div class="later" style="width:90.0%"></div>
+      </div>
+      <small>v1.7.4: 4.5/5</small>
+    </div>
+
+    <div class="metric">
+      <strong>Screen information</strong>
+      <div class="track">
+        <div class="earlier" style="width:76.0%"></div>
+      </div>
+      <small>Earlier: 3.8/5</small>
+      <div class="track">
+        <div class="later" style="width:70.0%"></div>
+      </div>
+      <small>v1.7.4: 3.5/5</small>
+    </div>
+
+    <div class="metric">
+      <strong>Goose warnings</strong>
+      <div class="track">
+        <div class="earlier" style="width:88.0%"></div>
+      </div>
+      <small>Earlier: 4.4/5</small>
+      <div class="track">
+        <div class="later" style="width:100.0%"></div>
+      </div>
+      <small>v1.7.4: 5.0/5</small>
+    </div>
+
+    <div class="metric">
+      <strong>Item and event effects</strong>
+      <div class="track">
+        <div class="earlier" style="width:60.0%"></div>
+      </div>
+      <small>Earlier: 3.0/5</small>
+      <div class="track">
+        <div class="later" style="width:80.0%"></div>
+      </div>
+      <small>v1.7.4: 4.0/5</small>
+    </div>
+
+    <div class="metric">
+      <strong>Menus and pause</strong>
+      <div class="track">
+        <div class="earlier" style="width:84.0%"></div>
+      </div>
+      <small>Earlier: 4.2/5</small>
+      <div class="track">
+        <div class="later" style="width:90.0%"></div>
+      </div>
+      <small>v1.7.4: 4.5/5</small>
+    </div>
+
+    <div class="metric">
+      <strong>Enjoyment</strong>
+      <div class="track">
+        <div class="earlier" style="width:92.0%"></div>
+      </div>
+      <small>Earlier: 4.6/5</small>
+      <div class="track">
+        <div class="later" style="width:100.0%"></div>
+      </div>
+      <small>v1.7.4: 5.0/5</small>
+    </div>
+    </div>
+<h2>Participant feedback and severity</h2>
+<section class="table-wrap">
+<table>
+<thead><tr><th>Report</th><th>Feedback</th>
+<th>Severity</th><th>Interpretation</th></tr></thead>
+<tbody><tr><td>Anonymous feedback</td><td>Health indication unclear</td><td>1</td><td>Participant report</td></tr><tr><td>Anonymous feedback</td><td>Map obscures supply; reload duration concern</td><td>2</td><td>Combined report; maximum severity</td></tr><tr><td>Anonymous feedback</td><td>Trackpad aiming difficulty</td><td>Not separately rated</td><td>No separate severity recorded</td></tr><tr><td>Anonymous feedback</td><td>No specific problem described</td><td>0</td><td>Response inconsistent with severity</td></tr><tr><td>Anonymous feedback</td><td>Minimap obscures supply</td><td>3</td><td>Participant report</td></tr><tr><td>Anonymous feedback</td><td>Simpler control instructions suggested</td><td>0</td><td>Improvement suggestion</td></tr><tr><td>Anonymous feedback</td><td>Increase difficulty</td><td>0</td><td>Balance suggestion</td></tr><tr><td>Anonymous feedback</td><td>Clarify Map = Tab tutorial instruction</td><td>0</td><td>Improvement suggestion</td></tr><tr><td>Anonymous feedback</td><td>Explain overall objective more clearly</td><td>0</td><td>Improvement suggestion</td></tr></tbody>
+</table>
+</section>
+<section>
+<h2>From feedback to implementation</h2>
+<p>Two participants reported supply obstruction.
+The supply-location logic and label placement were revised in
+<a href="https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/commit/0f0dac7">
+commit 0f0dac7</a>.
+Neither later participant reported the same obstruction.</p>
+<p>Later feedback identifies tutorial clarity and difficulty
+balancing as remaining improvement opportunities.</p>
+</section>
+<section>
+<h2>Interpretation and limitations</h2>
+<p>These are descriptive comparisons between different
+participants, not a controlled experiment. Task-level timings,
+errors and assistance were not recorded. Participant maximum
+severity must not be confused with observer ratings.
+All seven participants came from other ENG1 teams. Individual team-member participation was not uniform.</p>
+</section>
+<section>
+<h2>Anonymised evidence downloads</h2>
+<ul><li></li><li><a href="questionnaire-summary.csv">questionnaire-summary.csv</a></li><li></li><li></li><li></li><li><a href="limitations.md">limitations.md</a></li></ul>
+<p>Raw questionnaires and consent documentation are not published.</p>
+</section>
+</main>
+<section id="evaluation-privacy-confirmation">
+<h2>Recruitment, consent and privacy</h2>
+<p>All seven participants were recruited from other ENG1
+project teams. Seven electronic informed-consent responses
+were verified. Actual evaluator and observer participation
+was recorded, although not every development-team member
+participated.</p>
+<p>Identifiable consent records are retained privately.
+Public reporting focuses on anonymous aggregate findings.
+The small sample and incomplete task-level measurements
+limit the conclusions that can be drawn.</p>
+</section>
+</body></html>

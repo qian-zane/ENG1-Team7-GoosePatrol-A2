@@ -1,8 +1,10 @@
 # Publishes the website/ folder to GitHub Pages:
 # https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/
 # Runs when the website, a deliverable or the game changes on main, or by hand from the Actions tab.
-# The PDFs are copied from docs/ and the game JAR is built from the code at build time,
-# so the site always offers the latest version and nothing is stored twice.
+# The PDFs are copied from docs/. Tests and the JAR are built from source as a check;
+# for released versions (1.7.3, and 1.7.4 once approved) the published JAR is then
+# replaced by the pinned GitHub release artifact after a SHA256 comparison, so the
+# website and release downloads are byte-identical.
 name: Deploy website
 
 on:
@@ -78,6 +80,23 @@ jobs:
             cp "$RELEASE_DIR/GoosePatrol-1.7.3.jar" lwjgl3/build/libs/GoosePatrol-1.7.3.jar
             rm -rf "$RELEASE_DIR"
           fi
+      - name: Use approved v1.7.4 release artifact
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(sed -n 's/^projectVersion=//p' gradle.properties | tr -d '\r')
+          if [ "$VERSION" = "1.7.4" ]; then
+            python3 -c 'import json; d=json.load(open("docs/assessment2/release-candidate.json")); assert d["status"] == "APPROVED", "Release approval required"; assert d["version"] == "1.7.4"'
+            RELEASE_DIR=$(mktemp -d)
+            trap 'rm -rf "$RELEASE_DIR"' EXIT
+            gh release download v1.7.4 \
+              --pattern GoosePatrol-1.7.4.jar \
+              --dir "$RELEASE_DIR"
+            echo "52ce179086ccc859dff5ae16beabbccec5535a95706f91e7b6bd83f734b65546  $RELEASE_DIR/GoosePatrol-1.7.4.jar" | sha256sum -c -
+            cp "$RELEASE_DIR/GoosePatrol-1.7.4.jar" lwjgl3/build/libs/GoosePatrol-1.7.4.jar
+          fi
+
       - name: Put the website and the deliverables together
         run: |
           python3 tools/build_site.py

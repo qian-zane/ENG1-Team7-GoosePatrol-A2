@@ -7,14 +7,16 @@ audio/lose.wav
 audio/wave.wav
 audio/win.wav
 font/font.ttf
-libgdx.png
 licenses/Apache-2.0.txt
+licenses/FreeType-FTL.txt
 licenses/GLFW-zlib.txt
 licenses/LGPL-2.0.txt
 licenses/LGPL-2.1.txt
 licenses/LWJGL-BSD-3-Clause.txt
 licenses/OFL-1.1.txt
+licenses/OpenAL-Soft-LGPL.txt
 licenses/Ranitaya-CC-BY-4.0.txt
+licenses/THIRD-PARTY-NOTICES.txt
 licenses/jemalloc-BSD-2-Clause.txt
 licenses/stb-MIT-or-Unlicense.txt
 maps/.gitkeep

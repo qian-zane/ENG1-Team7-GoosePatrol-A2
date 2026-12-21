@@ -406,6 +406,7 @@ th {
   }
 }
 
+
 /* Compact gameplay gallery */
 
 #gameplay-gallery-toggle {
@@ -459,4 +460,22 @@ th {
     #gameplay-gallery {
         grid-template-columns: 1fr;
     }
+}
+
+/* Superseded evidence, collapsed so current evidence reads first */
+#historical-evidence {
+    border: 1px solid #bdcdbb;
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin: 28px 0;
+}
+
+#historical-evidence > summary {
+    cursor: pointer;
+    font-weight: 700;
+    padding: 8px 0;
+}
+
+#historical-evidence h2 {
+    font-size: 1.15rem;
 }

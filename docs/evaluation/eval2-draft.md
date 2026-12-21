@@ -1,86 +1,51 @@
-# Assessment 2 User Evaluation
+# User Evaluation Report
 
-Project: Goose Patrol
+## 5a. Evaluation method and justification
 
-Team: Team 7 (Nuketown)
+**Purpose.** The evaluation asked whether first-time players can understand the objective, use the controls and items, read on-screen information and enjoy a round. These properties relate to UR_NEWBIE, QR_NEWBIE, QR_WINNABLE and QR_ACCESS_CUES, and automated testing cannot assess them.
 
-Evaluation baseline: v1.7.0; verify against each participant record.
+**Participants and sessions.** Seven students from other ENG1 teams took part, meeting the paper's requirement of one user per team member for a seven-person team. Seven electronic informed-consent responses are recorded. Sessions were held on 9 December (P01-P04, v1.7.2), 14 December (P05, v1.7.3) and 18 December 2026 (P06-P07, v1.7.4). No participant had played Goose Patrol before. Self-reported gaming frequency ranged from occasional to daily. Two evaluators and three observers ran the sessions. Not every team member took part in running them.
 
-Status: Independent evaluation outstanding.
+**Method.** Each session combined observed, task-based play with a short post-session questionnaire. Observation shows where players actually struggle; the questionnaire captures how they experienced it. Using both avoids relying on either opinion or developer interpretation alone. The protocol listed ten tasks (UE01-UE10, from starting on Easy to submitting a nickname). The questionnaire contained eight five-point ratings (objectives, controls, inventory, screen information, goose warnings, item and event effects, menus and pause, enjoyment), open questions, and the participant's own severity rating for their most significant problem on a 0-4 scale (0 = not a problem, 4 = usability catastrophe) adapted from Nielsen [1]. Observer notes were kept separately, because an observer's view is not a participant rating.
 
-## Evaluation objectives
+**Why this design.** With a small sample, the aim is to discover problems, not to measure statistically. Small formative tests find many of the most frequent problems [2]. A standardised questionnaire such as SUS would allow comparison with other systems, but it does not ask about game-specific elements such as goose warnings or item effects, so we wrote targeted items instead.
 
-The evaluation investigates learnability, gameplay clarity,
-difficulty, accessibility and interaction problems that
-automated regression tests cannot establish.
+**Limitations.** (1) The sample is a convenience sample of computing students, likely more experienced with games than the general target audience. (2) Participants played different versions and chose different difficulties (four Easy, two Normal, one Hard), so the two later sessions cannot show that a change caused an improvement. (3) Task-level completion, errors, assistance and timings were planned but not reliably recorded. Spreadsheet durations were ambiguous and are excluded, and scores are missing for P05-P07. (4) The exact executable checksum used in each session was not recorded; only the version number. (5) Ratings are ordinal, so means are used only for description. Only anonymised summaries are published; consent records and raw questionnaires remain private.
 
-Particular attention is given to QR_NEWBIE, QR_WINNABLE,
-QR_ACCESS_CUES and the clarity of non-contact composure pressure.
+<!-- pagebreak -->
 
-## Method and participants
+## 5b. Usability problems, severity and outcomes
 
-The planned sample consists of seven adult students from
-other ENG1 teams. Participation is voluntary and requires
-informed consent before the session.
+| ID | Version | Problem or comment (participant's words, summarised) | Participant severity (0-4) | Classification |
+|---|---|---|---|---|
+| P01 | 1.7.2 | Health (composure) indicator unclear | 1 | Problem |
+| P02 | 1.7.2 | Map obscures supply station; reload/cooldown concern; trackpad aiming hard | 2 (one rating for all) | Problem |
+| P03 | 1.7.2 | Problem indicated but not described | 0 | Inconsistent response, retained |
+| P04 | 1.7.2 | Minimap obscures supply station | 3 | Problem |
+| P05 | 1.7.3 | Simpler control instructions | 0 | Suggestion |
+| P06 | 1.7.4 | Increase difficulty | 0 | Balance suggestion |
+| P07 | 1.7.4 | Clarify "Map = Tab" tutorial step and overall objective | 0 | Suggestion |
 
-Evaluation authorisation must be confirmed before recruitment
-and participant testing proceed.
+Observers separately noted (no severity assigned): the tutorial could not be exited early (P01), the initial oats were hard to find (P02), and there was too little time to read item effects (P03).
 
-Each session uses predefined gameplay tasks, observation,
-think-aloud feedback and a post-session questionnaire.
-Sessions are limited to 30 minutes.
+| Rating (1-5) | P01-P05 (n=5) | P06-P07 (n=2) | All (n=7) |
+|---|---:|---:|---:|
+| Objectives | 4.40 | 4.50 | 4.43 |
+| Controls | 3.40 | 5.00 | 3.86 |
+| Inventory | 3.80 | 4.50 | 4.00 |
+| Screen information | 3.80 | 3.50 | 3.71 |
+| Goose warnings | 4.40 | 5.00 | 4.57 |
+| Item and event effects | 3.00 | 4.00 | 3.29 |
+| Menus and pause | 4.20 | 4.50 | 4.29 |
+| Enjoyment | 4.60 | 5.00 | 4.71 |
 
-## Evaluation tasks
+**Outcomes.** Five of seven recorded rounds were wins. Three of the four Easy players won on their first recorded attempt and one on the third. Six players rated the difficulty "about right" and one "slightly too easy". This supports, but does not establish, QR_WINNABLE, because earlier attempts were not systematically recorded.
 
-| Area | Observation |
-|---|---|
-| Starting a round | Difficulty selection and initial pause |
-| Understanding objectives | Recognition of the timer, waves and remaining geese |
-| Item interaction | Selection, targeting, feeding and collection |
-| Player feedback | Interpretation of stamina, composure and warnings |
-| Pause and resume | Ability to interrupt and continue gameplay |
-| Round completion | Understanding victory, defeat, score and achievements |
-| Leaderboard | Optional submission using a fictional nickname |
+**Interpretation and action.** The most severe problem (P04, severity 3; also P02) was the supply station hidden behind the minimap. It was fixed in v1.7.3 (commit 0f0dac7: unified placement, label moved below the crate). Neither v1.7.4 participant reported it again, which is limited supporting evidence rather than proof. "Item and event effects" (3.29) and "screen information" (3.71) were the weakest ratings and match the observer notes about reading time. A related developer code review found that the TimeWatch HUD label "Time freeze" actually describes a 4-second goose freeze while the round timer continues, a likely source of confusion. This is our own hypothesis, not a participant report. Recommended next changes are a clearer label (e.g. "Geese frozen (4s)"), longer-lasting item-effect notices, an early tutorial exit and an explicit objective line in the tutorial. A follow-up study should record task completion and timings per participant on a single fixed build.
 
-Record completion, assistance, difficulties and participant
-severity ratings using the agreed evaluation protocol.
+[Anonymised evaluation summary](https://qian-zane.github.io/ENG1-Team7-GoosePatrol-A2/evaluation/index.html)
 
-## Results and analysis
+## References
 
-Participant records require consolidation and ethics verification before final aggregate results are reported.
-
-The final analysis will report actual participant numbers,
-task completion, observed usability problems, severity ratings,
-Easy-mode outcomes and evidence-based recommendations.
-
-The observed win rate must identify its denominator and
-distinguish first-attempt success from success within two attempts.
-
-Developer playtesting and the 641 passing automated tests
-are development evidence, not independent usability results.
-
-## Data protection and evidence
-
-Use participant codes and fictional leaderboard nicknames.
-Keep consent records and raw evaluation data in restricted
-University storage, separately from published project evidence.
-
-Only appropriately anonymised findings may be published.
-
-- [Evaluation baseline](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/main/docs/evaluation/evaluation-baseline-v1.6.0.md)
-- [Evaluation protocol](https://github.com/qian-zane/ENG1-Team7-GoosePatrol-A2/blob/main/docs/evaluation/protocol.md)
-
-## Limitations
-
-The planned sample is small and consists of students.
-Results cannot establish usability for every potential player.
-Record the actual executable version and testing environment
-for each session. Any subsequent changes require separate
-verification.
-
-## Candidate version control
-
-v1.7.2 is a separate development candidate. Existing participant
-results must retain their original tested version. Future
-evaluation should record the exact candidate commit and JAR
-checksum. Developer playtesting is not independent evaluation.
+1. J. Nielsen, "Severity Ratings for Usability Problems", Nielsen Norman Group, 1994. https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/
+2. J. Nielsen, "Why You Only Need to Test with 5 Users", Nielsen Norman Group, 2000. https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/
