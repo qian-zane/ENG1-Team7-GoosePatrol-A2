@@ -1,5 +1,5 @@
 commit b4cc34cd9ff0600c380e7ca2fa13f1d300ddadf6
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Thu Dec 10 03:52:27 2026 +0000
 
     docs: integrate gameplay gallery and refine report pagination
@@ -18,7 +18,7 @@ Date:   Thu Dec 10 03:52:27 2026 +0000
  11 files changed, 291 insertions(+), 6 deletions(-)
 
 commit a7e9fae6c1238444f454f92d32d1e2ec53adaef8
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Thu Dec 10 03:51:19 2026 +0000
 
     evidence: preserve actual v1.7.2 gameplay screenshots
@@ -37,7 +37,7 @@ Date:   Thu Dec 10 03:51:19 2026 +0000
  11 files changed, 58 insertions(+), 1 deletion(-)
 
 commit c143a318f34da0d6a3f86de359447c8783b64098
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Thu Dec 10 03:48:12 2026 +0000
 
     docs: capture v1.7.2 gameplay evidence and improve report pagination
@@ -52,7 +52,7 @@ Date:   Thu Dec 10 03:48:12 2026 +0000
  7 files changed, 174 insertions(+), 1 deletion(-)
 
 commit 99392a6f39020f10b0d526aa77e0b24c1be15598
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Thu Dec 10 03:47:11 2026 +0000
 
     docs: synchronise rendered architecture and user requirement mappings
@@ -82,7 +82,7 @@ Date:   Thu Dec 10 03:47:11 2026 +0000
  22 files changed, 311 insertions(+), 396 deletions(-)
 
 commit 9a14b8b1ee6e1fae0d7b8ce138007d4bdfa8c6c3
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Thu Dec 10 03:46:20 2026 +0000
 
     docs: reconcile v1.7.2 verification and delivery records
@@ -107,7 +107,7 @@ Date:   Thu Dec 10 03:46:20 2026 +0000
  17 files changed, 475 insertions(+), 2 deletions(-)
 
 commit 24a5b56fa5359324ba19afbee679b9d9ba33770c
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Thu Dec 10 03:44:53 2026 +0000
 
     docs: generate and audit v1.7.2 report previews
@@ -132,7 +132,7 @@ Date:   Thu Dec 10 03:44:53 2026 +0000
  17 files changed, 277 insertions(+), 4 deletions(-)
 
 commit 3151fd8a4da8ff96a7942606481c79bdae24e26d
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Thu Dec 10 03:42:40 2026 +0000
 
     docs: synchronise weather architecture traceability and coverage
@@ -154,7 +154,7 @@ Date:   Thu Dec 10 03:42:40 2026 +0000
  14 files changed, 177 insertions(+), 40 deletions(-)
 
 commit c32d8ebf08a77b0139e0a0cfc571a02ab69736f4
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Thu Dec 10 03:41:36 2026 +0000
 
     docs(evidence): archive v1.7.2 package and website verification
@@ -246,7 +246,7 @@ Date:   Thu Dec 10 03:41:36 2026 +0000
  84 files changed, 1422 insertions(+)
 
 commit 42c0e5af228226ec620dc2ec0a0575fb16de0156
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Thu Dec 10 03:41:36 2026 +0000
 
     chore: synchronise v1.7.2 packaging website and A2 reports
@@ -275,7 +275,7 @@ Date:   Thu Dec 10 03:41:36 2026 +0000
  21 files changed, 256 insertions(+), 1 deletion(-)
 
 commit da29865dc74ef069b88befca3cdd7bb0a153f63e
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Thu Dec 10 03:39:51 2026 +0000
 
     docs(evidence): record v1.7.2 weather validation
@@ -291,7 +291,7 @@ Date:   Thu Dec 10 03:39:51 2026 +0000
  8 files changed, 107 insertions(+)
 
 commit 91b35bd1e469007165648edad447d3addcc5dd68
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Thu Dec 10 03:39:51 2026 +0000
 
     feat(weather): add intermittent campus storm cloud
@@ -304,7 +304,7 @@ Date:   Thu Dec 10 03:39:51 2026 +0000
  5 files changed, 351 insertions(+), 7 deletions(-)
 
 commit f2b2a02193cc4bff9948bae799c3e7c251ded2cb
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Thu Dec 10 03:29:35 2026 +0000
 
     Archive correctly versioned candidate package evidence
@@ -315,7 +315,7 @@ Date:   Thu Dec 10 03:29:35 2026 +0000
  3 files changed, 66 insertions(+)
 
 commit 6166f66f49637dae622019caf9630af6755f1a79
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Thu Dec 10 03:29:31 2026 +0000
 
     Set candidate version 1.7.1 and include verified asset attribution
@@ -328,7 +328,7 @@ Date:   Thu Dec 10 03:29:31 2026 +0000
  5 files changed, 62 insertions(+), 7 deletions(-)
 
 commit be46722f73bb60bc868b6e49bc543ae431424591
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Thu Dec 10 03:27:34 2026 +0000
 
     Record campus candidate executable and developer acceptance evidence
@@ -338,7 +338,7 @@ Date:   Thu Dec 10 03:27:34 2026 +0000
  2 files changed, 60 insertions(+)
 
 commit 0a7a296bdf7805ce90ce6b3fa422548122eb2896
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Thu Dec 10 03:21:07 2026 +0000
 
     Synchronise campus architecture traceability reports and verification evidence
@@ -378,7 +378,7 @@ Date:   Thu Dec 10 03:21:07 2026 +0000
  32 files changed, 211 insertions(+), 48 deletions(-)
 
 commit 857ee8178dd58db0a48957fdec3db7e80eb90841
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Thu Dec 10 03:18:13 2026 +0000
 
     Archive 723-test regression evidence and contribution records
@@ -467,7 +467,7 @@ Date:   Thu Dec 10 03:18:13 2026 +0000
  81 files changed, 1396 insertions(+)
 
 commit ab104551aa58970b75b517a2bfeac7d7cbd77ff5
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Thu Dec 10 03:18:13 2026 +0000
 
     Strengthen campus and secret garden integration regression coverage
@@ -477,7 +477,7 @@ Date:   Thu Dec 10 03:18:13 2026 +0000
  2 files changed, 790 insertions(+)
 
 commit 2d7809bad452b28125de6ae12eac3e9b6dd0c092
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Thu Dec 10 02:54:17 2026 +0000
 
     Archive campus expansion regression evidence and development history
@@ -566,7 +566,7 @@ Date:   Thu Dec 10 02:54:17 2026 +0000
  81 files changed, 1340 insertions(+)
 
 commit 23d5c62180adce67a348fb0c570ea4910f339635
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Thu Dec 10 02:54:17 2026 +0000
 
     Expand campus and introduce interactive hidden events and secret garden challenge
@@ -588,7 +588,7 @@ Date:   Thu Dec 10 02:54:17 2026 +0000
  14 files changed, 2106 insertions(+), 138 deletions(-)
 
 commit 9937ff65b857fb527e5808872ce7dc277236da3c
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Wed Dec 9 23:55:02 2026 +0000
 
     Refresh full and compact architecture diagrams for v1.7.1
@@ -599,7 +599,7 @@ Date:   Wed Dec 9 23:55:02 2026 +0000
  3 files changed, 2 insertions(+), 2 deletions(-)
 
 commit 4e383e43f35229b94c982a1fea06e1634159a9b7
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Wed Dec 9 23:54:34 2026 +0000
 
     Refresh full and compact architecture diagrams for v1.7.1
@@ -619,7 +619,7 @@ Date:   Wed Dec 9 23:54:34 2026 +0000
  12 files changed, 58 insertions(+), 44 deletions(-)
 
 commit 106ee4f5f572f301f951cd7cd0d67cfcbb33c265
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Wed Dec 9 23:52:44 2026 +0000
 
     Synchronise architecture reports and contribution evidence for v1.7.1
@@ -643,7 +643,7 @@ Date:   Wed Dec 9 23:52:44 2026 +0000
  16 files changed, 159 insertions(+), 24 deletions(-)
 
 commit 7a9fab992efa578e96c4bd1fcce452486ca7c6f8
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Wed Dec 9 23:49:01 2026 +0000
 
     Archive v1.7.1 regression evidence and development history
@@ -729,7 +729,7 @@ Date:   Wed Dec 9 23:49:01 2026 +0000
  78 files changed, 1264 insertions(+)
 
 commit 69f0e9e65411bc2ee573be65771fafb6258e555d
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Wed Dec 9 23:49:01 2026 +0000
 
     Refine feeding previews and seven-stage tutorial with regression coverage
@@ -752,7 +752,7 @@ Date:   Wed Dec 9 23:49:01 2026 +0000
  15 files changed, 742 insertions(+), 163 deletions(-)
 
 commit 1dc0b1bacab23e60e4928dbdc9831b73c29f8dc8
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Wed Dec 9 23:22:50 2026 +0000
 
     Improve composure warnings inventory guidance and aiming feedback
@@ -767,7 +767,7 @@ Date:   Wed Dec 9 23:22:50 2026 +0000
  7 files changed, 139 insertions(+), 16 deletions(-)
 
 commit 1a0557df593d6cbc5e9139dac2c752dd7de939c6
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Wed Dec 9 23:19:01 2026 +0000
 
     Refine tutorial arrows keycaps and radar layout
@@ -777,7 +777,7 @@ Date:   Wed Dec 9 23:19:01 2026 +0000
  2 files changed, 78 insertions(+), 33 deletions(-)
 
 commit 243a314e06f5ff646ac22850d42b8db1854ea0f1
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Wed Dec 9 23:15:42 2026 +0000
 
     Add directional tutorial guidance and live control highlights
@@ -788,7 +788,7 @@ Date:   Wed Dec 9 23:15:42 2026 +0000
  3 files changed, 156 insertions(+), 3 deletions(-)
 
 commit 374193e3cabef6640d566eafb3231a08ac4ec3e7
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Wed Dec 9 17:12:47 2026 +0000
 
     Teach resupply at the standard campus supply location
@@ -799,7 +799,7 @@ Date:   Wed Dec 9 17:12:47 2026 +0000
  3 files changed, 12 insertions(+), 5 deletions(-)
 
 commit f4653bd864d6483f368210bf0bcdb3893f73508d
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Wed Dec 9 17:10:53 2026 +0000
 
     Expand tutorial into six interactive training stages
@@ -814,7 +814,7 @@ Date:   Wed Dec 9 17:10:53 2026 +0000
  7 files changed, 240 insertions(+), 14 deletions(-)
 
 commit 85f93e193cce6333b41cf830f9ef61b71ce7cf4d
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Wed Dec 9 17:02:50 2026 +0000
 
     Improve tutorial visibility and onboarding after user evaluation
@@ -826,7 +826,7 @@ Date:   Wed Dec 9 17:02:50 2026 +0000
  4 files changed, 77 insertions(+), 15 deletions(-)
 
 commit 2a0a947ee62b41321ffb0953674db73ac6f8f094
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Wed Dec 9 11:09:15 2026 +0000
 
     Restrict decorative goose rain to side margins
@@ -836,7 +836,7 @@ Date:   Wed Dec 9 11:09:15 2026 +0000
  2 files changed, 38 insertions(+), 7 deletions(-)
 
 commit b3ad2f67f708305d7cf79580cad4cc40e83ea147
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Tue Dec 8 21:44:58 2026 +0000
 
     Prevent goose rain from breaking generated document layouts
@@ -846,7 +846,7 @@ Date:   Tue Dec 8 21:44:58 2026 +0000
  2 files changed, 1 insertion(+), 22 deletions(-)
 
 commit c855f8a7b00201ba22d91105b01004740105687f
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Tue Dec 8 21:33:37 2026 +0000
 
     Correct rendered changelog evidence URLs
@@ -855,7 +855,7 @@ Date:   Tue Dec 8 21:33:37 2026 +0000
  1 file changed, 14 insertions(+), 9 deletions(-)
 
 commit 2a6c74dfcce3745674f7972e97c4726f65c3ff4e
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Tue Dec 8 21:26:27 2026 +0000
 
     Fix changelog evidence links for public website
@@ -864,7 +864,7 @@ Date:   Tue Dec 8 21:26:27 2026 +0000
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 commit 951366ee46bebe662da32cc5f6a47984511dd043
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Tue Dec 8 21:16:28 2026 +0000
 
     Add historical development milestone dates
@@ -873,7 +873,7 @@ Date:   Tue Dec 8 21:16:28 2026 +0000
  1 file changed, 6 insertions(+), 6 deletions(-)
 
 commit 80838101b62ad3cc1ba81be733a058c204e3f179
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Tue Dec 8 21:06:24 2026 +0000
 
     Improve report pagination and align candidate verification evidence
@@ -896,7 +896,7 @@ Date:   Tue Dec 8 21:06:24 2026 +0000
  15 files changed, 90 insertions(+), 70 deletions(-)
 
 commit dcda7668770c3af90c6f19f34cd24d6d90e50670
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Tue Dec 8 21:02:48 2026 +0000
 
     Record final candidate coverage and persistence in reports
@@ -907,7 +907,7 @@ Date:   Tue Dec 8 21:02:48 2026 +0000
  3 files changed, 45 insertions(+)
 
 commit 187dde1342186869a92cae6d175b34d2aec01b59
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Tue Dec 8 21:02:09 2026 +0000
 
     Archive v1.7.0 candidate verification evidence
@@ -992,7 +992,7 @@ Date:   Tue Dec 8 21:02:09 2026 +0000
  77 files changed, 1143 insertions(+)
 
 commit 2f2f103d08172a4e387d17ca9158f3de9d285f94
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Tue Dec 8 21:01:43 2026 +0000
 
     Prepare v1.7.0 candidate and verify leaderboard persistence
@@ -1003,7 +1003,7 @@ Date:   Tue Dec 8 21:01:43 2026 +0000
  3 files changed, 31 insertions(+), 1 deletion(-)
 
 commit af784606a0da32e9675091dfa7ece3da0c10d6af
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Tue Dec 8 20:53:47 2026 +0000
 
     Synchronise A2 reports, architecture and gameplay guidance
@@ -1031,7 +1031,7 @@ Date:   Tue Dec 8 20:53:47 2026 +0000
  20 files changed, 208 insertions(+), 35 deletions(-)
 
 commit ea45b819f5a7e2a15eb0ab1a75a516c79daf1257
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Tue Dec 8 20:46:44 2026 +0000
 
     Finalise gameplay controls and developer acceptance evidence
@@ -1119,7 +1119,7 @@ Date:   Tue Dec 8 20:46:44 2026 +0000
  80 files changed, 1209 insertions(+), 11 deletions(-)
 
 commit 7d066930f9376ecc87ff97e3406041f7a285ffa7
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Tue Dec 8 20:36:04 2026 +0000
 
     Record successful cross-platform CI verification
@@ -1128,7 +1128,7 @@ Date:   Tue Dec 8 20:36:04 2026 +0000
  1 file changed, 1 insertion(+)
 
 commit 7e3cbcc2cf8ffc647697305f6a3ce48722451506
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Tue Dec 8 20:33:35 2026 +0000
 
     Complete regression testing with over 90 percent line coverage
@@ -1143,7 +1143,7 @@ Date:   Tue Dec 8 20:33:35 2026 +0000
  7 files changed, 208 insertions(+)
 
 commit 23263ba02ff455caa2d15bfad10232f2e03e3461
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Tue Dec 8 20:32:15 2026 +0000
 
     Verify tactical radar and targeting feedback
@@ -1153,7 +1153,7 @@ Date:   Tue Dec 8 20:32:15 2026 +0000
  2 files changed, 225 insertions(+)
 
 commit ca1864daca9fc8e07dcfeb48a82b00c528a5eb78
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Tue Dec 8 20:30:45 2026 +0000
 
     Add targeted navigation and rendering regression tests
@@ -1166,7 +1166,7 @@ Date:   Tue Dec 8 20:30:45 2026 +0000
  5 files changed, 363 insertions(+)
 
 commit 7b3e25bf05364c71f2f41dfb0378dbd0594cdc94
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Tue Dec 8 20:27:42 2026 +0000
 
     Improve goose navigation, player animation and tactical radar
@@ -1184,7 +1184,7 @@ Date:   Tue Dec 8 20:27:42 2026 +0000
  10 files changed, 593 insertions(+), 22 deletions(-)
 
 commit 91b861c34ce6a5985bac90d4ee823236740ff7da
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Tue Dec 8 20:08:54 2026 +0000
 
     Add interactive tutorial, inventory grouping and tactical resupply
@@ -1206,7 +1206,7 @@ Date:   Tue Dec 8 20:08:54 2026 +0000
  14 files changed, 695 insertions(+), 20 deletions(-)
 
 commit 3455b74270f1580e372b1c58693765c4265d50e7
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Tue Dec 8 16:52:08 2026 +0000
 
     Improve round statistics and difficulty-aware help
@@ -1217,7 +1217,7 @@ Date:   Tue Dec 8 16:52:08 2026 +0000
  3 files changed, 21 insertions(+), 5 deletions(-)
 
 commit 622bdcb85e9df5cb708deb1fec1ce2bd80fcd8dd
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Tue Dec 8 16:28:50 2026 +0000
 
     Add difficulty-specific wave schedules and regression tests
@@ -1230,7 +1230,7 @@ Date:   Tue Dec 8 16:28:50 2026 +0000
  5 files changed, 89 insertions(+), 12 deletions(-)
 
 commit 52c82493a3f869e98b5522df0bd5d5cdafc28196
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Tue Dec 8 16:27:30 2026 +0000
 
     Enhance website with interactive pixel goose rain
@@ -1246,7 +1246,7 @@ Date:   Tue Dec 8 16:27:30 2026 +0000
  8 files changed, 443 insertions(+), 1 deletion(-)
 
 commit 4161dee1bf389d54c48bcaedf3fa457d0079b746
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Tue Dec 8 12:37:16 2026 +0000
 
     docs: consolidate A2 reports and evidence for team review
@@ -1284,7 +1284,7 @@ Date:   Tue Dec 8 12:37:16 2026 +0000
  30 files changed, 768 insertions(+), 1505 deletions(-)
 
 commit 8e85a06a90cdf2fc65b8e03687a1dc1f1f33d306
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Tue Dec 8 12:16:09 2026 +0000
 
     docs: verify asset provenance and dependency licence metadata
@@ -1302,7 +1302,7 @@ Date:   Tue Dec 8 12:16:09 2026 +0000
  10 files changed, 250 insertions(+), 20 deletions(-)
 
 commit aff825bc4581abf08ee4d1b78c992608422cc70d
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Tue Dec 8 12:09:33 2026 +0000
 
     maintenance: update CI and reconcile A2 traceability
@@ -1333,7 +1333,7 @@ Date:   Tue Dec 8 12:09:33 2026 +0000
  23 files changed, 322 insertions(+), 66 deletions(-)
 
 commit 0e4ce0c2312a7a0f746429f5d86906f6bb17d729
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Tue Dec 8 12:01:14 2026 +0000
 
     website: remove standalone feeding demonstration
@@ -1349,7 +1349,7 @@ Date:   Tue Dec 8 12:01:14 2026 +0000
  8 files changed, 57 insertions(+), 247 deletions(-)
 
 commit cec9b1c1e1dec698a26e8d24c08a6ef0010d3782
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Tue Dec 8 11:53:07 2026 +0000
 
     release: prepare v1.6.0 with complete development history
@@ -1381,7 +1381,7 @@ Date:   Tue Dec 8 11:53:07 2026 +0000
  24 files changed, 575 insertions(+), 13 deletions(-)
 
 commit cde74614f1d2520be9468775b9b123c53e44f7c1
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Tue Dec 8 11:41:43 2026 +0000
 
     feat: refine gameplay balance and usability feedback
@@ -1420,7 +1420,7 @@ Date:   Tue Dec 8 11:41:43 2026 +0000
  31 files changed, 598 insertions(+), 49 deletions(-)
 
 commit 0917ee885dcd29cb199df2cb223ffd015cfe0858
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Tue Dec 8 11:22:44 2026 +0000
 
     feat: balance starting inventory and feeding ranges by difficulty
@@ -1433,7 +1433,7 @@ Date:   Tue Dec 8 11:22:44 2026 +0000
  5 files changed, 46 insertions(+), 4 deletions(-)
 
 commit 7ef983612742ee387bce21e932266df00abbea28
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Tue Dec 8 11:19:10 2026 +0000
 
     feat: persist difficulty leaderboards across sessions
@@ -1459,7 +1459,7 @@ Date:   Tue Dec 8 11:19:10 2026 +0000
  18 files changed, 414 insertions(+), 8 deletions(-)
 
 commit f59de1f6d68d3a9ced97f7b1cd90651354fca46a
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Tue Dec 8 09:56:24 2026 +0000
 
     fix: support WASD navigation in main menu
@@ -1471,7 +1471,7 @@ Date:   Tue Dec 8 09:56:24 2026 +0000
  4 files changed, 52 insertions(+), 3 deletions(-)
 
 commit e58c1296ce93972c98135982818aaeec6b1761be
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Tue Dec 8 00:25:02 2026 +0000
 
     docs: synchronise A2 drafts with latest verified baseline
@@ -1488,7 +1488,7 @@ Date:   Tue Dec 8 00:25:02 2026 +0000
  9 files changed, 198 insertions(+)
 
 commit 64136905822cf080d7639795be2f45b3d60dbe76
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Tue Dec 8 00:19:25 2026 +0000
 
     test: expand gameplay and menu integration coverage to 88 percent
@@ -1500,7 +1500,7 @@ Date:   Tue Dec 8 00:19:25 2026 +0000
  4 files changed, 261 insertions(+)
 
 commit 6545faa99ad135bef66d9e84b6774f71b2be4ae5
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Tue Dec 8 00:15:53 2026 +0000
 
     test: verify resources and legacy events with 85 percent line coverage
@@ -1512,7 +1512,7 @@ Date:   Tue Dec 8 00:15:53 2026 +0000
  4 files changed, 229 insertions(+)
 
 commit 06114828aeac0410b1b798cbe401dcf3abeb4f2f
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Tue Dec 8 00:13:35 2026 +0000
 
     test: verify score submission and achieve 83 percent line coverage
@@ -1525,7 +1525,7 @@ Date:   Tue Dec 8 00:13:35 2026 +0000
  5 files changed, 305 insertions(+)
 
 commit 301174e557f4f5b192e3b139a23ca6d92193b969
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Tue Dec 8 00:11:06 2026 +0000
 
     test: verify core gameplay lifecycle and round outcomes
@@ -1536,7 +1536,7 @@ Date:   Tue Dec 8 00:11:06 2026 +0000
  3 files changed, 358 insertions(+)
 
 commit fd0a0ad336c4f1120b27b7ba1544b03989b34d07
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Tue Dec 8 00:08:52 2026 +0000
 
     test: verify gameplay feedback and record 60 percent coverage
@@ -1547,7 +1547,7 @@ Date:   Tue Dec 8 00:08:52 2026 +0000
  3 files changed, 270 insertions(+)
 
 commit a4aad225ac4b5c8307388a59c8c71cd199046ea7
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Tue Dec 8 00:04:18 2026 +0000
 
     test: verify menu interactions and screen navigation
@@ -1556,7 +1556,7 @@ Date:   Tue Dec 8 00:04:18 2026 +0000
  1 file changed, 235 insertions(+)
 
 commit 53d2cc62674815865d82d11e7598477ecb3cdf1c
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Mon Dec 7 23:59:54 2026 +0000
 
     test: expand UI audio and screen lifecycle coverage
@@ -1570,7 +1570,7 @@ Date:   Mon Dec 7 23:59:54 2026 +0000
  6 files changed, 446 insertions(+)
 
 commit 278a0564c34eaeaa736a35a5d78782c2cc8e70a5
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Mon Dec 7 23:55:51 2026 +0000
 
     test: consolidate release verification and requirement evidence
@@ -1583,7 +1583,7 @@ Date:   Mon Dec 7 23:55:51 2026 +0000
  5 files changed, 113 insertions(+), 3 deletions(-)
 
 commit a9ad9e2ee915dc71a8c558148a5029caf8944b35
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Mon Dec 7 23:53:16 2026 +0000
 
     test: improve movement input and UI scaling coverage
@@ -1596,7 +1596,7 @@ Date:   Mon Dec 7 23:53:16 2026 +0000
  5 files changed, 271 insertions(+)
 
 commit dece4b7e02ea12746d536ee2a471cdc89f37413c
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Mon Dec 7 23:43:19 2026 +0000
 
     refactor: improve item extensibility and integration verification
@@ -1611,7 +1611,7 @@ Date:   Mon Dec 7 23:43:19 2026 +0000
  7 files changed, 197 insertions(+), 10 deletions(-)
 
 commit 229437268d571f3cdc5f49d343fdac49ddf0b5c9
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Mon Dec 7 23:42:08 2026 +0000
 
     test: strengthen regression coverage and release verification
@@ -1626,7 +1626,7 @@ Date:   Mon Dec 7 23:42:08 2026 +0000
  7 files changed, 144 insertions(+), 5 deletions(-)
 
 commit 9f38b8fc9457ac69244a10ce2b51c98d1169efca
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Mon Dec 7 23:05:15 2026 +0000
 
     docs: consolidate A2 reports and evaluation baseline
@@ -1655,7 +1655,7 @@ Date:   Mon Dec 7 23:05:15 2026 +0000
  21 files changed, 295 insertions(+), 22 deletions(-)
 
 commit c942f55a193eabeb51a7376f9b097b70e7202a3f
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Mon Dec 7 23:01:30 2026 +0000
 
     docs: record boss development and verification evidence
@@ -1671,7 +1671,7 @@ Date:   Mon Dec 7 23:01:30 2026 +0000
  8 files changed, 246 insertions(+)
 
 commit 1ebaab6e11d83c0e94d860d4fe45877e2de9907b
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Mon Dec 7 23:01:30 2026 +0000
 
     feat: add boss geese, feeding indicators and stacked pressure
@@ -1691,7 +1691,7 @@ Date:   Mon Dec 7 23:01:30 2026 +0000
  12 files changed, 263 insertions(+), 11 deletions(-)
 
 commit aaa90a1424bdb7b1cb0073cc9a25cc0321c12b05
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Mon Dec 7 22:46:39 2026 +0000
 
     Add active round playtime to end screen
@@ -1705,7 +1705,7 @@ Date:   Mon Dec 7 22:46:39 2026 +0000
  6 files changed, 104 insertions(+), 3 deletions(-)
 
 commit 2a3a61528b1c74e20599ec92720f69ee7b646e6e
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Mon Dec 7 11:58:59 2026 +0000
 
     Fix misleading tooltip for depleted inventory items
@@ -1714,7 +1714,7 @@ Date:   Mon Dec 7 11:58:59 2026 +0000
  1 file changed, 4 insertions(+), 1 deletion(-)
 
 commit abf0a36e6ec45a90e652e9c9ce57907b331914df
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 18:33:38 2026 +0000
 
     Polish website with sage theme and interactive goose challenge
@@ -1725,7 +1725,7 @@ Date:   Fri Dec 4 18:33:38 2026 +0000
  3 files changed, 326 insertions(+), 1 deletion(-)
 
 commit 5cf52c506226bed90cc1713a160a124f97a21f91
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 18:27:06 2026 +0000
 
     Clarify repository structure and assessment navigation
@@ -1735,7 +1735,7 @@ Date:   Fri Dec 4 18:27:06 2026 +0000
  2 files changed, 60 insertions(+), 2 deletions(-)
 
 commit 4acf043ac92f9511163c58cc5d8bbb7200cd51a2
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 18:24:40 2026 +0000
 
     Improve report typography and link assessment evidence
@@ -1746,7 +1746,7 @@ Date:   Fri Dec 4 18:24:40 2026 +0000
  3 files changed, 114 insertions(+), 12 deletions(-)
 
 commit 0c79d3d2e873ad6fd365a5306c65aa358318b5a2
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 18:22:17 2026 +0000
 
     Refine report limits and consolidate release verification
@@ -1760,7 +1760,7 @@ Date:   Fri Dec 4 18:22:17 2026 +0000
  6 files changed, 151 insertions(+), 71 deletions(-)
 
 commit f143a49569f667ac68b95b1f009d7d609407999b
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 18:18:59 2026 +0000
 
     Strengthen A2 design rationale and assessment traceability
@@ -1781,7 +1781,7 @@ Date:   Fri Dec 4 18:18:59 2026 +0000
  13 files changed, 223 insertions(+), 30 deletions(-)
 
 commit c955f1a6aab5ce84794f62794f4dd04bc10793ac
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 18:13:47 2026 +0000
 
     Align assessment reports with evaluation version and CI evidence
@@ -1793,7 +1793,7 @@ Date:   Fri Dec 4 18:13:47 2026 +0000
  4 files changed, 22 insertions(+), 19 deletions(-)
 
 commit 4ff3cf94b7c6c8c6b4ebd831a9b9c74e340ef7ab
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 18:12:05 2026 +0000
 
     Consolidate evaluation verification and assessment evidence
@@ -1811,7 +1811,7 @@ Date:   Fri Dec 4 18:12:05 2026 +0000
  10 files changed, 227 insertions(+), 50 deletions(-)
 
 commit 3238b727c023d0188f6da0ebcf14a544a51a08f3
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 18:07:01 2026 +0000
 
     Organise assessment documentation and index historical evidence
@@ -1822,7 +1822,7 @@ Date:   Fri Dec 4 18:07:01 2026 +0000
  3 files changed, 119 insertions(+)
 
 commit c0741b575be2a8f2a65e849dfac4faef39831abe
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 17:51:52 2026 +0000
 
     Align architecture diagrams with nonviolent gameplay
@@ -1838,7 +1838,7 @@ Date:   Fri Dec 4 17:51:52 2026 +0000
  8 files changed, 8 insertions(+), 8 deletions(-)
 
 commit 1977e973bd51aeb2ae47a7cea5395577f03e353f
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 17:48:29 2026 +0000
 
     Improve licensing evidence and preserve inherited deliverable links
@@ -1849,7 +1849,7 @@ Date:   Fri Dec 4 17:48:29 2026 +0000
  3 files changed, 107 insertions(+), 1 deletion(-)
 
 commit f57634b6274363a946a5b096707eadbedd2b47d0
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 17:38:42 2026 +0000
 
     Consolidate inherited requirements and document outstanding acceptance decisions
@@ -1862,7 +1862,7 @@ Date:   Fri Dec 4 17:38:42 2026 +0000
  5 files changed, 318 insertions(+), 1 deletion(-)
 
 commit ad1997cb5893d06ef45e0bc2c3363fb28baed6fc
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 17:35:10 2026 +0000
 
     Improve report generation and requirements completeness checks
@@ -1875,7 +1875,7 @@ Date:   Fri Dec 4 17:35:10 2026 +0000
  5 files changed, 151 insertions(+), 29 deletions(-)
 
 commit 1eb0fa7bfec10246f798cf796c07a82e967244a0
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 17:33:55 2026 +0000
 
     Record item extensibility regression results
@@ -1884,7 +1884,7 @@ Date:   Fri Dec 4 17:33:55 2026 +0000
  1 file changed, 21 insertions(+)
 
 commit 68f761cec346607a9ef2b509bc2ba2bc8efaeb56
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 17:33:42 2026 +0000
 
     Add reproducible class-level coverage analysis
@@ -1894,7 +1894,7 @@ Date:   Fri Dec 4 17:33:42 2026 +0000
  2 files changed, 153 insertions(+)
 
 commit 38369e738ce879608e5fcef550809ab74c25854a
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 17:33:38 2026 +0000
 
     Verify polymorphic item extension and document remaining design limitations
@@ -1905,7 +1905,7 @@ Date:   Fri Dec 4 17:33:38 2026 +0000
  3 files changed, 114 insertions(+), 1 deletion(-)
 
 commit 3be9ef064ba15a1fd6e718389d0add55bbf61e07
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 17:32:19 2026 +0000
 
     Audit inherited quality requirements and specification completeness
@@ -1916,7 +1916,7 @@ Date:   Fri Dec 4 17:32:19 2026 +0000
  3 files changed, 452 insertions(+)
 
 commit c47ff2af095c1b68c9e01d3b734f17faa196dc2e
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 17:31:59 2026 +0000
 
     Align evaluation protocol with composure mechanics and acceptance criteria
@@ -1926,7 +1926,7 @@ Date:   Fri Dec 4 17:31:59 2026 +0000
  2 files changed, 32 insertions(+), 4 deletions(-)
 
 commit 6829502dcfe24d89894b452b842db751cc370042
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 17:31:55 2026 +0000
 
     Enable integration checks for stacked development pull requests
@@ -1937,7 +1937,7 @@ Date:   Fri Dec 4 17:31:55 2026 +0000
  3 files changed, 3 insertions(+), 3 deletions(-)
 
 commit a23d2f2ecb9643358c1a8af3fbc41565d4909335
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 17:29:51 2026 +0000
 
     Index latest corrective development verification
@@ -1946,7 +1946,7 @@ Date:   Fri Dec 4 17:29:51 2026 +0000
  1 file changed, 36 insertions(+)
 
 commit 883137becb12d5f5d1f5359d6f70b299ddfde328
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 17:26:27 2026 +0000
 
     Record post-correction automated verification
@@ -1955,7 +1955,7 @@ Date:   Fri Dec 4 17:26:27 2026 +0000
  1 file changed, 21 insertions(+)
 
 commit 590d3a2b55bff0936fd12f30d159a4d1bf7d29b9
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 17:26:20 2026 +0000
 
     Document requirements-driven corrective design and update architecture evidence
@@ -1974,7 +1974,7 @@ Date:   Fri Dec 4 17:26:20 2026 +0000
  11 files changed, 169 insertions(+), 6 deletions(-)
 
 commit f18db5b72ce6a128d36f24f429e5addb9fca2667
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 17:25:10 2026 +0000
 
     Align pressure mechanics terminology and preserve regression evidence
@@ -1990,7 +1990,7 @@ Date:   Fri Dec 4 17:25:10 2026 +0000
  8 files changed, 73 insertions(+), 25 deletions(-)
 
 commit cdd9064371a139a40825a64fc81fbc3652594c4d
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 17:24:15 2026 +0000
 
     Refine nonviolent gameplay feedback and improve keyboard accessibility
@@ -2017,7 +2017,7 @@ Date:   Fri Dec 4 17:24:15 2026 +0000
  19 files changed, 257 insertions(+), 261 deletions(-)
 
 commit a4ef530d95eb0d6a4ab27d11e85ca2ada27358df
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 17:18:11 2026 +0000
 
     Identify inherited non-violence constraint and corrective design
@@ -2026,7 +2026,7 @@ Date:   Fri Dec 4 17:18:11 2026 +0000
  1 file changed, 37 insertions(+)
 
 commit 9e0212a6d02d0b536940791a22eb09c64e7b8b09
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 17:15:06 2026 +0000
 
     Link integrated regression evidence to requirement traceability
@@ -2035,7 +2035,7 @@ Date:   Fri Dec 4 17:15:06 2026 +0000
  1 file changed, 20 insertions(+), 20 deletions(-)
 
 commit e68ff8dac6c6bc86ea21b67043ae70174bf1da8d
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 17:13:10 2026 +0000
 
     Reconcile assessment reports with verified implementation evidence
@@ -2050,7 +2050,7 @@ Date:   Fri Dec 4 17:13:10 2026 +0000
  7 files changed, 160 insertions(+), 282 deletions(-)
 
 commit c905867eb929ce782445316572231a7369b48b18
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 16:36:32 2026 +0000
 
     Consolidate verified results and establish report generation tooling
@@ -2063,7 +2063,7 @@ Date:   Fri Dec 4 16:36:32 2026 +0000
  5 files changed, 399 insertions(+)
 
 commit c45b284d93eaf681b68b1a9226986e52dd214c33
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 16:34:21 2026 +0000
 
     Define consistent usability evaluation rating criteria
@@ -2072,7 +2072,7 @@ Date:   Fri Dec 4 16:34:21 2026 +0000
  1 file changed, 32 insertions(+)
 
 commit d4474cdd543094c587a51e6cb68217d5889ffeaa
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 16:32:33 2026 +0000
 
     Add report-ready architecture diagrams and clean-build evidence
@@ -2085,7 +2085,7 @@ Date:   Fri Dec 4 16:32:33 2026 +0000
  5 files changed, 21 insertions(+)
 
 commit 537e5bc55262988d16f3dc5ca7da52046aa0298c
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 16:30:14 2026 +0000
 
     Consolidate architecture and integrated verification evidence
@@ -2101,7 +2101,7 @@ Date:   Fri Dec 4 16:30:14 2026 +0000
  8 files changed, 506 insertions(+)
 
 commit 50e366c6768063789668ec0e9b7f5114ed350bc0
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 16:30:01 2026 +0000
 
     Extend radar and hidden event boundary verification
@@ -2112,7 +2112,7 @@ Date:   Fri Dec 4 16:30:01 2026 +0000
  3 files changed, 119 insertions(+)
 
 commit 76b071200d52e765a97c52b276cc8c95fe5ff4dc
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 16:18:38 2026 +0000
 
     Add repeatable development release readiness checks
@@ -2121,7 +2121,7 @@ Date:   Fri Dec 4 16:18:38 2026 +0000
  1 file changed, 96 insertions(+)
 
 commit 91a4a205ddeefd04800e6a744647c466d0b7b72d
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 16:18:34 2026 +0000
 
     Document cross-platform verification strategy
@@ -2130,7 +2130,7 @@ Date:   Fri Dec 4 16:18:34 2026 +0000
  1 file changed, 22 insertions(+)
 
 commit 5289f936d31da9086750268af7726a650e92e708
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 16:18:31 2026 +0000
 
     Add Java 17 cross-platform build verification
@@ -2139,7 +2139,7 @@ Date:   Fri Dec 4 16:18:31 2026 +0000
  1 file changed, 58 insertions(+)
 
 commit d36f2d720066cc52ff9d8eda30ca1444e7aea1b1
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 16:18:23 2026 +0000
 
     Clarify asset provenance and outstanding licence obligations
@@ -2148,7 +2148,7 @@ Date:   Fri Dec 4 16:18:23 2026 +0000
  1 file changed, 48 insertions(+), 48 deletions(-)
 
 commit 7d99ba1af387c276ef5f7b7b9a86c869ba4ebf2d
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 16:16:55 2026 +0000
 
     Record integrated issue acceptance status
@@ -2157,7 +2157,7 @@ Date:   Fri Dec 4 16:16:55 2026 +0000
  1 file changed, 26 insertions(+)
 
 commit e811732c51227c41b98cb915295c0cd89c9dcfee
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 16:16:40 2026 +0000
 
     Prepare updated requirements specification
@@ -2166,7 +2166,7 @@ Date:   Fri Dec 4 16:16:40 2026 +0000
  1 file changed, 74 insertions(+)
 
 commit 8396f375659515b1f466802a5c417a33231575a5
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 16:16:32 2026 +0000
 
     Prepare updated architecture report and rendered design views
@@ -2175,7 +2175,7 @@ Date:   Fri Dec 4 16:16:32 2026 +0000
  1 file changed, 112 insertions(+)
 
 commit 84ff4d87470ba58ba50823652f4b1a1ef07ace6e
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 16:15:48 2026 +0000
 
     Complete implementation draft and synchronise assessment evidence
@@ -2186,7 +2186,7 @@ Date:   Fri Dec 4 16:15:48 2026 +0000
  3 files changed, 60 insertions(+), 75 deletions(-)
 
 commit 0743b2919a3ad2e71d0eb4983d37457cc1b68ab0
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 16:10:33 2026 +0000
 
     Complete implementation draft and synchronise verification documentation
@@ -2215,7 +2215,7 @@ Date:   Fri Dec 4 16:10:33 2026 +0000
  21 files changed, 163 insertions(+), 14 deletions(-)
 
 commit 2140bee3121751d48f43e3ff06462bb3cad07adf
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 16:08:21 2026 +0000
 
     Extend architecture class view and record test suite evidence
@@ -2225,7 +2225,7 @@ Date:   Fri Dec 4 16:08:21 2026 +0000
  2 files changed, 108 insertions(+), 133 deletions(-)
 
 commit fa91ef02a36fcc77cfd8a390945320b0bf087bc6
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 16:08:04 2026 +0000
 
     Record 361 passing automated tests
@@ -2234,7 +2234,7 @@ Date:   Fri Dec 4 16:08:04 2026 +0000
  1 file changed, 21 insertions(+)
 
 commit 1086f7b781d0d994f0c4ca71efdba17e6058a6e3
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 16:06:40 2026 +0000
 
     Add assessment submission readiness checklist
@@ -2243,7 +2243,7 @@ Date:   Fri Dec 4 16:06:40 2026 +0000
  1 file changed, 48 insertions(+)
 
 commit 8dbec2e5f7953b5f7561ca2bd60ef57cafb857d1
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 16:06:34 2026 +0000
 
     Prepare task-based user evaluation and evidence templates
@@ -2258,7 +2258,7 @@ Date:   Fri Dec 4 16:06:34 2026 +0000
  7 files changed, 134 insertions(+)
 
 commit 49bfddeb47da1d86a4c7e31df1a431e952a542f0
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 16:05:09 2026 +0000
 
     Extend inherited risk register for Assessment 2
@@ -2268,7 +2268,7 @@ Date:   Fri Dec 4 16:05:09 2026 +0000
  2 files changed, 84 insertions(+)
 
 commit c3b792cb4cce7f038eb3c8282b408177c61ced71
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 16:04:09 2026 +0000
 
     Synchronise assessment report drafts with integrated implementation
@@ -2279,7 +2279,7 @@ Date:   Fri Dec 4 16:04:09 2026 +0000
  3 files changed, 71 insertions(+), 39 deletions(-)
 
 commit 9f6fe57ecc2782230a549a2ef7f3082f32359086
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 16:03:22 2026 +0000
 
     Update architecture diagrams and report publication triggers
@@ -2291,7 +2291,7 @@ Date:   Fri Dec 4 16:03:22 2026 +0000
  4 files changed, 107 insertions(+), 78 deletions(-)
 
 commit ca36dc56eb922e89706aed23d3a529df3822f6f1
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 16:01:39 2026 +0000
 
     Review asset licensing and update integrated architecture and project schedule
@@ -2306,7 +2306,7 @@ Date:   Fri Dec 4 16:01:39 2026 +0000
  7 files changed, 193 insertions(+), 14 deletions(-)
 
 commit 223469145ba5e3121b1906a4f5c33f4da531d28d
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 16:00:15 2026 +0000
 
     Record integrated gameplay manual regression results
@@ -2315,7 +2315,7 @@ Date:   Fri Dec 4 16:00:15 2026 +0000
  1 file changed, 38 insertions(+)
 
 commit f3bff3de1a7fac19bfb03adf61a9b0912a9f7f22
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 15:58:16 2026 +0000
 
     Update A2 traceability contributions asset register and test evidence publishing
@@ -2327,7 +2327,7 @@ Date:   Fri Dec 4 15:58:16 2026 +0000
  4 files changed, 114 insertions(+), 18 deletions(-)
 
 commit c98eb5a8c02f416665e04af6f1afc5a978bb7134
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 15:57:08 2026 +0000
 
     Integrate tested round outcome logic into gameplay
@@ -2336,7 +2336,7 @@ Date:   Fri Dec 4 15:57:08 2026 +0000
  1 file changed, 4 insertions(+), 5 deletions(-)
 
 commit 83be41b17acf4f4a0cd472bbe067c20a630299b4
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 15:52:57 2026 +0000
 
     Normalise simultaneous movement inputs and test directional boundaries
@@ -2348,7 +2348,7 @@ Date:   Fri Dec 4 15:52:57 2026 +0000
  4 files changed, 214 insertions(+), 19 deletions(-)
 
 commit 24e9c03df68b36757e9d8a50a53f7f5cc0cdecf1
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 15:48:09 2026 +0000
 
     Extract round outcome decisions and verify terminal state precedence
@@ -2360,7 +2360,7 @@ Date:   Fri Dec 4 15:48:09 2026 +0000
  4 files changed, 162 insertions(+), 30 deletions(-)
 
 commit 2917614d0924290a5188cbe57c8151f81bca8c02
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 15:46:38 2026 +0000
 
     Verify map dimensions wave generation and timer boundaries
@@ -2375,7 +2375,7 @@ Date:   Fri Dec 4 15:46:38 2026 +0000
  7 files changed, 303 insertions(+), 5 deletions(-)
 
 commit 1b01134bacf0ca2d20844799ab26dd274e55b8e0
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 15:38:57 2026 +0000
 
     Improve goose lifecycle and wave consistency with integration tests
@@ -2388,7 +2388,7 @@ Date:   Fri Dec 4 15:38:57 2026 +0000
  5 files changed, 299 insertions(+), 8 deletions(-)
 
 commit b101be2e8c664210ddec029d5e21c0abf5a7ff0d
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 15:37:51 2026 +0000
 
     Record verified 294-test clean build
@@ -2397,7 +2397,7 @@ Date:   Fri Dec 4 15:37:51 2026 +0000
  1 file changed, 21 insertions(+)
 
 commit 3a97f89f91737ed5813547a28319e31482e403c2
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 15:36:09 2026 +0000
 
     Expand timer movement and audio boundary tests
@@ -2410,7 +2410,7 @@ Date:   Fri Dec 4 15:36:09 2026 +0000
  5 files changed, 211 insertions(+)
 
 commit bf0cb8266edf4eaebabe3e3fef43e25afcd96da8
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 15:32:12 2026 +0000
 
     Fix leaderboard input and result screen layout
@@ -2427,7 +2427,7 @@ Date:   Fri Dec 4 15:32:12 2026 +0000
  9 files changed, 337 insertions(+), 38 deletions(-)
 
 commit 910a41e192c1bef4eaa82f9f08a48ee1993f6139
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 15:23:42 2026 +0000
 
     Add tactical radar and directional charge warnings
@@ -2440,7 +2440,7 @@ Date:   Fri Dec 4 15:23:42 2026 +0000
  5 files changed, 287 insertions(+), 1 deletion(-)
 
 commit 762cb23f51b840ee7a3635e83a0f616a29e7edb3
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 15:18:05 2026 +0000
 
     Improve audio accessibility, pause menu and combat balance
@@ -2487,7 +2487,7 @@ Date:   Fri Dec 4 15:18:05 2026 +0000
  39 files changed, 1113 insertions(+), 175 deletions(-)
 
 commit bceb277e01e44212c4a3577bdc93173f5716923d
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 15:02:13 2026 +0000
 
     Implement difficulty selection, main menu and pause navigation
@@ -2513,7 +2513,7 @@ Date:   Fri Dec 4 15:02:13 2026 +0000
  18 files changed, 986 insertions(+), 38 deletions(-)
 
 commit 3dda6f9bc0cef126f0240e465bbb186d193a4f34
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 14:40:30 2026 +0000
 
     Record cumulative gameplay development history
@@ -2525,7 +2525,7 @@ Date:   Fri Dec 4 14:40:30 2026 +0000
  4 files changed, 64 insertions(+), 42 deletions(-)
 
 commit 45b08d0909e643d55b63d5450d9b8356ac4d9fe5
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 14:40:30 2026 +0000
 
     Extend hidden events, leaderboard and duck achievements
@@ -2553,7 +2553,7 @@ Date:   Fri Dec 4 14:40:30 2026 +0000
  20 files changed, 802 insertions(+), 117 deletions(-)
 
 commit 3bfdf5713e5e7336192dc71724004d123013ccec
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 14:34:22 2026 +0000
 
     Update cumulative development evidence
@@ -2565,7 +2565,7 @@ Date:   Fri Dec 4 14:34:22 2026 +0000
  4 files changed, 46 insertions(+), 28 deletions(-)
 
 commit 02da7ab11d9d816a01236b4021fc62f0e52b75f5
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 14:34:22 2026 +0000
 
     Improve movement collision, sprint stamina and attack direction
@@ -2580,7 +2580,7 @@ Date:   Fri Dec 4 14:34:22 2026 +0000
  7 files changed, 264 insertions(+), 37 deletions(-)
 
 commit 0e32a503e7d3a55b359c994cffd5b16952597c7c
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 14:31:44 2026 +0000
 
     Automate cumulative A2 development history
@@ -2593,7 +2593,7 @@ Date:   Fri Dec 4 14:31:44 2026 +0000
  5 files changed, 314 insertions(+)
 
 commit 70cae2a0c50ff475813bbb55d51a0dc3572c6452
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 14:29:34 2026 +0000
 
     Add gameplay screenshot capture and evidence documentation
@@ -2608,7 +2608,7 @@ Date:   Fri Dec 4 14:29:34 2026 +0000
  7 files changed, 81 insertions(+)
 
 commit 36e1116ef57ea5ff9751dd83ad90a887be898f90
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 14:24:22 2026 +0000
 
     Document gameplay and UI design iterations
@@ -2617,7 +2617,7 @@ Date:   Fri Dec 4 14:24:22 2026 +0000
  1 file changed, 65 insertions(+)
 
 commit bdd7698eb2e5f8ee2966717ff97be5f4eb100ee0
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 14:22:44 2026 +0000
 
     Implement expanded items, goose attacks, player vitals and responsive HUD
@@ -2667,7 +2667,7 @@ Date:   Fri Dec 4 14:22:44 2026 +0000
  42 files changed, 2524 insertions(+), 84 deletions(-)
 
 commit c9d73056cfb4b9398392a27873b0d5128f721374
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 13:44:40 2026 +0000
 
     Implement expanded inventory and temporary gameplay effects
@@ -2699,7 +2699,7 @@ Date:   Fri Dec 4 13:44:40 2026 +0000
  24 files changed, 1099 insertions(+), 19 deletions(-)
 
 commit 3e6cbc3903eed74a39c3139dd108adbd34059485
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 10:32:54 2026 +0000
 
     Extend inventory selection and add regression tests
@@ -2713,7 +2713,7 @@ Date:   Fri Dec 4 10:32:54 2026 +0000
  6 files changed, 189 insertions(+), 2 deletions(-)
 
 commit 7e86aa592004c5af7152a22cf768936217e14aaa
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 10:28:56 2026 +0000
 
     Document A2 architecture evolution and implemented interfaces
@@ -2733,7 +2733,7 @@ Date:   Fri Dec 4 10:28:56 2026 +0000
  12 files changed, 488 insertions(+), 15 deletions(-)
 
 commit 70501e925ec93d9f3f728724ce5995907d71aa81
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 10:17:07 2026 +0000
 
     Implement dynamic map boundaries and safe spawn infrastructure
@@ -2754,7 +2754,7 @@ Date:   Fri Dec 4 10:17:07 2026 +0000
  13 files changed, 725 insertions(+), 10 deletions(-)
 
 commit 9fe983369bd37f2b9e92b9cb74d3edc58904f67a
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 10:04:38 2026 +0000
 
     Record manual acceptance testing and A2 contribution evidence
@@ -2765,7 +2765,7 @@ Date:   Fri Dec 4 10:04:38 2026 +0000
  3 files changed, 207 insertions(+)
 
 commit a6c7541693c911647e3d22229cb5921439e8fc55
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 10:01:26 2026 +0000
 
     Link verified requirements to test evidence and document leaderboard handover
@@ -2775,7 +2775,7 @@ Date:   Fri Dec 4 10:01:26 2026 +0000
  2 files changed, 100 insertions(+), 48 deletions(-)
 
 commit 776ad1e0894b9879a84724792e4f99c9fc8854c4
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 09:49:01 2026 +0000
 
     Draft A2 planning CI and change reports with test evidence
@@ -2787,7 +2787,7 @@ Date:   Fri Dec 4 09:49:01 2026 +0000
  4 files changed, 329 insertions(+)
 
 commit d8cfb439ba21db1ed58931dc9edf720ea4f46e46
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 09:46:54 2026 +0000
 
     Expand scoring achievement and leaderboard boundary tests
@@ -2796,7 +2796,7 @@ Date:   Fri Dec 4 09:46:54 2026 +0000
  1 file changed, 145 insertions(+)
 
 commit 23d1b225fdf16d2d0026167bc52a056d6e7403cd
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Fri Dec 4 09:44:46 2026 +0000
 
     Record A2 integration baseline and December progress review
@@ -2806,7 +2806,7 @@ Date:   Fri Dec 4 09:44:46 2026 +0000
  2 files changed, 101 insertions(+)
 
 commit 804340352793bb4d598adc2ff0543ff59118d945
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Tue Dec 1 10:52:38 2026 +0000
 
     Integrate round scoring and achievements into gameplay
@@ -2820,7 +2820,7 @@ Date:   Tue Dec 1 10:52:38 2026 +0000
  6 files changed, 185 insertions(+), 2 deletions(-)
 
 commit c5d0d07c6e0b316cb5f83f547eb339fce16ba9b7
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Tue Dec 1 10:36:44 2026 +0000
 
     Implement top-five leaderboard with validation and unit tests
@@ -2831,7 +2831,7 @@ Date:   Tue Dec 1 10:36:44 2026 +0000
  3 files changed, 165 insertions(+)
 
 commit d0c24c9ac02aadb150e2d3195a0ec4000f44b7be
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Tue Dec 1 10:35:28 2026 +0000
 
     Implement scoring and achievement systems with unit tests
@@ -2845,7 +2845,7 @@ Date:   Tue Dec 1 10:35:28 2026 +0000
  6 files changed, 270 insertions(+)
 
 commit 0c1ee0b51b9bd328a8bb940575e09ac80c88b58e
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Tue Dec 1 10:30:43 2026 +0000
 
     Document proposed module integration contracts
@@ -2854,7 +2854,7 @@ Date:   Tue Dec 1 10:30:43 2026 +0000
  1 file changed, 59 insertions(+)
 
 commit 329468c83de9bd281dcce931d638ffa6463129da
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Tue Dec 1 10:27:16 2026 +0000
 
     Define proposed A2 architecture and module responsibilities
@@ -2865,7 +2865,7 @@ Date:   Tue Dec 1 10:27:16 2026 +0000
  3 files changed, 74 insertions(+)
 
 commit 58b7c1a736faed23ac4e503b399784fa0b248d63
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Tue Dec 1 10:23:52 2026 +0000
 
     Establish A2 requirements register and traceability
@@ -2879,7 +2879,7 @@ Date:   Tue Dec 1 10:23:52 2026 +0000
  6 files changed, 327 insertions(+)
 
 commit a0945b268c127f13358469fef02d1d38de4240ec
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Mon Nov 30 12:27:21 2026 +0000
 
     Extend inherited website for Team 7 Assessment 2
@@ -2898,7 +2898,7 @@ Date:   Mon Nov 30 12:27:21 2026 +0000
  11 files changed, 494 insertions(+), 52 deletions(-)
 
 commit 3ce118985a95914572981ec55d6ec76eab7c949b
-Author: Qian Cao <qq490138867@gmail.com>
+Author: Qian Cao <REDACTED>
 Date:   Mon Nov 30 12:01:05 2026 +0000
 
     Add A2 continuous integration and JaCoCo coverage
